@@ -6,6 +6,7 @@
 # state/manifest.json:
 #   {"produto": "Nome", "rodada": {"id": "R3", "data": "2026-12-02"},
 #    "marca": {"primaria": "#2B2E33", "sobre_primaria": "#FFFFFF"},              (opcional)
+#    "assuntos": ["CRM", "Apresentar", …],                                        (opcional: ordem dos assuntos)
 #    "itens": [{"assunto": "App", "titulo": "App da aluna", "url": "https://claude.ai/artifact/…", "oque": "uma linha",
 #               "estado": "vivo" | "edicao" | "arquivo", "atualizado": "2026-12-02", "superficie": "app"?, "tipo"?}],
 #    "rodadas": [{"id": "R3", "data": "…", "titulo": "…", "entrou": [...], "mudou": [...], "saiu": [...]}]}
@@ -95,9 +96,11 @@ def main():
         css = open(sdk["css"], encoding="utf-8").read() + "\n" + css
 
     itens = m.get("itens", [])
+    itens = [i for i in itens if i.get("tipo") != "hub"]   # o Hub está no manifesto, mas não aponta para si mesmo
     vivos = [i for i in itens if i.get("estado", "vivo") == "vivo"]
     velhos = [i for i in itens if i.get("estado", "vivo") != "vivo"]
-    assuntos = ASSUNTOS + sorted({i.get("assunto", "Outros") for i in vivos} - set(ASSUNTOS))
+    ordem = m.get("assuntos") or ASSUNTOS   # o manifesto pode trazer a ordem dos assuntos do produto
+    assuntos = ordem + sorted({i.get("assunto", "Outros") for i in vivos} - set(ordem))
     por_sup = {}
     for i in vivos:
         if i.get("superficie"):
