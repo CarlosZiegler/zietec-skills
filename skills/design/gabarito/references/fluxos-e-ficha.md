@@ -23,7 +23,7 @@ Por quê: no Salles, a rodada "v1" tinha 25 páginas de flow com 335 passos. Na 
 
 - `linha`: `principal` (caminho feliz), `ramo` (erro, vazio, offline, limite, permissão negada, confiança baixa da IA) ou `alternativo` (outra entrada, desfazer, editar depois, outro papel).
 - `proximos`: para onde se vai a partir daqui. Passo final leva `"terminal": true`.
-- `arquivo`: a prancha do passo. A prancha tem **link de protótipo** (`<a href="FL01-P4.dc.html">`) no elemento tocado para cada próximo. Transição que não é link (um sheet que abre por estado, teclado do sistema) leva `"sem_link": "<motivo>"` e fica "não verificada" na prova.
+- `arquivo`: a prancha do passo. A prancha tem **link de protótipo** (`<a href="FL01-P4.dc.html">`) no elemento tocado para cada próximo. Transição que não é link (um sheet que abre por estado, teclado do sistema) leva `"sem_link": "<motivo>"` e fica "não verificada" na prova. Quando só uma das saídas não é um toque (uma falha de rede, por exemplo), use `"sem_link": {"R1": "<motivo>"}`: as outras saídas do passo continuam sendo percorridas.
 - Sheet, teclado, permissão do sistema e toast são passos próprios, não notas.
 - Todo flow tem pelo menos um ramo. Flow só com caminho feliz gera aviso no `spec_check`.
 

@@ -74,12 +74,14 @@ def main():
                 shot = os.path.join(pasta, "%02d-%s.png" % (n, pid)); pg.screenshot(path=shot); r["print"] = shot
                 if erros_js:
                     r["status"] = "falhou"; r["motivos"] += ["erro de console: " + x for x in erros_js[:3]]
+                sl = p.get("sem_link")  # texto: vale para todos os próximos; dict {próximo: motivo}: só para aquele
                 for prox in p.get("proximos", []):
                     alvo = pas.get(prox, {}).get("arquivo")
-                    if p.get("sem_link") or not alvo:
+                    motivo = sl.get(prox) if isinstance(sl, dict) else sl
+                    if motivo or not alvo:
                         if r["status"] == "ok":
                             r["status"] = "nao-verificado"
-                        r["motivos"].append("transição para %s não verificada (%s)" % (prox, p.get("sem_link") or "próximo sem prancha"))
+                        r["motivos"].append("transição para %s não verificada (%s)" % (prox, motivo or "próximo sem prancha"))
                         continue
                     if pg.url != url:
                         pg.goto(url); pg.wait_for_timeout(80)

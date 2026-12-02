@@ -175,10 +175,13 @@ def main():
                     avisos.append("%s/%s: passo sem prancha (arquivo)" % (fl.get("id"), pid)); continue
                 if arq not in arquivos:
                     erros.append("%s/%s: prancha não encontrada (%s.dc.html)" % (fl.get("id"), pid, arq)); continue
-                if p.get("sem_link"):
+                sl = p.get("sem_link")
+                if sl and not isinstance(sl, dict):
                     continue
                 raw = open(arquivos[arq], encoding="utf-8").read()
                 for n in p.get("proximos", []):
+                    if isinstance(sl, dict) and sl.get(n):
+                        continue
                     alvo = pas.get(n, {}).get("arquivo")
                     if alvo and not re.search(r'href="(\./)?' + re.escape(alvo) + r'\.dc\.html', raw):
                         avisos.append("%s/%s: sem link de protótipo para %s (%s.dc.html)" % (fl.get("id"), pid, n, alvo))

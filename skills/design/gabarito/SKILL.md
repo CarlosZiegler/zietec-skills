@@ -5,7 +5,7 @@ description: "Transforma uma ideia de app ou micro-SaaS num pacote de produto pr
 
 # Gabarito: da ideia ao pacote pronto para o agente
 
-> **Versão 3.0.0-alpha.1** (2026-12-02). O Gabarito é a evolução da Forja: tem tudo o que a Forja 2.15.2 tem, mais a spec única, a mudança no lugar, os fluxos com ficha do desenvolvedor, a prova por feature e o Hub. A Forja continua em `skills/design/forja` (v2) e `skills/design/forja-v1`; se o usuário disser "usa a Forja", use a dela. O que mudou está em `docs/gabarito/CHANGELOG.md`.
+> **Versão 3.0.0-alpha.2** (2026-12-02). O Gabarito é a evolução da Forja: tem tudo o que a Forja 2.15.2 tem, mais a spec única, a mudança no lugar, os fluxos com ficha do desenvolvedor, a prova por feature e o Hub. A Forja continua em `skills/design/forja` (v2) e `skills/design/forja-v1`; se o usuário disser "usa a Forja", use a dela. O que mudou está em `docs/gabarito/CHANGELOG.md`.
 >
 > Alpha: os gates novos passam no exemplo `examples/mini`, e a skill ainda não rodou num produto real. Diga isso na primeira entrega feita com ela.
 >

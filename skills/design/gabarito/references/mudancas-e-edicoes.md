@@ -69,7 +69,7 @@ O `parity_check.py` continua na pasta para um caso só: **migrar um pacote antig
 
 ## 5. Build que sobrevive à sessão
 
-O build de um produto não mora no sandbox da sessão. Mora no **repositório dos produtos** (privado no GitHub; o padrão é `CarlosZiegler/gabarito-produtos`, uma pasta por produto; pergunte uma vez se o usuário quer outro).
+O build de um produto não mora no sandbox da sessão. Mora no **repositório dos produtos** (privado no GitHub; o padrão é `zietec/gabarito-produtos`, uma pasta por produto; pergunte uma vez se o usuário quer outro).
 
 - **Toda sessão começa por retomar**: clonar o repositório, `doctor.py --produto <pasta>`, e comparar o manifesto com o que está publicado (hash por arquivo, pelo `list_files` de cada artifact). O que divergiu é dito ao usuário antes de qualquer mudança: pode ser edição manual dele no canvas, que se preserva.
 - **Toda sessão termina por guardar**: commit com a rodada e push, quando o usuário autorizou push nessa sessão; sem autorização, entregar o pacote em arquivo e dizer que o build não foi guardado.

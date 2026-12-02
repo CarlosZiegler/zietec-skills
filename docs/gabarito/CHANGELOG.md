@@ -1,5 +1,12 @@
 # Gabarito: changelog
 
+## 3.0.0-alpha.2 (2026-12-02)
+
+Vem do primeiro uso real, a rodada R2 do Salles Club CRM.
+
+- `flow_replay.py` e `spec_check.py`: `sem_link` aceita `{"R1": "<motivo>"}`, para marcar só a saída que não é um toque (falha de rede, por exemplo). As outras saídas do passo continuam sendo percorridas. Antes, um `sem_link` deixava o passo inteiro sem verificação.
+- Repositório padrão dos produtos passa a ser `zietec/gabarito-produtos` (privado).
+
 ## 3.0.0-alpha.1 (2026-12-02)
 
 O Gabarito nasce como evolução da Forja 2.15.2: a pasta inteira da Forja foi copiada (SKILL.md, 14 referências, 18 scripts) e as mudanças abaixo entraram por cima. Nada da Forja foi removido. A Forja continua em `skills/design/forja` para comparar.
