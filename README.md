@@ -36,6 +36,7 @@ This repository follows the folder layout supported by the [Skills CLI](https://
 
 ## What's new
 
+- **2026-12-02**: new **gabarito** skill (3.0.0-alpha.1), the evolution of forja: product spec, in-place changes, developer sheets on every flow step, flow replay and a product Hub.
 - **2026-11-22**: **forja v2**: product verdict and name before the screens, 3 directions with a picker, a States page, onboarding and upgrade screens, quality passes (simplify, gridlines, worst case, self-review), a Launch page and handoff files for Claude Code. **forja-v1** stays frozen next to it (commit `64941bb`); see [the changelog](./docs/forja/CHANGELOG.md). New **produto**, **nome** and **simplificar-design** skills, and a [survey of saved skills and tools](./docs/referencias/2026-11-skills-salvas-no-x.md).
 - **2026-11-02**: new **ads-video** skill: short app ads and store promo videos (9:16, 4:5, 1:1, 16:9) with cards, device frames, voice-over, music and sound effects from one JSON config.
 - **2026-10-29**: **tutorial-video** synced with its source: ElevenLabs and Higgsfield voices, `avconvert` fix for simulator recordings, pixelated stills, new scripts.
@@ -58,6 +59,7 @@ Product and design orchestration, plus Apple Human Interface Guidelines skills.
 
 - **[design-maestro](./skills/design/design-maestro/SKILL.md)**: Direct product, brand, website, landing-page, dashboard, and interface design work from brief to handoff.
 - **[product-studio](./skills/design/product-studio/SKILL.md)**: Run a persistent product-and-design operating system for multi-session website, app, brand, and digital-product work.
+- **[gabarito](./skills/design/gabarito/SKILL.md)** (3.0 alpha): The evolution of forja. Everything forja does, plus one product spec as the single source, in-place changes with an approved content budget instead of new versions, complete step-by-step flows with a 12-field developer sheet per step, per-feature proof by flow replay, and a generated product Hub. Output is a package a coding agent can implement on its own. See [the changelog](./docs/gabarito/CHANGELOG.md).
 - **[forja](./skills/design/forja/SKILL.md)** (v2): Turn an app or micro-SaaS idea into a complete product package in Claude Design (product verdict and name, research checked by a second agent, 3 directions, 9 mobile + 9 desktop screens with motion and every state, printable A4 product documentation, a 14-slide pitch, a launch page and handoff files for Claude Code) in EN · PT · DE, with its own art direction per product, delegated build, quality passes, pitch completeness gate and in-place updates.
 - **[forja-v1](./skills/design/forja-v1/SKILL.md)**: The frozen first version of forja (October 2026), kept to compare or roll back. Use only when asked for it explicitly.
 - **[simplificar-design](./skills/design/simplificar-design/SKILL.md)**: Simplify screens, flows and interfaces by removing what does not earn its place: one primary action, fewer elements, colors, sizes and steps, without losing function, states or accessibility. Counts before and after. (Portuguese.)
