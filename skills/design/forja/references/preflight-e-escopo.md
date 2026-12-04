@@ -5,7 +5,13 @@ Detalhe da seção 0.0 do `SKILL.md`. Roda **antes** da pesquisa e de qualquer a
 - a Forja é usada por outras pessoas (amigos do Carlos), que podem não ter Mobbin, Codex ou o app do Claude no computador. Descobrir isso no meio do build custa uma rodada inteira;
 - escopo errado (só web quando era app, ou só as 9 telas quando era o app inteiro) é o erro mais caro de refazer.
 
-## 1. Checar o que existe
+## 1. Checar o que existe e se está LOGADO
+
+**Instalado não é pronto.** No Heimo, o Codex estava instalado, mas sem login; isso só apareceu no fim do build, com um código de 15 minutos pedido quando o pacote já estava pronto, e as figuras saíram em CSS. Cada serviço só vale `ok` quando está **logado e respondendo**:
+- **Codex**: `codex login status` diz que está logado (na máquina do build ou no computador do usuário via `device_bash`);
+- **Mobbin**: a busca de flows abre com resultados, não a tela de login nem o paywall;
+- **Chrome do usuário**: a extensão responde (`tabs_context`), não só aparece na lista de ferramentas;
+- **Appllama**: uma chamada simples do MCP responde.
 
 Duas partes. A máquina do build, por script:
 
@@ -23,8 +29,15 @@ E o que só o agente vê, olhando as próprias ferramentas (sem perguntar nada a
 | `mobbin` | abrir `https://mobbin.com/search/apps/ios?content_type=flows` numa aba nova e ler a página: aparece a busca de flows, não a tela de login nem o paywall | estrutura dos flows (`flows.md` §1b) e as referências das 5 opções | Appllama (MCP), telas públicas dos concorrentes (sites, App Store, vídeos de review), ou os padrões do `estilo-base.md` §6 |
 | `appllama` | ferramentas do MCP do Appllama na lista | estados que o Mobbin mostra pouco | os padrões do `padroes-ui.md` |
 | `computador` | ferramentas `mcp__remote-devices__*` e um `device_bash` que responde (`uname -s`) | imagens com o Codex do usuário, guardar o build numa pasta dele | rota da nuvem do `imagens-codex.md` |
-| `codex` | `device_bash`: `which codex && codex login status`; ou `codex_local` do script | imagens geradas (4.6) | ChatGPT no Chrome do usuário (`imagens-codex.md` §2), outro gerador com OK dele, ou espaço reservado + `prompts.json` |
+| `codex` | `device_bash`: `which codex && codex login status`; ou `codex_local` do script. **Sem login = falta** | imagens geradas (4.6), que são o padrão das figuras grandes | login agora (seção 1b); ChatGPT no Chrome do usuário (`imagens-codex.md` §2); outro gerador com OK dele; ou SVG refinado + `prompts.json` |
 | `repo_skill` | `git ls-remote` do repositório da skill (o script checa) | referências e scripts atualizados | a cópia local da skill |
+
+### 1b. Login no começo, nunca no fim
+
+Se um serviço está instalado mas sem login, **o login acontece no pré-voo, com o usuário presente**:
+- **Codex na nuvem**: rode `codex login --device-auth` já no pré-voo e mande o link e o código **junto da pergunta única** (SendUserMessage antes do AskUserQuestion), dizendo que o código vale 15 minutos. Siga com a pesquisa enquanto ele entra; antes da primeira imagem, confira `codex login status`. Se o código vencer sem login, gere um novo **uma vez**, com o usuário presente; senão, siga a alternativa e diga isso no overview.
+- **Mobbin ou Chrome**: peça para ele abrir e entrar agora ("abra o Mobbin no Chrome e entre; me avise"), e cheque de novo quando ele avisar.
+- **Gere as imagens cedo**: logo depois da opção de design escolhida, não no fim. A janela do login e a presença do usuário estão no começo da sessão.
 
 Grave o que viu no mesmo arquivo:
 
@@ -32,7 +45,7 @@ Grave o que viu no mesmo arquivo:
 python3 <forja>/scripts/preflight.py --out <WS>/state/preflight.json --agente artifact_design=ok subagentes=ok mobbin=falta codex=ok
 ```
 
-Valores: `ok`, `falta`, `pulado` (o usuário pediu para pular) ou `alternativa:<qual>`.
+Valores: `ok` (logado e respondendo), `sem-login`, `falta`, `pulado` (o usuário pediu para pular) ou `alternativa:<qual>`. O `imagens_check.py` trata só `ok` como Codex disponível.
 
 Não abra nem baixe nada que o usuário não pediu para checar uma ferramenta. Abrir a busca do Mobbin numa aba nova é leitura e basta. Não tente logar por ele nem digitar senha.
 
@@ -49,7 +62,7 @@ Junte num **único** AskUserQuestion (até 4 perguntas, a recomendada primeiro e
 2. **Papéis e superfícies extras**, quando o produto tem mais de um lado (cliente, equipe, admin, parceiro) e a ideia não diz quais entram.
 3. **Ferramentas que faltam**, uma pergunta por ferramenta que muda o resultado (no máximo duas; se faltarem mais, junte numa só com múltipla escolha):
    - "O Mobbin não abriu logado no seu Chrome. Como seguimos?" → **Eu entro agora e te aviso** · **Usar outra fonte** (diga qual: Appllama, sites dos concorrentes) · **Pular a pesquisa de flows**;
-   - "O Codex não está acessível daqui." → **Eu conecto o computador/pasta agora** · **Gerar pelo ChatGPT no meu Chrome** · **Pular: espaço reservado com os prompts prontos**.
+   - "O Codex não está acessível daqui." → **Eu conecto o computador/pasta agora** (recomendado: as figuras grandes do pacote são imagens geradas) · **Gerar pelo ChatGPT no meu Chrome** · **Pular: figuras em SVG refinado e os prompts prontos**.
 4. Qualquer outro ponto que muda o que se constrói (mercado, idioma-base, público do pitch), se o texto não disser.
 
 O que o pedido já respondeu não vira pergunta. Ferramenta `ok` não aparece na pergunta.

@@ -12,7 +12,7 @@ Detalhe da seção 4.6 do `SKILL.md`. A interface continua sendo HTML/CSS/SVG; i
 | Fundo das screenshots de App Store e capa do doc | Antes/depois de corpo como promessa de resultado |
 | Ilustração de estado vazio, quando a direção de arte pede ilustração | Texto dentro da imagem (o texto fica no HTML, traduzível) |
 
-Regra de ouro: se o boneco, a silhueta ou o "placeholder" deixaria a tela com cara de rascunho, gere a imagem.
+Regra de ouro: se o boneco, a silhueta ou o "placeholder" deixaria a tela com cara de rascunho, gere a imagem. Desde a v2.15.3, **com o Codex acessível, gerar é o padrão** para todas as superfícies de `figuras-e-imagens.md` §4, inclusive o objeto central do produto (figura híbrida). Desenhar a figura em CSS só quando o Codex faltou, e mesmo assim no padrão mínimo daquele arquivo.
 
 ## 2. Rotas para rodar o Codex
 
@@ -26,7 +26,7 @@ A rota sai do pré-voo (`preflight-e-escopo.md`): se o Codex não estiver acess�
    codex login --device-auth   # mostra um link e um código; o usuário entra e digita o código
    codex login status
    ```
-   Mande o link e o código ao usuário com `SendUserMessage` e siga construindo o resto enquanto ele faz o login. O login vale só para a sessão.
+   Isso acontece **no pré-voo**, nunca no fim do build: o código vale 15 minutos e o usuário precisa estar presente (no Heimo o código foi pedido depois do pacote pronto e as figuras ficaram em CSS). Mande o link e o código com `SendUserMessage` junto da pergunta do pré-voo e siga com a pesquisa enquanto ele entra. Antes da primeira imagem, `codex login status`. O login vale para a sessão.
 3. **Sem Codex, ou o usuário mandou pular**: construa com espaços reservados (seção 5) e deixe `prompts.json` pronto. Diga na entrega quais imagens faltam e o comando para gerar. Outro gerador pago (ex.: Higgsfield) só com o OK do usuário.
 
 O terminal do Mac não aceita digitação por computer use; não tente por lá.
@@ -41,8 +41,10 @@ Grave em `build/imagens/prompts.json` (formato no cabeçalho de `scripts/gen_ima
 - **Pessoas**: fictícias, adultas, diversas em idade, corpo e tom de pele, com roupa adequada ao contexto e pose natural. Nada sexualizado. Para um app de público definido (ex.: mulheres), mostre mulheres comuns, não só modelos.
 - **Consistência**: se a mesma pessoa aparece em mais de uma tela, descreva-a sempre igual (idade, cabelo, roupa) e use a primeira imagem como referência (`codex exec -i hero.png …`).
 - **3D**: diga material, iluminação de estúdio, fundo neutro ou transparente e ângulo; para corpo humano, um modelo anatômico estilizado e neutro, não uma pessoa real.
+- **Objeto central com dados em cima** (prédio com unidades, carro com peças): peça um ângulo que mostre cada parte que vai receber um ponto (isométrico ou elevação frontal), fundo transparente ou da cor da superfície, sem texto. Depois meça os pontos (`build/imagens/pontos.json`) e monte a figura híbrida (`figuras-e-imagens.md` §2).
+- **Moderno e premium**: nomeie o estilo e a referência de qualidade no `estilo` ("render isométrico limpo, materiais foscos, luz suave de estúdio, como as ilustrações de produto da Apple"; "foto editorial, luz natural"). Ilustração plana de banco de imagens, cores primárias chapadas e traço infantil ficam no `evitar`.
 
-Orçamento: de 6 a 12 imagens por pacote. Os 3 idiomas reaproveitam as mesmas imagens; só o `alt` muda.
+Orçamento: de 10 a 16 imagens por pacote (as superfícies obrigatórias primeiro). Os 3 idiomas reaproveitam as mesmas imagens; só o `alt` muda.
 
 ## 4. Gerar, otimizar e usar
 

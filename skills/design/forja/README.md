@@ -51,6 +51,7 @@ forja/
 │   ├── leis-do-produto.md           # v2.15.3: leis que provam que cada feature funciona; LEIS.md para o TanStack Oracles
 │   ├── glossario-craft.md           # v2.15.3: como usar o glossário em estados, flows, leis e handoff
 │   ├── glossario/                   # v2.15.3: cópia do software-craft-glossary (MIT)
+│   ├── figuras-e-imagens.md         # v2.15.3: Codex por padrão, figura híbrida, padrão mínimo de qualidade, superfícies obrigatórias
 │   ├── prototipo-navegavel.md       # v2.15.3: protótipo HTML navegável, último passo, só se pedido
 │   ├── fluxo-de-trabalho.md         # como a sessão anda: ideia → overview → subagente → portões → entrega
 │   ├── brief-novo-produto.md        # modelo de prompt para o subagente que constrói um produto
@@ -98,6 +99,7 @@ Os gates saem com código 1 quando há falha. A entrega só sai com todos em zer
 | `shift_check.py` | **v2.15.3.** Gate: salto de layout ao carregar (CLS) e depois de cada toque (controle que muda de tamanho ou sai do lugar, conteúdo acima que se mexe). Base: `fix-layout-shift` do Emil. |
 | `traducao_check.py` | **v2.15.3.** Gate: trecho de outro idioma nas versões EN · PT · DE (o defeito dos itens de paridade em alemão no Empore). |
 | `leis_check.py` | **v2.15.3.** Gate das leis do produto (lei-exemplo, regra sem lei, autoridade, campos) e gerador do `LEIS.md`. |
+| `imagens_check.py` | **v2.15.3.** Gate: landing, boas-vindas, estado vazio, capa do pitch e loja com imagem gerada (`/_blob/`) quando o Codex estava ok no pré-voo; nada de caminho local. Nasceu no Heimo (0 imagens). |
 | `seletor.py` | **v2.15.3.** Junta N variantes (5 opções, 3 direções) num HTML com a pílula de troca. |
 | `prototipo.py` | **v2.15.3.** Protótipo navegável num HTML só e a checagem da navegação (links quebrados, erros ao tocar, telas inalcançáveis). |
 | `gen_images.py` | Gera as imagens do pacote com o Codex CLI do usuário. |

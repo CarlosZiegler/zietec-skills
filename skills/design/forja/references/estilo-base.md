@@ -179,6 +179,10 @@ A página Direções guarda as 5 opções e, abaixo, as 3 direções de estrutur
 
 ## 10. Checklist da base (entra no passe anti-slop)
 
+- [ ] Toda figura grande é imagem gerada (Codex ok) ou SVG no padrão mínimo de `figuras-e-imagens.md` §3; nada de clipart (casa de triângulo com chaminé, boneco de bolinha, contorno grosso em forma simples)
+- [ ] Legenda de figura ou gráfico numa grade ou numa linha só, sem item órfão na segunda linha
+- [ ] Título sem hífen automático (`hyphens: auto` só em corpo de texto longo)
+
 - [ ] Fundo cinza frio quase branco (ou escuro) e superfícies brancas; nada de creme ou papel.
 - [ ] Inter/Geist em toda a interface; serifa só em display; nenhuma fonte manuscrita.
 - [ ] Corpo ≥ 15 px no mobile; contraste medido.

@@ -127,7 +127,7 @@ BOARDS = {
       enviar: () => this.setState({ erro: true }), copiar: () => this.setState({ cop: true }),
       quebra: () => { throw new Error('falha de propósito'); } };
   }
-}"""),
+}""", extra_css=".hero-title{hyphens:auto}"),
     # órfã: nenhuma tela leva até ela
     "M-Orfa.dc.html": board("Órfã", """<h1 style="margin: 0; font-size: 28px">Configurações antigas</h1><a class="lnk" href="Main.dc.html">Início</a>""",
         """class Component extends DCLogic { renderVals() { return {}; } }"""),

@@ -64,6 +64,10 @@ Opção de design escolhida pelo usuário (`opcoes-de-design.md`): <nome, famíl
 - Marque o catálogo de estados por tela e desenhe a página Estados, com o pior caso da lista.
 - Tela 6 = onboarding ativo até o evento de ativação; tela 7 = upgrade no limite com os 3 planos.
 
+## Imagens e figuras
+
+Codex: <ok · rota | faltou: alternativa escolhida>. Com o Codex ok, as figuras grandes são **imagens geradas** (`figuras-e-imagens.md`): hero da landing, boas-vindas, estado vazio, objeto central do produto como figura híbrida, capa do pitch e fundos da loja, de 10 a 16 no total. Nada de figura com cara de clipart. Gate `imagens_check.py` com 0 FAIL.
+
 ## Leis do produto
 
 `build/leis.py` com as leis (aprovadas: <lista> · propostas: <lista>), em `leis-do-produto.md`. Anexo "Leis do produto" no doc, nos 3 idiomas; a lei que vale num passo de flow aparece no sticky dele; `LEIS.md` gerado por `leis_check.py --md`.

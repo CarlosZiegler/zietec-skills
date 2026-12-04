@@ -75,8 +75,17 @@ def main():
     add("rede_fontes", ok, OPCIONAL, "fontes locais para medir (fetch_fonts.py)", "fontes do sistema na medição; dizer na entrega", det)
     ok, det = sh("git ls-remote https://github.com/CarlosZiegler/zietec-skills HEAD", 25)
     add("rede_github", ok, OPCIONAL, "clonar a skill e skills de referência", "usar a cópia local da skill", (det[0][:12] if ok and det else (det[0] if det else "")))
-    add("codex_local", shutil.which("codex") is not None, OPCIONAL, "imagens geradas (4.6) nesta máquina",
-        "Codex no computador do usuário (device_bash), ChatGPT no Chrome dele, ou espaço reservado + prompts.json")
+    # instalado não basta: sem login, as imagens só falham no fim do build (Heimo: código de 15 min pedido no fim)
+    if shutil.which("codex"):
+        ok, det = sh("codex login status 2>&1", 20)
+        logado = ok and det and not any(w in det[0].lower() for w in ("not logged", "no credentials", "unauth", "login required"))
+        add("codex_local", logado, OPCIONAL, "imagens geradas (4.6) nesta máquina",
+            "instalado mas SEM LOGIN: `codex login --device-auth` agora, no pré-voo, com o link e o código mandados ao usuário junto da pergunta",
+            "logado" if logado else ("sem login: " + (det[0] if det else "")))
+    else:
+        add("codex_local", False, OPCIONAL, "imagens geradas (4.6) nesta máquina",
+            "Codex no computador do usuário (device_bash), `npm i -g @openai/codex` + login aqui, ChatGPT no Chrome dele, ou SVG refinado + prompts.json",
+            "não instalado")
 
     agente = {}
     for kv in a.agente:

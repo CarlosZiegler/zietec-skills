@@ -37,6 +37,7 @@ Exceção, que vale para tudo neste arquivo: uma escolha deliberada de marca fic
 - Índigo, violeta ou lavanda sem motivo de marca.
 - Vidro em cartão de conteúdo, linha de lista ou fundo inteiro. Na base da Forja o vidro é **obrigatório** no cromo flutuante (botões de topo, tab bar, barra de baixo, sheets, menus) e proibido no conteúdo (`references/estilo-base.md`).
 - Fonte manuscrita ou script em qualquer texto de interface (Caveat e afins): é ruim de ler.
+- Figura com cara de clipart: casa de triângulo com chaminé, boneco de bolinha, nuvem de três círculos, contorno grosso e escuro em formas simples, cor de marca chapada em janelas e portas. Com o Codex acessível, figura grande é imagem gerada; sem ele, SVG no padrão de `figuras-e-imagens.md` §3.
 - Vários acentos espalhados pelas telas.
 - Cinzas quentes e frios misturados.
 - Raios aleatórios.

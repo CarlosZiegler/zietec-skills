@@ -30,6 +30,12 @@ ibelick/skills (MIT, entrou no mesmo dia):
 - `fixing-accessibility`, `fixing-motion-performance`, `fixing-metadata` e `baseline-ui`: entram nas skills recomendadas do `CLAUDE.md`.
 - Código de terceiros: só roda com o ok do usuário. A geometria nova dos aparelhos (iPhone 17/18 com 402×874) **não** mudou o padrão de 390×844; fica para decisão do Carlos.
 
+Imagens e figuras (pedido do Carlos depois do Heimo, que saiu com 0 imagens e figuras em CSS com cara de clipart; o login do Codex foi pedido só no fim do build):
+- **Codex por padrão** (`references/figuras-e-imagens.md`): com o Codex logado, toda figura grande é imagem gerada (hero, boas-vindas, estado vazio, objeto central como figura híbrida, capa do pitch, fundos da loja; 10 a 16 por pacote). Sem Codex, SVG no padrão mínimo; nunca clipart.
+- **Figura híbrida**: a imagem é o fundo, e os estados são botões HTML em pontos medidos (`pontos.json`).
+- **Login no começo**: o pré-voo só marca `ok` serviço logado e respondendo (`codex login status`, Mobbin abrindo a busca, Chrome respondendo); o login do Codex na nuvem acontece no pré-voo e as imagens são geradas logo depois da opção escolhida.
+- `imagens_check.py`: superfícies obrigatórias sem imagem gerada = FAIL com o Codex ok (no Heimo, 6 FAIL); `slop_check.py`: `hifen-em-titulo` ("1º an-dar") e clipart no catálogo anti-slop.
+
 Gates e scripts:
 - `shift_check.py` (base: `fix-layout-shift`, Emil Kowalski): CLS ao carregar e, depois de cada toque, controle que muda de tamanho ou sai do lugar, e conteúdo acima que se mexe. Roda as pranchas com a lógica delas.
 - `slop_check.py`, regras do Frontier Design Benchmark (Contra Labs): `eyebrow`, `italico-no-titulo`, `secao-numerada` (landing e pitch) e `seta-em-link`.

@@ -280,6 +280,12 @@ def main():
                 if re.search(r'(→|↗|⟶|->|&rarr;)\s*$', inner):
                     add('FAIL', 'seta-em-link', f, f'<{tag}> {inner[:50]} (seta no fim do rótulo: tique de IA; o rótulo basta)')
 
+        for m in re.finditer(r'([^{}]+)\{[^}]*hyphens\s*:\s*auto', low):
+            sel = m.group(1)
+            if re.search(r'(^|[\s,>+~])h[1-3]\b|\.(t1|title|tit|titulo|headline|hero)\b|\.[\w-]*(title|titulo)\b', sel):
+                add('WARN', 'hifen-em-titulo', f, sel.strip()[-60:] + ' { hyphens: auto }: título quebra com hífen ("1º an-dar"); use text-wrap: balance e &shy; só onde precisar')
+                break
+
         nd = len(re.findall(r'\w\s?—\s?\w', text))  # só travessão entre palavras (o "—" sozinho de valor vazio não conta)
         if nd > 2:
             add('WARN', 'travessao-demais', f, f'{nd} travessões: reescreva com ponto, vírgula ou dois-pontos')

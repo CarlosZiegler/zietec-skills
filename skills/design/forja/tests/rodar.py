@@ -65,6 +65,11 @@ teste("leis_check: exemplo disfarçado e regra sem lei", f"python3 {S}/leis_chec
 teste("leis_check: LEIS.md gerado", f"grep -c '^## L-0' {B}/handoff/LEIS.md", 0, [r"^2"])
 teste("seletor: 2 variantes", f"python3 {S}/seletor.py out/opcoes.html out/prototipo.html:Um out/p-en.html:Dois --recomendada 1", 0, [r"2 variantes"])
 # os gates antigos continuam rodando nas pranchas do teste (não mexemos neles além do slop_check)
+teste("imagens_check: landing sem imagem com Codex ok", f"echo '{{\"agente\":{{\"codex\":\"ok\"}}}}' > state/pf_ok.json && python3 {S}/imagens_check.py {P} --preflight state/pf_ok.json", 1,
+      [r"FAIL sem-imagem\s+Main\.dc\.html: landing", r"FAIL sem-imagem\s+Pitch-01\.dc\.html"])
+teste("imagens_check: sem Codex vira aviso", f"echo '{{\"agente\":{{\"codex\":\"pulado\"}}}}' > state/pf_no.json && python3 {S}/imagens_check.py {P} --preflight state/pf_no.json", 0,
+      [r"WARN sem-imagem\s+Main\.dc\.html", r"^0 FAIL"])
+teste("slop_check: hífen automático em título", f"python3 {S}/slop_check.py {P} --radii 12,20,28,999", 1, [r"WARN hifen-em-titulo\s+1\s+M-Ruim"])
 teste("checklogic.js (evento falso nos handlers)", f"node {S}/checklogic.js {P}", 1, [r"M-Ruim\.dc\.html erro ao rodar handlers: falha de propósito", r"PROBLEMAS 1$"], [rf"({boas}) "])
 teste("holes_check (antigo)", f"python3 {S}/holes_check.py {P}/*.dc.html", 0)
 teste("overlap_check (antigo)", f"python3 {S}/overlap_check.py {P}/Main.dc.html {P}/M-Lista.dc.html", None, [r"FAIL|fail|ok|OK|0"])

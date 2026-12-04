@@ -98,7 +98,7 @@ O orquestrador (você) não reconstrói nada: lê o retorno, confere se os port�
 - Telas: lógica testada, links e seletor de idioma corretos, nenhum overflow.
 - Estados: catálogo marcado por tela, página Estados com os de tela inteira e o pior caso da lista.
 - Passes de qualidade feitos (simplificar, gridlines, pior caso, anti-slop, auto-revisão) e a lista do que mudou, com as contagens do `slop_check.py` e as 6 respostas.
-- Saltos de layout (`shift_check.py`), tradução (`traducao_check.py`) e leis (`leis_check.py`) com 0 FAIL, com as contagens do que cada um mediu.
+- Saltos de layout (`shift_check.py`), tradução (`traducao_check.py`), leis (`leis_check.py`) e imagens (`imagens_check.py`) com 0 FAIL, com as contagens do que cada um mediu.
 - Avaliador às cegas feito por um subagente que não construiu (P0 e P1 corrigidos), ou a entrega diz que não houve.
 - Lançamento: 6 screenshots e storyboard; handoff: `DESIGN.md`, `PRD.md`, `LEIS.md`, `CLAUDE.md` gerados.
 - Nenhum e-mail do usuário em lugar nenhum; contato no pitch = só o nome.
