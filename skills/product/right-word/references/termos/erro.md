@@ -20,7 +20,7 @@ Errar é barato e voltar é fácil.
 
 **Adjacent.** Fault isolation, timeout, progressive enhancement.
 
-**Source.** poteto. Deeper: `glossario/resilience/failure-design-and-flow-control.md`.
+**Source.** @poteto. Deeper: `glossario/resilience/failure-design-and-flow-control.md`.
 
 ### Poka-yoke
 
@@ -40,7 +40,7 @@ Errar é barato e voltar é fácil.
 
 **Adjacent.** Constrained input, error prevention.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Error prevention and recovery
 
@@ -60,7 +60,7 @@ Errar é barato e voltar é fácil.
 
 **Adjacent.** Poka-yoke, validation timing, undo.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Complete state coverage
 
@@ -80,7 +80,7 @@ Errar é barato e voltar é fácil.
 
 **Adjacent.** Empty state, vacuously true.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Undo over confirm
 
@@ -100,7 +100,7 @@ Errar é barato e voltar é fácil.
 
 **Adjacent.** Undo, destructive action protection, blast radius.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Last-write-wins
 
@@ -120,7 +120,7 @@ Errar é barato e voltar é fácil.
 
 **Adjacent.** Race condition, linearizability, local-first.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Local-first
 
@@ -140,4 +140,4 @@ Errar é barato e voltar é fácil.
 
 **Adjacent.** Eventual consistency UX, idempotency, last-write-wins.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).

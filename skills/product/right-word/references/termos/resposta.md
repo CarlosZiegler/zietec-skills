@@ -20,7 +20,7 @@ O sistema responde antes de você duvidar.
 
 **Adjacent.** Real latency, optimistic UI, skeleton screen.
 
-**Source.** poteto. Deeper: `glossario/ux/perception-and-cognition.md`.
+**Source.** @poteto. Deeper: `glossario/ux/perception-and-cognition.md`.
 
 ### Optimistic UI
 
@@ -40,7 +40,7 @@ O sistema responde antes de você duvidar.
 
 **Adjacent.** Rollback, reconciliation, pending state.
 
-**Source.** poteto. Deeper: `glossario/ux/async-states-and-feedback.md`.
+**Source.** @poteto. Deeper: `glossario/ux/async-states-and-feedback.md`.
 
 ### Doherty threshold
 
@@ -60,7 +60,7 @@ O sistema responde antes de você duvidar.
 
 **Adjacent.** Response time limits, perceived latency.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Response time limits
 
@@ -80,7 +80,7 @@ O sistema responde antes de você duvidar.
 
 **Adjacent.** Doherty threshold, visibility of system status.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Prefetch on intent
 
@@ -100,7 +100,7 @@ O sistema responde antes de você duvidar.
 
 **Adjacent.** Perceived latency, stale-while-revalidate.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Debounce vs throttle
 
@@ -120,7 +120,7 @@ O sistema responde antes de você duvidar.
 
 **Adjacent.** Race condition, backpressure.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Animate the result, not the wait
 
@@ -140,7 +140,7 @@ O sistema responde antes de você duvidar.
 
 **Adjacent.** Skeleton screen, frequency-gated motion.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Autosave
 
@@ -160,7 +160,7 @@ O sistema responde antes de você duvidar.
 
 **Adjacent.** Local-first, idempotency, debounce.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Idempotency
 
@@ -180,4 +180,4 @@ O sistema responde antes de você duvidar.
 
 **Adjacent.** Retry with backoff and jitter, atomicity.
 
-**Source.** 57 words, dumb→smart cards.
+**Source.** @chenchengpro (57 words), @vineerpasam (dumb→smart cards).

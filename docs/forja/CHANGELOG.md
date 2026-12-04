@@ -28,7 +28,7 @@ Lentes automáticas (right-word v2, mesmo dia):
 - As decisões alimentam as notas de dev dos flows, os estados, os ADRs do ARD e os critérios de aceite; o handoff ganha `LENTES.md` e a instrução de instalar a right-word no repo do produto (`instalar.py`), com o bloco "Lentes" no `CLAUDE.md`.
 
 Vocabulário (entrou no mesmo dia, com a skill nova `right-word`):
-- `references/glossario/forja-extra.md`: 51 termos que o glossário não tinha, da lista de 57 palavras do @chenchengpro e dos 12 cards dumb→smart do @vineerpasam (idempotency, invariant, tracer bullet, blast radius, response time limits, undo over confirm, tabular numerals, time to value…). Cada termo traz Prompt, Verify e onde entra na Forja. O `leis_check` aceita os termos nas leis.
+- `references/glossario/forja-extra.md`: 54 termos que o glossário não tinha, da lista de 57 palavras do @chenchengpro e das duas séries de cards dumb→smart do @vineerpasam (código e UI) (idempotency, invariant, tracer bullet, blast radius, response time limits, undo over confirm, tabular numerals, time to value…). Cada termo traz Prompt, Verify e onde entra na Forja. O `leis_check` aceita os termos nas leis.
 - O arquivo é gerado pela `right-word` (`scripts/gerar.py --forja`), que é a fonte única.
 
 ibelick/skills (MIT, entrou no mesmo dia):

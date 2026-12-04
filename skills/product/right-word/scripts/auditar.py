@@ -8,6 +8,8 @@ Mede e aponta pelo nome da lente, com a evidência e o pedido de correção já 
   - Botões com rótulo genérico (OK, Enviar, Sim…)        → Verb-first labels
   - Números que mudam de largura (sem tabular-nums)      → Tabular numerals
   - Imagens sem largura e altura                         → Layout shift
+  - Mais de 6 tamanhos de fonte na tela                  → Type scale
+  - Espaçamentos fora da grade de 4/8                    → 8-point grid
   - Botões e links abaixo de 44 px no celular            → Poka-yoke (alvo de toque)
 
   python3 scripts/auditar.py https://localhost:3000/pedidos
@@ -58,7 +60,17 @@ INSPECAO = r"""
   }
   const imgs = [...document.images].filter(vis).map(i => ({src: (i.currentSrc || i.src || '').slice(-50),
     dims: i.hasAttribute('width') && i.hasAttribute('height') || !!getComputedStyle(i).aspectRatio && getComputedStyle(i).aspectRatio !== 'auto'}));
-  return {rotulos, nums, imgs};
+  const sizes = new Set(), esp = [];
+  for (const el of document.querySelectorAll('body *')) {
+    if (!vis(el)) continue;
+    const cs = getComputedStyle(el);
+    const temTexto = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    if (temTexto) sizes.add(Math.round(parseFloat(cs.fontSize) * 10) / 10);
+    for (const k of ['marginTop','marginBottom','marginLeft','marginRight','paddingTop','paddingBottom','paddingLeft','paddingRight','rowGap','columnGap']) {
+      const v = parseFloat(cs[k]); if (v >= 4) esp.push(Math.round(v * 10) / 10);
+    }
+  }
+  return {rotulos, nums, imgs, sizes: [...sizes].sort((a, b) => a - b), esp};
 }
 """
 
@@ -96,7 +108,7 @@ def auditar(url, mobile=False, busca=None, esperar=2500):
     M = out["medidas"]
     M.update(cls=round(rw["cls"], 4), lcp_ms=round(rw["lcp"]), tarefas_longas=rw["long"], tarefas_longas_ms=round(rw["longMs"]),
              pedidos_dados=len(dados), controles=len(insp["rotulos"]), numeros=len(insp["nums"]), imagens=len(insp["imgs"]),
-             erros_js=len(erros))
+             erros_js=len(erros), tamanhos_fonte=len(insp["sizes"]), espacamentos=len(insp["esp"]))
 
     def achado(nivel, termo, evidencia, pedido=None, verify=None):
         t = POR_NOME.get(termo, {})
@@ -137,6 +149,14 @@ def auditar(url, mobile=False, busca=None, esperar=2500):
     sem_dim = [i["src"] for i in insp["imgs"] if not i["dims"]]
     if sem_dim:
         achado("WARN", LS[0], f"{len(sem_dim)} imagem(ns) sem largura e altura (vão empurrar o layout): " + ", ".join(sem_dim[:3]), LS[1], LS[2])
+    if len(insp["sizes"]) > 6:
+        achado("WARN", "Type scale", f"{len(insp['sizes'])} tamanhos de fonte diferentes na tela (meta ≤ 5–6): " +
+               ", ".join(f"{x:g}" for x in insp["sizes"][:12]) + " px")
+    fora = [v for v in insp["esp"] if v % 4]
+    if insp["esp"] and len(fora) >= 3 and len(fora) / len(insp["esp"]) > 0.2:
+        vals = sorted(set(fora))
+        achado("WARN", "8-point grid", f"{len(fora)} de {len(insp['esp'])} espaçamentos fora da grade de 4/8: " +
+               ", ".join(f"{x:g}" for x in vals[:10]) + " px")
     if mobile:
         peq = [r for r in insp["rotulos"] if r["h"] < 44 or r["w"] < 44]
         if peq:
@@ -153,7 +173,8 @@ def md(r):
     M = r["medidas"]
     L = [f"# Auditoria right-word: {r['url']}", "",
          f"Mediu: CLS {M['cls']} · LCP {M['lcp_ms']} ms · {M['tarefas_longas']} tarefas longas ({M['tarefas_longas_ms']} ms) · "
-         f"{M['pedidos_dados']} pedidos de dados · {M['controles']} controles · {M['numeros']} números · {M['imagens']} imagens · {M['erros_js']} erros JS", ""]
+         f"{M['pedidos_dados']} pedidos de dados · {M['controles']} controles · {M['numeros']} números · {M['imagens']} imagens · "
+         f"{M['tamanhos_fonte']} tamanhos de fonte · {M['espacamentos']} espaçamentos · {M['erros_js']} erros JS", ""]
     if not r["achados"]:
         L.append("Nenhum achado nas lentes medidas. Rode também o modo revisão nas telas (estados, texto, hierarquia).")
     for a in sorted(r["achados"], key=lambda x: x["nivel"] != "FAIL"):

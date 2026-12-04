@@ -11,7 +11,7 @@ from termos import TERMOS, GRUPOS, FONTES, REFERENCIAS, DESTAQUES, MAPA_57, GATI
 
 SKILL = os.path.dirname(AQUI)
 FORJA = os.path.join(SKILL, "..", "..", "design", "forja", "references", "glossario", "forja-extra.md")
-ROTULO = {"poteto": "poteto", "57": "57 words", "cards": "dumb→smart cards"}
+ROTULO = {"poteto": "@poteto", "57": "@chenchengpro (57 words)", "cards": "@vineerpasam (dumb→smart cards)", "ui": "@vineerpasam (ugly UIs cards)"}
 
 
 def entrada_skill(t):

@@ -20,7 +20,7 @@ def run(*args):
 
 # dados
 c, o = run(os.path.join(S, "termos.py"))
-ok("termos.py valida (66 termos, sem campo vazio)", c == 0 and "66 termos" in o, o)
+ok("termos.py valida (69 termos, sem campo vazio)", c == 0 and "69 termos" in o, o)
 
 # lentes: detecção
 def tracos(txt):
@@ -34,6 +34,8 @@ ok("equipe de campo vira offline", "offline" in tracos("equipe de campo registra
 ok("excluir vira destrutiva", "destrutiva" in tracos("botão para excluir projeto"))
 ok("cancelar a assinatura vira destrutiva", "destrutiva" in tracos("o aluno pode cancelar a assinatura pelo app"))
 ok("busca vira lista", "lista" in tracos("pesquisar clientes"))
+ok("landing feia vira layout", "layout" in tracos("redesign da landing, está feia e apertada"))
+ok("tela de pagamento não puxa layout", "layout" not in tracos("tela de pagamento com pix"))
 c, o = run(os.path.join(S, "lentes.py"), "receita de bolo de cenoura com cobertura")
 ok("sem traço avisa em vez de passar vazio", c == 0 and "Nenhum traço detectado" in o, o)
 c, o = run(os.path.join(S, "lentes.py"), "checkout com pix", "--formato", "adr", "--adr", "07")
@@ -82,7 +84,7 @@ try:
     c, o = run(os.path.join(S, "auditar.py"), base + "/ruim.html", "--busca", "#q", "--formato", "json")
     r = json.loads(o)
     termos = {x["termo"] for x in r["achados"]}
-    for t in ["Layout shift (CLS)", "Verb-first labels", "Tabular numerals", "Single source of truth", "Debounce vs throttle"]:
+    for t in ["Layout shift (CLS)", "Verb-first labels", "Tabular numerals", "Single source of truth", "Debounce vs throttle", "Type scale", "8-point grid"]:
         ok(f"auditoria pega {t} na página ruim", t in termos, str(termos))
     ok("auditoria com FAIL sai com código 1", c == 1)
     c, o = run(os.path.join(S, "auditar.py"), base + "/bom.html", "--busca", "#q", "--formato", "json")

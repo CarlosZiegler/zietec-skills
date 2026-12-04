@@ -20,7 +20,7 @@ A pessoa sabe onde está e para onde vai.
 
 **Adjacent.** Information scent, information density.
 
-**Source.** poteto. Deeper: `glossario/ux/navigation-and-information-architecture.md`.
+**Source.** @poteto. Deeper: `glossario/ux/navigation-and-information-architecture.md`.
 
 ### Information scent
 
@@ -40,7 +40,7 @@ A pessoa sabe onde está e para onde vai.
 
 **Adjacent.** Wayfinding, verb-first labels.
 
-**Source.** poteto. Deeper: `glossario/ux/navigation-and-information-architecture.md`.
+**Source.** @poteto. Deeper: `glossario/ux/navigation-and-information-architecture.md`.
 
 ### Empty state
 
@@ -60,7 +60,7 @@ A pessoa sabe onde está e para onde vai.
 
 **Adjacent.** Cold start, time to value.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Keyboard-first
 
@@ -80,7 +80,7 @@ A pessoa sabe onde está e para onde vai.
 
 **Adjacent.** Keyboard operability, frequency-gated motion.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Let the layout explain
 
@@ -100,7 +100,7 @@ A pessoa sabe onde está e para onde vai.
 
 **Adjacent.** Visual hierarchy, microcopy.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Front-loading
 
@@ -120,4 +120,4 @@ A pessoa sabe onde está e para onde vai.
 
 **Adjacent.** Information scent, microcopy.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).

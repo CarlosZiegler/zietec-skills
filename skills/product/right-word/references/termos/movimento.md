@@ -20,7 +20,7 @@ O movimento explica o que aconteceu.
 
 **Adjacent.** Input buffering, hysteresis.
 
-**Source.** poteto. Deeper: `glossario/ux/input-forgiveness-and-errors.md`.
+**Source.** @poteto. Deeper: `glossario/ux/input-forgiveness-and-errors.md`.
 
 ### Hitstop
 
@@ -40,7 +40,7 @@ O movimento explica o que aconteceu.
 
 **Adjacent.** Impact frame, follow-through.
 
-**Source.** poteto. Deeper: `glossario/ux/interaction-and-motion.md`.
+**Source.** @poteto. Deeper: `glossario/ux/interaction-and-motion.md`.
 
 ### Impact frame
 
@@ -60,7 +60,7 @@ O movimento explica o que aconteceu.
 
 **Adjacent.** Hitstop, anticipation.
 
-**Source.** poteto. Deeper: `glossario/ux/interaction-and-motion.md`.
+**Source.** @poteto. Deeper: `glossario/ux/interaction-and-motion.md`.
 
 ### Frequency-gated motion
 
@@ -80,7 +80,7 @@ O movimento explica o que aconteceu.
 
 **Adjacent.** Animate the result not the wait, reduced motion.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Ease-out vs ease-in
 
@@ -100,7 +100,7 @@ O movimento explica o que aconteceu.
 
 **Adjacent.** Transform-origin, frame budget.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Transform-origin
 
@@ -120,7 +120,7 @@ O movimento explica o que aconteceu.
 
 **Adjacent.** Spatial consistency, ease-out.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Interruptible animation
 
@@ -140,4 +140,4 @@ O movimento explica o que aconteceu.
 
 **Adjacent.** Velocity handoff, CSS transitions over keyframes.
 
-**Source.** 57 words. Deeper: `glossario/ux/interaction-and-motion.md`.
+**Source.** @chenchengpro (57 words). Deeper: `glossario/ux/interaction-and-motion.md`.

@@ -250,6 +250,48 @@ Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O
 
 **Na Forja.** Revisão de design §9.
 
+### Whitespace
+
+**Meaning.** The empty space around and between elements; it groups, separates and gives the eye a place to rest, so content reads as calm and deliberate.
+
+**Ask.** Is any space filled just because it was empty, and do sections have room to breathe?
+
+**Prompt.** Double the whitespace between sections (64 → 128 px on desktop), keep 24–32 px inside cards, and let one element per section breathe; never fill a gap just because it is there.
+
+**Verify.** Screenshot at 1440 and 390: section gaps are at least 2× the gaps inside cards, and no card touches another or the viewport edge.
+
+**Adjacent.** 8-point grid, Visual hierarchy, Information density.
+
+**Na Forja.** estilo-base.md, espaçamento; revisão visual §9.
+
+### 8-point grid
+
+**Meaning.** Every margin, padding, gap and size is a multiple of 8 px (4 px for fine adjustments), so spacing decisions repeat and things line up.
+
+**Ask.** Are there spacing values that are not on the scale (13, 17, 22 px)?
+
+**Prompt.** Use an 8-point grid: every margin, padding and gap comes from the spacing tokens 4, 8, 16, 24, 32, 48, 64; no 13, 17 or 22 px anywhere.
+
+**Verify.** Audit computed spacing on the main screens: at least 90 % of values are multiples of 4, and none are outside the token list.
+
+**Adjacent.** Design tokens, Whitespace, Concentric radius.
+
+**Na Forja.** brand.py (escala de espaço); slop_check.
+
+### Type scale
+
+**Meaning.** A fixed set of font sizes, each a set ratio (e.g. 1.25) above the last, used everywhere instead of inventing a size when one is needed.
+
+**Ask.** How many font sizes does this screen use, and do they come from one scale?
+
+**Prompt.** Use a type scale with a 1.25 ratio and at most 5 sizes (e.g. 14, 16, 20, 25, 31); emphasis comes from weight and colour, never from a new size.
+
+**Verify.** Count distinct computed font sizes per screen: 5 or fewer, all from the scale.
+
+**Adjacent.** Visual hierarchy, Design tokens.
+
+**Na Forja.** brand.py (escala tipográfica); estilo-base.md.
+
 ## Informação e navegação
 
 ### Empty state

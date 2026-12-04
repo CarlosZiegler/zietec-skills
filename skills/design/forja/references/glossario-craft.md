@@ -47,7 +47,7 @@ A Forja usa o glossário para **dar nome ao que cada estado e cada passo promete
 
 ## 3b. Termos extras (`glossario/forja-extra.md`)
 
-O glossário original não tinha 51 termos da lista de 57 palavras do @chenchengpro (a resposta ao post do @poteto) nem dos cards dumb→smart de engenharia do @vineerpasam. Eles estão em `glossario/forja-extra.md`, cada um com **Meaning · Prompt · Verify · Adjacent · Na Forja**, gerados pela skill `right-word` (`skills/product/right-word`).
+O glossário original não tinha 54 termos da lista de 57 palavras do @chenchengpro (a resposta ao post do @poteto) nem das duas séries de cards dumb→smart do @vineerpasam (engenharia e UI: whitespace, 8-point grid, type scale). Eles estão em `glossario/forja-extra.md`, cada um com **Meaning · Prompt · Verify · Adjacent · Na Forja**, gerados pela skill `right-word` (`skills/product/right-word`).
 
 | Na Forja | Termo(s) extra |
 |---|---|
@@ -56,7 +56,7 @@ O glossário original não tinha 51 termos da lista de 57 palavras do @chencheng
 | Salvar, rascunho, offline | Autosave, Local-first, Last-write-wins |
 | Busca, filtros, mapa | Debounce vs throttle, Prefetch on intent |
 | Duração e curva das animações | Frequency-gated motion, Ease-out vs ease-in, Transform-origin |
-| Tokens, raios, números | Design tokens, Concentric radius, Tabular numerals, Optical alignment |
+| Tokens, raios, números, espaço e tipografia | Design tokens, Concentric radius, Tabular numerals, Optical alignment, 8-point grid, Type scale, Whitespace |
 | Vazio, erro, matriz de estados | Empty state, Complete state coverage, Error prevention and recovery, Undo over confirm, Poka-yoke |
 | Texto da interface | Microcopy, Verb-first labels, One verb per action, Front-loading |
 | Brief e onboarding | Job to be done, Time to value, Cold start, Sensible defaults, Pit of success |

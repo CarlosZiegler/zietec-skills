@@ -20,7 +20,7 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Guard clause, property-based test, single source of truth.
 
-**Source.** dumb→smart cards.
+**Source.** @vineerpasam (dumb→smart cards).
 
 ### Tracer bullet
 
@@ -40,7 +40,7 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Seam, feature flag.
 
-**Source.** dumb→smart cards.
+**Source.** @vineerpasam (dumb→smart cards).
 
 ### Deep module
 
@@ -60,7 +60,7 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Seam, single source of truth.
 
-**Source.** dumb→smart cards.
+**Source.** @vineerpasam (dumb→smart cards).
 
 ### Seam
 
@@ -80,7 +80,7 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Deep module, golden test.
 
-**Source.** dumb→smart cards.
+**Source.** @vineerpasam (dumb→smart cards).
 
 ### Guard clause
 
@@ -100,7 +100,7 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Invariant, poka-yoke.
 
-**Source.** dumb→smart cards.
+**Source.** @vineerpasam (dumb→smart cards).
 
 ### Blast radius
 
@@ -120,7 +120,7 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Feature flag, canary release, fault isolation.
 
-**Source.** dumb→smart cards.
+**Source.** @vineerpasam (dumb→smart cards).
 
 ### Feature flag
 
@@ -140,7 +140,7 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Blast radius, canary release.
 
-**Source.** dumb→smart cards. Deeper: `glossario/product-and-evolution/contracts-and-change.md`.
+**Source.** @vineerpasam (dumb→smart cards). Deeper: `glossario/product-and-evolution/contracts-and-change.md`.
 
 ### Backoff with jitter
 
@@ -160,7 +160,7 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Idempotency, circuit breaker.
 
-**Source.** dumb→smart cards. Deeper: `glossario/resilience/failure-design-and-flow-control.md`.
+**Source.** @vineerpasam (dumb→smart cards). Deeper: `glossario/resilience/failure-design-and-flow-control.md`.
 
 ### Golden test
 
@@ -180,7 +180,7 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Property-based test, seam.
 
-**Source.** dumb→smart cards.
+**Source.** @vineerpasam (dumb→smart cards).
 
 ### Single source of truth
 
@@ -200,7 +200,7 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Design tokens, invariant.
 
-**Source.** dumb→smart cards.
+**Source.** @vineerpasam (dumb→smart cards).
 
 ### Property-based test
 
@@ -220,4 +220,4 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Invariant, golden test, vacuously true.
 
-**Source.** dumb→smart cards.
+**Source.** @vineerpasam (dumb→smart cards).

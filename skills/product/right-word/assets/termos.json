@@ -799,6 +799,53 @@
    "aberto": null
   },
   {
+   "id": "layout",
+   "nome": "Tela, layout ou landing",
+   "chaves": [
+    "layout",
+    "landing",
+    "pagina inicial",
+    "hero",
+    "redesign",
+    "bonito",
+    "bonita",
+    "limpo",
+    "moderno",
+    "feio",
+    "feia",
+    "apertad",
+    "polir",
+    "espacamento",
+    "tipografia",
+    "fonte",
+    "polish",
+    "clean",
+    "modern",
+    "ugly",
+    "spacing",
+    "typography"
+   ],
+   "lentes": [
+    [
+     "Visual hierarchy",
+     "Um título, um botão principal; todo o resto mais quieto."
+    ],
+    [
+     "Whitespace",
+     "O dobro de espaço entre seções do que dentro dos cards; nada encostado."
+    ],
+    [
+     "8-point grid",
+     "Margens, paddings e gaps só da escala 4/8/16/24/32/48/64."
+    ],
+    [
+     "Type scale",
+     "Razão 1.25, no máximo 5 tamanhos; ênfase por peso e cor, não por tamanho novo."
+    ]
+   ],
+   "aberto": null
+  },
+  {
    "id": "visual",
    "nome": "Sistema visual e consistência",
    "chaves": [
@@ -816,6 +863,14 @@
     [
      "Design tokens",
      "Nenhum valor solto fora dos tokens; componentes leem tokens semânticos."
+    ],
+    [
+     "Type scale",
+     "A escala tipográfica é token: 5 tamanhos no máximo, razão fixa."
+    ],
+    [
+     "8-point grid",
+     "A escala de espaço é token: 4, 8, 16, 24, 32, 48, 64."
     ],
     [
      "Concentric radius",
@@ -1729,6 +1784,11 @@
    "url": "https://x.com/vineerpasam/status/2128536866387636702",
    "nota": "Cards com dumb prompt → smart prompt, a ideia e “You've met it” para termos de engenharia (idempotent, invariant, tracer bullet…)."
   },
+  "ui": {
+   "nome": "@vineerpasam (Vineer): “the words that stop AI from building ugly UIs”",
+   "url": "https://x.com/vineerpasam/status/2128862314304823655",
+   "nota": "Segunda série de cards dumb → smart, agora de layout: visual hierarchy, whitespace, 8-point grid e type scale."
+  },
   "noah": {
    "nome": "@noah_z_zhang: o glossário como “a única skill”",
    "url": "https://x.com/noah_z_zhang/status/2128679297741095391",
@@ -1801,7 +1861,8 @@
  "destaques": {
   "poteto": "Coyote time",
   "57": "Undo over confirm",
-  "cards": "Idempotency"
+  "cards": "Idempotency",
+  "ui": "Whitespace"
  },
  "termos": [
   {
@@ -2183,7 +2244,8 @@
    "term": "Visual hierarchy",
    "g": "visual",
    "src": [
-    "57"
+    "57",
+    "ui"
    ],
    "pt": "O olho sabe o que ler primeiro.",
    "meaning": "Order of attention created by size, weight, color and space, so the most important thing is seen first.",
@@ -2195,6 +2257,57 @@
    "forja": "Revisão de design §9.",
    "gl": null,
    "ask": "What is seen first on this screen, and is it the most important thing?"
+  },
+  {
+   "term": "Whitespace",
+   "g": "visual",
+   "src": [
+    "ui"
+   ],
+   "pt": "O espaço vazio é parte do design, não sobra.",
+   "meaning": "The empty space around and between elements; it groups, separates and gives the eye a place to rest, so content reads as calm and deliberate.",
+   "met": "Sites de marcas premium parecem meio vazios de propósito.",
+   "dumb": "Make it look modern.",
+   "smart": "Double the whitespace between sections (64 → 128 px on desktop), keep 24–32 px inside cards, and let one element per section breathe; never fill a gap just because it is there.",
+   "verify": "Screenshot at 1440 and 390: section gaps are at least 2× the gaps inside cards, and no card touches another or the viewport edge.",
+   "adj": "8-point grid, Visual hierarchy, Information density.",
+   "forja": "estilo-base.md, espaçamento; revisão visual §9.",
+   "gl": null,
+   "ask": "Is any space filled just because it was empty, and do sections have room to breathe?"
+  },
+  {
+   "term": "8-point grid",
+   "g": "visual",
+   "src": [
+    "ui"
+   ],
+   "pt": "Todo espaçamento é múltiplo de 8 (ou de 4 nos detalhes).",
+   "meaning": "Every margin, padding, gap and size is a multiple of 8 px (4 px for fine adjustments), so spacing decisions repeat and things line up.",
+   "met": "A maioria dos apps bem acabados espaça tudo em degraus de 8.",
+   "dumb": "Fix the spacing.",
+   "smart": "Use an 8-point grid: every margin, padding and gap comes from the spacing tokens 4, 8, 16, 24, 32, 48, 64; no 13, 17 or 22 px anywhere.",
+   "verify": "Audit computed spacing on the main screens: at least 90 % of values are multiples of 4, and none are outside the token list.",
+   "adj": "Design tokens, Whitespace, Concentric radius.",
+   "forja": "brand.py (escala de espaço); slop_check.",
+   "gl": null,
+   "ask": "Are there spacing values that are not on the scale (13, 17, 22 px)?"
+  },
+  {
+   "term": "Type scale",
+   "g": "visual",
+   "src": [
+    "ui"
+   ],
+   "pt": "Poucos tamanhos de fonte, com uma razão fixa entre eles.",
+   "meaning": "A fixed set of font sizes, each a set ratio (e.g. 1.25) above the last, used everywhere instead of inventing a size when one is needed.",
+   "met": "Boa documentação e bons blogs usam só um punhado de tamanhos.",
+   "dumb": "Make the text look better.",
+   "smart": "Use a type scale with a 1.25 ratio and at most 5 sizes (e.g. 14, 16, 20, 25, 31); emphasis comes from weight and colour, never from a new size.",
+   "verify": "Count distinct computed font sizes per screen: 5 or fewer, all from the scale.",
+   "adj": "Visual hierarchy, Design tokens.",
+   "forja": "brand.py (escala tipográfica); estilo-base.md.",
+   "gl": null,
+   "ask": "How many font sizes does this screen use, and do they come from one scale?"
   },
   {
    "term": "Progressive disclosure",

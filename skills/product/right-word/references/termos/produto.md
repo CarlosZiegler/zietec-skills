@@ -20,7 +20,7 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Cold start, sensible defaults, empty state.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Pit of success
 
@@ -40,7 +40,7 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Sensible defaults, poka-yoke.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Sensible defaults
 
@@ -60,7 +60,7 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Pit of success, escape hatch.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Escape hatch
 
@@ -80,7 +80,7 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Low floor high ceiling, progressive disclosure.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Low floor, high ceiling
 
@@ -100,7 +100,7 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Escape hatch, progressive disclosure.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Paper cuts
 
@@ -120,7 +120,7 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Friction log, complete state coverage.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Friction log
 
@@ -140,7 +140,7 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Paper cuts, time to value.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Kano model
 
@@ -160,7 +160,7 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Time to value, peak-end rule.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Peak-end rule
 
@@ -180,7 +180,7 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Hitstop, time to value.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Cold start
 
@@ -200,7 +200,7 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Empty state, time to value.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Job to be done
 
@@ -220,7 +220,7 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Time to value, Kano model.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Dogfooding
 
@@ -240,4 +240,4 @@ O que fazer primeiro e o que não fazer.
 
 **Adjacent.** Friction log, paper cuts.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).

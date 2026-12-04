@@ -20,7 +20,7 @@ Cada palavra faz um trabalho.
 
 **Adjacent.** Verb-first labels, front-loading.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### Verb-first labels
 
@@ -40,7 +40,7 @@ Cada palavra faz um trabalho.
 
 **Adjacent.** One verb per action, microcopy.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).
 
 ### One verb per action
 
@@ -60,4 +60,4 @@ Cada palavra faz um trabalho.
 
 **Adjacent.** Stable identity, verb-first labels.
 
-**Source.** 57 words.
+**Source.** @chenchengpro (57 words).

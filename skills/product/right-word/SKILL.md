@@ -1,6 +1,6 @@
 ---
 name: right-word
-description: "Lentes de engenharia e produto aplicadas sozinhas: lê uma feature, um fluxo ou uma decisão, reconhece o que ela envolve (pagamento, offline, lista, exclusão, colaboração, integração…) e aplica as decisões certas (idempotency, optimistic UI, undo over confirm, local-first, blast radius…) com o teste que prova cada uma, sem interrogar o usuário. Também audita UI e performance com evidência e troca pedidos vagos pelo termo certo. Junta as palavras do @poteto, do @chenchengpro e do @vineerpasam e o software-craft-glossary. Use ao planejar ou mudar uma feature, escrever ADR, critério de aceite, nota de flow ou prompt, revisar uma tela ou PR, e quando o pedido for “deixa mais rápido”, “mais bonito” ou “não deixa quebrar”."
+description: "Lentes de engenharia e produto aplicadas sozinhas: lê uma feature, um fluxo ou uma decisão, reconhece o que ela envolve (pagamento, offline, lista, exclusão, colaboração, integração…) e aplica as decisões certas (idempotency, optimistic UI, undo over confirm, local-first, blast radius…) com o teste que prova cada uma, sem interrogar o usuário. Também audita UI e performance com evidência e troca pedidos vagos pelo termo certo. Junta as palavras do @poteto, do @chenchengpro, as duas séries de cards do @vineerpasam (código e UI) e o software-craft-glossary. Use ao planejar ou mudar uma feature, escrever ADR, critério de aceite, nota de flow ou prompt, revisar uma tela ou PR, e quando o pedido for “deixa mais rápido”, “mais bonito” ou “não deixa quebrar”."
 ---
 
 # right-word
@@ -9,8 +9,8 @@ Você só consegue pedir o que consegue nomear. Aqui cada nome é também uma **
 
 O que tem dentro:
 
-- 66 termos, cada um com significado, **Ask** (a pergunta de diagnóstico), onde você já viu, pedido vago → afiado e **Verify**;
-- 21 traços de feature, cada um ligado às lentes que pede, com a decisão padrão;
+- 69 termos, cada um com significado, **Ask** (a pergunta de diagnóstico), onde você já viu, pedido vago → afiado e **Verify**;
+- 22 traços de feature, cada um ligado às lentes que pede, com a decisão padrão;
 - o software-craft-glossary inteiro (MIT, 113 termos) para aprofundar.
 
 ## Princípio: decida, não interrogue
@@ -25,10 +25,10 @@ O que tem dentro:
 |---|---|
 | `scripts/lentes.py` | toda feature, fluxo ou decisão: devolve as lentes com a decisão e o Verify |
 | `references/lentes.md` | para ver o mapa traço → lentes ou ajustar uma decisão padrão |
-| `references/termos/README.md` | índice dos 66 termos por grupo; depois só o `<grupo>.md` que importa |
+| `references/termos/README.md` | índice dos 69 termos por grupo; depois só o `<grupo>.md` que importa |
 | `scripts/auditar.py` | UI no ar ou build local: mede e nomeia o que achou |
 | `scripts/buscar.py "<pedido>"` | achar o termo a partir das palavras de um pedido vago |
-| `references/glossario/README.md` | quando o termo pede mais fundo (Use · Ask · Moves) ou não está nos 66 |
+| `references/glossario/README.md` | quando o termo pede mais fundo (Use · Ask · Moves) ou não está nos 69 |
 | `references/fontes.md` | ao citar, ensinar ou montar material para outras pessoas |
 | `scripts/instalar.py <repo>` | levar a skill para o repo de um produto |
 | `scripts/termos.py` | fonte única: termos, Ask, traços e decisões; mude aqui e rode `scripts/gerar.py --forja` |
@@ -146,7 +146,7 @@ Rodar de novo atualiza a cópia e o bloco sem duplicar. A partir daí, todo agen
 
 ## Regras
 
-- **Lentes pelo traço, não pela lista.** Só as que a feature pede, mais as do bloco Sempre. Passar as 66 em tudo é ruído.
+- **Lentes pelo traço, não pela lista.** Só as que a feature pede, mais as do bloco Sempre. Passar as 69 em tudo é ruído.
 - **De 1 a 3 termos por pedido** no Modo 6. Dez termos num prompt fazem o agente perder o foco.
 - **Todo termo vem com Verify.** Sem verificação, o termo é só enfeite.
 - **O jargão não vai para a tela.** Ele fica no prompt, na spec, na nota de flow, no ADR e no código. O usuário lê “Desfazer”, não “undo over confirm”.
@@ -157,7 +157,7 @@ Rodar de novo atualiza a cópia e o bloco sem duplicar. A partir daí, todo agen
 
 A Forja usa a right-word em quatro pontos:
 
-- **Glossário:** `references/glossario/forja-extra.md` (51 termos, gerado com `gerar.py --forja`).
+- **Glossário:** `references/glossario/forja-extra.md` (54 termos, gerado com `gerar.py --forja`).
 - **Plano:** o passo de lentes depois do PRD gera o `build/lentes.md`.
 - **Pranchas:** as notas de flow e os ADRs do ARD usam as decisões das lentes.
 - **Handoff:** o `LENTES.md` vai no pacote e a skill é instalada no repo do produto.

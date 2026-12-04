@@ -20,6 +20,12 @@ https://x.com/vineerpasam/status/2128536866387636702
 
 Cards com dumb prompt → smart prompt, a ideia e “You've met it” para termos de engenharia (idempotent, invariant, tracer bullet…).
 
+## @vineerpasam (Vineer): “the words that stop AI from building ugly UIs”
+
+https://x.com/vineerpasam/status/2128862314304823655
+
+Segunda série de cards dumb → smart, agora de layout: visual hierarchy, whitespace, 8-point grid e type scale.
+
 ## @noah_z_zhang: o glossário como “a única skill”
 
 https://x.com/noah_z_zhang/status/2128679297741095391

@@ -20,7 +20,7 @@ O que precisa ser verdade sempre.
 
 **Adjacent.** Safety, deadlock freedom, starvation freedom.
 
-**Source.** poteto. Deeper: `glossario/systems/concurrency-and-progress.md`.
+**Source.** @poteto. Deeper: `glossario/systems/concurrency-and-progress.md`.
 
 ### Deadlock freedom
 
@@ -40,7 +40,7 @@ O que precisa ser verdade sempre.
 
 **Adjacent.** Liveness, timeout.
 
-**Source.** poteto. Deeper: `glossario/systems/concurrency-and-progress.md`.
+**Source.** @poteto. Deeper: `glossario/systems/concurrency-and-progress.md`.
 
 ### Linearizability
 
@@ -60,7 +60,7 @@ O que precisa ser verdade sempre.
 
 **Adjacent.** Serializability, read-your-writes, race condition.
 
-**Source.** poteto. Deeper: `glossario/systems/consistency-and-distribution.md`.
+**Source.** @poteto. Deeper: `glossario/systems/consistency-and-distribution.md`.
 
 ### Vacuously true
 
@@ -80,4 +80,4 @@ O que precisa ser verdade sempre.
 
 **Adjacent.** False negative, denominator blindness.
 
-**Source.** poteto. Deeper: `glossario/logic-and-measurement/truth-evidence-and-metrics.md`.
+**Source.** @poteto. Deeper: `glossario/logic-and-measurement/truth-evidence-and-metrics.md`.

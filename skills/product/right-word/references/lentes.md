@@ -207,11 +207,22 @@ Palavras que acionam: lento, lentidao, demora, travando, desempenho, performance
 - **Prefetch on intent**: Rotas prováveis carregam no hover ou no toque.
 - **Debounce vs throttle**: Nenhum evento contínuo dispara trabalho sem debounce ou throttle.
 
+## Tela, layout ou landing (`layout`)
+
+Palavras que acionam: layout, landing, pagina inicial, hero, redesign, bonito, bonita, limpo, moderno, feio, feia, apertad, polir, espacamento, tipografia, fonte, polish, clean, modern, ugly, spacing, typography.
+
+- **Visual hierarchy**: Um título, um botão principal; todo o resto mais quieto.
+- **Whitespace**: O dobro de espaço entre seções do que dentro dos cards; nada encostado.
+- **8-point grid**: Margens, paddings e gaps só da escala 4/8/16/24/32/48/64.
+- **Type scale**: Razão 1.25, no máximo 5 tamanhos; ênfase por peso e cor, não por tamanho novo.
+
 ## Sistema visual e consistência (`visual`)
 
 Palavras que acionam: design system, tema, tokens, dark mode, modo escuro, consistencia, componentes, theme, style guide.
 
 - **Design tokens**: Nenhum valor solto fora dos tokens; componentes leem tokens semânticos.
+- **Type scale**: A escala tipográfica é token: 5 tamanhos no máximo, razão fixa.
+- **8-point grid**: A escala de espaço é token: 4, 8, 16, 24, 32, 48, 64.
 - **Concentric radius**: Raio interno = externo − espaçamento em todo aninhamento.
 - **Optical alignment**: Ícones assimétricos compensados no olho.
 - **Stable identity**: Cada entidade com o mesmo ícone, cor e nome em todo o app.
