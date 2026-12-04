@@ -26,6 +26,17 @@ Feche com duas linhas:
 
 Nada de copiar paleta, logo ou layout de concorrente: a anotação serve para posicionar, não para imitar.
 
+**Medir em vez de olhar: `extract-taste`** (ibelick/skills, MIT). A skill transforma um site, imagem ou vídeo num canvas do "gosto" dele, com números medidos:
+- valores por papel (`--taste-ground`, `--taste-ink`, `--taste-accent`, `--taste-sans`, `--taste-radius`, `--taste-ease`);
+- de 3 a 6 regras de uma linha com número ("títulos 500 em 44/46, tracking −0,025em");
+- paleta com a fatia de cada cor;
+- fontes e escala de tipo;
+- o "momento assinatura".
+Use-a nos 2 ou 3 concorrentes que mais pesam e numa referência de qualidade, e leve os valores e as regras para o `referencias_visuais.py`. As 5 opções se posicionam frente a números, não a impressões ("todos usam tinta #0B1B2B e raio 6; a opção 2 foge com…").
+- **Quem roda**: é código de terceiros. Só com o ok do usuário, instalado do repositório oficial (`npx skills add ibelick/skills --skill extract-taste`), de preferência no computador dele (o modo site precisa de Node, Chrome e acesso aos sites; na nuvem o shell não alcança os sites). Na sessão, use o caminho "Without Chrome" da própria skill: os prints dos concorrentes (Chrome do usuário, Mobbin, App Store) lidos como imagem e o CSS público lido pelo WebFetch, com os valores medidos a olho marcados com `≈`.
+- **Fontes**: fonte paga da fonte vira a aberta mais próxima, anotada em "Swaps". Nunca se copiam os arquivos de fonte do concorrente.
+- **Imagens do concorrente**: aparecem só no canvas de referência (o `source.<ext>`, que não vai para o repositório nem para o pacote). Nenhuma peça do pacote usa nome, logo, texto ou foto deles.
+
 ## 2. A tabela das 5 (antes de desenhar)
 
 Escreva em `build/opcoes.py` uma linha por opção:

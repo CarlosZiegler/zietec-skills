@@ -12,7 +12,7 @@
 | **Veredito de produto** | Antes de qualquer tela: vale construir? ICP, ativação, preço e canal (skill `produto`). |
 | **Nome** | Torneio de nomes, com checagem de conotação em PT, DE e EN (skill `nome`). |
 | **Pesquisa** | Mercado, concorrentes, preços e flows reais (Mobbin, Appllama), sempre com fonte. |
-| **5 opções de design (v2.15.3)** | 2 vibrantes, 2 elegantes e 1 da casa, a partir dos concorrentes, com a tela-chave real e um seletor; o usuário escolhe ou mistura. |
+| **5 opções de design (v2.15.3)** | 2 vibrantes, 2 elegantes e 1 da casa, a partir dos concorrentes (medidos com a `extract-taste`, se aprovada), com a tela-chave real e um seletor; o usuário escolhe ou mistura. |
 | **Direções** | Brief de design e 3 direções de estrutura da tela-chave no estilo escolhido, com a escolhida marcada. |
 | **Design system** | Artifact do tipo Design System com tokens, componentes, matriz de estados e auditoria, instalado no canvas. |
 | **Telas** | 9 telas mobile (390) e 9 desktop (1440) com motion. Os papéis são fixos: onboarding ativo, upgrade no limite e assim por diante. |

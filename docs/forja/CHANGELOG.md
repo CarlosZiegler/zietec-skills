@@ -23,6 +23,13 @@ Correções do Empore:
 - **Imagens como espaço reservado**: as rotas agora passam pelo pré-voo (`device_bash` no computador do usuário, ChatGPT no Chrome dele, ou pular).
 - **Cópia antiga da skill na conta**: carregador em `docs/forja/skill-da-conta/SKILL.md`, que clona o ramo e segue o `SKILL.md` completo.
 
+ibelick/skills (MIT, entrou no mesmo dia):
+- `extract-taste` nas 5 opções: os concorrentes viram valores medidos (paleta com fatias, fontes, escala de tipo, regras com número), não impressões. Sem ela, prints e CSS lidos a olho com `≈`.
+- `photographing-software` + `device-frames`: a foto realista do produto num aparelho, opcional, para a capa do pitch, o hero da landing e a loja.
+- `create-design-md` e `improve-ui`: produto que já existe em código (ex.: Vilonio) parte do design real e de uma auditoria com prova (`atualizar-produto.md` §0c).
+- `fixing-accessibility`, `fixing-motion-performance`, `fixing-metadata` e `baseline-ui`: entram nas skills recomendadas do `CLAUDE.md`.
+- Código de terceiros: só roda com o ok do usuário. A geometria nova dos aparelhos (iPhone 17/18 com 402×874) **não** mudou o padrão de 390×844; fica para decisão do Carlos.
+
 Gates e scripts:
 - `shift_check.py` (base: `fix-layout-shift`, Emil Kowalski): CLS ao carregar e, depois de cada toque, controle que muda de tamanho ou sai do lugar, e conteúdo acima que se mexe. Roda as pranchas com a lógica delas.
 - `slop_check.py`, regras do Frontier Design Benchmark (Contra Labs): `eyebrow`, `italico-no-titulo`, `secao-numerada` (landing e pitch) e `seta-em-link`.

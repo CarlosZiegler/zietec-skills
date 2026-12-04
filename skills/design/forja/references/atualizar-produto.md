@@ -20,6 +20,13 @@ Pedido do usuário: "ajustes não criam versão nova do produto". No Salles, cad
 4. Se o build local não existir mais (sessão nova), baixe os arquivos publicados e edite os `.dc.html` com cuidado, ou reconstrua o gerador a partir deles.
 5. Faça uma cópia de segurança de `build/` e `project/` antes de começar.
 
+## 0c. Produto que já existe em código (ex.: Vilonio)
+
+Quando o pacote é de um produto que já tem código no ar, as telas da Forja precisam partir do que existe, não de um app imaginado:
+- Leia o `DESIGN.md` do repositório, se houver. Se não houver, a skill `create-design-md` (ibelick/skills, MIT) reconstrói um a partir do repositório ou do site público. Os tokens que ela registra viram o ponto de partida do `brand.py`; nesse caso, as 5 opções são variações sobre a marca existente, a não ser que o usuário peça um redesenho.
+- Para listar o que está quebrado antes de redesenhar, a `improve-ui` (mesma autora) audita uma superfície contra o próprio design e só aceita achados com contrato, caminho de runtime e correção provados. Os achados entram como pedidos no Mapa de features, com a origem "auditoria".
+- As duas só rodam com o ok do usuário, no repositório dele; nenhuma mexe em código de produção.
+
 ## 1. Ajuste de ideia + "referencie os links que te passei"
 
 Exemplo real: o usuário mandou um concorrente (site) e o próprio repositório antigo dele.

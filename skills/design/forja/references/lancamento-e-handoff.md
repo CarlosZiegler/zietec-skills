@@ -13,6 +13,14 @@ Detalhe da seção 10 do `SKILL.md`. Roda depois dos portões, quando o pacote j
 - Títulos falam do resultado, não da feature: "Pronto para a auditoria em 30 minutos", não "Relatórios automáticos".
 - Nada de dado pessoal real; marcas fictícias `.example`.
 
+### Foto do produto num aparelho (opcional)
+
+Para a capa do pitch, o hero da landing e a primeira screenshot de loja, uma **foto realista** do app num aparelho (laptop, monitor, tablet, celular), com profundidade de campo, luz de ambiente e acabamento de filme, rende mais que a moldura em CSS. A base é a skill `photographing-software` (ibelick/skills, MIT), e a geometria dos aparelhos vem da `device-frames` (a mesma autora):
+- a captura da tela é feita no viewport real do aparelho, em 2×, emulando o dispositivo (não só redimensionando a janela);
+- o aparelho e a sala são renderizados em 3D (three.js num navegador headless), e o desfoque é feito pela profundidade;
+- o hardware é sem marca e não insinua parceria.
+Só com o ok do usuário para instalar o three.js no workspace; sem renderizador 3D, fica a moldura em CSS, e nada de falso desfoque sobre um mockup plano. O resultado é imagem: sobe como asset (`/_blob/<id>`), como as do Codex, e entra no `prompts.json`/`img_blobs.json` com `alt` nos 3 idiomas.
+
 ### Storyboard do teaser
 
 - Um artboard `L-07` com 6–8 cenas em grade. Cada cena: miniatura da tela, frase de narração (até 12 palavras), duração e a ação na tela.
@@ -91,7 +99,8 @@ Antes de mexer em UI, leia DESIGN.md. Antes de mexer em escopo, leia PRD.md.
 - Itens que só um aparelho real confirma (hover preso, teclado, safe area): listar no PR.
 
 ## Skills recomendadas
-- web: emil-design-eng, fix-layout-shift, break-ui, gridlines, simplificar-design; ui-sdk.dev para comportamentos acessíveis (popup, seleção, foco, typeahead)
+- web: emil-design-eng, fix-layout-shift, break-ui, gridlines, simplificar-design; ui-sdk.dev para comportamentos acessíveis (popup, seleção, foco, typeahead); de ibelick/skills: `fixing-accessibility`, `fixing-motion-performance`, `fixing-metadata` (títulos, canonical, Open Graph e cards da landing) e, se o projeto usa Tailwind, `baseline-ui`
+- produto que já existe: `improve-ui` (ibelick/skills) audita a superfície contra o próprio design e escreve planos de correção sem tocar no código
 - app: expo/skills, animate-expo, mobile-native, gestures
 - verificação: @tanstack/oracles (leis), create-verification-skill, security-audit-skill
 ```
