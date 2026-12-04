@@ -10,6 +10,8 @@ Referências do usuário (nov/2026):
 
 Não copie telas, marcas ou ícones dessas referências. Pegue a **disciplina**: pouca coisa na tela, uma hierarquia clara, vidro no lugar certo.
 
+Esta base é a **direção**. A **disciplina** de acabamento, com número e verificação (hierarquia, escala de espaço, escala tipográfica, cor em OKLCH com cinzas tingidos, sombras em dois níveis, componentes, escuro), está na skill ui-craft (`skills/design/ui-craft/references/regras.md`). Em conflito, vale esta base para o estilo e a ui-craft para as medidas.
+
 ## 1. Cor
 
 | Papel | Claro | Escuro |

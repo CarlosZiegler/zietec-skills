@@ -23,6 +23,10 @@ Correções do Empore:
 - **Imagens como espaço reservado**: as rotas agora passam pelo pré-voo (`device_bash` no computador do usuário, ChatGPT no Chrome dele, ou pular).
 - **Cópia antiga da skill na conta**: carregador em `docs/forja/skill-da-conta/SKILL.md`, que clona o ramo e segue o `SKILL.md` completo.
 
+Acabamento visual (skill nova `ui-craft`, mesmo dia):
+- Direção de arte pode partir do `tokens.py` da ui-craft (escalas OKLCH, cinzas tingidos, tipo, espaço, raio, sombras, claro e escuro, contraste checado).
+- §9 e o passe anti-slop rodam o `auditar.py` da ui-craft nas telas-chave (desktop, celular e escuro), com o id da regra em cada achado.
+
 Lentes automáticas (right-word v2, mesmo dia):
 - Depois do PRD, cada épico passa pelo `lentes.py` da right-word: traços da feature (pagamento, reserva, offline, lista, exclusão, colaboração, integração, job, regra…) → lentes com decisão padrão e Verify. Sem rodada de perguntas; só "Em aberto" vai para o dono, já com o padrão.
 - As decisões alimentam as notas de dev dos flows, os estados, os ADRs do ARD e os critérios de aceite; o handoff ganha `LENTES.md` e a instrução de instalar a right-word no repo do produto (`instalar.py`), com o bloco "Lentes" no `CLAUDE.md`.

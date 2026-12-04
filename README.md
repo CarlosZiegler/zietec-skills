@@ -24,18 +24,19 @@ This repository follows the folder layout supported by the [Skills CLI](https://
 
 ## At a glance
 
-38 skills in five buckets. Each skill is self-contained: install only the ones you need.
+39 skills in five buckets. Each skill is self-contained: install only the ones you need.
 
 | Bucket | Skills | What you need |
 |---|---|---|
 | [Product](#product) | produto, nome, right-word | Web search for evidence and name availability. |
-| [Design](#design) | design-maestro, product-studio, forja (v2), forja-v1, tempera, simplificar-design, 21 × apple-design-* | Nothing for the HIG skills. forja, forja-v1 and tempera produce their output in Claude Design (claude.ai). |
+| [Design](#design) | design-maestro, product-studio, forja (v2), forja-v1, tempera, simplificar-design, ui-craft, 21 × apple-design-* | Nothing for the HIG skills. forja, forja-v1 and tempera produce their output in Claude Design (claude.ai). |
 | [Print](#print) | blender-print-ready, fdm-print-preflight, bambu-h2c-slice-print, bambu-print-troubleshoot | Blender (with its MCP add-on for live work), Bambu Studio, a Bambu Lab H2C for printing. |
 | [Video](#video) | tutorial-video, ads-video | ffmpeg, Chrome/Chromium, a voice provider. Details in [Requirements](#requirements-video-skills). |
 | [Agents](#agents) | grok-first, opencode-first | Claude Code plus the Grok Build CLI or OpenCode CLI, signed in. |
 
 ## What's new
 
+- **2026-12-04**: new **ui-craft** skill: visual rules with numbers and checks, tokens from one brand colour with contrast checked in light and dark, a browser audit that names the broken rule, and an MIT catalogue of palettes, font pairings and UX rules. Forja uses it for art-direction tokens and the visual pass.
 - **2026-12-04**: new **right-word** skill: feature lenses that pick the right engineering and UX decisions by themselves (payment → idempotency, frequent toggle → optimistic UI, delete → undo over confirm…) with a test for each, plus UI/performance audit and prompt sharpening. 69 terms from @poteto's 12 words, @chenchengpro's 57-word product list and @vineerpasam's dumb→smart cards (engineering and UI), on top of the software-craft glossary. It also generates Forja's `glossario/forja-extra.md`.
 - **2026-12-04**: **forja v2.15.3**: a preflight that checks tools (Mobbin, Codex) and settles scope (mobile + web, web only, mobile only) in one question, 5 design options (2 vivid, 2 elegant, 1 house style), edits that never spawn a new product version, product laws for TanStack Oracles (`LEIS.md`), a vendored software-craft glossary, new gates (layout shift, untranslated text, laws), a blind evaluator, progress and resume, and a navigable HTML prototype as the optional last step. See [the changelog](./docs/forja/CHANGELOG.md).
 - **2026-11-22**: **forja v2**: product verdict and name before the screens, 3 directions with a picker, a States page, onboarding and upgrade screens, quality passes (simplify, gridlines, worst case, self-review), a Launch page and handoff files for Claude Code. **forja-v1** stays frozen next to it (commit `64941bb`); see [the changelog](./docs/forja/CHANGELOG.md). New **produto**, **nome** and **simplificar-design** skills, and a [survey of saved skills and tools](./docs/referencias/2026-11-skills-salvas-no-x.md).
@@ -63,6 +64,7 @@ Product and design orchestration, plus Apple Human Interface Guidelines skills.
 - **[product-studio](./skills/design/product-studio/SKILL.md)**: Run a persistent product-and-design operating system for multi-session website, app, brand, and digital-product work.
 - **[forja](./skills/design/forja/SKILL.md)** (v2): Turn an app or micro-SaaS idea into a complete product package in Claude Design (product verdict and name, research checked by a second agent, 3 directions, 9 mobile + 9 desktop screens with motion and every state, printable A4 product documentation, a 14-slide pitch, a launch page and handoff files for Claude Code) in EN · PT · DE, with its own art direction per product, delegated build, quality passes, pitch completeness gate and in-place updates.
 - **[forja-v1](./skills/design/forja-v1/SKILL.md)**: The frozen first version of forja (October 2026), kept to compare or roll back. Use only when asked for it explicitly.
+- **[ui-craft](./skills/design/ui-craft/SKILL.md)**: Make interfaces look designed, not AI-generated. 70 visual rules (hierarchy, spacing, type, colour, depth, components, dark mode), each with a number and a check; a token generator from one brand colour (OKLCH scales, tinted greys, type, spacing, radius, two-layer shadows, light and dark, DESIGN.md / Tailwind / CSS) that fails if any contrast pair fails; a browser audit that reports the broken rule id with evidence; and an MIT catalogue of palettes by product type, font pairings, UX do/don't rules, styles and landing patterns. (Portuguese.)
 - **[simplificar-design](./skills/design/simplificar-design/SKILL.md)**: Simplify screens, flows and interfaces by removing what does not earn its place: one primary action, fewer elements, colors, sizes and steps, without losing function, states or accessibility. Counts before and after. (Portuguese.)
 - **[tempera](./skills/design/tempera/SKILL.md)**: Turn an app or micro-SaaS idea into a verified product package in Claude Design (research with an evidence registry, mobile and desktop screens with motion, printable docs, pitch, build handoff), with traceability, flow replay and a report of what remains unverified.
 - **[apple-design-principles](./skills/design/apple-design-principles/SKILL.md)**: Apply Apple’s Human Interface Guidelines design principles to product concepts, design tradeoffs, or interface critiques for Apple platforms. Use for reasoning about experience quality rather than detailed component specifications.

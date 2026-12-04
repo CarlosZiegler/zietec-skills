@@ -153,6 +153,10 @@ Rodar de novo atualiza a cópia e o bloco sem duplicar. A partir daí, todo agen
 - **Use números.** Escreva “Debounce 250 ms”, não “debounce razoável”, e “Ease-out 200 ms”, não “animação suave”.
 - **Não invente termo.** Se o conceito não está aqui nem no glossário, descreva o comportamento em palavras simples.
 
+## Junto com a ui-craft
+
+O traço “layout” puxa as lentes visuais (hierarchy, whitespace, 8-point grid, type scale, tokens). As medidas e a auditoria visual estão na skill ui-craft (`skills/design/ui-craft`): `tokens.py` gera os tokens com contraste checado e `auditar.py` aponta a regra quebrada. O `auditar.py` daqui mede comportamento e performance (CLS, LCP, debounce, pedidos repetidos). Rode os dois.
+
 ## Junto com a Forja
 
 A Forja usa a right-word em quatro pontos:

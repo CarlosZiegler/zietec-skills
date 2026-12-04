@@ -828,19 +828,23 @@
    "lentes": [
     [
      "Visual hierarchy",
-     "Um título, um botão principal; todo o resto mais quieto."
+     "Um título, um botão principal; todo o resto mais quieto (ui-craft B1–B8)."
     ],
     [
      "Whitespace",
-     "O dobro de espaço entre seções do que dentro dos cards; nada encostado."
+     "O dobro de espaço entre seções do que dentro dos cards; nada encostado (ui-craft C1, C3)."
     ],
     [
      "8-point grid",
-     "Margens, paddings e gaps só da escala 4/8/16/24/32/48/64."
+     "Margens, paddings e gaps só da escala 4/8/12/16/24/32/48/64 (ui-craft C2)."
     ],
     [
      "Type scale",
-     "Razão 1.25, no máximo 5 tamanhos; ênfase por peso e cor, não por tamanho novo."
+     "No máximo 5–6 tamanhos por tela; ênfase por peso e cor, não por tamanho novo (ui-craft D1)."
+    ],
+    [
+     "Design tokens",
+     "Tokens gerados da cor da marca com contraste checado: ui-craft tokens.py; auditoria visual: ui-craft auditar.py."
     ]
    ],
    "aberto": null

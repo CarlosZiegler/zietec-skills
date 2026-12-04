@@ -52,6 +52,7 @@ Arquivos de apoio (leia quando a etapa pedir):
 | `references/fluxo-de-trabalho.md` | Sempre: como a Forja roda na prática (overview, delegação, lotes, progresso e retomada, portões, entrega) |
 | `references/opcoes-de-design.md` | Depois da pesquisa e antes de qualquer tela: concorrentes, as 5 opções de design, piso de refinamento, seletor e escolha |
 | `references/leis-do-produto.md` | Depois do PRD: as leis que provam que cada feature funciona, aprovação, anexo do doc e `LEIS.md` para o TanStack Oracles |
+| ui-craft (`skills/design/ui-craft`): `references/regras.md`, `scripts/tokens.py`, `scripts/auditar.py` | Na direção de arte (tokens a partir da marca, com contraste checado) e na verificação (§9): as regras visuais com número e a auditoria com o id da regra |
 | right-word (`skills/product/right-word`): `scripts/lentes.py`, `references/lentes.md` | Depois do PRD e a cada ajuste de feature: as lentes de cada épico (decisão padrão + Verify) para flows, estados, ADRs e critérios; sem rodada de perguntas |
 | `references/glossario-craft.md` e `references/glossario/` (incl. `forja-extra.md`) | Ao escrever estados, notas de flow, leis e o handoff: o nome preciso de cada garantia e como verificá-la |
 | `references/figuras-e-imagens.md` | Ao listar as imagens e antes de desenhar qualquer figura grande: Codex por padrão, figura híbrida (imagem + estados em HTML), padrão mínimo de qualidade, superfícies obrigatórias |
@@ -296,7 +297,7 @@ Cada feature passa pelas lentes da skill right-word (`skills/product/right-word`
 
 **Piso de qualidade de todo pacote: `references/estilo-base.md`** (minimal nativo com vidro, na linha do app novo do Claude, Revolut e Flighty). Leia antes de qualquer tela. A base é uma das 5 opções de design (a "da casa"); as outras 4 variam estilo e cor de verdade (4.2), mas todas cumprem a legibilidade, o anti-slop e os detalhes do `estilo-base.md`.
 
-Grave a direção em `brand.py` (tokens) e num parágrafo "Direção de arte" no doc (seção 01 ou anexo).
+Grave a direção em `brand.py` (tokens) e num parágrafo "Direção de arte" no doc (seção 01 ou anexo). Para partir de uma base com contraste já checado, gere as escalas com a ui-craft (`python3 <zietec-skills>/skills/design/ui-craft/scripts/tokens.py --marca "<hex>" --personalidade <formal|neutra|amigavel> --formato json`) e copie para o `brand.py` os tons e papéis que a direção usa.
 
 ### 4.1 Decida a identidade a partir do produto
 
@@ -604,6 +605,7 @@ Renderize e **olhe** os 42 slides (14 × 3 idiomas), não só uma amostra. Só p
 
 As ferramentas estão em `scripts/` (veja o cabeçalho de cada uma): `preflight.py`, `fetch_fonts.py`, `preview.py`, `verify_pages.py`, `checklogic.js`, `check_links.py`, `contrast.py`, `i18n.py`, `i18n_check.py`, `traducao_check.py`, `holes_check.py`, `overlap_check.py`, `bars_check.py`, `trunc_check.py`, `shift_check.py`, `imagens_check.py`, `parity_check.py`, `leis_check.py`, `prints.py`, `deck_check.py`, `seletor.py`, `forja_runtime.js` e `prototipo.py` (os gates por prancha usam a base `_common.py`; `shift_check` e `prototipo` rodam as pranchas com a lógica delas pelo `forja_runtime.js`). Depois de mexer em qualquer script, rode `python3 tests/rodar.py`.
 
+- **Auditoria visual (ui-craft)**: renderize as telas-chave com `preview.py` (ou o `prototipo.py`) e rode `python3 <zietec-skills>/skills/design/ui-craft/scripts/auditar.py <html> --mobile` e `--tema dark`. Zere os FAIL (contraste, rótulos, fonte de input) e corrija os WARN com o id da regra (D1 tamanhos de fonte, C2 grade de espaço, I1 um primário por área, D8 tracking em caixa alta, G1 borda + sombra…). Detalhes em `skills/design/ui-craft/references/regras.md`.
 - **Fontes**: `curl` com user-agent de Chrome em `fonts.googleapis.com/css2?...`, depois baixe os woff2 e gere um `local.css` (`scripts/fetch_fonts.py`). Nunca desligue TLS.
 - **Pré-visualização**: um renderizador mínimo que preenche `{{hole}}`, `sc-for` e `sc-if` com o estado padrão e remove `support.js` e o bloco de lógica. Use-o para medir a altura natural e fazer screenshots.
 - **Checagens**:

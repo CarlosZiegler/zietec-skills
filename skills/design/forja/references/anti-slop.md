@@ -108,6 +108,7 @@ Designers profissionais compararam sites e apps feitos por modelos com os de des
 
 ## 5. O passe (seção 9, depois do pior caso e antes da auto-revisão)
 
+0. **Auditoria visual da ui-craft** nas telas-chave renderizadas: `python3 <zietec-skills>/skills/design/ui-craft/scripts/auditar.py <html> --mobile` e `--tema dark`. Os sintomas de "cara de IA" estão no bloco K de `ui-craft/references/regras.md`.
 1. **Contagens**:
 
    ```bash
