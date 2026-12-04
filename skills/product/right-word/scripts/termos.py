@@ -1,4 +1,4 @@
-"""Fonte única dos termos da palavra-certa.
+"""Fonte única dos termos da right-word.
 
 Tudo o que a skill, o glossário extra da Forja, a página e o deck mostram sai daqui
 (`gerar.py`). Para mudar um termo, mude aqui e rode `python3 scripts/gerar.py`.

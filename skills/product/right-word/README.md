@@ -1,4 +1,4 @@
-# palavra-certa
+# right-word
 
 Troca um pedido vago pela palavra técnica certa e pelo critério que prova que ficou pronto.
 
@@ -20,5 +20,5 @@ A fonte única é `scripts/termos.py`. Os arquivos em `references/termos/`, o `a
 
 Material para compartilhar (gerado a partir da mesma fonte):
 
-- `assets/pagina/modelo.html`: a página explicativa. Para gerá-la, troque `__DATA__` pelo `assets/termos.json`.
+- `assets/pagina/modelo.html`: a página explicativa (anatomia, modos, os 66 termos e o índice do glossário). Para gerá-la, troque `__DATA__` pelo `assets/termos.json`.
 - `assets/deck/project/`: o deck de 12 slides no formato do Claude Slides (deck.json, deck.css e um HTML por slide).

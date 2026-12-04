@@ -47,7 +47,7 @@ A Forja usa o glossário para **dar nome ao que cada estado e cada passo promete
 
 ## 3b. Termos extras (`glossario/forja-extra.md`)
 
-O glossário original não tinha 51 termos da lista de 57 palavras do @chenchengpro (a resposta ao post do @poteto) nem dos cards dumb→smart de engenharia do @vineerpasam. Eles estão em `glossario/forja-extra.md`, cada um com **Meaning · Prompt · Verify · Adjacent · Na Forja**, gerados pela skill `palavra-certa` (`skills/product/palavra-certa`).
+O glossário original não tinha 51 termos da lista de 57 palavras do @chenchengpro (a resposta ao post do @poteto) nem dos cards dumb→smart de engenharia do @vineerpasam. Eles estão em `glossario/forja-extra.md`, cada um com **Meaning · Prompt · Verify · Adjacent · Na Forja**, gerados pela skill `right-word` (`skills/product/right-word`).
 
 | Na Forja | Termo(s) extra |
 |---|---|

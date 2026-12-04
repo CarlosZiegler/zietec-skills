@@ -1,4 +1,797 @@
 {
+ "glossario": [
+  {
+   "term": "Vacuously true",
+   "file": "logic-and-measurement/truth-evidence-and-metrics.md",
+   "sec": "Logic and measurement — Truth, evidence, and metrics",
+   "meaning": "A universal claim over zero cases is technically true but carries no evidence: “all tests passed” means little if no tests ran.",
+   "verify": "Inspect counts, scopes, filters, silent catches, empty fixtures, and whether the harness would fail if nothing executed."
+  },
+  {
+   "term": "Denominator blindness",
+   "file": "logic-and-measurement/truth-evidence-and-metrics.md",
+   "sec": "Logic and measurement — Truth, evidence, and metrics",
+   "meaning": "A numerator is interpreted without knowing the population it came from, making rates and outcomes misleading.",
+   "verify": "Reconstruct the query or measurement pipeline and compare numerator/denominator definitions across time and cohorts."
+  },
+  {
+   "term": "False positive",
+   "file": "logic-and-measurement/truth-evidence-and-metrics.md",
+   "sec": "Logic and measurement — Truth, evidence, and metrics",
+   "meaning": "A signal incorrectly claims that the condition is present.",
+   "verify": "Review labeled examples, compare signal with ground truth, and track actionability rather than only detection volume."
+  },
+  {
+   "term": "False negative",
+   "file": "logic-and-measurement/truth-evidence-and-metrics.md",
+   "sec": "Logic and measurement — Truth, evidence, and metrics",
+   "meaning": "A signal fails to detect a condition that is actually present.",
+   "verify": "Inject known failures and confirm they are detected; inspect untested paths, sampling exclusions, and silent success defaults."
+  },
+  {
+   "term": "Base rate fallacy",
+   "file": "logic-and-measurement/truth-evidence-and-metrics.md",
+   "sec": "Logic and measurement — Truth, evidence, and metrics",
+   "meaning": "Interpretation ignores how common or rare a condition is in the underlying population, making even accurate tests misleading.",
+   "verify": "Evaluate detector performance on representative traffic and report confusion matrices or calibrated probabilities."
+  },
+  {
+   "term": "Survivorship bias",
+   "file": "logic-and-measurement/truth-evidence-and-metrics.md",
+   "sec": "Logic and measurement — Truth, evidence, and metrics",
+   "meaning": "Analysis focuses on the examples that survived a process and misses those that disappeared.",
+   "verify": "Trace from initial population through every filter and loss point before interpreting outcomes."
+  },
+  {
+   "term": "Selection bias",
+   "file": "logic-and-measurement/truth-evidence-and-metrics.md",
+   "sec": "Logic and measurement — Truth, evidence, and metrics",
+   "meaning": "The observed sample differs systematically from the population the conclusion is applied to.",
+   "verify": "Compare sample composition with the population and inspect self-selection, platform, geography, device, timing, and eligibility effects."
+  },
+  {
+   "term": "Goodhart's law",
+   "file": "logic-and-measurement/truth-evidence-and-metrics.md",
+   "sec": "Logic and measurement — Truth, evidence, and metrics",
+   "meaning": "When a measure becomes a target, people optimize the measure in ways that can destroy its usefulness as a measure.",
+   "verify": "Look for gaming patterns, threshold clustering, metric/outcome divergence, and harm to unmeasured qualities."
+  },
+  {
+   "term": "Observer effect",
+   "file": "logic-and-measurement/truth-evidence-and-metrics.md",
+   "sec": "Logic and measurement — Truth, evidence, and metrics",
+   "meaning": "Observing or measuring a system changes the behavior being measured.",
+   "verify": "Toggle instrumentation, vary observation intensity, and compare measured with less-intrusive ground truth."
+  },
+  {
+   "term": "Correlation versus causation",
+   "file": "logic-and-measurement/truth-evidence-and-metrics.md",
+   "sec": "Logic and measurement — Truth, evidence, and metrics",
+   "meaning": "Two variables moving together does not by itself establish that one caused the other.",
+   "verify": "Test whether changing the proposed cause actually changes the outcome under controlled conditions."
+  },
+  {
+   "term": "Hyrum's law",
+   "file": "product-and-evolution/contracts-and-change.md",
+   "sec": "Product and evolution — Contracts and change",
+   "meaning": "With enough users, every observable behavior of a system may be depended on, whether or not it was part of the intended contract.",
+   "verify": "Search integrations and support history for dependence on implementation details before changing them."
+  },
+  {
+   "term": "Postel's law",
+   "file": "product-and-evolution/contracts-and-change.md",
+   "sec": "Product and evolution — Contracts and change",
+   "meaning": "The traditional robustness principle: be conservative in what you send and liberal in what you accept. It is useful but dangerous when tolerance hides ambiguity or abuse.",
+   "verify": "Test malformed input, version skew, security edge cases, and whether permissive parsing becomes an accidental contract."
+  },
+  {
+   "term": "API contract",
+   "file": "product-and-evolution/contracts-and-change.md",
+   "sec": "Product and evolution — Contracts and change",
+   "meaning": "The explicit agreement about inputs, outputs, semantics, errors, ordering, versioning, and stability that consumers may rely on.",
+   "verify": "Contract-test representative consumers, version-skew scenarios, missing/extra fields, retry behavior, and failure modes."
+  },
+  {
+   "term": "Backward compatibility",
+   "file": "product-and-evolution/contracts-and-change.md",
+   "sec": "Product and evolution — Contracts and change",
+   "meaning": "New versions continue to work correctly with clients, data, or integrations built for older versions.",
+   "verify": "Test old clients/new server, new clients/old server, old data/new code, and rollback halfway through migration."
+  },
+  {
+   "term": "Forward compatibility",
+   "file": "product-and-evolution/contracts-and-change.md",
+   "sec": "Product and evolution — Contracts and change",
+   "meaning": "Older versions can tolerate or interoperate with data or messages produced by newer versions.",
+   "verify": "Test mixed-version deployments and rollbacks, especially where mobile clients update slowly."
+  },
+  {
+   "term": "Feature flag",
+   "file": "product-and-evolution/contracts-and-change.md",
+   "sec": "Product and evolution — Contracts and change",
+   "meaning": "A runtime control that enables, disables, or varies behavior independently of deployment.",
+   "verify": "Test flag on/off, partial rollout, cache delay, rollback, expired flags, and mixed-version behavior."
+  },
+  {
+   "term": "Canary release",
+   "file": "product-and-evolution/contracts-and-change.md",
+   "sec": "Product and evolution — Contracts and change",
+   "meaning": "A change is exposed to a small portion of traffic or users first so problems can be detected before broad rollout.",
+   "verify": "Exercise rollback before rollout, confirm cohort isolation, and test measurement blindness or delayed detection."
+  },
+  {
+   "term": "Progressive rollout",
+   "file": "product-and-evolution/contracts-and-change.md",
+   "sec": "Product and evolution — Contracts and change",
+   "meaning": "Exposure expands in controlled stages rather than switching everyone at once.",
+   "verify": "Test each stage transition, mixed states, user reassignment, cache lag, and rollback from every stage."
+  },
+  {
+   "term": "Deprecation",
+   "file": "product-and-evolution/contracts-and-change.md",
+   "sec": "Product and evolution — Contracts and change",
+   "meaning": "A managed process for warning consumers that a capability will be removed while giving them a practical migration path.",
+   "verify": "Search consumers, test warning behavior, measure remaining use, and rehearse removal behind a flag or staged rollout."
+  },
+  {
+   "term": "Graceful degradation",
+   "file": "resilience/failure-design-and-flow-control.md",
+   "sec": "Resilience — Failure design and flow control",
+   "meaning": "When part of the system fails, lower-priority capability is reduced while the core experience continues.",
+   "verify": "Disable dependencies one at a time and test core user tasks, error messages, and recovery when service returns."
+  },
+  {
+   "term": "Progressive enhancement",
+   "file": "resilience/failure-design-and-flow-control.md",
+   "sec": "Resilience — Failure design and flow control",
+   "meaning": "Start with a useful baseline, then add richer behavior when the environment supports it.",
+   "verify": "Test without JavaScript or with blocked scripts, slow networks, older browsers, and partial asset failure."
+  },
+  {
+   "term": "Fault isolation",
+   "file": "resilience/failure-design-and-flow-control.md",
+   "sec": "Resilience — Failure design and flow control",
+   "meaning": "A failure is contained so it cannot consume or corrupt unrelated parts of the system.",
+   "verify": "Inject CPU, memory, latency, crash, and data failures into one component and observe unrelated functionality."
+  },
+  {
+   "term": "Circuit breaker",
+   "file": "resilience/failure-design-and-flow-control.md",
+   "sec": "Resilience — Failure design and flow control",
+   "meaning": "A protective mechanism that stops calling a failing dependency for a period, then probes recovery carefully.",
+   "verify": "Simulate dependency failure and recovery; measure retry volume, user-visible behavior, and false opening during transient faults."
+  },
+  {
+   "term": "Timeout",
+   "file": "resilience/failure-design-and-flow-control.md",
+   "sec": "Resilience — Failure design and flow control",
+   "meaning": "A bound on how long an operation may wait before the caller stops waiting and chooses a fallback or failure path.",
+   "verify": "Test slow-but-never-failing dependencies, cancellation propagation, retry multiplication, and timeout ordering across layers."
+  },
+  {
+   "term": "Retry with backoff and jitter",
+   "file": "resilience/failure-design-and-flow-control.md",
+   "sec": "Resilience — Failure design and flow control",
+   "meaning": "Failed operations are retried after increasing delays randomized enough to avoid synchronized retry storms.",
+   "verify": "Test thundering retry behavior, duplicated side effects, permanent errors, dependency recovery, and total user-visible latency."
+  },
+  {
+   "term": "Backpressure",
+   "file": "resilience/failure-design-and-flow-control.md",
+   "sec": "Resilience — Failure design and flow control",
+   "meaning": "A downstream system signals or enforces a slower rate so producers do not overwhelm it.",
+   "verify": "Run consumers slower than producers and inspect memory, queue depth, latency, loss behavior, and recovery."
+  },
+  {
+   "term": "Load shedding",
+   "file": "resilience/failure-design-and-flow-control.md",
+   "sec": "Resilience — Failure design and flow control",
+   "meaning": "A system deliberately rejects or degrades some work during overload to protect the core service.",
+   "verify": "Load test beyond capacity; confirm the system degrades predictably rather than collapsing uniformly."
+  },
+  {
+   "term": "Safety",
+   "file": "systems/concurrency-and-progress.md",
+   "sec": "Systems — Concurrency and progress",
+   "meaning": "The property that bad states or prohibited transitions do not happen.",
+   "verify": "Model invariants, property-test state transitions, inspect failure injection, and audit after-the-fact consistency."
+  },
+  {
+   "term": "Liveness",
+   "file": "systems/concurrency-and-progress.md",
+   "sec": "Systems — Concurrency and progress",
+   "meaning": "The property that the system eventually makes useful progress. Something good must happen, not merely avoid bad things.",
+   "verify": "Test deadlock, starvation, permanent pending states, silent worker loss, and recovery after crashes."
+  },
+  {
+   "term": "Deadlock freedom",
+   "file": "systems/concurrency-and-progress.md",
+   "sec": "Systems — Concurrency and progress",
+   "meaning": "The system avoids circular waiting in which actors each hold what another needs and none can progress.",
+   "verify": "Stress concurrent paths with varied ordering, cancellation, timeouts, and partial resource acquisition."
+  },
+  {
+   "term": "Race condition",
+   "file": "systems/concurrency-and-progress.md",
+   "sec": "Systems — Concurrency and progress",
+   "meaning": "Behavior depends on the timing or interleaving of concurrent operations, producing results not guaranteed by program logic.",
+   "verify": "Force artificial delays, repeated submissions, out-of-order responses, and cancellation between dependent steps."
+  },
+  {
+   "term": "Atomicity",
+   "file": "systems/concurrency-and-progress.md",
+   "sec": "Systems — Concurrency and progress",
+   "meaning": "A composite operation is observed as either completely done or not done at all; no intermediate state is visible.",
+   "verify": "Kill processes at each step and inspect visible state, retries, cleanup, and compensating actions."
+  },
+  {
+   "term": "Starvation freedom",
+   "file": "systems/concurrency-and-progress.md",
+   "sec": "Systems — Concurrency and progress",
+   "meaning": "Every eligible actor eventually receives service, not merely some actor or the system as a whole.",
+   "verify": "Generate continuous high-priority load and measure worst-case wait for lower-priority eligible work."
+  },
+  {
+   "term": "Priority inversion",
+   "file": "systems/concurrency-and-progress.md",
+   "sec": "Systems — Concurrency and progress",
+   "meaning": "A high-priority task is indirectly blocked by a lower-priority task, often through a shared lock or resource.",
+   "verify": "Measure tail latency while low-priority work holds shared resources under load."
+  },
+  {
+   "term": "Linearizability",
+   "file": "systems/consistency-and-distribution.md",
+   "sec": "Systems — Consistency and distribution",
+   "meaning": "Once an operation completes, later operations observe a state consistent with it; the system behaves as if there is one up-to-date copy.",
+   "verify": "Test concurrent writes/reads, failover, retries, replica lag, and client-visible ordering around acknowledgements."
+  },
+  {
+   "term": "Serializability",
+   "file": "systems/consistency-and-distribution.md",
+   "sec": "Systems — Consistency and distribution",
+   "meaning": "Concurrent transactions produce a result equivalent to some serial execution order.",
+   "verify": "Run concurrent property tests and inspect anomalies such as lost update, write skew, phantom behavior, and constraint violations."
+  },
+  {
+   "term": "Eventual consistency",
+   "file": "systems/consistency-and-distribution.md",
+   "sec": "Systems — Consistency and distribution",
+   "meaning": "If updates stop, replicas eventually converge to the same state, but intermediate reads may disagree.",
+   "verify": "Test convergence time, permanent divergence, user-visible jumps, conflicting writes, and cross-device behavior."
+  },
+  {
+   "term": "Read-your-writes",
+   "file": "systems/consistency-and-distribution.md",
+   "sec": "Systems — Consistency and distribution",
+   "meaning": "After a user performs a successful write, that user's subsequent reads reflect it.",
+   "verify": "Test write-then-read immediately across refreshes, devices, replica failover, and cache layers."
+  },
+  {
+   "term": "Consensus",
+   "file": "systems/consistency-and-distribution.md",
+   "sec": "Systems — Consistency and distribution",
+   "meaning": "Distributed nodes agree on a value or sequence despite failures and message delays.",
+   "verify": "Test partitions, leader loss, delayed messages, split votes, restart, and minority/majority behavior."
+  },
+  {
+   "term": "Quorum",
+   "file": "systems/consistency-and-distribution.md",
+   "sec": "Systems — Consistency and distribution",
+   "meaning": "Operations are coordinated through overlapping subsets of replicas so decisions cannot diverge without intersection.",
+   "verify": "Test replica loss, uneven latency, partial writes, failover, and stale-read behavior under each setting."
+  },
+  {
+   "term": "Split brain",
+   "file": "systems/consistency-and-distribution.md",
+   "sec": "Systems — Consistency and distribution",
+   "meaning": "Network partition causes two parts of a system to believe they are authoritative simultaneously.",
+   "verify": "Partition nodes, isolate old leaders, write through both sides, then heal and inspect divergence or duplicated authority."
+  },
+  {
+   "term": "Fencing token",
+   "file": "systems/consistency-and-distribution.md",
+   "sec": "Systems — Consistency and distribution",
+   "meaning": "A monotonically increasing token proves which holder of a lock or leadership role is newer, allowing stale holders to be rejected.",
+   "verify": "Pause the old leader, failover, resume it, and confirm downstream resources reject its stale writes."
+  },
+  {
+   "term": "Tail latency",
+   "file": "systems/performance-and-resource-flow.md",
+   "sec": "Systems — Performance and resource flow",
+   "meaning": "The slowest small percentage of requests — often p95, p99, or p99.9 — which can dominate user pain even when averages look good.",
+   "verify": "Inspect percentile histograms under realistic concurrency, payload sizes, cache states, and dependency behavior."
+  },
+  {
+   "term": "Throughput",
+   "file": "systems/performance-and-resource-flow.md",
+   "sec": "Systems — Performance and resource flow",
+   "meaning": "The amount of useful work completed per unit time.",
+   "verify": "Load test at increasing concurrency and identify where throughput plateaus, errors rise, or latency becomes unacceptable."
+  },
+  {
+   "term": "Queuing delay",
+   "file": "systems/performance-and-resource-flow.md",
+   "sec": "Systems — Performance and resource flow",
+   "meaning": "Time spent waiting for a resource to become available rather than actively executing work.",
+   "verify": "Compare arrival rate, service time, queue depth, and percentile latency as concurrency increases."
+  },
+  {
+   "term": "Little's law",
+   "file": "systems/performance-and-resource-flow.md",
+   "sec": "Systems — Performance and resource flow",
+   "meaning": "In a stable system, the average number of items in the system equals arrival rate multiplied by average time in the system: `L = λW`.",
+   "verify": "Compare measured concurrency, throughput, and latency; large mismatches often reveal measurement boundary errors."
+  },
+  {
+   "term": "Saturation",
+   "file": "systems/performance-and-resource-flow.md",
+   "sec": "Systems — Performance and resource flow",
+   "meaning": "The degree to which a resource is fully utilized and developing queued work.",
+   "verify": "Load test until queue depth and latency rise nonlinearly; identify the first saturated resource and the next bottleneck after it."
+  },
+  {
+   "term": "Bottleneck",
+   "file": "systems/performance-and-resource-flow.md",
+   "sec": "Systems — Performance and resource flow",
+   "meaning": "The resource or stage that currently limits the system's overall performance.",
+   "verify": "Compare before/after measurements at the system boundary, not only inside the optimized component."
+  },
+  {
+   "term": "Cache stampede",
+   "file": "systems/performance-and-resource-flow.md",
+   "sec": "Systems — Performance and resource flow",
+   "meaning": "Many requests simultaneously recompute or refetch the same expired cached value, overwhelming the origin.",
+   "verify": "Expire hot keys under concurrent load and inspect origin QPS, latency, duplicated computation, and stale behavior."
+  },
+  {
+   "term": "Accessible name",
+   "file": "ux/accessibility-and-inclusion.md",
+   "sec": "UX — Accessibility and inclusion",
+   "meaning": "The programmatically exposed name by which assistive technology identifies a control or object.",
+   "verify": "Inspect the accessibility tree and test with a real screen reader; identical labels like “Edit” on ten rows are not enough."
+  },
+  {
+   "term": "Keyboard operability",
+   "file": "ux/accessibility-and-inclusion.md",
+   "sec": "UX — Accessibility and inclusion",
+   "meaning": "Every interactive capability must be reachable and usable without a pointer.",
+   "verify": "Unplug or ignore the pointer and complete the whole task with Tab, arrows, Enter, Space, and Escape as appropriate."
+  },
+  {
+   "term": "Focus visibility",
+   "file": "ux/accessibility-and-inclusion.md",
+   "sec": "UX — Accessibility and inclusion",
+   "meaning": "The currently focused interactive element is visually obvious enough for keyboard users to track their location.",
+   "verify": "Tab through every flow in all themes and zoom levels; focus must never be hidden behind sticky or layered UI."
+  },
+  {
+   "term": "Reduced motion",
+   "file": "ux/accessibility-and-inclusion.md",
+   "sec": "UX — Accessibility and inclusion",
+   "meaning": "A user preference indicating that nonessential motion should be minimized because of comfort, attention, or vestibular sensitivity.",
+   "verify": "Enable reduced motion and compare task completion, state clarity, and visual comfort."
+  },
+  {
+   "term": "Color independence",
+   "file": "ux/accessibility-and-inclusion.md",
+   "sec": "UX — Accessibility and inclusion",
+   "meaning": "Meaning is not carried by color alone; another cue remains available when color is absent or misperceived.",
+   "verify": "Test grayscale, color-vision simulations, forced colors, print, and low-quality displays."
+  },
+  {
+   "term": "Hit target size",
+   "file": "ux/accessibility-and-inclusion.md",
+   "sec": "UX — Accessibility and inclusion",
+   "meaning": "The interactive area must be large enough and separated enough for reliable physical activation.",
+   "verify": "Test touch, pointer, zoom, tremor, one-handed use, and accidental activation rates."
+  },
+  {
+   "term": "Zoom and reflow",
+   "file": "ux/accessibility-and-inclusion.md",
+   "sec": "UX — Accessibility and inclusion",
+   "meaning": "Content must remain usable when text or the viewport is enlarged, without requiring two-dimensional scrolling or losing functionality.",
+   "verify": "Test 200% and 400% zoom, text-only zoom, narrow widths, long translations, and browser font-size settings."
+  },
+  {
+   "term": "Optimistic UI",
+   "file": "ux/async-states-and-feedback.md",
+   "sec": "UX — Async states and feedback",
+   "meaning": "The interface shows the likely successful result before the server confirms it, while keeping a truthful failure and rollback path.",
+   "verify": "Test slow networks, duplicate submits, offline use, server rejection, conflict, and rapid repeated action."
+  },
+  {
+   "term": "Skeleton screen",
+   "file": "ux/async-states-and-feedback.md",
+   "sec": "UX — Async states and feedback",
+   "meaning": "A placeholder shaped like the content that is loading, used to preserve structure and make progress visible.",
+   "verify": "Compare placeholder and loaded frames for layout shift, perceived speed, accessibility noise, and motion sensitivity."
+  },
+  {
+   "term": "Shimmer",
+   "file": "ux/async-states-and-feedback.md",
+   "sec": "UX — Async states and feedback",
+   "meaning": "A subtle animated highlight over placeholder content indicating that loading is active.",
+   "verify": "Test reduced motion, contrast, battery-sensitive devices, and whether users mistake placeholders for real content."
+  },
+  {
+   "term": "Pending state",
+   "file": "ux/async-states-and-feedback.md",
+   "sec": "UX — Async states and feedback",
+   "meaning": "The visible representation that an action or request has been accepted but not yet completed.",
+   "verify": "Test double click, navigation away, network loss, timeout, retry, and completion after the user leaves the screen."
+  },
+  {
+   "term": "Rollback",
+   "file": "ux/async-states-and-feedback.md",
+   "sec": "UX — Async states and feedback",
+   "meaning": "The system undoes or compensates for an optimistic or partial change when confirmation fails.",
+   "verify": "Force failure at every step, including after partial success, and compare final local/server/user-visible states."
+  },
+  {
+   "term": "Reconciliation",
+   "file": "ux/async-states-and-feedback.md",
+   "sec": "UX — Async states and feedback",
+   "meaning": "The process of merging local optimistic or offline state with authoritative server or shared state.",
+   "verify": "Test concurrent edits, offline/online transitions, deleted parents, reordering, partial failure, and repeated sync."
+  },
+  {
+   "term": "Stale-while-revalidate",
+   "file": "ux/async-states-and-feedback.md",
+   "sec": "UX — Async states and feedback",
+   "meaning": "Cached content is shown immediately while fresher content is fetched in the background.",
+   "verify": "Test repeat visits, slow revalidation, changed data, user edits in another device, and sensitive values such as balances or inventory."
+  },
+  {
+   "term": "Eventual consistency UX",
+   "file": "ux/async-states-and-feedback.md",
+   "sec": "UX — Async states and feedback",
+   "meaning": "Interface design for situations where different copies of data may temporarily disagree before converging.",
+   "verify": "Test multi-device sequences, delayed replication, user edits after refresh, and permanent divergence failures."
+  },
+  {
+   "term": "Loading priority",
+   "file": "ux/async-states-and-feedback.md",
+   "sec": "UX — Async states and feedback",
+   "meaning": "Not all content should load or render with equal urgency; the user's next task determines what comes first.",
+   "verify": "Measure time to first useful interaction and inspect request/render order on realistic networks."
+  },
+  {
+   "term": "Coyote time",
+   "file": "ux/input-forgiveness-and-errors.md",
+   "sec": "UX — Input forgiveness and errors",
+   "meaning": "A short grace period after a strict boundary has technically passed, allowing an intended action to still count.",
+   "verify": "Test realistic mistiming, interruptions, latency, and slow users. The grace window should be bounded, intentional, and observable."
+  },
+  {
+   "term": "Input buffering",
+   "file": "ux/input-forgiveness-and-errors.md",
+   "sec": "UX — Input forgiveness and errors",
+   "meaning": "The system stores input received slightly before it can be acted on, then applies it when the valid state arrives.",
+   "verify": "Test fast repeated input across transitions and latency. Confirm no duplicated, reordered, or unexpectedly replayed dangerous actions."
+  },
+  {
+   "term": "Undo",
+   "file": "ux/input-forgiveness-and-errors.md",
+   "sec": "UX — Input forgiveness and errors",
+   "meaning": "A reversible action lets users recover after committing, reducing the cost of mistakes and often replacing intrusive confirmation.",
+   "verify": "Test restoration of nested, dependent, shared, and asynchronously modified objects — not only the happy path."
+  },
+  {
+   "term": "Confirmation",
+   "file": "ux/input-forgiveness-and-errors.md",
+   "sec": "UX — Input forgiveness and errors",
+   "meaning": "An interruption that asks the user to approve a consequential action before it happens.",
+   "verify": "Test whether users understand what will happen. Repeated habitual confirmation means the dialog has become noise."
+  },
+  {
+   "term": "Validation timing",
+   "file": "ux/input-forgiveness-and-errors.md",
+   "sec": "UX — Input forgiveness and errors",
+   "meaning": "The moment when the system checks and reports input validity shapes whether feedback feels helpful or hostile.",
+   "verify": "Test slow typing, paste, autofill, correction, submission, and server failure. Confirm users can recover without losing work."
+  },
+  {
+   "term": "Forgiving format",
+   "file": "ux/input-forgiveness-and-errors.md",
+   "sec": "UX — Input forgiveness and errors",
+   "meaning": "Input handling accepts reasonable human variation instead of demanding one machine-perfect representation.",
+   "verify": "Test realistic pasted, typed, international, and malformed input. Never relax validation where ambiguity would change meaning."
+  },
+  {
+   "term": "Typo tolerance",
+   "file": "ux/input-forgiveness-and-errors.md",
+   "sec": "UX — Input forgiveness and errors",
+   "meaning": "Search or input systems account for small spelling mistakes rather than treating exact spelling as the user's responsibility.",
+   "verify": "Test common misspellings, transposed letters, missing characters, multilingual input, and false-positive corrections."
+  },
+  {
+   "term": "Constrained input",
+   "file": "ux/input-forgiveness-and-errors.md",
+   "sec": "UX — Input forgiveness and errors",
+   "meaning": "The interface prevents invalid states by shaping what can be entered rather than only complaining afterward.",
+   "verify": "Test boundary values, paste, keyboard-only input, localization, and cases the control cannot represent."
+  },
+  {
+   "term": "Destructive action protection",
+   "file": "ux/input-forgiveness-and-errors.md",
+   "sec": "UX — Input forgiveness and errors",
+   "meaning": "High-cost actions are designed so accidents are hard and intentional use remains clear.",
+   "verify": "Test misclick distance, keyboard flow, screen-reader labeling, bulk selection, mobile ergonomics, and recovery after completion."
+  },
+  {
+   "term": "Hitstop",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "A deliberate, very short pause at the instant an action lands, used to make impact or completion feel substantial.",
+   "verify": "Compare perceived weight and comprehension with and without the pause; ensure it never becomes accidental latency."
+  },
+  {
+   "term": "Impact frame",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "A brief visual break from the established pattern used to mark a moment as important.",
+   "verify": "Users should be able to say what just happened without reading a log. Overuse means the signal no longer means anything."
+  },
+  {
+   "term": "Direct manipulation",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "The user acts on the object itself rather than issuing an indirect command somewhere else.",
+   "verify": "Observe whether users understand the mapping without instructions and can reverse mistakes easily."
+  },
+  {
+   "term": "Interruptibility",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "A motion or gesture can be redirected mid-flight instead of forcing the user to wait for a scripted animation to finish.",
+   "verify": "Start, reverse, and re-grab interactions at random points; look for jumps, dead time, or queued animations."
+  },
+  {
+   "term": "Velocity handoff",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "When a gesture ends, the following animation begins with the same velocity the user's hand or pointer already had.",
+   "verify": "Test slow and fast flicks; motion should feel continuous rather than restarting from rest."
+  },
+  {
+   "term": "Momentum projection",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "The system predicts where a moving gesture is going and chooses the destination from that projected endpoint rather than from the release position alone.",
+   "verify": "Compare slow drags and fast flicks ending at the same position; they should be allowed to resolve differently."
+  },
+  {
+   "term": "Rubber-banding",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "At a boundary, motion continues with increasing resistance instead of stopping dead.",
+   "verify": "Drag gently and aggressively past the edge; both should remain controllable, and release should settle predictably."
+  },
+  {
+   "term": "Spatial consistency",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "Objects enter, exit, and move along paths that preserve the user's understanding of where they came from and where they went.",
+   "verify": "Ask users where content went after dismissal or expansion; confusion often signals a broken spatial model."
+  },
+  {
+   "term": "Hysteresis",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "A deliberate difference between entering and exiting a threshold prevents rapid flickering or accidental reversal.",
+   "verify": "Test boundary-adjacent input repeatedly; the interface should not flutter or feel unresponsive."
+  },
+  {
+   "term": "Frame budget",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "The maximum time available to produce each frame while preserving smooth motion — roughly 16.7 ms at 60 Hz, less at higher refresh rates.",
+   "verify": "Measure with performance traces on realistic devices, not only a fast desktop; inspect dropped frames during interaction."
+  },
+  {
+   "term": "Jank",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "Visible stutter or irregular motion caused when frames miss their timing budget.",
+   "verify": "Record frame timings and watch real interaction at target refresh rates and device classes."
+  },
+  {
+   "term": "Anticipation",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "A small preparatory motion or cue that tells the user what is about to happen.",
+   "verify": "Users should not feel surprised by where the interface is moving or what the gesture will commit."
+  },
+  {
+   "term": "Follow-through",
+   "file": "ux/interaction-and-motion.md",
+   "sec": "UX — Interaction and motion",
+   "meaning": "Motion continues briefly after the main action, helping the result settle naturally rather than stopping abruptly.",
+   "verify": "Inspect the final 200–400 ms of motion; it should communicate arrival without delaying the next action."
+  },
+  {
+   "term": "Layout shift",
+   "file": "ux/layout-stability.md",
+   "sec": "UX — Layout stability",
+   "meaning": "A visible movement of existing content after it has been presented, often because something loads, resizes, or is inserted nearby.",
+   "verify": "Measure CLS and test realistic loading at slow network, CPU throttling, mobile widths, zoom, and cached/uncached states."
+  },
+  {
+   "term": "Cumulative Layout Shift (CLS)",
+   "file": "ux/layout-stability.md",
+   "sec": "UX — Layout stability",
+   "meaning": "A web performance metric that quantifies unexpected layout movement during a page's lifecycle; lower is better, with 0.1 a common good threshold.",
+   "verify": "Use field or lab measurement plus visual inspection; a good score with visibly annoying movement still needs investigation."
+  },
+  {
+   "term": "Content jumping",
+   "file": "ux/layout-stability.md",
+   "sec": "UX — Layout stability",
+   "meaning": "The user-visible experience of content suddenly moving under the eyes or pointer.",
+   "verify": "Test while actively reading, scrolling, typing, and tapping during asynchronous updates."
+  },
+  {
+   "term": "Scroll anchoring",
+   "file": "ux/layout-stability.md",
+   "sec": "UX — Layout stability",
+   "meaning": "The browser or application preserves the user's position relative to visible content when layout changes elsewhere.",
+   "verify": "Insert content above and below the viewport during active reading; test both wheel, touch, keyboard, and programmatic scrolling."
+  },
+  {
+   "term": "Reserved space",
+   "file": "ux/layout-stability.md",
+   "sec": "UX — Layout stability",
+   "meaning": "Space is allocated before asynchronous content arrives so its eventual insertion does not move surrounding content.",
+   "verify": "Compare before/after frames during loading across responsive sizes and failure states."
+  },
+  {
+   "term": "Aspect-ratio reservation",
+   "file": "ux/layout-stability.md",
+   "sec": "UX — Layout stability",
+   "meaning": "Reserving a box according to the final content's width-to-height ratio before the content itself loads.",
+   "verify": "Test uncached loading, image failure, art-directed variants, and all supported breakpoints."
+  },
+  {
+   "term": "Font loading shift",
+   "file": "ux/layout-stability.md",
+   "sec": "UX — Layout stability",
+   "meaning": "Text layout changes when a webfont with different metrics replaces a fallback font.",
+   "verify": "Compare fallback and final font renders; inspect line wrapping, overflow, and navigation movement at multiple widths."
+  },
+  {
+   "term": "Late-injected UI",
+   "file": "ux/layout-stability.md",
+   "sec": "UX — Layout stability",
+   "meaning": "Interface inserted after initial render, often asynchronously, which can displace content or change meaning after the user has oriented.",
+   "verify": "Test slow and fast connections, returning users, experiment branches, keyboard focus, and screen-reader announcement order."
+  },
+  {
+   "term": "Hydration shift",
+   "file": "ux/layout-stability.md",
+   "sec": "UX — Layout stability",
+   "meaning": "Layout or interaction state changes when client-side hydration replaces, enhances, or reorders server-rendered UI.",
+   "verify": "Compare pre-hydration and post-hydration frames, focus order, text selection, form state, and interactive readiness."
+  },
+  {
+   "term": "Animation-induced layout shift",
+   "file": "ux/layout-stability.md",
+   "sec": "UX — Layout stability",
+   "meaning": "Animation moves surrounding layout because animating layout properties changes document geometry.",
+   "verify": "Inspect surrounding content during animation, not only the animated element; test reduced motion and narrow widths."
+  },
+  {
+   "term": "Information scent",
+   "file": "ux/navigation-and-information-architecture.md",
+   "sec": "UX — Navigation and information architecture",
+   "meaning": "How strongly a label, link, or snippet signals that it leads toward the user's goal.",
+   "verify": "Test label-only navigation prediction before users click. Measure wrong turns, backtracking, search refinement, and abandonment."
+  },
+  {
+   "term": "Progressive disclosure",
+   "file": "ux/navigation-and-information-architecture.md",
+   "sec": "UX — Navigation and information architecture",
+   "meaning": "Complexity is revealed in stages: the common path first, advanced detail only when requested or needed.",
+   "verify": "Test both novice completion and expert reachability. Hidden content without a cue is effectively absent."
+  },
+  {
+   "term": "Wayfinding",
+   "file": "ux/navigation-and-information-architecture.md",
+   "sec": "UX — Navigation and information architecture",
+   "meaning": "The interface's ability to help users know where they are, where they can go, and how to return.",
+   "verify": "Start users at deep links and ask them to describe location, parent scope, and available next steps."
+  },
+  {
+   "term": "Breadcrumbs",
+   "file": "ux/navigation-and-information-architecture.md",
+   "sec": "UX — Navigation and information architecture",
+   "meaning": "A compact trail of hierarchical context that shows where the current page sits and allows upward navigation.",
+   "verify": "Test at narrow widths, deep nesting, localization, and keyboard/screen-reader use."
+  },
+  {
+   "term": "Content hierarchy",
+   "file": "ux/navigation-and-information-architecture.md",
+   "sec": "UX — Navigation and information architecture",
+   "meaning": "The ordering and emphasis of information according to importance, sequence, and relationships rather than visual noise.",
+   "verify": "Scan tests, squint tests, and user recall should confirm the intended order; validate at mobile and zoomed widths."
+  },
+  {
+   "term": "Deep linking",
+   "file": "ux/navigation-and-information-architecture.md",
+   "sec": "UX — Navigation and information architecture",
+   "meaning": "A URL or route can represent a specific object, state, or location so users can share, return, or recover context.",
+   "verify": "Test refresh, back/forward, sharing, logged-out access, deleted objects, and permission differences."
+  },
+  {
+   "term": "Perceived latency",
+   "file": "ux/perception-and-cognition.md",
+   "sec": "UX — Perception and cognition",
+   "meaning": "How long a wait feels to the user, which may differ from measured latency. Visible progress often feels faster than an identical blank wait.",
+   "verify": "Compare measured timings with user perception; inspect filmstrips, loading states, and time-to-first-useful-content rather than only total completion time."
+  },
+  {
+   "term": "Cognitive load",
+   "file": "ux/perception-and-cognition.md",
+   "sec": "UX — Perception and cognition",
+   "meaning": "The amount of working memory and attention a task demands. Interfaces fail when they make users hold or calculate information the system could carry for them.",
+   "verify": "Watch users complete the task without instructions; measure hesitation, backtracking, errors, and abandonment."
+  },
+  {
+   "term": "Recognition over recall",
+   "file": "ux/perception-and-cognition.md",
+   "sec": "UX — Perception and cognition",
+   "meaning": "People are usually better at recognizing the right option than remembering it unaided. Interfaces should make possibilities visible rather than demand memory.",
+   "verify": "Test first-time and returning users without training; count help lookups and memory-dependent failures."
+  },
+  {
+   "term": "Hick's law",
+   "file": "ux/perception-and-cognition.md",
+   "sec": "UX — Perception and cognition",
+   "meaning": "Decision time grows as the number and complexity of choices grows. More visible options usually cost more attention.",
+   "verify": "Compare time-to-choice and abandonment before and after reducing or sequencing choices."
+  },
+  {
+   "term": "Fitts's law",
+   "file": "ux/perception-and-cognition.md",
+   "sec": "UX — Perception and cognition",
+   "meaning": "The time to acquire a target depends on its size and distance. Small or distant controls are harder to hit, especially on touch and pointer devices.",
+   "verify": "Test with touch, pointer, zoom, tremor, and one-handed use; inspect hit areas rather than only visual glyphs."
+  },
+  {
+   "term": "Jakob's law",
+   "file": "ux/perception-and-cognition.md",
+   "sec": "UX — Perception and cognition",
+   "meaning": "Users spend most of their time in other products, so they bring expectations formed elsewhere. Familiar patterns reduce learning cost unless there is a strong reason to deviate.",
+   "verify": "Test whether first-time users predict behavior correctly before being taught."
+  },
+  {
+   "term": "Mental model",
+   "file": "ux/perception-and-cognition.md",
+   "sec": "UX — Perception and cognition",
+   "meaning": "The user's internal explanation of what the system is, how it works, and what an action will do. Users act on that model, not on the implementation model.",
+   "verify": "Ask users to predict outcomes before acting; compare predictions across common and edge cases."
+  },
+  {
+   "term": "Affordance",
+   "file": "ux/perception-and-cognition.md",
+   "sec": "UX — Perception and cognition",
+   "meaning": "The perceived possibility of action offered by an object. A control that looks clickable invites clicking; a control that looks static does not.",
+   "verify": "Ask users what they think can be clicked, dragged, edited, or expanded before letting them interact."
+  },
+  {
+   "term": "Signifier",
+   "file": "ux/perception-and-cognition.md",
+   "sec": "UX — Perception and cognition",
+   "meaning": "The explicit cue that communicates where an action is possible. An affordance may exist, but users need a perceptible sign to discover it.",
+   "verify": "Test discoverability without hints; hidden actions with no signifier should count as missing for most users."
+  },
+  {
+   "term": "Visibility of system status",
+   "file": "ux/perception-and-cognition.md",
+   "sec": "UX — Perception and cognition",
+   "meaning": "Users should be able to tell what the system is doing and what state it is in within a reasonable time.",
+   "verify": "Trace every state transition and confirm there is a visible, accurate representation for pending, success, failure, cancellation, and retry."
+  }
+ ],
  "grupos": [
   [
    "resposta",

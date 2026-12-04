@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>right-word</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field guide to one skill, direct and complete; a friend should get it in a minute and find any term in ten seconds.
+   IDEA: a dictionary that rewrites prompts: the vague ask struck through, the precise one written in, the test beside it.
+   PICTURE: the live rewrite on top, then the skill's anatomy and modes drawn as diagrams.
+   COLOUR and TYPE: black and white plus one mint field; Space Grotesk titles, Inter body, JetBrains Mono for prompts and files.
+   LAYOUT: what it does → anatomy → modes → where it plugs in → sources → 66 terms → 113 glossary terms → rules → references. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f2);--mut:light-dark(#5c5c5c,#a3a3a0);--line:light-dark(#e4e4e1,#262626);--mint:#b8f5d0;--card:light-dark(#f6f6f4,#151515);--acc:light-dark(#0a7a45,#7debb0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px}p{margin:0}a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);border-top:1px solid var(--line)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mut);max-width:64ch;margin-top:12px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+html{scroll-padding-top:72px}pre,.scroll{overflow-x:auto}code{font-family:"JetBrains Mono",monospace;font-size:.92em;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--mint);color:#0b0b0b;border:0}
+.hero .lead{color:#2b3b31}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 span{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:500;margin-top:10px}
+.nav{display:flex;gap:18px;flex-wrap:nowrap;margin-bottom:28px;font-size:14px;padding-bottom:4px}
+.nav a{text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap;flex:none}
+.stats{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap;margin-top:24px}
+.stats div{display:flex;flex-direction:column}.stats b{font:700 32px/1 "Space Grotesk"}.stats span{font-size:14px;color:#2b3b31}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 16px}
+.tab{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #0b0b0b;background:transparent;color:#0b0b0b;cursor:pointer}
+.tab[aria-selected=true]{background:#0b0b0b;color:#b8f5d0}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,.8fr) 36px minmax(0,1.5fr) 36px minmax(0,1.1fr)}
+.st{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.st small{font:600 12px Inter;color:#557061}
+.st .q{font:500 15px/1.45 "JetBrains Mono",monospace}
+.st.dumb .q{text-decoration:line-through;text-decoration-color:#d23b3b;text-decoration-thickness:2px;color:#4a4a4a}
+.st.term{background:#0b0b0b;color:#fff;justify-content:center}.st.term small{color:#b8f5d0}
+.st.term b{font:700 clamp(22px,2.4vw,30px)/1.05 "Space Grotesk"}.st.term span{font:14px/1.45 Inter;color:#cfcfcf}
+.st.ver{border:2px dashed #0b0b0b;background:transparent;box-shadow:none}
+.ar{display:grid;place-items:center}.ar svg{width:28px;height:28px}
+.met{margin-top:16px;font-size:15px;color:#2b3b31}
+.fade{animation:fd .35s ease-out}@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:900px){.rw{grid-template-columns:minmax(0,1fr)}.ar{height:30px}.ar svg{transform:rotate(90deg)}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <nav class="nav scroll" aria-label="Seções"><a href="#faz">O que faz</a><a href="#anatomia">Anatomia</a><a href="#modos">Modos</a><a href="#onde">Onde entra</a><a href="#fontes">Fontes</a><a href="#termos">66 termos</a><a href="#glossario">Glossário</a><a href="#refs">Referências</a></nav>
+  <h1>right-word<span>Troca o pedido vago pela palavra certa e pelo teste que prova que ficou pronto.</span></h1>
+  <p class="lead">Você só consegue pedir o que consegue nomear. Esta skill junta as 12 palavras do @poteto, as 57 do @chenchengpro, os cards dumb→smart do @vineerpasam e o software-craft-glossary num só lugar, para prompts, specs, critérios de aceite e revisões.</p>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" role="tablist" aria-label="Exemplo por fonte" id="tabs"></div>
+  <div class="rw fade" id="rw" aria-live="polite"></div>
+  <p class="met" id="met"></p>
+ </div>
+</header>
+
+<style>
+figure{margin:32px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10px;max-width:72ch}
+.dg{width:100%;height:auto;display:block;color:var(--ink)}
+.io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:32px;align-items:stretch}
+.io .c{background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.io .c.mid{background:#0b0b0b;color:#f4f4f2}
+.io h3{font-size:18px}.io li{margin:4px 0;font-size:15px}.io ul,.io ol{margin:0;padding-left:20px}
+.io .mid li::marker{color:#b8f5d0}
+.io .tag{font:600 12px Inter;color:var(--acc)}.io .mid .tag{color:#b8f5d0}
+@media(max-width:860px){.io{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faz">
+ <div class="wrap">
+  <h2>O que ela faz</h2>
+  <p class="lead">Entra um pedido do jeito que a gente fala. Sai o mesmo pedido com o nome técnico, uma regra com número, o que acontece na falha e um teste que um agente consegue rodar.</p>
+  <div class="io">
+   <div class="c"><p class="tag">Entra</p><h3>Pedido do dia a dia</h3><ul><li>“Deixa a busca mais rápida”</li><li>“Não deixa cobrar duas vezes”</li><li>“Cuidado com essa migração”</li><li>Um PR, uma tela, uma spec para revisar</li><li>Um time que precisa aprender os termos</li></ul></div>
+   <div class="c mid"><p class="tag">right-word</p><h3>Cinco passos</h3><ol><li>Acha o verbo vago</li><li>Busca 1 a 3 termos (<code>buscar.py</code>)</li><li>Separa os vizinhos que se confundem</li><li>Reescreve com termo, número e falha</li><li>Fecha com o Verify</li></ol></div>
+   <div class="c"><p class="tag">Sai</p><h3>Algo verificável</h3><ul><li>Prompt afiado para o agente</li><li>Critério de aceite e lei do produto</li><li>Achado de revisão: termo + evidência + ação</li><li>Card para ensinar o time</li><li>Termos no <code>CLAUDE.md</code> e no build da Forja</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.anat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+.tree{background:#0b0b0b;color:#e8e8e6;border-radius:16px;padding:20px;font:14px/1.9 "JetBrains Mono",monospace;overflow-x:auto}
+.tree button{all:unset;cursor:pointer;display:block;border-radius:6px;padding:0 8px;white-space:pre}
+.tree button[aria-pressed=true]{background:#b8f5d0;color:#0b0b0b}
+.tree button:focus-visible{outline:2px solid #b8f5d0}
+.tree .d{color:#8f9a93}
+.info{background:var(--card);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;position:sticky;top:20px}
+.info .p{font:500 15px "JetBrains Mono";color:var(--acc)}.info dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;font-size:15px}.info dt{color:var(--mut)}.info dd{margin:0}
+@media(max-width:860px){.anat{grid-template-columns:minmax(0,1fr)}.info{position:static}}
+</style>
+<section class="band" id="anatomia">
+ <div class="wrap">
+  <h2>Anatomia: o que tem dentro</h2>
+  <p class="lead">Toque num arquivo para ver o que ele faz e quando o agente lê. Tudo sai de <code>termos.py</code>, a fonte única.</p>
+  <div class="anat">
+   <div class="tree" id="tree" role="group" aria-label="Arquivos da skill"></div>
+   <div class="info" id="info" aria-live="polite"></div>
+  </div>
+  <figure>
+   <svg class="dg" viewBox="0 0 1000 300" role="img" aria-label="As quatro fontes entram em termos.py, que gera as referências da skill, o glossário extra da Forja, esta página e o deck">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+     <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="10" y="20" width="200" height="50" rx="10"/><rect x="10" y="90" width="200" height="50" rx="10"/>
+      <rect x="10" y="160" width="200" height="50" rx="10"/><rect x="10" y="230" width="200" height="50" rx="10" stroke-dasharray="5 4"/>
+      <rect x="610" y="20" width="380" height="50" rx="10"/><rect x="610" y="90" width="380" height="50" rx="10"/>
+      <rect x="610" y="160" width="380" height="50" rx="10"/><rect x="610" y="230" width="380" height="50" rx="10"/>
+      <path d="M210 45C270 45 270 150 330 150" marker-end="url(#a)"/><path d="M210 115C270 115 270 150 330 150" marker-end="url(#a)"/>
+      <path d="M210 185C270 185 270 150 330 150" marker-end="url(#a)"/><path d="M210 255C270 255 270 160 330 160" stroke-dasharray="5 4" marker-end="url(#a)"/>
+      <path d="M480 150C545 150 545 45 608 45" marker-end="url(#a)"/><path d="M480 150C545 150 545 115 608 115" marker-end="url(#a)"/>
+      <path d="M480 150C545 150 545 185 608 185" marker-end="url(#a)"/><path d="M480 150C545 150 545 255 608 255" marker-end="url(#a)"/>
+     </g>
+     <rect x="330" y="110" width="150" height="80" rx="12" fill="#b8f5d0"/>
+     <text x="405" y="145" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="16" fill="#0b0b0b">termos.py</text>
+     <text x="405" y="166" text-anchor="middle" fill="#0b0b0b">66 termos</text>
+     <text x="26" y="50">@poteto · 12 palavras</text><text x="26" y="120">@chenchengpro · 43 novas</text>
+     <text x="26" y="190">@vineerpasam · 12 cards</text><text x="26" y="260">glossário · 113, ao lado</text>
+     <text x="626" y="50">references/termos/*.md · 9 grupos</text>
+     <text x="626" y="120">Forja · glossario/forja-extra.md · 51 termos</text>
+     <text x="626" y="190">assets/termos.json → esta página</text>
+     <text x="626" y="260">assets/deck → slides para compartilhar</text>
+     <text x="270" y="12" text-anchor="middle" font-size="12" opacity=".7">entra</text>
+     <text x="545" y="12" text-anchor="middle" font-size="12" opacity=".7">gerar.py --forja</text>
+    </g>
+   </svg>
+   <figcaption>Single source of truth: mude um termo em <code>termos.py</code>, rode <code>gerar.py --forja</code>, e a skill, a Forja, a página e o deck saem iguais. O glossário entra pontilhado porque fica copiado ao lado, sem mudanças.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<style>
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.md{border:1.5px solid var(--ink);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.md .n{font:700 40px/1 "Space Grotesk";color:var(--acc)}
+.md .w{font-size:14px;color:var(--mut)}
+.md .ex{margin-top:auto;background:var(--card);border-radius:12px;padding:12px;font:13px/1.5 "JetBrains Mono",monospace}
+.md .ex s{color:var(--mut)}
+@media(max-width:1000px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="modos">
+ <div class="wrap">
+  <h2>Quatro modos</h2>
+  <p class="lead">A skill escolhe o modo pelo que você está fazendo. O molde é sempre o mesmo: termo, regra com número, falha, Verify.</p>
+  <div class="modes">
+   <article class="md"><span class="n">1</span><h3>Afiar um pedido</h3><p class="w">Quando: um prompt, tarefa ou ticket vago.</p><p>Acha o termo e reescreve o pedido com número e teste, antes e depois lado a lado.</p><p class="ex"><s>Retry if the request fails.</s><br>Retry with exponential backoff and full jitter: base 200 ms, cap 10 s, 5 attempts, only idempotent requests.</p></article>
+   <article class="md"><span class="n">2</span><h3>Revisar</h3><p class="w">Quando: revisão de tela, PR ou spec.</p><p>Cada achado vira termo + evidência + ação, para ser buscado e aprendido.</p><p class="ex">Information scent fraco: “Soluções” não promete reembolso → renomear para “Devoluções e reembolsos”.</p></article>
+   <article class="md"><span class="n">3</span><h3>Especificar e provar</h3><p class="w">Quando: critério de aceite, leis do produto, CLAUDE.md.</p><p>Dinheiro ganha idempotency e invariant; espera ganha response time limits; mudança arriscada ganha blast radius; todo gate ganha proteção contra vacuously true.</p><p class="ex">Verify: 100 compras concorrentes para 1 item → exatamente uma dá certo.</p></article>
+   <article class="md"><span class="n">4</span><h3>Ensinar</h3><p class="w">Quando: cards, slides, onboarding do time.</p><p>Cada termo vira um card: nome, uma linha, “você já viu” e dumb → smart, com a fonte citada.</p><p class="ex">Coyote time · “Nos jogos de plataforma você ainda pula alguns frames depois de sair da borda.”</p></article>
+  </div>
+ </div>
+</section>
+
+<style>
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.ln{background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.ln .k{font:600 12px Inter;color:var(--acc)}.ln ul{margin:0;padding-left:18px;font-size:15px}.ln li{margin:4px 0}
+.ln pre{margin:0;background:#0b0b0b;color:#e8e8e6;border-radius:10px;padding:12px;font:13px/1.5 "JetBrains Mono",monospace}
+@media(max-width:900px){.lanes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="onde">
+ <div class="wrap">
+  <h2>Onde ela entra</h2>
+  <p class="lead">Ela só age onde estiver instalada. Fora da Forja, funciona sozinha em qualquer repo ou conversa.</p>
+  <div class="lanes">
+   <article class="ln"><p class="k">Conta do Claude</p><h3>Skill instalada</h3><ul><li>Dispara quando você escreve um prompt, spec ou revisão</li><li>Também quando o pedido soa vago: “mais rápido”, “não quebrar”</li><li>Funciona no chat, nos artifacts e no Claude Code</li></ul></article>
+   <article class="ln"><p class="k">Claude Code</p><h3>Num repo seu</h3><ul><li>Pasta em <code>.claude/skills/right-word</code></li><li>Revisões de PR com termo e evidência</li><li>Testes que provam a regra (property-based, golden)</li></ul><pre>python3 scripts/buscar.py \
+  "não deixa cobrar duas vezes"</pre></article>
+   <article class="ln"><p class="k">Forja</p><h3>Pacote de produto</h3><ul><li><code>glossario/forja-extra.md</code> com 51 termos</li><li>Estados, notas de flow e leis com o termo e o Verify</li><li><code>leis_check</code> aceita os termos nas leis</li><li>O <code>CLAUDE.md</code> do build sai com “Provar que funciona”</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<style>
+.src{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.sc{background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.sc .n{font:700 44px/1 "Space Grotesk"}.sc p{font-size:15px;color:var(--mut)}
+.sc .ex{font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto;color:var(--ink)}.sc .ex b{display:block}
+@media(max-width:1000px){.src{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.src{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="fontes">
+ <div class="wrap">
+  <h2>As fontes</h2>
+  <p class="lead">O poteto dá a sensação, o @chenchengpro dá o produto, o @vineerpasam dá a engenharia e o glossário dá a profundidade. O @noah_z_zhang divulgou o glossário como a skill que junta tudo.</p>
+  <div class="src" id="src"></div>
+ </div>
+</section>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:24px 0 8px}
+.gb{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.gb b{font:700 16px "Space Grotesk"}.gb span{font-size:13px;color:var(--mut)}
+.gb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.gb[aria-pressed=true] span{color:inherit;opacity:.75}
+.gb:focus-visible{outline:2px solid var(--acc)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 8px;align-items:center}
+.tools input{font:16px Inter;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 260px}
+.chip{font:500 14px Inter;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cnt{font-size:14px;color:var(--mut);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.tc{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tc h3{font-size:21px}.tc .pt{color:var(--mut);font-size:15px}
+.tc .en{font-size:14px}
+.tc .m{font-size:14px;border-left:3px solid var(--mint);padding-left:10px}
+.tc .d{font:13px/1.45 "JetBrains Mono",monospace;text-decoration:line-through;color:var(--mut)}
+.tc .s{font:13px/1.45 "JetBrains Mono",monospace}
+.tc .v,.tc .a,.tc .f{font-size:13px;color:var(--mut)}.tc .v b,.tc .a b,.tc .f b{color:var(--acc)}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}.tg span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mut)}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:16px}
+</style>
+<section class="band" id="termos">
+ <div class="wrap">
+  <h2>Os 66 termos</h2>
+  <p class="lead">Nove grupos. Cada card tem a linha em português, o significado, onde você já viu, o pedido vago riscado, o pedido afiado, como provar, os vizinhos, onde a Forja usa e de onde veio.</p>
+  <div class="groups" id="groups" role="group" aria-label="Filtrar por grupo"></div>
+  <div class="tools"><input id="q" type="search" placeholder="Busque: cobrar duas vezes, lento, excluir, offline" aria-label="Buscar termo"></div>
+  <div class="tools" id="srcf" role="group" aria-label="Filtrar por fonte"></div>
+  <p class="cnt" id="cnt"></p>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<style>
+.gl{margin-top:20px;display:flex;flex-direction:column;gap:22px}
+.gs h3{font-size:18px;margin-bottom:8px}
+.gs .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:0 24px}
+.gr{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.gr b{display:block;font-size:15px}.gr span{color:var(--mut)}
+</style>
+<section class="band" id="glossario">
+ <div class="wrap">
+  <h2>Por baixo: os 113 termos do glossário</h2>
+  <p class="lead">O software-craft-glossary (MIT) vem inteiro dentro da skill, em <code>references/glossario/</code>, com Meaning · Use · Ask · Moves · Verify · Adjacent. Aqui está o índice com o significado de cada um, no texto original.</p>
+  <div class="tools"><input id="gq" type="search" placeholder="Busque no glossário: retry, focus, cache" aria-label="Buscar no glossário"></div>
+  <p class="cnt" id="gcnt"></p>
+  <div class="gl" id="gl"></div>
+ </div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+.rules div{border:1.5px solid #0b0b0b;border-radius:14px;padding:14px;font-size:15px;background:#fff;color:#0b0b0b}
+.rules b{display:block;font:700 18px "Space Grotesk"}
+@media(max-width:900px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" style="background:var(--mint);color:#0b0b0b;border:0">
+ <div class="wrap">
+  <h2>As regras</h2>
+  <div class="rules">
+   <div><b>1 a 3 termos</b>Dez termos num prompt é ruído.</div>
+   <div><b>Sempre com Verify</b>Termo sem teste não prova nada.</div>
+   <div><b>Fora da tela</b>O usuário lê “Desfazer”, não “undo over confirm”.</div>
+   <div><b>Com números</b>“200 ms ease-out”, não “suave”.</div>
+   <div><b>Sem inventar</b>Sem termo? Descreva o comportamento.</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.refs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:24px}
+.refs ul{margin:0;padding-left:18px}.refs li{margin:8px 0;font-size:15px}
+.note{background:var(--card);border-radius:14px;padding:16px;font-size:15px;margin-top:20px}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:800px){.refs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="refs">
+ <div class="wrap">
+  <h2>Fontes e referências</h2>
+  <div class="refs"><div><h3 style="margin-bottom:8px">As fontes</h3><ul id="fl"></ul></div><div><h3 style="margin-bottom:8px">Por termo</h3><ul id="rl"></ul></div></div>
+  <p class="note">Dos 57 termos do @chenchengpro, 43 viraram entrada própria; os outros já estavam no glossário (mapa em <code>references/fontes.md</code>). As definições, os exemplos e os prompts dos 66 termos foram escritos para a skill, sem copiar os posts. O índice do glossário usa o texto original, sob licença MIT.</p>
+ </div>
+</section>
+<footer>right-word · zietec-skills · skills/product/right-word · gerado de termos.py</footer>
+
+<script>
+{
+const D=__DATA__;
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=D.termos,G=D.glossario,byName=Object.fromEntries(T.map(t=>[t.term,t]));
+const SRC={poteto:'@poteto',"57":'@chenchengpro',cards:'@vineerpasam'};
+const gname=id=>D.grupos.find(x=>x[0]===id)[1];
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+document.getElementById('stats').innerHTML=[[T.length,'termos'],[D.grupos.length,'grupos'],[4,'modos'],[G.length,'termos no glossário'],[4,'fontes']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#0b0b0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ex=[["poteto","@poteto · coyote time"],["57","@chenchengpro · undo over confirm"],["cards","@vineerpasam · idempotency"]];
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=ex.map(([k,l],i)=>`<button class="tab" role="tab" aria-selected="${i?'false':'true'}" data-k="${k}">${e(l)}</button>`).join('');
+function show(k){
+ const t=byName[D.destaques[k]];
+ for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.k===k);
+ const rw=document.getElementById('rw');rw.classList.remove('fade');void rw.offsetWidth;rw.classList.add('fade');
+ rw.innerHTML=`<div class="st dumb"><small>Pedido vago</small><p class="q">${e(t.dumb)}</p></div><div class="ar">${arrow}</div>
+ <div class="st term"><small>Termo</small><b>${e(t.term)}</b><span>${e(t.pt)}</span></div><div class="ar">${arrow}</div>
+ <div class="st"><small>Pedido afiado</small><p class="q">${e(t.smart)}</p></div><div class="ar">${arrow}</div>
+ <div class="st ver"><small>Como provar</small><p style="font-size:15px">${e(t.verify)}</p></div>`;
+ document.getElementById('met').innerHTML=`<b>Você já viu:</b> ${e(t.met)}`;
+}
+tabs.addEventListener('click',ev=>{const b=ev.target.closest('.tab');if(b)show(b.dataset.k)});
+tabs.addEventListener('keydown',ev=>{if(!['ArrowLeft','ArrowRight'].includes(ev.key))return;const bs=[...tabs.children];let i=bs.indexOf(document.activeElement);if(i<0)return;i=(i+(ev.key==='ArrowRight'?1:bs.length-1))%bs.length;bs[i].focus();show(bs[i].dataset.k)});
+show('poteto');
+
+const FILES=[
+ ['right-word/','',null],
+ ['├─ SKILL.md','','O manual da skill: quando disparar, os 4 modos, o molde smart e as 5 regras.|Sempre, quando a skill dispara.|Português, termos em inglês.'],
+ ['├─ README.md','','Para humanos: o que é, de onde vem, como regenerar.|Ao instalar ou mexer.|—'],
+ ['├─ scripts/','',null],
+ ['│  ├─ termos.py','',`A fonte única: ${T.length} termos com pt, meaning, met, dumb, smart, verify, adj, forja, fontes e o mapa da lista de 57.|Só para mudar ou acrescentar termos.|Rode gerar.py depois.`],
+ ['│  ├─ gerar.py','','Gera as referências por grupo, fontes.md, termos.json (com o índice do glossário) e, com --forja, o forja-extra.md da Forja.|Depois de mudar termos.py.|python3 scripts/gerar.py --forja'],
+ ['│  └─ buscar.py','','Acha candidatos a partir das palavras do pedido, em português ou inglês, e imprime dumb, smart e verify.|Modo 1, passo 2.|python3 scripts/buscar.py "o app às vezes trava"'],
+ ['├─ references/','',null],
+ ['│  ├─ termos/README.md','','Índice: uma linha por grupo com os nomes dos termos.|Sempre primeiro, antes de abrir um grupo.|Gerado.'],
+ ['│  ├─ termos/<grupo>.md','',`Um arquivo por grupo (${D.grupos.map(g=>g[0]).join(', ')}), cada termo com Meaning, You've met it, Dumb, Smart, Verify, Adjacent e Source.|Só o grupo que o pedido toca.|Gerado.`],
+ ['│  ├─ fontes.md','','Os 4 posts com link e autor, o glossário, as referências por termo e onde estão os termos da lista de 57 que já existiam.|Ao citar, ensinar ou montar material.|Gerado.'],
+ ['│  └─ glossario/','',`O software-craft-glossary inteiro (MIT): ${G.length} termos em 13 seções, com Use, Ask e Moves.|Quando o termo pede mais fundo ou não está nos 66.|Copiado sem mudanças.`],
+ ['└─ assets/','',null],
+ ['   ├─ termos.json','','Os termos, os grupos, as fontes e o índice do glossário, para a página e o deck.|Pela página.|Gerado.'],
+ ['   ├─ pagina/modelo.html','','Esta página: o build troca o marcador de dados pelo termos.json.|Para republicar.|—'],
+ ['   └─ deck/project/','','O deck de 12 slides no formato do Claude Slides.|Para compartilhar com o time.|Exporta em PDF.'],
+];
+const tree=document.getElementById('tree'),info=document.getElementById('info');
+tree.innerHTML=FILES.map(([p,_,d],i)=>d?`<button data-i="${i}" aria-pressed="false">${e(p)}</button>`:`<span class="d" style="display:block;padding:0 8px;white-space:pre">${e(p)}</span>`).join('');
+function pick(i){
+ for(const b of tree.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.i==i);
+ const [p,,d]=FILES[i];const [what,when,note]=d.split('|');
+ info.innerHTML=`<p class="p">${e(p.replace(/^[│├└─\s]+/,''))}</p><dl><dt>O que é</dt><dd>${e(what)}</dd><dt>Quando lê</dt><dd>${e(when)}</dd><dt>Nota</dt><dd><code>${e(note)}</code></dd></dl>`;
+}
+tree.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)pick(+b.dataset.i)});
+pick(1);
+
+const cnt=k=>T.filter(t=>t.src.includes(k)).length;
+const cards=[['poteto',cnt('poteto'),'@poteto','“Learn new words”: palavras de jogo, animação e sistemas que mudam o que você consegue pedir.',D.destaques.poteto],
+ ['57',cnt('57'),'@chenchengpro','“57 words”, em resposta ao poteto: produto, movimento, texto e julgamento, em 8 grupos.',D.destaques['57']],
+ ['cards',cnt('cards'),'@vineerpasam','Cards dumb → smart de engenharia que trocam “não deixa quebrar” por um termo testável.',D.destaques.cards],
+ ['glossario',G.length,'software-craft-glossary','Profundidade por termo: Use, Ask, Moves, Verify. MIT, divulgado pelo @noah_z_zhang.',null]];
+document.getElementById('src').innerHTML=cards.map(([k,n,h,p,x])=>{const t=x&&byName[x];return `<article class="sc"><span class="n">${e(n)}</span><h3>${e(h)}</h3><p>${e(p)}</p><div class="ex">${t?`<b>${e(t.term)}</b>${e(t.pt)}`:'<b>Ex.: Linearizability</b>Parece que só existe uma cópia, atualizada na hora.'}</div></article>`}).join('');
+
+let g='todos',sf='todas',q='';
+const groups=document.getElementById('groups');
+groups.innerHTML=[['todos','Todos',D.grupos.length+' grupos',T.length]].concat(D.grupos.map(x=>[x[0],x[1],x[2],T.filter(t=>t.g===x[0]).length])).map(([k,l,s,n])=>`<button class="gb" aria-pressed="${k==='todos'}" data-g="${k}"><b>${e(l)} · ${n}</b><span>${e(s)}</span></button>`).join('');
+const srcf=document.getElementById('srcf');
+srcf.innerHTML=[['todas','Todas as fontes']].concat(Object.entries(SRC)).map(([k,l])=>`<button class="chip" aria-pressed="${k==='todas'}" data-s="${k}">${e(l)}</button>`).join('');
+function render(){
+ const ws=norm(q).split(/\s+/).filter(w=>w.length>2);
+ const list=T.filter(t=>(g==='todos'||t.g===g)&&(sf==='todas'||t.src.includes(sf))&&(!ws.length||ws.some(w=>norm([t.term,t.pt,t.meaning,t.met,t.dumb,t.adj].join(' ')).includes(w))));
+ document.getElementById('cnt').textContent=`${list.length} de ${T.length} termos`;
+ document.getElementById('grid').innerHTML=list.length?list.map(t=>`<article class="tc"><h3>${e(t.term)}</h3><p class="pt">${e(t.pt)}</p><p class="en">${e(t.meaning)}</p>
+  <p class="m"><b>Você já viu:</b> ${e(t.met)}</p><p class="d">${e(t.dumb)}</p><p class="s">${e(t.smart)}</p>
+  <p class="v"><b>Verify.</b> ${e(t.verify)}</p><p class="a"><b>Vizinhos.</b> ${e(t.adj)}</p><p class="f"><b>Na Forja.</b> ${e(t.forja)}</p>
+  <div class="tg">${t.src.map(s=>`<span>${e(SRC[s])}</span>`).join('')}<span>${e(gname(t.g))}</span>${t.gl?`<span>+ glossário</span>`:''}</div></article>`).join('')
+  :'<p class="empty">Nenhum termo com essas palavras. Tente o comportamento: “salvar”, “duas vezes”, “lento”.</p>';
+}
+groups.addEventListener('click',ev=>{const b=ev.target.closest('.gb');if(!b)return;g=b.dataset.g;for(const c of groups.children)c.setAttribute('aria-pressed',c===b);render()});
+srcf.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;sf=b.dataset.s;for(const c of srcf.children)c.setAttribute('aria-pressed',c===b);render()});
+document.getElementById('q').addEventListener('input',ev=>{q=ev.target.value;render()});
+render();
+
+function renderG(){
+ const ws=norm(document.getElementById('gq').value).split(/\s+/).filter(w=>w.length>2);
+ const list=G.filter(x=>!ws.length||ws.some(w=>norm(x.term+' '+x.meaning+' '+x.sec).includes(w)));
+ document.getElementById('gcnt').textContent=`${list.length} de ${G.length} termos`;
+ const secs=[...new Set(list.map(x=>x.sec))];
+ document.getElementById('gl').innerHTML=secs.length?secs.map(s=>`<div class="gs"><h3>${e(s)}</h3><div class="rows">${list.filter(x=>x.sec===s).map(x=>`<div class="gr"><b>${e(x.term)}</b><span>${e(x.meaning)}</span></div>`).join('')}</div></div>`).join(''):'<p class="empty">Nada no glossário com essas palavras.</p>';
+}
+document.getElementById('gq').addEventListener('input',renderG);
+renderG();
+
+const F=D.fontes;
+document.getElementById('fl').innerHTML=Object.values(F).map(f=>`<li>${f.url?`<a href="${e(f.url)}">${e(f.nome)}</a>`:e(f.nome)}<br><span style="color:var(--mut)">${e(f.nota)}</span></li>`).join('');
+document.getElementById('rl').innerHTML=D.referencias.map(([n,u])=>`<li><a href="${e(u)}">${e(n)}</a></li>`).join('');
+}
+</script>
+</body>
+</html>

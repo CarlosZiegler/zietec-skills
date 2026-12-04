@@ -1,6 +1,6 @@
 # Forja extra: termos que faltavam no glossário
 
-Gerado pela skill `palavra-certa` (`skills/product/palavra-certa/scripts/gerar.py --forja`). Não edite à mão: mude `termos.py` lá e gere de novo.
+Gerado pela skill `right-word` (`skills/product/right-word/scripts/gerar.py --forja`). Não edite à mão: mude `termos.py` lá e gere de novo.
 
 Completa o software-craft-glossary com a lista de 57 palavras do @chenchengpro (resposta ao post do @poteto) e os 12 cards dumb→smart de engenharia do @vineerpasam. Os termos que o glossário já tinha (coyote time, optimistic UI, feature flag, backoff with jitter…) ficam no arquivo original.
 

@@ -39,6 +39,26 @@ def entrada_skill(t):
     return "\n".join(linhas)
 
 
+def ler_glossario():
+    """Índice do software-craft-glossary vendorizado: arquivo, seção, termo, Meaning e Verify."""
+    import glob, re
+    base = os.path.join(SKILL, "references", "glossario")
+    out = []
+    for f in sorted(glob.glob(os.path.join(base, "**", "*.md"), recursive=True)):
+        rel = os.path.relpath(f, base)
+        if rel == "README.md":
+            continue
+        txt = open(f, encoding="utf-8").read()
+        sec = re.search(r"^# (.+)$", txt, re.M)
+        for bloco in re.split(r"^### ", txt, flags=re.M)[1:]:
+            nome = bloco.splitlines()[0].strip()
+            m = re.search(r"\*\*Meaning\.\*\* (.+)", bloco)
+            v = re.search(r"\*\*Verify\.\*\* (.+)", bloco)
+            out.append({"term": nome, "file": rel, "sec": sec.group(1) if sec else rel,
+                        "meaning": m.group(1).strip() if m else "", "verify": v.group(1).strip() if v else ""})
+    return out
+
+
 def gerar_skill():
     pasta = os.path.join(SKILL, "references", "termos")
     os.makedirs(pasta, exist_ok=True)
@@ -74,7 +94,7 @@ def gerar_skill():
     open(os.path.join(SKILL, "references", "fontes.md"), "w").write("\n".join(f))
 
     os.makedirs(os.path.join(SKILL, "assets"), exist_ok=True)
-    json.dump({"grupos": GRUPOS, "fontes": FONTES, "referencias": REFERENCIAS,
+    json.dump({"glossario": ler_glossario(), "grupos": GRUPOS, "fontes": FONTES, "referencias": REFERENCIAS,
                "destaques": DESTAQUES, "termos": TERMOS},
               open(os.path.join(SKILL, "assets", "termos.json"), "w"), ensure_ascii=False, indent=1)
 
@@ -83,7 +103,7 @@ def gerar_forja():
     novos = [t for t in TERMOS if not t["gl"]]
     out = ["# Forja extra: termos que faltavam no glossário",
            "",
-           "Gerado pela skill `palavra-certa` (`skills/product/palavra-certa/scripts/gerar.py --forja`). Não edite à mão: mude `termos.py` lá e gere de novo.",
+           "Gerado pela skill `right-word` (`skills/product/right-word/scripts/gerar.py --forja`). Não edite à mão: mude `termos.py` lá e gere de novo.",
            "",
            "Completa o software-craft-glossary com a lista de 57 palavras do @chenchengpro (resposta ao post do @poteto) e os 12 cards dumb→smart de engenharia do @vineerpasam. Os termos que o glossário já tinha (coyote time, optimistic UI, feature flag, backoff with jitter…) ficam no arquivo original.",
            "",

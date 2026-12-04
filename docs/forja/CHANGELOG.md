@@ -23,9 +23,9 @@ Correções do Empore:
 - **Imagens como espaço reservado**: as rotas agora passam pelo pré-voo (`device_bash` no computador do usuário, ChatGPT no Chrome dele, ou pular).
 - **Cópia antiga da skill na conta**: carregador em `docs/forja/skill-da-conta/SKILL.md`, que clona o ramo e segue o `SKILL.md` completo.
 
-Vocabulário (entrou no mesmo dia, com a skill nova `palavra-certa`):
+Vocabulário (entrou no mesmo dia, com a skill nova `right-word`):
 - `references/glossario/forja-extra.md`: 51 termos que o glossário não tinha, da lista de 57 palavras do @chenchengpro e dos 12 cards dumb→smart do @vineerpasam (idempotency, invariant, tracer bullet, blast radius, response time limits, undo over confirm, tabular numerals, time to value…). Cada termo traz Prompt, Verify e onde entra na Forja. O `leis_check` aceita os termos nas leis.
-- O arquivo é gerado pela `palavra-certa` (`scripts/gerar.py --forja`), que é a fonte única.
+- O arquivo é gerado pela `right-word` (`scripts/gerar.py --forja`), que é a fonte única.
 
 ibelick/skills (MIT, entrou no mesmo dia):
 - `extract-taste` nas 5 opções: os concorrentes viram valores medidos (paleta com fatias, fontes, escala de tipo, regras com número), não impressões. Sem ela, prints e CSS lidos a olho com `≈`.
