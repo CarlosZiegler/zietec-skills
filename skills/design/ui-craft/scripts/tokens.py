@@ -153,7 +153,7 @@ def montar(marca, personalidade="neutra", cinza_matiz=None, giro=None):
     t["tema"] = {
         "claro": {"fundo": g[50], "superficie": "#ffffff", "superficie-2": g[100], "borda": g[200],
                   "texto": g[900], "texto-2": g[600], "texto-3": g[500], "acao": p[600], "acao-texto": "#ffffff",
-                  "acao-suave": p[50], "acao-suave-texto": p[800], "marca-texto": p[700], "foco": p[500]},
+                  "acao-suave": p[100], "acao-suave-texto": p[800], "marca-texto": p[700], "foco": p[500]},
         "escuro": {"fundo": oklch_hex(0.17, 0.012, H), "superficie": oklch_hex(0.215, 0.013, H),
                    "superficie-2": oklch_hex(0.26, 0.014, H), "borda": oklch_hex(0.32, 0.015, H),
                    "texto": oklch_hex(0.94, 0.008, H), "texto-2": oklch_hex(0.78, 0.012, H),
@@ -214,7 +214,7 @@ def designmd(t, nome="Produto"):
     c, cl, es = t["cor"], t["tema"]["claro"], t["tema"]["escuro"]
     y = ["---", 'version: "alpha"', f"name: {nome}", "description: Tokens gerados pela ui-craft a partir da cor da marca.", "colors:"]
     y += [f"  primary: \"{c['primaria'][600]}\"", f"  on-primary: \"{cl['acao-texto']}\"",
-          f"  primary-soft: \"{c['primaria'][50]}\"", f"  background: \"{cl['fundo']}\"", f"  surface: \"{cl['superficie']}\"",
+          f"  primary-soft: \"{c['primaria'][100]}\"", f"  background: \"{cl['fundo']}\"", f"  surface: \"{cl['superficie']}\"",
           f"  surface-2: \"{cl['superficie-2']}\"", f"  border: \"{cl['borda']}\"", f"  text: \"{cl['texto']}\"",
           f"  text-muted: \"{cl['texto-2']}\"", f"  success: \"{c['sucesso'][600]}\"", f"  warning: \"{c['aviso'][500]}\"",
           f"  danger: \"{c['erro'][600]}\"", f"  dark-background: \"{es['fundo']}\"", f"  dark-surface: \"{es['superficie']}\"",

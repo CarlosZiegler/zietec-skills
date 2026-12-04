@@ -2,7 +2,7 @@
 
 Interface com cara de produto bem desenhado, não de IA. Tem quatro partes:
 
-- **70 regras visuais**, cada uma com número e checagem.
+- **66 regras visuais**, cada uma com número e checagem.
 - **Gerador de tokens** a partir de uma cor, com contraste checado nos temas claro e escuro.
 - **Auditoria no navegador**, que aponta a regra quebrada.
 - **Catálogo MIT** de paletas, pares de fonte e regras de UX.
@@ -18,3 +18,5 @@ python3 tests/rodar.py
 ```
 
 `references/dados/` e `references/guia-web/` são material de terceiros sob licença MIT. As licenças ficam junto dos arquivos.
+
+`assets/pagina/modelo.html` é a página da skill (antes e depois, tokens ao vivo, regras, sintomas). Para gerar, troque `__DATA__` pelo JSON extraído de `references/regras.md` e `references/sintomas.md`.

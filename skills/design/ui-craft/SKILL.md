@@ -7,7 +7,7 @@ description: "Faz interfaces parecerem feitas por um bom designer de produto, n�
 
 Interface bonita é, na maior parte, disciplina: poucas escolhas feitas antes e repetidas sempre. Esta skill tem quatro partes:
 
-- **Regras** (`references/regras.md`): 70 regras em 11 blocos, cada uma com id, número e checagem.
+- **Regras** (`references/regras.md`): 66 regras em 10 blocos, mais a tabela de erros típicos de IA (bloco K), cada uma com id, número e checagem.
 - **Tokens** (`scripts/tokens.py`): gera da cor da marca tudo o que se escolhe uma vez só (escalas de cor, cinzas, tipo, espaço, raio, sombras, claro e escuro) e checa o contraste.
 - **Auditoria** (`scripts/auditar.py`): abre a página, mede as regras mensuráveis e devolve o id da regra que quebrou, a evidência e a correção.
 - **Catálogo** (`scripts/buscar.py`, `references/dados/`, MIT): paletas por tipo de produto, pares de fonte, regras de UX com Faça / Não faça, estilos, landing, gráficos e motion.

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ui-craft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a design QA sheet: precise, calm, numbers everywhere; it should feel like the rules it teaches.
+   IDEA: an inspection report that grades a screen, then hands you the fix and the tokens.
+   PICTURE: before/after screens with their audit counts, then a live token generator you can play with.
+   COLOUR and TYPE: white and ink with one electric coral; Inter Tight titles, Inter body, JetBrains Mono for numbers and rule ids.
+   LAYOUT: before/after → live tokens → 66 rules → symptoms → AI mistakes → how to use. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#0d0d0e);--ink:light-dark(#111113,#f2f2f0);--mut:light-dark(#5d5d63,#a2a2a8);--line:light-dark(#e6e6e3,#26262a);--card:light-dark(#ffffff,#161618);--soft:light-dark(#f2f2ef,#1c1c1f);--acc:#ff5a36;--acci:light-dark(#c2361a,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-0.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:18px;letter-spacing:-0.01em}p{margin:0}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px);border-top:1px solid var(--line)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mut);max-width:64ch;margin-top:12px}
+.mono,code{font-family:"JetBrains Mono",ui-monospace,monospace}code{font-size:.9em;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+.hero{border:0}
+.nav{display:flex;gap:18px;margin-bottom:28px;font-size:14px;padding-bottom:4px}
+.nav a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap;flex:none}
+.hero h1{font-size:clamp(44px,6.5vw,76px);letter-spacing:-0.035em}
+.hero h1 span{color:var(--acc)}
+.sub{font:600 clamp(20px,2.4vw,28px)/1.25 "Inter Tight";margin-top:10px;max-width:30ch;letter-spacing:-0.01em}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.shot img{display:block;width:100%;aspect-ratio:10/7;object-fit:cover;object-position:top}
+.shot .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.shot .cap b{font:600 15px "Inter Tight"}
+.pill{font:500 12px "JetBrains Mono";padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill.f{background:#ffe3dc;color:#9c2a12}.pill.w{background:#fff1cc;color:#6b4a00}.pill.ok{background:#d9f5e4;color:#0e5a32}
+.ids{padding:0 16px 14px;font:12px/1.7 "JetBrains Mono";color:var(--mut)}
+.stats{display:flex;gap:clamp(20px,4vw,48px);flex-wrap:wrap;margin-top:28px}
+.stats div{display:flex;flex-direction:column}.stats b{font:700 34px/1 "Inter Tight";font-variant-numeric:tabular-nums}.stats span{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.ba{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <nav class="nav scroll" aria-label="Seções"><a href="#tokens">Tokens ao vivo</a><a href="#regras">66 regras</a><a href="#sintomas">Sintomas</a><a href="#ia">Erros de IA</a><a href="#uso">Como usar</a></nav>
+  <h1>ui-craft<span>.</span></h1>
+  <p class="sub">Interface com cara de designer de produto, não de IA.</p>
+  <p class="lead">Regras com número e verificação, tokens gerados da cor da marca com contraste checado e uma auditoria que abre a página e diz qual regra quebrou. A mesma tela de teste, antes e depois:</p>
+  <div class="ba">
+   <figure class="shot" style="margin:0"><img src="feia.jpg" alt="Tela com gradiente roxo, texto cinza ilegível, emoji no título, cards com borda e sombra e espaçamentos irregulares"><figcaption class="cap"><b>Antes</b><span><span class="pill f">3 FAIL</span> <span class="pill w">13 WARN</span></span></figcaption><p class="ids">E6 contraste · I3 rótulo e input pequeno · B4 cinza sobre cor · D1 9 tamanhos · C2 56 espaços fora da escala · I1 dois primários · H5 emoji · G1 borda+sombra · D8 caixa alta sem tracking · I2 alvos de 25 px…</p></figure>
+   <figure class="shot" style="margin:0"><img src="boa.jpg" alt="Tela com título forte, texto secundário legível, um botão primário, três cards com sombra suave e campo com rótulo"><figcaption class="cap"><b>Depois</b><span class="pill ok">0 achados · claro, escuro e celular</span></figcaption><p class="ids">tokens.py --marca "#2563eb" · 5 tamanhos · espaço só da escala · 1 primário · contraste ≥ 4,5:1</p></figure>
+  </div>
+  <div class="stats" id="stats"></div>
+ </div>
+</header>
+
+<style>
+.gen{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.ctl label{font-weight:600;font-size:14px}
+.cor{display:flex;gap:10px;align-items:center}
+.cor input[type=color]{width:56px;height:44px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--card)}
+.cor input[type=text]{font:16px "JetBrains Mono";height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:130px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 14px Inter;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{width:32px;height:32px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.scales{display:flex;flex-direction:column;gap:6px}
+.sc{display:grid;grid-template-columns:72px repeat(11,minmax(0,1fr));gap:3px;align-items:center}
+.sc span{font:500 12px "JetBrains Mono";color:var(--mut)}
+.sc i{display:block;height:34px;border-radius:6px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.dm{border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.dm .t{font:700 20px "Inter Tight";letter-spacing:-0.01em}.dm .s{font-size:14px}
+.dm .crd{border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:4px}
+.dm .bt{display:flex;gap:8px;flex-wrap:wrap}.dm .bt span{height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:var(--r);font-size:14px;font-weight:600}
+.chk{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px}
+.chk td{padding:6px 8px;border-bottom:1px solid var(--line)}.chk .n{text-align:right;font-variant-numeric:tabular-nums;font-family:"JetBrains Mono"}
+.copy{font:600 14px Inter;height:40px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;align-self:flex-start}
+@media(max-width:900px){.gen{grid-template-columns:minmax(0,1fr)}.demo{grid-template-columns:minmax(0,1fr)}.sc{grid-template-columns:56px repeat(11,minmax(0,1fr))}}
+</style>
+<section class="band" id="tokens">
+ <div class="wrap">
+  <h2>Tokens ao vivo</h2>
+  <p class="lead">O mesmo algoritmo do <code>scripts/tokens.py</code>: escalas OKLCH 50–950 com luz fixa por passo, cinzas na temperatura da marca, papéis para claro e escuro e o contraste de cada par. Troque a cor e veja o que muda.</p>
+  <div class="gen">
+   <div class="ctl">
+    <label for="hex">Cor da marca</label>
+    <div class="cor"><input type="color" id="pick" value="#2563eb" aria-label="Escolher cor"><input type="text" id="hex" value="#2563eb" spellcheck="false"></div>
+    <div class="presets" id="presets" role="group" aria-label="Cores de exemplo"></div>
+    <label>Personalidade (raio)</label>
+    <div class="seg" id="pers" role="group" aria-label="Personalidade"></div>
+    <table class="chk" id="chk"></table>
+    <button class="copy" id="copy">Copiar CSS</button>
+    <p id="copied" style="font-size:13px;color:var(--mut)" aria-live="polite"></p>
+   </div>
+   <div>
+    <div class="scales" id="scales"></div>
+    <div class="demo" id="demo"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.blks{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 10px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools input{font:16px Inter;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 260px}
+.cnt{font-size:14px;color:var(--mut);margin-bottom:12px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.ru{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ru .hd{display:flex;gap:10px;align-items:baseline}.ru .id{font:600 13px "JetBrains Mono";color:var(--acci)}
+.ru p{font-size:14px}.ru .ck{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.ru .ck b{color:var(--ink);font-weight:600}
+.auto{font:500 11px "JetBrains Mono";background:var(--soft);border-radius:999px;padding:2px 8px;margin-left:auto;white-space:nowrap}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+</style>
+<section class="band" id="regras">
+ <div class="wrap">
+  <h2>As 66 regras</h2>
+  <p class="lead">Dez blocos na ordem em que as decisões aparecem num projeto. As marcadas como <span class="auto">auditoria</span> são medidas sozinhas pelo <code>auditar.py</code>; as outras são de julgamento.</p>
+  <div class="blks" id="blks" role="group" aria-label="Blocos"></div>
+  <div class="tools"><input id="q" type="search" placeholder="Busque: contraste, sombra, botão, cinza, título" aria-label="Buscar regra"><button class="chip" id="soauto" aria-pressed="false">Só as medidas</button></div>
+  <p class="cnt" id="cnt"></p>
+  <div class="rg" id="rg"></div>
+ </div>
+</section>
+
+<style>
+.sint{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;margin-top:24px;align-items:start}
+.sl{display:flex;flex-direction:column;gap:6px}
+.sl button{all:unset;cursor:pointer;padding:10px 14px;border-radius:10px;font-size:15px;border:1px solid transparent}
+.sl button[aria-pressed=true]{background:var(--card);border-color:var(--line);font-weight:600}
+.sl button:focus-visible{outline:2px solid var(--acc)}
+.chain{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;position:sticky;top:20px}
+.chain .cause{color:var(--mut);font-size:15px;margin:6px 0 16px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.step .id{font:600 14px "JetBrains Mono";color:var(--acci)}.step b{font-weight:600}.step p{grid-column:2;font-size:14px;color:var(--mut)}
+@media(max-width:860px){.sint{grid-template-columns:minmax(0,1fr)}.chain{position:static}}
+</style>
+<section class="band" id="sintomas">
+ <div class="wrap">
+  <h2>“Está feio”: do sintoma à regra</h2>
+  <p class="lead">Quando alguém descreve o problema com um adjetivo, a skill acha a causa provável e aplica as regras nesta ordem, mostrando a mudança em número.</p>
+  <div class="sint"><div class="sl" id="sl" role="group" aria-label="Sintomas"></div><div class="chain" id="chain" aria-live="polite"></div></div>
+ </div>
+</section>
+
+<style>
+.tb{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
+.tb th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--line)}
+.tb td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb td:nth-child(2){font-family:"JetBrains Mono";font-size:13px;color:var(--acci);white-space:nowrap}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}}
+</style>
+<section class="band" id="ia">
+ <div class="wrap">
+  <h2>Os erros de “UI feita por IA”</h2>
+  <p class="lead">O bloco K da skill: os sintomas que denunciam uma tela gerada sem critério, a regra que resolve e a correção.</p>
+  <table class="tb stack"><thead><tr><th>Sintoma</th><th>Regra</th><th>Correção</th></tr></thead><tbody id="ktb"></tbody></table>
+ </div>
+</section>
+
+<style>
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:24px}
+.md{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.md .n{font:700 32px/1 "Inter Tight";color:var(--acc)}
+.md pre{margin:auto 0 0;background:var(--soft);border-radius:10px;padding:10px;font:12px/1.5 "JetBrains Mono";white-space:pre-wrap;overflow-wrap:anywhere}
+.plug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.plug div{border-top:2px solid var(--ink);padding-top:12px}.plug p{font-size:14px;color:var(--mut);margin-top:6px}
+@media(max-width:800px){.plug{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+<section class="band" id="uso">
+ <div class="wrap">
+  <h2>Como usar</h2>
+  <div class="modes">
+   <article class="md"><span class="n">1</span><h3>Criar</h3><p>Tokens primeiro, feature antes da casca, tudo em cinza antes da cor, só valores dos tokens, estados e escuro, auditoria antes de mostrar.</p><pre>tokens.py --marca "#0f766e" --personalidade amigavel</pre></article>
+   <article class="md"><span class="n">2</span><h3>Refinar</h3><p>Audita em desktop, celular e escuro; corrige pela ordem: contraste, hierarquia, espaço, tipo, cor, profundidade.</p><pre>auditar.py http://localhost:3000 --mobile --tema dark</pre></article>
+   <article class="md"><span class="n">3</span><h3>Diagnosticar</h3><p>“Está amador”, “apertado”, “parece IA”: sintoma → regras pela ordem, sempre com o número que mudou.</p><pre>D4: line-height 1,1 → 1,5</pre></article>
+   <article class="md"><span class="n">4</span><h3>Design system</h3><p>DESIGN.md no formato aberto para agentes (tokens em YAML + seções), Tailwind v4 ou CSS com claro e escuro.</p><pre>tokens.py --marca "#e11d48" --formato designmd --nome "App"</pre></article>
+   <article class="md"><span class="n">5</span><h3>Catálogo</h3><p>Paletas por tipo de produto, pares de fonte, regras de UX, estilos, landing, gráficos e motion (dados MIT).</p><pre>buscar.py paleta "clínica"
+buscar.py fonte "editorial"</pre></article>
+  </div>
+  <div class="plug">
+   <div><h3>Na Forja</h3><p>A direção de arte parte do tokens.py; a verificação e o passe anti-slop rodam o auditar.py nas telas-chave.</p></div>
+   <div><h3>Com a right-word</h3><p>O traço “layout” puxa hierarchy, whitespace, 8-point grid e type scale; aqui eles viram regras com número. A right-word mede comportamento; a ui-craft, aparência.</p></div>
+   <div><h3>No seu repo</h3><p>Copie a pasta para <code>.claude/skills/ui-craft</code>: o agente usa as regras ao criar telas e roda a auditoria antes de dizer pronto.</p></div>
+  </div>
+ </div>
+</section>
+<footer>ui-craft · zietec-skills · skills/design/ui-craft · a página usa o mesmo algoritmo de tokens do script</footer>
+
+<script>
+{
+const D=__DATA__;
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=D.regras,byId=Object.fromEntries(R.map(r=>[r.id,r]));
+document.getElementById('stats').innerHTML=[[R.length,'regras'],[R.filter(r=>r.auto).length,'medidas pela auditoria'],[6,'escalas de cor, 11 tons'],[3,'cenários: desktop, celular, escuro']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+
+/* OKLCH, mesmo do tokens.py */
+const PASSOS=[50,100,200,300,400,500,600,700,800,900,950],LUZ=[.975,.94,.885,.81,.715,.625,.545,.47,.395,.33,.255],CR=[.2,.38,.62,.85,1,1,.97,.88,.76,.62,.5];
+const ESTADOS={sucesso:150,aviso:75,erro:25,info:245},RAIOS={formal:[2,4,6],neutra:[6,8,12],amigavel:[12,16,24]};
+const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4,gam=c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055;
+const hexRgb=h=>{h=h.replace('#','');if(h.length===3)h=[...h].map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255)};
+const rgbHex=r=>'#'+r.map(c=>Math.round(Math.max(0,Math.min(1,c))*255).toString(16).padStart(2,'0')).join('');
+function toOk(rgb){const [r,g,b]=rgb.map(lin);const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ const L=.2104542553*l+.793617785*m-.0040720468*s,a=1.9779984951*l-2.428592205*m+.4505937099*s,bb=.0259040371*l+.7827717662*m-.808675766*s;return [L,Math.hypot(a,bb),(Math.atan2(bb,a)*180/Math.PI+360)%360]}
+function fromOk(L,C,H){const a=C*Math.cos(H*Math.PI/180),b=C*Math.sin(H*Math.PI/180);const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+ return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(c=>c>=0?gam(c):-gam(-c))}
+const inG=r=>r.every(c=>c>=-.0005&&c<=1.0005);
+function okHex(L,C,H){if(inG(fromOk(L,C,H)))return rgbHex(fromOk(L,C,H));let lo=0,hi=C;for(let i=0;i<30;i++){const m=(lo+hi)/2;inG(fromOk(L,m,H))?lo=m:hi=m}return rgbHex(fromOk(L,lo,H))}
+const lum=h=>{const [r,g,b]=hexRgb(h).map(lin);return .2126*r+.7152*g+.0722*b};
+const ctr=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return (x+.05)/(y+.05)};
+function escala(H,C,giro){const o={};PASSOS.forEach((p,i)=>{o[p]=okHex(LUZ[i],C*CR[i],(H+giro*Math.max(0,(i-5)/5)+360)%360)});return o}
+function cinzas(H){const o={};PASSOS.forEach((p,i)=>{o[p]=okHex(LUZ[i],.012*(p===50?.6:p===950?1.2:1),H)});return o}
+function montar(hex,pers){let [L,C,H]=toOk(hexRgb(hex));C=Math.max(C,.04);const giro=(H>30&&H<200)?-6:6;
+ const cor={primaria:escala(H,C,giro),cinza:cinzas(H)};for(const [n,h] of Object.entries(ESTADOS))cor[n]=escala(h,n==='aviso'?.15:.16,0);
+ const g=cor.cinza,p=cor.primaria;
+ const tema={claro:{fundo:g[50],superficie:'#ffffff','superficie-2':g[100],borda:g[200],texto:g[900],'texto-2':g[600],'texto-3':g[500],acao:p[600],'acao-texto':'#ffffff','acao-suave':p[100],'acao-suave-texto':p[800],'marca-texto':p[700],foco:p[500]},
+  escuro:{fundo:okHex(.17,.012,H),superficie:okHex(.215,.013,H),'superficie-2':okHex(.26,.014,H),borda:okHex(.32,.015,H),texto:okHex(.94,.008,H),'texto-2':okHex(.78,.012,H),'texto-3':okHex(.66,.014,H),acao:p[400],'acao-texto':g[950],'acao-suave':okHex(.27,C*.35,H),'acao-suave-texto':p[200],'marca-texto':p[300],foco:p[400]}};
+ return {cor,tema,raio:RAIOS[pers]}}
+const PARES=[['texto','fundo',7],['texto-2','superficie',4.5],['texto-3','superficie',3],['acao-texto','acao',4.5],['acao-suave-texto','acao-suave',4.5],['marca-texto','fundo',4.5]];
+let pers='neutra',T=null;
+const hexIn=document.getElementById('hex'),pick=document.getElementById('pick');
+document.getElementById('presets').innerHTML=['#2563eb','#e11d48','#0f766e','#7c3aed','#f59e0b','#111827','#84cc16','#ec4899'].map(c=>`<button style="background:${c}" data-c="${c}" aria-label="Usar ${c}"></button>`).join('');
+document.getElementById('pers').innerHTML=Object.keys(RAIOS).map(k=>`<button class="chip" data-p="${k}" aria-pressed="${k===pers}">${k==='amigavel'?'amigável':k}</button>`).join('');
+function render(){
+ const v=hexIn.value.trim();if(!/^#?[0-9a-f]{6}$/i.test(v))return;const hex=v.startsWith('#')?v:'#'+v;
+ T=montar(hex,pers);pick.value=hex;
+ document.getElementById('scales').innerHTML=Object.entries(T.cor).map(([n,s])=>`<div class="sc"><span>${e(n)}</span>${PASSOS.map(p=>`<i style="background:${s[p]}" title="${n} ${p} ${s[p]}"></i>`).join('')}</div>`).join('');
+ const r=T.raio[1];
+ document.getElementById('demo').innerHTML=['claro','escuro'].map(k=>{const t=T.tema[k];return `<div class="dm" style="background:${t.fundo};color:${t.texto};--r:${r}px">
+  <p class="s" style="color:${t['marca-texto']};font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px">tema ${k}</p><p class="t">Reservas sem planilha</p><p class="s" style="color:${t['texto-2']}">Horários e pagamentos num lugar só.</p>
+  <div class="crd" style="background:${t.superficie};box-shadow:0 0 0 1px ${t.borda}"><b style="font-size:15px">Hoje</b><span class="s" style="color:${t['texto-2']};font-variant-numeric:tabular-nums">12 reservas · R$ 1.240</span></div>
+  <div class="bt"><span style="background:${t.acao};color:${t['acao-texto']}">Criar reserva</span><span style="background:${t['acao-suave']};color:${t['acao-suave-texto']}">Ver agenda</span></div></div>`}).join('');
+ document.getElementById('chk').innerHTML='<tr><td>par</td><td class="n">claro</td><td class="n">escuro</td><td class="n">mín.</td></tr>'+PARES.map(([f,b,m])=>{const a=ctr(T.tema.claro[f],T.tema.claro[b]),d=ctr(T.tema.escuro[f],T.tema.escuro[b]);
+  const c=x=>`<td class="n" style="color:${x>=m?'inherit':'var(--acci)'}">${x.toFixed(1)}${x>=m?'':' ✕'}</td>`;return `<tr><td>${e(f)} / ${e(b)}</td>${c(a)}${c(d)}<td class="n">${m}</td></tr>`}).join('');
+}
+hexIn.addEventListener('input',render);pick.addEventListener('input',()=>{hexIn.value=pick.value;render()});
+document.getElementById('presets').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;hexIn.value=b.dataset.c;render()});
+document.getElementById('pers').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;pers=b.dataset.p;for(const c of b.parentElement.children)c.setAttribute('aria-pressed',c===b);render()});
+document.getElementById('copy').addEventListener('click',async()=>{if(!T)return;const L=[':root {'];for(const [n,s] of Object.entries(T.cor))for(const p of PASSOS)L.push(`  --${n}-${p}: ${s[p]};`);
+ for(const [k,v] of Object.entries(T.tema.claro))L.push(`  --${k}: ${v};`);L.push(`  --raio-sm: ${T.raio[0]}px; --raio-md: ${T.raio[1]}px; --raio-lg: ${T.raio[2]}px;`,'}','.dark {');for(const [k,v] of Object.entries(T.tema.escuro))L.push(`  --${k}: ${v};`);L.push('}');
+ try{await navigator.clipboard.writeText(L.join('\n'));document.getElementById('copied').textContent='CSS copiado.'}catch(_){document.getElementById('copied').textContent='Não deu para copiar aqui; use o tokens.py.'}});
+render();
+
+/* regras */
+let bl='todos',q='',so=false;
+const blks=document.getElementById('blks');
+blks.innerHTML=[['todos','Todos']].concat(D.blocos.filter(b=>b[0]!=='K')).map(([k,n])=>`<button class="chip" data-b="${k}" aria-pressed="${k==='todos'}">${k==='todos'?n:e(k+' · '+n)}</button>`).join('');
+const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function rr(){const ws=nz(q).split(/\s+/).filter(w=>w.length>2);
+ const l=R.filter(r=>(bl==='todos'||r.bloco===bl)&&(!so||r.auto)&&(!ws.length||ws.some(w=>nz(r.id+' '+r.nome+' '+r.texto+' '+r.checa).includes(w))));
+ document.getElementById('cnt').textContent=`${l.length} de ${R.length} regras`;
+ document.getElementById('rg').innerHTML=l.length?l.map(r=>`<article class="ru"><div class="hd"><span class="id">${e(r.id)}</span><h3>${e(r.nome)}</h3>${r.auto?'<span class="auto">auditoria</span>':''}</div><p>${e(r.texto)}</p><p class="ck"><b>Checa:</b> ${e(r.checa)}</p></article>`).join(''):'<p class="empty">Nenhuma regra com essas palavras.</p>'}
+blks.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;bl=b.dataset.b;for(const c of blks.children)c.setAttribute('aria-pressed',c===b);rr()});
+document.getElementById('q').addEventListener('input',ev=>{q=ev.target.value;rr()});
+document.getElementById('soauto').addEventListener('click',ev=>{so=!so;ev.currentTarget.setAttribute('aria-pressed',so);rr()});
+rr();
+
+/* sintomas */
+const S=D.sintomas,sl=document.getElementById('sl');
+sl.innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${e(s[0])}</button>`).join('');
+function sh(i){const [sint,causa,ord]=S[i];const ids=ord.split('→').map(x=>x.trim()).filter(Boolean);
+ document.getElementById('chain').innerHTML=`<h3>${e(sint)}</h3><p class="cause">Causa mais comum: ${e(causa)}</p>`+ids.map(id=>{const r=byId[id];return r?`<div class="step"><span class="id">${e(id)}</span><b>${e(r.nome)}</b><p>${e(r.texto.slice(0,170))}${r.texto.length>170?'…':''}</p></div>`:`<div class="step"><span class="id">${e(id)}</span><b>Tabela de erros de IA</b><p>Veja a seção abaixo.</p></div>`}).join('');
+ for(const b of sl.children)b.setAttribute('aria-pressed',b.dataset.i==i)}
+sl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)sh(+b.dataset.i)});sh(0);
+
+document.getElementById('ktb').innerHTML=D.k.map(([a,b,c])=>`<tr><td data-l="Sintoma">${e(a)}</td><td data-l="Regra">${e(b)}</td><td data-l="Correção">${e(c)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
