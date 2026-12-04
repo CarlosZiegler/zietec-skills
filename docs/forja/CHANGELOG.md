@@ -1,5 +1,36 @@
 # Forja: changelog
 
+### v2.15.3 (2026-12-04) — pré-voo, 5 opções, ajuste sem versão, leis do produto, protótipo no fim
+Nasceu da análise do Empore (a primeira rodada com a v2.15.2) e dos pedidos do Carlos de 04/12: "ajustes não criam versão nova", "5 opções de design, vibrantes e elegantes", "checar se tem tudo antes de começar (um amigo pode não ter Mobbin)", "o app todo, mobile e web, tirando as dúvidas antes" e "um HTML fiel às telas para verificar a navegação, só no final".
+
+Fluxo:
+- **Pré-voo e escopo** (`references/preflight-e-escopo.md`, `scripts/preflight.py`): antes de tudo, checar a máquina e as ferramentas (tipos de artifact, subagentes, Chrome + Mobbin, Appllama, Codex no computador do usuário) e fazer **uma** pergunta. Ela cobre as superfícies (app completo mobile + web por padrão, só web, só mobile) e, para cada ferramenta que falta, dar acesso, usar outra coisa ou pular.
+- **5 opções de design** (`references/opcoes-de-design.md`, `scripts/seletor.py`): no lugar das 4 paletas. São 2 vibrantes, 2 elegantes e 1 da casa, a partir dos concorrentes, com a tela-chave real e um piso de refinamento. As 3 direções de estrutura vêm depois, no estilo escolhido.
+- **Ajuste não cria versão nova** (`atualizar-produto.md` §0b): mesmo artifact, mesmo link, cópia de `project/` antes e paridade antes → depois. Versão nova só a pedido explícito e confirmado.
+- **Protótipo navegável no fim, só se pedido** (`references/prototipo-navegavel.md`, `scripts/prototipo.py`, `scripts/forja_runtime.js`): HTML fiel às telas, com a lógica de cada prancha. A checagem dá link quebrado e erro ao tocar (FAIL) e telas inalcançáveis ou sem saída (lista).
+
+Provar que funciona:
+- **Leis do produto** (`references/leis-do-produto.md`, `scripts/leis_check.py`): as regras de negócio viram leis sobre todo o domínio, com autoridade no PRD, observação, checkpoint, modelo independente e o defeito a pegar. O `LEIS.md` é a entrada do TanStack Oracles (`oracles-design`), e o `CLAUDE.md` ganha a seção "Provar que funciona".
+- **Glossário de craft** (`references/glossario/`, cópia MIT do software-craft-glossary; `references/glossario-craft.md`): termo e verificação em estados, notas de flow, leis e handoff.
+- **Avaliador às cegas** (§9, passe 6): um subagente que não construiu percorre os flows pelos prints e classifica os achados em P0–P3.
+
+Correções do Empore:
+- **Queda de sessão** (1h06 de build, 3 arquivos publicados): publicação em lotes e `state/progresso.md` a cada etapa, com a retomada a partir dele (`fluxo-de-trabalho.md` §3b, `build-e-publicacao.md`).
+- **Itens de paridade em alemão no doc EN e PT**: novo gate `traducao_check.py`.
+- **Preço com imposto ao lado de preços sem**: cada preço registra com ou sem imposto, a periodicidade e o plano, e a matriz usa uma base só.
+- **Mobbin não pesquisado** (o subagente não tem o Chrome): a pesquisa passa a ser do orquestrador, antes de delegar.
+- **Telas, doc e flows sem revisão humana-like**: entra o avaliador às cegas.
+- **Imagens como espaço reservado**: as rotas agora passam pelo pré-voo (`device_bash` no computador do usuário, ChatGPT no Chrome dele, ou pular).
+- **Cópia antiga da skill na conta**: carregador em `docs/forja/skill-da-conta/SKILL.md`, que clona o ramo e segue o `SKILL.md` completo.
+
+Gates e scripts:
+- `shift_check.py` (base: `fix-layout-shift`, Emil Kowalski): CLS ao carregar e, depois de cada toque, controle que muda de tamanho ou sai do lugar, e conteúdo acima que se mexe. Roda as pranchas com a lógica delas.
+- `slop_check.py`, regras do Frontier Design Benchmark (Contra Labs): `eyebrow`, `italico-no-titulo`, `secao-numerada` (landing e pitch) e `seta-em-link`.
+- `checklogic.js`: os handlers recebem um evento falso (`target.value`, `preventDefault`), e `onInput`/`onChange` param de dar falso erro.
+- `estilo-base.md`: vidro como material (blur pela incerteza do fundo, `saturate` obrigatório no claro) e a escada de durações (150/200/300 ms, página 260 ms), do glass-package (MIT).
+- **Testes**: `tests/fixture.py` (produto de teste com defeitos plantados) e `tests/rodar.py` (15 testes; cada gate novo pega o seu defeito, as telas boas passam e os gates antigos continuam rodando).
+
+
 
 
 ### v2.15.2 (2026-11-27)

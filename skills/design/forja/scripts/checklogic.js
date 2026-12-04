@@ -1,7 +1,7 @@
 // Forja · testa a lógica de cada tela .dc.html no Node, sem navegador.
 // Para cada arquivo de tela (Main*, M-*, D-*): valida o JSON de data-props, instancia `class Component` com um DCLogic falso,
 // confere que todo hole {{ x.y }} do template existe em renderVals(), dispara todos os handlers (até 2 níveis de objetos)
-// e confere de novo. Opcional: um módulo de testes de interação do produto.
+// (com um evento falso: target.value '', checked false, preventDefault) e confere de novo. Opcional: um módulo de testes de interação do produto.
 //
 // uso: node checklogic.js <pasta project> [logic_tests.js]
 //
@@ -30,7 +30,8 @@ for (const f of files) {
   const loopVars = new Set([...body.matchAll(/as="([^"]+)"/g)].map(x => x[1]));
   const check = (v) => { const miss = []; for (const h of holes) { const parts = h.split('.'); if (['true', 'false', '$index'].includes(h) || loopVars.has(parts[0])) continue;
       let cur = v; for (const p of parts) { if (cur == null || !(p in Object(cur))) { miss.push(h); break; } cur = cur[p]; } } return miss; };
-  const fire = (obj, depth) => { for (const k of Object.keys(obj)) { const v = obj[k]; if (typeof v === 'function') { v(); } else if (v && typeof v === 'object' && depth < 2 && !Array.isArray(v)) fire(v, depth + 1); } };
+  const EV = () => ({ target: { value: '', checked: false, files: [] }, currentTarget: { value: '' }, key: 'Enter', preventDefault() {}, stopPropagation() {} });
+  const fire = (obj, depth) => { for (const k of Object.keys(obj)) { const v = obj[k]; if (typeof v === 'function') { v(EV()); } else if (v && typeof v === 'object' && depth < 2 && !Array.isArray(v)) fire(v, depth + 1); } };
   let miss = [];
   try {
     const c = new C(); let vals = c.renderVals(); miss = check(vals);

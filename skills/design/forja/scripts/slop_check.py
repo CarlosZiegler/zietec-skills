@@ -259,6 +259,27 @@ def main():
         for m in re.finditer(r'cubic-bezier\(\s*[0-9.]+\s*,\s*(-?[0-9.]+)\s*,\s*[0-9.]+\s*,\s*(-?[0-9.]+)\s*\)', low):
             if float(m.group(1)) > 1 or float(m.group(2)) > 1:
                 add('WARN', 'mola-overshoot', f, m.group(0) + ': overshoot só em celebração, nunca em ação de rotina')
+        # Frontier Design Benchmark (Contra Labs, 2026): os sinais que os designers mais notaram em páginas de IA
+        base = os.path.basename(f)
+        for m in re.finditer(r'<(span|p|div|small|strong|b|label)\b([^>]*)>\s*([^<]{1,40}?)\s*</\1>\s*(<[^h/][^>]*>\s*){0,2}<h[1-3]\b', src, flags=re.I):
+            at = m.group(2).lower()
+            if re.search(r'text-transform\s*:\s*uppercase|letter-spacing\s*:\s*\.?[0-9.]+(em|px)', at) or \
+                    re.search(r'class="[^"]*\b(eyebrow|kicker|overline|pretitle|tagline)\b', at):
+                add('FAIL', 'eyebrow', f, f'rótulo pequeno acima do título: “{m.group(3).strip()}” (93% das páginas de IA, 11% das humanas)')
+                break
+        for m in re.finditer(r'<(h[1-3])\b[^>]*>(.*?)</\1>', src, flags=re.S | re.I):
+            if re.search(r'<(em|i)\b|font-style\s*:\s*italic', m.group(2), flags=re.I):
+                add('FAIL', 'italico-no-titulo', f, re.sub(r'<[^>]+>', '', m.group(2)).strip()[:60] + ' (palavra em itálico no título)')
+        if re.match(r'(Main|Pitch|L-|Landing|D-Landing|M-Landing)', base):
+            nums = re.findall(r'<h[1-4]\b[^>]*>\s*(?:<[^>]+>\s*)*(0?\d{1,2})\s*[·.:\-—|/]\s', src, flags=re.I)
+            if len(nums) >= 2:
+                add('WARN', 'secao-numerada', f, f'{len(nums)} títulos numerados (01 · …) em landing ou pitch: o número do slide no rodapé basta')
+        for tag in ('a', 'button'):
+            for m in re.finditer(rf'<{tag}\b[^>]*>(.*?)</{tag}>', src, flags=re.S | re.I):
+                inner = re.sub(r'<[^>]+>', '', strip_code(m.group(1))).strip()
+                if re.search(r'(→|↗|⟶|->|&rarr;)\s*$', inner):
+                    add('FAIL', 'seta-em-link', f, f'<{tag}> {inner[:50]} (seta no fim do rótulo: tique de IA; o rótulo basta)')
+
         nd = len(re.findall(r'\w\s?—\s?\w', text))  # só travessão entre palavras (o "—" sozinho de valor vazio não conta)
         if nd > 2:
             add('WARN', 'travessao-demais', f, f'{nd} travessões: reescreva com ponto, vírgula ou dois-pontos')

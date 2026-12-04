@@ -11,6 +11,7 @@ Fontes destiladas (regras reescritas, nada copiado; consulte o original se preci
 | Taste Skill (github.com/Leonxlnx/taste-skill) | MIT | Lista de palavras e frases prontas, regras de copy, "um sistema", nada de fade no scroll, sem violeta |
 | Vercel Web Interface Guidelines (vercel-labs/agent-skills) | MIT | Tipografia, foco, formulários, imagens, animação e copy de interface |
 | Emil Kowalski (emilkowalski/skills) | MIT | prototype, mobile-native, choreograph, break-ui, learn-taste; **emil-design-eng, apple-design e ui-cheatsheet** destilados em `estilo-base.md` §3 e §5 |
+| Frontier Design Benchmark (contralabs.com/research/frontier-design-benchmark, Contra Labs + BenchFlow, 2026) | artigo de pesquisa | Os sinais de página de IA que 35 designers notaram em 4.311 votos, e a rubrica de 34 dimensões (seção 2b) |
 | Appllama (github.com/Appllama/appllama-skills) | MIT (nome e marca não) | Leis anti-slop e de fidelidade nativa, navegação (portas de mão única), estudar telas reais antes; MCP pago opcional |
 
 **Cuidados.** ThinkUI e uizze vendem um MCP pago de referências reais. É opcional e só entra se o usuário conectar; sem ele, diga que a etapa de evidência ficou de fora, nunca invente uma referência. A Taste Skill instala um hook `Stop` no Claude Code e um gate em Node com Chrome: use só as regras destiladas aqui, sem instalar nada sem o usuário pedir.
@@ -67,6 +68,19 @@ Onde a Forja diverge do Impeccable, de propósito: **Inter/Geist** continuam o p
 
 **Comportamento**
 - Só o estado de sucesso construído. Botão que não faz nada. Formulário sem erro. Tela vazia sem explicação. Carregando com layout diferente do final.
+
+## 2b. O que o benchmark da Contra mostrou (dez/2026)
+
+Designers profissionais compararam sites e apps feitos por modelos com os de designers humanos que tinham feito 3 direções de moodboard e iterado com feedback. Três lições para a Forja:
+
+- **Erro de execução derruba a nota mais que gosto.** A rubrica (34 dimensões, correlacionada com a preferência) pune botão com rótulo de baixo contraste, wordmark cortada e seção que não renderiza inteira. Os gates de contraste, truncamento, barras e sobreposição existem por isso.
+- **Os tiques de IA que os designers reconhecem** (todos com regra no `slop_check.py`):
+  - `eyebrow`: o rótulo pequeno, em caixa alta ou espaçado, acima do título. Apareceu em 93% das páginas de IA usadas no treino e em 11% das humanas;
+  - `italico-no-titulo`: uma palavra em itálico no título;
+  - `secao-numerada` (WARN, só em landing e pitch): "01 · Problema, 02 · Solução". O doc pode numerar as seções; a vitrine não;
+  - `seta-em-link`: seta no fim do rótulo de link ou botão ("Ver mais →"). É um tique dos modelos Claude;
+  - conteúdo empilhado dentro de cartões, que o `cartao-dentro-de-cartao` e a regra de listas sem cartão já cobrem.
+- **O processo das referências humanas é o das 5 opções**: brief completo (marca, público, restrições), moodboard em direções, construir, iterar com o dono. Pedido de uma linha dá design genérico; por isso a Forja pesquisa, faz o brief e mostra opções antes de construir.
 
 ## 3. Regras de copy (todas as telas, slides e doc)
 

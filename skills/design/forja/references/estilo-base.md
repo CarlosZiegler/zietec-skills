@@ -66,6 +66,12 @@ Não copie telas, marcas ou ícones dessas referências. Pegue a **disciplina**:
 - **Escuro:** `blur(26–28px)` **sem** `saturate` (não infla as cores) e aro bem mais discreto (≈ 16 % de branco).
 - **Um estado só:** hover, selecionado e aberto vestem o mesmo painelzinho de vidro claro (ou a mesma tinta sutil); nada de três estilos para três estados.
 
+**Vidro como material** (glass-package do Mihir Modi, MIT; complementa a receita acima):
+- **O blur cresce com a incerteza sobre o que está atrás**, não com a importância: bolso de vidro sobre cartões que devem ser reconhecidos ≈ 8 px; cromo fixo sobre conteúdo qualquer (tab bar, topo) ≈ 20 px; painel flutuante que precisa ser lido sobre qualquer coisa (menu, popover, sheet) ≈ 24 px com tinta quase opaca (≈ 97%).
+- **`saturate()` não é opcional no claro**: o blur puxa as cores para o cinza; sem `saturate(1.4–1.9)` o vidro fica sujo. No escuro, continua sem saturate (acima).
+- Seis propriedades juntas fazem o material: blur, saturate, tinta (legibilidade), aro fino (onde a superfície acaba), sombra em camadas (está acima de algo) e cantos contínuos. Tirar qualquer uma deixa de convencer.
+- Menu e popover quase sempre pedem a tinta defensiva do painel: um quarto nível "mais leve" para menu costuma virar CSS morto.
+
 **Tab bar de vidro (padrão iOS 26 / app do Claude / Lightyear)**:
 - cápsula flutuante a 8–12 px da borda inferior, altura 60–64, 3–5 itens;
 - item ativo = **pílula clara e sutil** (`rgba(15,17,21,.07)`, ou vidro mais claro) com ícone em tinta ou acento, **nunca um bloco preto sólido**; inativos em cinza `#5F6570`;
@@ -144,32 +150,32 @@ Todo pacote tem esse fluxo no mobile (dentro da tela 6, Onboarding ativo, ou com
 - Botões: escala 0,97 no toque, 120 ms. Tab bar: a pílula do ativo desliza entre ícones.
 - Números mudam com rolagem de dígitos; nada de fade-in em cada cartão ao rolar.
 - `prefers-reduced-motion` respeitado em tudo.
+- **Escada de durações pela área que muda** (glass-package, MIT), não pela importância: pressionar e foco 0 ms; hover de link 100 ms; estado (cor, fundo, troca de ícone) 150 ms; popover e chevron 200 ms; overlay e região que recolhe 300 ms; **troca de página 260 ms** (no caminho crítico até o conteúdo; é o menor crossfade que não parece piscar); tema inteiro 400 ms. Peça vista poucas vezes na sessão (abertura, foto que é o assunto) pode ter tempo próprio. Uma curva da casa para tudo deixa elementos diferentes parecendo um sistema.
 
 ## 8. Pesquisa de referência antes da tela-chave
 
 Antes das direções (§4.5 da skill), estude telas reais do mesmo tipo:
-- **Mobbin** (o usuário está logado no Chrome dele): busque o app de referência (Revolut, Lightyear, Flighty…) e o tipo de tela/fluxo (Onboarding, Logging in, Paywall, Home). Anote o *padrão* (esqueleto, hierarquia, onde fica o CTA, como mostra progresso), nunca copie pixels nem marcas.
+- **Mobbin**, se o pré-voo marcou `mobbin=ok` (`preflight-e-escopo.md`; senão, a alternativa que o usuário escolheu): busque o app de referência (Revolut, Lightyear, Flighty…) e o tipo de tela/fluxo (Onboarding, Logging in, Paywall, Home). Anote o *padrão* (esqueleto, hierarquia, onde fica o CTA, como mostra progresso), nunca copie pixels nem marcas.
 - **Appllama** (MCP pago, opcional; skills MIT em github.com/Appllama/appllama-skills): 20–30 telas da categoria quando o MCP estiver conectado.
 - Registre em `design_brief.py` → Referências: "pegar: …; evitar: …" com o app e a tela.
 - Para os **flows** (app completo), a pesquisa é por flow e obrigatória: `flows.md` §1b.
 
 ## 9. O que varia de produto para produto
 
-**9.0 Cor primária: cada produto tem a sua, e o usuário escolhe.** A ação primária (botão principal, interruptor ligado, marcador de "feito", ícone ativo, seleção) usa a cor primária do produto. Antes de gerar as telas:
-1. Leia `docs/forja/paletas-usadas.md` no repositório: nenhum produto novo repete a primária de outro (preto já é do Salles Squad).
-2. Mostre **4 paletas** aplicadas numa mini tela do próprio produto (herói, progresso, interruptor, botão), com hex, contraste do texto branco na primária medido (≥ 4,5:1) e uma recomendação ligada ao produto.
-3. Espere a escolha; grave em `design_brief.py`, no `tokens.json` e numa linha nova de `paletas-usadas.md`.
-Fundo continua quase branco (pode levar um leve tom da primária, nunca creme); um acento só para progresso e destaque; texto em acento claro sempre num tom escuro do acento.
+**9.0 Cinco opções de design, escolhidas pelo usuário** (v2.15.3; antes eram 4 paletas numa mini tela). O produto ganha estilo e cor próprios a partir de 5 opções completas: 2 vibrantes, 2 elegantes e 1 da casa (esta base com a primária do produto). O passo a passo está em `opcoes-de-design.md`. O que vale aqui:
+- `docs/forja/paletas-usadas.md`: nenhum produto novo repete a primária de outro (preto já é do Salles Squad);
+- a escolhida vai para o `design_brief.py`, o `tokens.json` e uma linha nova de `paletas-usadas.md`;
+- nas opções fora da casa, fundo, fontes, raios e superfície podem sair desta base (fundo colorido, escuro de verdade, serifa editorial, contorno no lugar de sombra), mas este arquivo continua valendo como **piso**: legibilidade (§2), vidro só no cromo e nunca em conteúdo (§3), detalhes (§5 e 5b), fluxo de entrada (§6), motion (§7) e o checklist (§10).
 
-Dentro da base, escolha e grave no `design_brief.py`:
+Dentro da opção escolhida, grave no `design_brief.py`:
 1. **Acento** (um), com contraste medido; diferente dos últimos pacotes do conjunto a evitar.
 2. **Marca pequena**: símbolo, monograma ou glifo próprio, usado como o "spark" do Claude, pequeno e raro.
-3. **Serifa de display** (uma das 3) ou nenhuma.
+3. **Serifa de display** ou nenhuma.
 4. **Fotografia** do Codex: luz e tratamento coerentes com o produto, sempre recortadas em cartões de raio 20–24 ou sangrando sob o vidro.
 5. **Número-herói e vocabulário de dados** do produto.
-6. **Modo**: claro por padrão; escuro quando o uso é noturno ou de "cabine" (ex.: viagem, foco, monitoramento).
+6. **Modo**: claro por padrão na casa; escuro quando o uso é noturno ou de "cabine" (ex.: viagem, foco, monitoramento), ou quando a opção escolhida é escura.
 
-A página Direções continua com 3 direções, mas **todas dentro da base**: elas variam em estrutura (o que é o herói da tela, onde fica a ação, densidade), não em estética.
+A página Direções guarda as 5 opções e, abaixo, as 3 direções de estrutura no estilo escolhido: elas variam em estrutura (o que é o herói da tela, onde fica a ação, densidade), não em estética.
 
 ## 10. Checklist da base (entra no passe anti-slop)
 

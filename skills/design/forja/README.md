@@ -1,6 +1,6 @@
-# Forja (v2.15)
+# Forja (v2.15.3)
 
-> Versão atual: **v2.15** (2026-11-27). A v2 começou em 2026-11-22. A v1 continua congelada em [forja-v1](../forja-v1/) (commit `64941bb`), para comparar ou voltar. Histórico completo: [CHANGELOG](../../../docs/forja/CHANGELOG.md).
+> Versão atual: **v2.15.3** (2026-12-04). A v2 começou em 2026-11-22. A v1 continua congelada em [forja-v1](../forja-v1/) (commit `64941bb`), para comparar ou voltar. Histórico completo: [CHANGELOG](../../../docs/forja/CHANGELOG.md).
 
 **Da ideia ao pacote de produto, e de uma versão à próxima sem perder nada.** Uma ideia de app ou micro-SaaS entra (texto, link de um produto parecido, PDF ou print). Sai um pacote completo no Claude Design, pronto para mostrar a sócio, investidor ou cliente e para entregar ao Claude Code.
 
@@ -8,10 +8,12 @@
 
 | Parte | O que é |
 |---|---|
+| **Pré-voo e escopo (v2.15.3)** | Antes de tudo: checa ferramentas (Mobbin, Codex, Chrome, subagentes) e tira as dúvidas de escopo (mobile + web, só web, só mobile) numa pergunta só; o que falta vira escolha do usuário (dar acesso, usar outra coisa, pular). |
 | **Veredito de produto** | Antes de qualquer tela: vale construir? ICP, ativação, preço e canal (skill `produto`). |
 | **Nome** | Torneio de nomes, com checagem de conotação em PT, DE e EN (skill `nome`). |
 | **Pesquisa** | Mercado, concorrentes, preços e flows reais (Mobbin, Appllama), sempre com fonte. |
-| **Direções** | Brief de design e 3 direções da tela-chave, com a escolhida marcada. |
+| **5 opções de design (v2.15.3)** | 2 vibrantes, 2 elegantes e 1 da casa, a partir dos concorrentes, com a tela-chave real e um seletor; o usuário escolhe ou mistura. |
+| **Direções** | Brief de design e 3 direções de estrutura da tela-chave no estilo escolhido, com a escolhida marcada. |
 | **Design system** | Artifact do tipo Design System com tokens, componentes, matriz de estados e auditoria, instalado no canvas. |
 | **Telas** | 9 telas mobile (390) e 9 desktop (1440) com motion. Os papéis são fixos: onboarding ativo, upgrade no limite e assim por diante. |
 | **Estados** | Catálogo por tela (vazio, carregando, erro, offline, sem permissão, pior caso) em página própria. |
@@ -19,18 +21,23 @@
 | **Documentação** | A4 paginado em 6 seções: Vision Board, PRD, User Flows, User Stories, ARD e Cronograma. |
 | **Pitch** | 14 slides 1920×1080, com roteiro por público e portão obrigatório. |
 | **Lançamento** | Screenshots de App Store e roteiro do teaser em vídeo. |
-| **Handoff** | `DESIGN.md`, `PRD.md` e `CLAUDE.md` para o Claude Code. |
+| **Leis do produto (v2.15.3)** | Cada regra de negócio vira uma lei sobre todo o domínio, com autoridade no PRD, modelo independente e o defeito a pegar; o `LEIS.md` é a entrada do TanStack Oracles no agente de código. |
+| **Handoff** | `DESIGN.md`, `PRD.md`, `LEIS.md` e `CLAUDE.md` (com "Provar que funciona": Oracles, e2e e a sequência de polimento do Emil) para o Claude Code. |
+| **Protótipo navegável (v2.15.3)** | No fim e só se pedido: um HTML fiel às telas, com a lógica de cada prancha, links entre telas e a checagem da navegação. |
 | **Idiomas** | Tudo em **EN · PT · DE**, com seletor de idioma em cada tela, slide e página. |
-| **Versões (v2.15)** | V3, V4…: inventário e paridade (nenhuma prancha some), artifacts organizados com índice de entregas, prints com id estável e deck gerado a partir deles. |
+| **Ajustes e versões** | Ajuste edita o mesmo pacote, no mesmo link, sem versão nova e com paridade antes → depois (v2.15.3). Versão nova (V3, V4…) só a pedido explícito: inventário e paridade, artifacts organizados com índice, prints com id estável e deck gerado a partir deles. |
 
-Cada produto tem **direção de arte própria**: cor primária escolhida entre 4 paletas, sem repetir produtos anteriores. A base visual padrão é minimal nativa com vidro. A Forja foi usada em mais de 30 produtos, entre eles Zugang (o piloto), Klarbeleg, Lernlupe, Teilo, Corner, Lumbo, Mossy e Salles Club.
+Cada produto tem **direção de arte própria**: estilo e cor escolhidos entre 5 opções, sem repetir produtos anteriores. A base visual padrão é minimal nativa com vidro. A Forja foi usada em mais de 30 produtos, entre eles Zugang (o piloto), Klarbeleg, Lernlupe, Teilo, Corner, Lumbo, Mossy e Salles Club.
 
 ## Como ela roda
 
+0. **Pré-voo**: ferramentas e escopo numa pergunta só.
 1. **Overview antes de construir**, com as correções que a pesquisa trouxe. Se o usuário pedir, a sessão para aqui até o "ok".
 2. **Um subagente por produto**. Em lote, a Forja faz o primeiro, espera a aprovação e só então replica.
 3. **Gates locais antes de publicar**: tudo é medido no Chromium. Nada é verificado depois de publicado.
-4. **Atualização no mesmo link** para ajuste ou pivô. **Versão nova** abre artifacts novos, e as versões antigas ficam congeladas.
+3b. **Progresso e retomada**: publicação em lotes e `state/progresso.md` a cada etapa; uma queda de sessão retoma de onde parou.
+4. **Atualização no mesmo link** para ajuste, pivô ou feature nova, sem versão nova. **Versão nova** só a pedido explícito: abre artifacts novos, e as versões antigas ficam congeladas.
+4b. **Protótipo navegável** por último, só se o usuário pedir.
 5. **Entrega** com a lista de todos os links, agrupados por versão.
 
 ## Estrutura
@@ -39,6 +46,12 @@ Cada produto tem **direção de arte própria**: cor primária escolhida entre 4
 forja/
 ├── SKILL.md                         # o que sai e as regras (conteúdo, canvas, direção de arte, telas, doc, pitch, idiomas, verificação, entrega)
 ├── references/
+│   ├── preflight-e-escopo.md        # v2.15.3: ferramentas (Mobbin, Codex…) e escopo numa pergunta só, antes de tudo
+│   ├── opcoes-de-design.md          # v2.15.3: 5 opções de design (2 vibrantes, 2 elegantes, 1 da casa) a partir dos concorrentes
+│   ├── leis-do-produto.md           # v2.15.3: leis que provam que cada feature funciona; LEIS.md para o TanStack Oracles
+│   ├── glossario-craft.md           # v2.15.3: como usar o glossário em estados, flows, leis e handoff
+│   ├── glossario/                   # v2.15.3: cópia do software-craft-glossary (MIT)
+│   ├── prototipo-navegavel.md       # v2.15.3: protótipo HTML navegável, último passo, só se pedido
 │   ├── fluxo-de-trabalho.md         # como a sessão anda: ideia → overview → subagente → portões → entrega
 │   ├── brief-novo-produto.md        # modelo de prompt para o subagente que constrói um produto
 │   ├── atualizar-produto.md         # ajuste, pivô, links/referências, retrofit de idiomas (mesmo link)
@@ -53,7 +66,8 @@ forja/
 │   ├── vitrine-stageshow.md         # enquadramento de UI para pitch, landing, bento, loja e teaser
 │   ├── imagens-codex.md             # imagens geradas com o Codex CLI do usuário
 │   └── lancamento-e-handoff.md      # screenshots de loja, storyboard do teaser, DESIGN.md/PRD.md/CLAUDE.md
-└── scripts/                         # veja a tabela abaixo
+├── scripts/                         # veja a tabela abaixo
+└── tests/                           # v2.15.3: fixture.py (produto de teste com defeitos plantados) e rodar.py
 ```
 
 ## Scripts
@@ -62,6 +76,7 @@ Os gates saem com código 1 quando há falha. A entrega só sai com todos em zer
 
 | Script | O que faz |
 |---|---|
+| `preflight.py` | **v2.15.3.** O que a máquina do build tem (Python, Chromium, Node, git, rede, Codex) e o que o agente viu (Mobbin, Codex remoto, subagentes), em `state/preflight.json`. |
 | `fetch_fonts.py` | Baixa as fontes do Google Fonts para woff2 e gera um `local.css`, para medir e fotografar sem rede. |
 | `preview.py` | Renderizador mínimo de `.dc.html`: preenche holes (escapados, como no runtime), `sc-for` e `sc-if`, e mede no Playwright. |
 | `verify_pages.py` | Overflow das páginas de tamanho fixo (doc A4 e pitch), com screenshots. |
@@ -78,7 +93,13 @@ Os gates saem com código 1 quando há falha. A entrega só sai com todos em zer
 | `prints.py` | **v2.15.** Prints 2x de todas as pranchas com id estável em `prints/index.json`, e versão longa das telas que rolam. |
 | `deck_check.py` | **v2.15.** Gate do deck (tipo Slides): área segura, `object-fit: cover` que corta a tela, imagem cortada, celulares encavalados. Grava um PNG por slide. |
 | `_common.py` | **v2.15.** Base dos gates por prancha: pré-visualização, fontes locais, `/_blob/<id>` trocado pelo arquivo local. |
-| `slop_check.py` | Passe anti-slop: contagens objetivas de gradiente, sombra, cartão dentro de cartão, travessão etc. |
+| `slop_check.py` | Passe anti-slop: contagens objetivas de gradiente, sombra, cartão dentro de cartão, travessão etc. **v2.15.3**: eyebrow, palavra em itálico no título, seções numeradas em landing e pitch, seta no fim de link (Frontier Design Benchmark). |
+| `forja_runtime.js` | **v2.15.3.** Runtime mínimo das pranchas fora do canvas (holes, `sc-for`, `sc-if`, eventos, `setState`, `<dc-import>`, links), com reconciliação de nós. Base do protótipo e do `shift_check`. |
+| `shift_check.py` | **v2.15.3.** Gate: salto de layout ao carregar (CLS) e depois de cada toque (controle que muda de tamanho ou sai do lugar, conteúdo acima que se mexe). Base: `fix-layout-shift` do Emil. |
+| `traducao_check.py` | **v2.15.3.** Gate: trecho de outro idioma nas versões EN · PT · DE (o defeito dos itens de paridade em alemão no Empore). |
+| `leis_check.py` | **v2.15.3.** Gate das leis do produto (lei-exemplo, regra sem lei, autoridade, campos) e gerador do `LEIS.md`. |
+| `seletor.py` | **v2.15.3.** Junta N variantes (5 opções, 3 direções) num HTML com a pílula de troca. |
+| `prototipo.py` | **v2.15.3.** Protótipo navegável num HTML só e a checagem da navegação (links quebrados, erros ao tocar, telas inalcançáveis). |
 | `gen_images.py` | Gera as imagens do pacote com o Codex CLI do usuário. |
 
 Requisitos: Python 3.11+, Playwright com Chromium e Node 18+ (para `checklogic.js` e para o contexto de holes dos gates).
@@ -94,6 +115,16 @@ python3 scripts/contrast.py build
 FORJA_FONTS=build/fonts python3 scripts/overlap_check.py project/*.dc.html
 python3 scripts/bars_check.py project --fonts build/fonts --blobs build/blobmap.json
 python3 scripts/trunc_check.py project --fonts build/fonts
+python3 scripts/shift_check.py project --fonts build/fonts
+python3 scripts/traducao_check.py project --screen-base de --doc-base de --keep state/nao_traduzir.txt
+python3 scripts/leis_check.py build/leis.py --ids state/ids.json --md build/handoff/LEIS.md --lang de --produto "Nome"
+
+# antes de tudo, e no fim (só se pedido)
+python3 scripts/preflight.py --out state/preflight.json --agente mobbin=ok codex=falta
+python3 scripts/prototipo.py app/project --out out/prototipo.html --lang de --check --clicks
+
+# testes dos scripts
+python3 tests/rodar.py
 
 # versão nova de um pacote
 python3 scripts/parity_check.py --old ../v3/app/project --new app/project --map state/paridade.json
@@ -112,7 +143,7 @@ python3 scripts/deck_check.py deck --blobs deck/blobs_local.json --shots /tmp/de
 | **Doc e pitch** | 6 seções A4 e 14 slides | Iguais, mais ativação, canal, 10 primeiros pagantes, papéis, configurações em 3 níveis e página de IA |
 | **Depois do pitch** | — | **Lançamento** (loja e teaser) e **handoff** (`DESIGN.md`, `PRD.md`, `CLAUDE.md`) |
 | **Verificação** | Overflow, lógica, links, contraste | Isso e mais: simplificar, gridlines, pior caso, anti-slop, holes, idioma congelado, sobreposição, **barras e dobra, truncamento, paridade e deck** |
-| **Scripts** | 7 | 18 |
+| **Scripts** | 7 | 25 (v2.15.3), com testes |
 | **Versões** | Atualizar no mesmo link | Isso e mais: **versão nova sem perder conteúdo** (paridade), artifacts organizados com índice, prints com id estável, deck a partir dos prints, diagramas medidos |
 | **Imagens** | Geradas no fluxo | Codex CLI do usuário, como assets `/_blob/`; pessoa real só em moldura |
 
@@ -123,6 +154,7 @@ Resumo por versão da v2:
 - **2.10–2.12**: cor própria por produto, Stageshow, Impeccable, Solid Glass.
 - **2.13–2.14**: gates de hole, idioma e sobreposição.
 - **2.15**: versões, paridade, barras e dobra, truncamento, prints e deck.
+- **2.15.3**: pré-voo e escopo, 5 opções de design, ajuste sem versão nova, leis do produto (TanStack Oracles), glossário de craft, saltos de layout, tradução, regras do benchmark da Contra, avaliador às cegas, progresso e retomada, protótipo navegável no fim, testes dos gates.
 
 ## Voltar para a v1
 
@@ -134,6 +166,7 @@ Resumo por versão da v2:
 
 - Ferramenta **Artifact** com os tipos **Design**, **Design System** e **Slides**.
 - Agent tool, para delegar cada produto a um subagente. É recomendado, mas dá para rodar sem.
-- WebSearch/WebFetch para a pesquisa. Opcionais: o Chrome do usuário (Mobbin) e o Codex CLI (imagens).
+- WebSearch/WebFetch para a pesquisa. Opcionais: o Chrome do usuário (Mobbin) e o Codex CLI (imagens). O pré-voo checa os dois e pergunta o que fazer se faltarem.
+- A cópia da skill salva na conta deve ser o carregador em `docs/forja/skill-da-conta/SKILL.md`, que clona este ramo e segue o `SKILL.md` completo.
 
 A [Têmpera](../tempera/) parte da Forja e acrescenta registro de evidências, rastreabilidade e réplica de fluxos. As duas existem lado a lado para comparar.

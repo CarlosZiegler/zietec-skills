@@ -4,13 +4,14 @@ Modelo do prompt que o orquestrador manda a um subagente para construir **um** p
 
 ---
 
-Construa e publique o pacote Forja v2 completo de UMA ideia nova: Direções, Mobile (9 telas), Desktop (9), Estados, Pitch (14 slides), Documentação de Produto (A4, 6 seções) e Lançamento, **em EN · PT · DE desde o início** (Direções, Estados e Lançamento só no idioma-base), com seletor de idioma, num canvas novo do tipo Design. Gere também os arquivos de handoff (`DESIGN.md`, `PRD.md`, `CLAUDE.md`).
+Construa e publique o pacote Forja v2 completo de UMA ideia nova: Direções (as 5 opções de design com a escolhida marcada + 3 direções de estrutura), Mobile (9 telas), Desktop (9), Estados, o **app completo e os flows** nas superfícies <app completo mobile + web | só web | só mobile>, Pitch (14 slides), Documentação de Produto (A4, 6 seções + anexo Leis do produto) e Lançamento, **em EN · PT · DE desde o início** (Direções, Estados, App completo, Flows e Lançamento só no idioma-base), com seletor de idioma, num canvas novo do tipo Design. Gere também os arquivos de handoff (`DESIGN.md`, `PRD.md`, `LEIS.md`, `CLAUDE.md`). O protótipo navegável **não** é seu: ele vem no fim, só se o usuário pedir.
 
 ## Leia primeiro, nesta ordem
 
 1. `<forja>/SKILL.md`, a skill autoritativa. Siga à risca, principalmente a seção 4 (direção de arte própria), a 7 (portão do pitch) e a 8 (idiomas).
 2. `<forja>/references/build-e-publicacao.md`: motor, verificação, publicação e notas aprendidas.
-2b. `<forja>/references/estados-e-qualidade.md` e `<forja>/references/lancamento-e-handoff.md`.
+2b. `<forja>/references/estados-e-qualidade.md`, `<forja>/references/lancamento-e-handoff.md`, `<forja>/references/flows.md`, `<forja>/references/leis-do-produto.md` e `<forja>/references/glossario-craft.md`.
+2c. `<WS>/state/preflight.json`: o que existe e o que o usuário mandou pular. Ferramenta `falta` ou `pulado` não se usa; diga na entrega o que isso tirou.
 3. `<forja>/scripts/`: ferramentas reutilizáveis.
 4. Referência de código, se existir na sessão: `<WS>/forja/<produto-mais-recente>/build/`. Reaproveite a **mecânica** (preview, medição, paginação, verificação, lógica, i18n), **não o visual**.
 5. A documentação do tipo Design que o `quickstart` devolver (`format.md`, `print.md`).
@@ -49,7 +50,7 @@ Construa e publique o pacote Forja v2 completo de UMA ideia nova: Direções, Mo
 
 ## Direção de arte (caprichar)
 
-Direção inicial: <referência do mundo real, paleta-base, par de fontes, arquétipo de layout, assinatura de motion>. Pode refinar, mas:
+Opção de design escolhida pelo usuário (`opcoes-de-design.md`): <nome, família, paleta por papel com hex, fontes, forma, superfície, motion>; `out/opcoes.html` e `build/opcoes.py` estão em `<WS>`. As 5 entram na página Direções, com a escolhida marcada. Referências de concorrentes e de flows já pesquisadas pelo orquestrador: `build/referencias_visuais.py`, `build/referencias_flows.py` (o Mobbin é do orquestrador; você não tem o Chrome do usuário). Pode refinar, mas:
 
 - evite o "conjunto a evitar": leia o `brand.py` de todos os produtos anteriores e não repita fonte + paleta + arquétipo;
 - meça o contraste por script; alvos ≥ 44 px (≥ 48–56 px quando a mão está ocupada ou o público é infantil); sem emoji e sem gradiente de fundo.
@@ -63,15 +64,23 @@ Direção inicial: <referência do mundo real, paleta-base, par de fontes, arqu�
 - Marque o catálogo de estados por tela e desenhe a página Estados, com o pior caso da lista.
 - Tela 6 = onboarding ativo até o evento de ativação; tela 7 = upgrade no limite com os 3 planos.
 
+## Leis do produto
+
+`build/leis.py` com as leis (aprovadas: <lista> · propostas: <lista>), em `leis-do-produto.md`. Anexo "Leis do produto" no doc, nos 3 idiomas; a lei que vale num passo de flow aparece no sticky dele; `LEIS.md` gerado por `leis_check.py --md`.
+
+## Progresso (obrigatório)
+
+Publique cada bloco logo que ficar pronto, em lotes de até 15 arquivos, e grave `state/progresso.md` depois de cada um (artifacts, slugs, `base_version`, o que foi publicado, gates que passaram, o que falta). Se você for interrompido, quem retomar começa por esse arquivo.
+
 ## Portões (obrigatórios)
 
 - Renderize e **olhe** os 42 slides: matriz sem "?", 8 riscos visíveis, Gantt visual, próximo passo com data posterior a hoje, nenhum miolo vazio ou texto cortado.
 - Doc: todas as páginas com `main.scrollHeight ≤ 948` nos 3 idiomas.
-- Telas: `checklogic.js` passa em todas, links e seletor corretos, sem overflow.
+- Telas: `checklogic.js` passa em todas, links e seletor corretos, sem overflow; `shift_check.py` (saltos), `traducao_check.py` (nada de outro idioma, `--keep state/nao_traduzir.txt`) e `leis_check.py` com 0 FAIL. Informe quantas pranchas, trechos e leis cada um mediu.
 - Passes de qualidade feitos, nesta ordem: simplificar, gridlines, pior caso, anti-slop (`build/slop_check.py` até zerar os FAIL + as 6 perguntas de `references/anti-slop.md` em `build/anti_slop.md`), auto-revisão. Guarde o que mudou.
 - Contrato anti-slop no `design_brief.py` antes da primeira tela.
 - Lançamento: 6 screenshots 1290×2796 e o storyboard; `teaser.json` no formato do `ads-video`.
-- Handoff: `DESIGN.md`, `PRD.md`, `CLAUDE.md` em `build/handoff/`.
+- Handoff: `DESIGN.md`, `PRD.md`, `LEIS.md`, `CLAUDE.md` em `build/handoff/`. O avaliador às cegas (SKILL.md §9, passe 6) é do orquestrador: entregue os prints dos flows principais em `out/flows/` para ele.
 
 ## Publicação
 
@@ -90,6 +99,6 @@ Direção inicial: <referência do mundo real, paleta-base, par de fontes, arqu�
 - Caminhos dos arquivos de handoff e do `teaser.json`.
 - 3–5 hipóteses.
 - Correções factuais em relação à ideia.
-- Contagens por idioma (telas, slides, páginas do doc) e problemas conhecidos.
+- Contagens por idioma (telas, slides, páginas do doc), app completo (telas, flows, passos), leis (total, aprovadas, propostas), contagens medidas pelos gates e problemas conhecidos.
 - Fontes (URLs).
 - **Descrição de 1 linha do produto** para a lista de apps.

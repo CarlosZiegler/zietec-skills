@@ -3,10 +3,18 @@
 Este é o jeito que a Forja foi usada em mais de 30 produtos, com as etapas novas da v2. O `SKILL.md` diz **o que** sai; este arquivo diz **como** a sessão anda.
 
 ```
-Ideia → Produto (veredito) → Nome → Pesquisa + checagem por outro agente → Overview
-      → Subagente: direções → escolha → construção → passes de qualidade → portões
-      → Publicação → Lançamento + handoff → Entrega + lista de todos os apps
+Ideia → Pré-voo (ferramentas + escopo, uma pergunta) → Produto (veredito) → Nome
+      → Pesquisa + checagem por outro agente + Mobbin (orquestrador) → Overview
+      → 5 opções de design → escolha → leis do produto (aprovar)
+      → Subagente: direções → escolha → construção em lotes publicados → passes de qualidade
+        → avaliador às cegas → portões
+      → Lançamento + handoff (DESIGN, PRD, LEIS, CLAUDE) → Entrega + lista de todos os apps
+      → [só se pedido, depois dos ajustes] Protótipo navegável
 ```
+
+## 0. Antes de tudo: pré-voo
+
+Toda sessão começa com `references/preflight-e-escopo.md`: o script de pré-voo, a checagem das ferramentas que só o agente vê (Mobbin no Chrome, Codex no computador do usuário, subagentes, tipos de artifact) e **uma** pergunta com o escopo (app completo mobile + web, só web, só mobile) e o que fazer com cada ferramenta que falta (dar acesso, usar outra coisa ou pular). A Forja roda também na mão de amigos do Carlos, que podem não ter Mobbin nem Codex.
 
 ## 1. A ideia chega
 
@@ -19,7 +27,7 @@ Formatos comuns:
 
 Regras:
 
-- **Não pergunte o óbvio.** Mercado, idioma e público costumam estar no texto ou no histórico. Use os padrões (EN · PT · DE, pitch para sócio ou mentor) e diga o que assumiu.
+- **Não pergunte o óbvio.** Mercado, idioma e público costumam estar no texto ou no histórico. Use os padrões (EN · PT · DE, pitch para sócio ou mentor) e diga o que assumiu. Escopo e ferramentas são a exceção: vão na pergunta do pré-voo quando o pedido não disser.
 - **Leia o link** (WebFetch) antes de qualquer coisa. Descreva o produto de referência com fatos: público, fluxo, preço, empresa.
 - **Várias ideias**: faça uma pergunta só para cada ponto em aberto (mercado, idioma) e depois construa em lote.
 
@@ -46,6 +54,12 @@ Se o usuário pediu "antes me manda um overview", **pare aqui** e espere a aprov
 
 Se o usuário corrigir a ideia depois ("não, o que eu queria era…"), confirme em 1–3 linhas o novo entendimento e os cuidados que entram no produto, e refaça no **mesmo** artifact (ver `atualizar-produto.md`).
 
+## 2b. Opções de design e leis (antes de delegar)
+
+- **5 opções de design** (`opcoes-de-design.md`): o orquestrador olha os concorrentes, monta as 5 com o seletor e pergunta. Com o usuário presente, a escolha acontece antes de delegar; o subagente recebe a opção escolhida, não as 5.
+- **Leis do produto** (`leis-do-produto.md`): saem do PRD; a lista curta vai ao usuário para aprovar junto do overview ou logo depois da escolha da opção.
+- **Mobbin e Chrome são do orquestrador.** O subagente não tem o Chrome do usuário: a pesquisa de flows no Mobbin (`flows.md` §1b) e de referências visuais é feita aqui, antes de delegar, e vai para o subagente como `build/referencias_flows.py` e `build/referencias_visuais.py`. No Empore isso não foi feito e os flows saíram sem referência real.
+
 ## 3. Delegar a construção
 
 Cada pacote é grande: ~220 arquivos, pesquisa, 3 idiomas, verificação. Delegue a construção a **um subagente por produto** (Agent tool, tipo general-purpose), com o brief de `brief-novo-produto.md` preenchido:
@@ -63,6 +77,14 @@ Em **lote** (2–5 produtos), dispare os subagentes juntos, cada um com uma dire
 
 **Parada de direções**: com o usuário presente e fora de lote, o subagente devolve primeiro o `direcoes.html` e a tabela das 3 direções. Envie o arquivo ao usuário (SendUserFile, `display: render`), pergunte com AskUserQuestion e retome o mesmo subagente com a escolha.
 
+### 3b. Progresso e retomada
+
+Um build leva mais de uma hora e a sessão pode cair (o Empore caiu com 1h06 de trabalho e só 3 arquivos publicados). Por isso:
+
+- O subagente **publica cedo e em lotes**: Design System assim que existir; depois Direções, Mobile no idioma-base, os outros idiomas, Desktop, Estados, doc, pitch, app e flows, cada bloco logo que fica pronto (até 15 arquivos por chamada).
+- A cada etapa, ele grava `state/progresso.md`: artifacts (título, slug, `base_version`), arquivos publicados por bloco, gates que já passaram e o que falta.
+- **Retomada**: se a sessão ou o subagente cair, leia `state/progresso.md` e `list_files` de cada artifact. Retome o mesmo subagente (`SendMessage`) se ele existir; senão, um novo com o brief original + "retome a partir de state/progresso.md". Nunca recomece do zero com arquivos no disco.
+
 O orquestrador (você) não reconstrói nada: lê o retorno, confere se os portões foram cumpridos e, se faltar algo, **retoma o mesmo subagente** com `SendMessage` (ele mantém o contexto e o build). Exemplos de retomada:
 
 - "olhe todos os 28 slides EN e DE, não só uma amostra";
@@ -76,7 +98,9 @@ O orquestrador (você) não reconstrói nada: lê o retorno, confere se os port�
 - Telas: lógica testada, links e seletor de idioma corretos, nenhum overflow.
 - Estados: catálogo marcado por tela, página Estados com os de tela inteira e o pior caso da lista.
 - Passes de qualidade feitos (simplificar, gridlines, pior caso, anti-slop, auto-revisão) e a lista do que mudou, com as contagens do `slop_check.py` e as 6 respostas.
-- Lançamento: 6 screenshots e storyboard; handoff: `DESIGN.md`, `PRD.md`, `CLAUDE.md` gerados.
+- Saltos de layout (`shift_check.py`), tradução (`traducao_check.py`) e leis (`leis_check.py`) com 0 FAIL, com as contagens do que cada um mediu.
+- Avaliador às cegas feito por um subagente que não construiu (P0 e P1 corrigidos), ou a entrega diz que não houve.
+- Lançamento: 6 screenshots e storyboard; handoff: `DESIGN.md`, `PRD.md`, `LEIS.md`, `CLAUDE.md` gerados.
 - Nenhum e-mail do usuário em lugar nenhum; contato no pitch = só o nome.
 - `Artifact action=list scope=files` confirma tudo sob `project/`.
 
@@ -89,8 +113,10 @@ Resposta curta, no idioma do usuário:
 3. Hipótese principal e preço (marcados como hipótese).
 4. Direção escolhida e direção de arte em 1 linha; o que os passes de qualidade corrigiram.
 5. Arquivos de handoff enviados.
-6. **Lista de todos os apps Forja**, com link e 1 linha cada (o mais novo primeiro).
-7. Fontes com links.
+6. Leis (quantas aprovadas, quais esperam o ok) e o que faltou no pré-voo.
+7. **Lista de todos os apps Forja**, com link e 1 linha cada (o mais novo primeiro).
+8. Fontes com links.
+9. Por último, a pergunta do protótipo navegável (**Depois dos ajustes**, recomendado · **Agora** · **Não precisa**).
 
 Não descreva cada tela; o usuário abre o canvas.
 
@@ -100,6 +126,9 @@ Não descreva cada tela; o usuário abre o canvas.
 |---|---|
 | "Ajusta a ideia e referencia os links que te passei" | `atualizar-produto.md`: reposicionamento + seção "Referências e links" no doc + slides afetados |
 | "Não, o que eu queria era…" (pivô) | Mesmo artifact, mesmo build; refaça telas, doc e pitch; remova órfãos com `null` |
+| Qualquer ajuste, correção ou feature nova | **Mesmo pacote, mesmo link, sem versão nova** (`atualizar-produto.md` §0b): cópia de `project/` antes, paridade antes → depois com 0 problemas |
+| "Faz uma V3" / "versão nova" | Confirme uma vez (ajustar no mesmo link é o recomendado); só com a confirmação, `versoes-e-paridade.md` |
+| "Monta o protótipo" / "quero navegar" | `prototipo-navegavel.md`: protótipo do idioma-base, `--check --clicks`, artifact próprio no mesmo slug a cada rodada |
 | "Adiciona seletor de idioma" (pacote antigo) | Retrofit de idiomas em `atualizar-produto.md` |
 | "Compara com este concorrente / meu repositório" | Leia (WebFetch, `gh api`, ou o navegador do usuário se o repositório for privado), compare em tabela, recomende e ofereça atualizar o pacote |
 | "Quais outros nichos?" | Responda no chat com opções e ofereça construir |

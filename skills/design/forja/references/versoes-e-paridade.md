@@ -1,6 +1,6 @@
 # Versões, paridade e deck (V2 → V3 → V4 sem perder nada)
 
-Vale quando o pacote já passou da primeira entrega e o usuário pede **uma nova versão** (V3, V4…), não um ajuste no mesmo link. Nasceu no Salles Club. Foram 4 versões em 5 dias, com mais de 500 pranchas, deck de 73 slides e reunião com o cliente. As reclamações que viraram regra:
+Vale quando o pacote já passou da primeira entrega e o usuário pede **com essas palavras** uma nova versão (V3, V4…) e confirmou que não é um ajuste no mesmo link (`atualizar-produto.md` §0b: ajuste nunca cria versão). A paridade (§3) e os gates de barras, truncamento e deck (§4–6) valem também em toda rodada de ajuste. Nasceu no Salles Club. Foram 4 versões em 5 dias, com mais de 500 pranchas, deck de 73 slides e reunião com o cliente. As reclamações que viraram regra:
 
 - "não quero a cada versão perder conteúdos";
 - "quero os artifacts organizados";
@@ -17,7 +17,7 @@ Ajuste ou pivô no mesmo link continua em `atualizar-produto.md`.
 
 ## 2. Artifacts organizados
 
-- **Versão nova = artifacts novos.** Nunca sobrescreva V1, V2 ou V3: o cliente pode ter os links. Rodadas dentro da mesma versão (V4.1) republicam os **mesmos** artifacts da V4.
+- **Versão nova (pedida e confirmada) = artifacts novos.** Nunca sobrescreva V1, V2 ou V3: o cliente pode ter os links. Rodadas dentro da mesma versão republicam os **mesmos** artifacts, sem número novo (nada de V4.1).
 - **Títulos no padrão** `<Produto> · V<n> · <superfície>`: App, Painel, Dono, Site e checkout, Dobráveis, Produto (doc, flows, paridade, mapa de features) e Design System.
 - **Páginas na ordem**: Início/índice → telas por fluxo → estados → variantes → idiomas → escuro.
 - **Artifact "Índice de entregas"**: uma página simples com todos os links de todas as versões, dos decks e dos docs. A versão atual vem marcada. O deck termina com um slide de links que aponta para ele.

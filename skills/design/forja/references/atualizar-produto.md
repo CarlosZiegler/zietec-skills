@@ -1,6 +1,16 @@
 # Atualizar um pacote já publicado
 
-Vale para ajustes de ideia, pivôs, novos links e referências, e retrofit de idiomas. A regra de ouro é **mesmo artifact, mesmo link**: o usuário já compartilhou ou guardou a URL.
+Vale para ajustes de ideia, pivôs, features novas, correções, novos links e referências, e retrofit de idiomas. A regra de ouro é **mesmo artifact, mesmo link**: o usuário já compartilhou ou guardou a URL.
+
+## 0b. Ajuste não cria versão nova (v2.15.3)
+
+Pedido do usuário: "ajustes não criam versão nova do produto". No Salles, cada rodada de mudança virou uma versão (5 versões em 10 dias, 21 canvases, 4 design systems) e telas se perderam no caminho. Agora:
+
+- **Todo pedido de mudança edita o que existe**: ajuste, correção, feature nova, pivô, nova referência, troca de cor. Mesmos artifacts, mesmo link, `publish_files` em modo patch. O histórico de versões do próprio artifact guarda o antes.
+- **Nada de "V2", "V3", "v1.1" no título** nem em artifacts novos por causa de um ajuste. Feature nova entra como página "<Feature> (aprovar)" no mesmo canvas (`flows.md` §5) e depois vira parte das páginas normais.
+- **Nenhuma tela se perde**: antes de mexer, copie `project/` para `state/antes-<data>/` e, depois, rode `python3 scripts/parity_check.py --old state/antes-<data> --new project --map state/paridade-<data>.json` com 0 problemas (a tabela de status está em `versoes-e-paridade.md` §3). Tela removida só com "descontinuada" e o motivo dado pelo usuário.
+- **Versão nova só a pedido explícito** ("faz uma V3", "versão nova", "congela esta e começa outra"). Mesmo assim, confirme uma vez com AskUserQuestion: **Ajustar no mesmo link (recomendado)** ou **Versão nova** (artifacts novos, os atuais congelados). Só então siga `versoes-e-paridade.md`.
+- **Rodada grande** (muitas telas mudando): diga antes, numa linha, o que vai mudar e o que fica ("mudam 12 telas e 2 flows; o resto fica igual"). É o "orçamento" da rodada, e a entrega confere contra ele.
 
 ## 0. Sempre antes de mudar
 

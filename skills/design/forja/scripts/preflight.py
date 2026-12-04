@@ -1,0 +1,107 @@
+# -*- coding: utf-8 -*-
+"""Forja · preflight: o que esta máquina tem para rodar a Forja, antes de começar (SKILL.md §0.0).
+
+Checa o que dá para checar por script, na máquina onde o build roda: Python e Playwright, um Chromium que abre,
+Node, git, Pillow, a rede para Google Fonts e GitHub, e o Codex CLI local. Grava state/preflight.json com o
+resultado, o que cada falta afeta e a alternativa. O que só o agente vê (ferramenta de artifacts e seus tipos,
+Chrome do usuário com o Mobbin logado, MCP do Appllama, computador ligado com o Codex, subagentes) ele acrescenta
+no mesmo arquivo com --agente (ver SKILL.md §0.0).
+
+Uso: python3 scripts/preflight.py [--out state/preflight.json]
+     python3 scripts/preflight.py --out state/preflight.json --agente mobbin=ok appllama=falta codex_remoto=ok …
+Sai com código 1 se faltar algo ESSENCIAL (sem isso o pacote não sai); o resto vira pergunta ou alternativa.
+"""
+import argparse, importlib.util, json, os, shutil, subprocess, sys, urllib.request
+
+ESSENCIAL, OPCIONAL = "essencial", "opcional"
+
+
+def sh(cmd, t=20):
+    try:
+        r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=t)
+        return r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[:1]
+    except Exception as e:
+        return False, [str(e)]
+
+
+def net(url):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (forja preflight)"})
+        urllib.request.urlopen(req, timeout=8).read(64)
+        return True, ""
+    except Exception as e:
+        return False, str(e)[:80]
+
+
+def chromium():
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception as e:
+        return False, "playwright não importa: " + str(e)[:60]
+    for exe in ("/usr/bin/google-chrome", None):
+        if exe and not os.path.exists(exe):
+            continue
+        try:
+            with sync_playwright() as p:
+                b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else p.chromium.launch()
+                pg = b.new_page(); pg.set_content("<p>ok</p>"); ok = pg.inner_text("p") == "ok"; b.close()
+                return ok, exe or "chromium do playwright"
+        except Exception as e:
+            last = str(e)[:80]
+    return False, last
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="state/preflight.json")
+    ap.add_argument("--agente", nargs="*", default=[], help="chave=ok|falta|pulado|alternativa:<qual> vindas do agente")
+    a = ap.parse_args()
+    itens = []
+
+    def add(chave, ok, nivel, afeta, alternativa, detalhe=""):
+        itens.append(dict(chave=chave, ok=bool(ok), nivel=nivel, afeta=afeta, alternativa=alternativa, detalhe=detalhe))
+
+    add("python", sys.version_info >= (3, 9), ESSENCIAL, "todo o motor", "instalar Python 3.9+", sys.version.split()[0])
+    ok, det = chromium()
+    add("chromium", ok, ESSENCIAL, "medição do doc, gates por prancha, prints, protótipo",
+        "pip install playwright --break-system-packages && python3 -m playwright install chromium", det)
+    ok, det = sh("node --version")
+    add("node", ok, ESSENCIAL, "checklogic.js e o contexto dos gates", "instalar Node 18+", det[0] if det else "")
+    ok, det = sh("git --version")
+    add("git", ok, OPCIONAL, "clonar a skill e guardar o build", "baixar os arquivos à mão", det[0] if det else "")
+    add("pillow", importlib.util.find_spec("PIL") is not None, OPCIONAL, "contact sheets e WebP das imagens",
+        "pip install pillow --break-system-packages")
+    ok, det = net("https://fonts.googleapis.com/css2?family=Inter")
+    add("rede_fontes", ok, OPCIONAL, "fontes locais para medir (fetch_fonts.py)", "fontes do sistema na medição; dizer na entrega", det)
+    ok, det = sh("git ls-remote https://github.com/CarlosZiegler/zietec-skills HEAD", 25)
+    add("rede_github", ok, OPCIONAL, "clonar a skill e skills de referência", "usar a cópia local da skill", (det[0][:12] if ok and det else (det[0] if det else "")))
+    add("codex_local", shutil.which("codex") is not None, OPCIONAL, "imagens geradas (4.6) nesta máquina",
+        "Codex no computador do usuário (device_bash), ChatGPT no Chrome dele, ou espaço reservado + prompts.json")
+
+    agente = {}
+    for kv in a.agente:
+        if "=" in kv:
+            k, v = kv.split("=", 1); agente[k.strip()] = v.strip()
+    prev = {}
+    if os.path.exists(a.out):
+        try:
+            prev = json.load(open(a.out)).get("agente", {})
+        except Exception:
+            prev = {}
+    prev.update(agente)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    json.dump(dict(local=itens, agente=prev), open(a.out, "w"), ensure_ascii=False, indent=1)
+
+    print("preflight · máquina do build")
+    for i in itens:
+        mark = "ok  " if i["ok"] else ("FALTA" if i["nivel"] == ESSENCIAL else "falta")
+        print(f"{mark:5} {i['chave']:12} {i['detalhe'][:50]:50} " + ("" if i["ok"] else f"→ afeta: {i['afeta']}; alternativa: {i['alternativa']}"))
+    if prev:
+        print("do agente: " + ", ".join(f"{k}={v}" for k, v in prev.items()))
+    falta = [i["chave"] for i in itens if not i["ok"] and i["nivel"] == ESSENCIAL]
+    print(("\nESSENCIAL faltando: " + ", ".join(falta)) if falta else "\nessenciais ok")
+    sys.exit(1 if falta else 0)
+
+
+if __name__ == "__main__":
+    main()

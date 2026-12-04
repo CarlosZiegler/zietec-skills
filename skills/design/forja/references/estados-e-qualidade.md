@@ -31,11 +31,12 @@ Para cada tela, marque cada item como **vale** (com o que a tela mostra), **não
 
 **Regras**
 
+- Ao lado de cada estado `vale` que não é óbvio, o termo do glossário e a verificação (Skeleton screen, Optimistic UI + Rollback, Stale-while-revalidate, Undo, Graceful degradation…; mapa em `glossario-craft.md` §3).
 - Todo estado oferece a saída: o que fazer e quem faz.
 - Falha se escreve como falha, nunca como pausa.
 - Problema do app inteiro vai em banner no topo; problema de um item fica no item.
 - Um só componente de estado vazio no produto.
-- Carregar ou trocar rótulo não muda o tamanho do elemento (o rótulo fica invisível sob o spinner; o elemento tem a largura do rótulo mais longo).
+- Carregar ou trocar rótulo não muda o tamanho do elemento (o rótulo fica invisível sob o spinner; o elemento tem a largura do rótulo mais longo). Mensagem de erro de formulário não empurra o botão: o espaço dela já existe, ou ela aparece abaixo do botão. Skeleton tem a geometria do conteúdo final. Gate: `scripts/shift_check.py`.
 - Estados de interação (hover, pressionado, foco, desabilitado, carregando, selecionado) vêm de uma matriz no `brand.py`, não são redesenhados em cada tela.
 
 ## 2. Fixture de pior caso
@@ -104,7 +105,7 @@ Renderize e olhe; não revise só o HTML.
 |---|---|
 | Hierarquia | Uma coisa vence o primeiro olhar; no máximo uma ação primária; na dúvida, remova |
 | Espaço | Nenhuma caixa maior que o conteúdo; apertado dentro do grupo, largo entre grupos; linhas repetidas alinhadas |
-| Estabilidade | Nada muda de tamanho ao carregar, trocar rótulo, selecionar ou alternar |
+| Estabilidade | Nada muda de tamanho ao carregar, trocar rótulo, selecionar ou alternar; `shift_check.py` mede (ao carregar e depois de cada toque) |
 | Interação | Hover mais discreto que selecionado; pressionar instantâneo; foco só pelo teclado |
 | Contraste | Medido por script; uma única cor forte por tela |
 | Texto | `text-wrap: balance` em títulos, `pretty` em parágrafos; título com no máximo 3 linhas no celular; título de linha em 1 linha com reticências; botão com verbo + objeto |

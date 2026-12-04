@@ -1,0 +1,80 @@
+# 5 opções de design (Forja v2.15.3)
+
+Detalhe da seção 4.2 do `SKILL.md`. Substitui a escolha entre 4 paletas aplicadas numa mini tela (v2.10). O usuário escolhe entre **5 opções de design completas**: estilo e cor, não só o acento. Duas são mais vibrantes, duas mais elegantes e uma é a base da casa nas cores do produto. Todas são refinadas. "Vibrante" não quer dizer barulhenta, e "elegante" não quer dizer apagada.
+
+Roda depois da pesquisa (seção 1) e do brief de design (4.1), antes das direções de estrutura (4.5) e de qualquer tela.
+
+## 1. Olhar os concorrentes primeiro
+
+Antes de desenhar, olhe a linguagem visual de 3 a 5 concorrentes e de 1 ou 2 referências de qualidade fora da categoria. Fontes:
+- Mobbin, se estiver `ok` no pré-voo;
+- os sites e as screenshots da App Store e do Google Play;
+- vídeos de review.
+
+Anote em `build/referencias_visuais.py`, por concorrente:
+- paleta dominante;
+- família de fonte;
+- forma (raios, contorno ou preenchimento);
+- densidade;
+- tratamento de superfície (vidro, sólido, sombra);
+- clima;
+- o que pegar e o que evitar.
+
+Feche com duas linhas:
+- **O que a categoria repete**: por exemplo, "todos em azul-marinho com cartões brancos", ou "todos em verde-limão com fonte arredondada";
+- **Onde há espaço**: o que nenhum deles faz e combina com o produto.
+
+Nada de copiar paleta, logo ou layout de concorrente: a anotação serve para posicionar, não para imitar.
+
+## 2. A tabela das 5 (antes de desenhar)
+
+Escreva em `build/opcoes.py` uma linha por opção:
+
+| Campo | O que vai |
+|---|---|
+| nome | descritivo e curto ("Coral e tinta", "Editorial noturno"), nunca "A/B/C" |
+| família | `vibrante`, `elegante` ou `casa` |
+| clima | 2 a 3 palavras + "nunca parecer" |
+| posição | como ela se coloca frente aos concorrentes (segue a categoria, foge dela, ocupa o espaço vazio) |
+| paleta | fundo, superfície, texto, texto secundário, primária, acento, sucesso, erro; claro e, se fizer sentido, escuro |
+| fontes | interface + display (serifa, grotesca, mono) |
+| forma | escala de raios, contorno ou preenchimento, espessura de traço dos ícones |
+| superfície | vidro (onde), sólido, sombra; nunca vidro em conteúdo |
+| densidade | arejada, média ou densa |
+| motion | a assinatura (ex.: "número que conta", "sheet com mola curta", "corte seco") |
+| custo/risco | o que ela exige ou arrisca (ex.: "foto forte para funcionar", "contraste do coral no branco") |
+
+Regras da mistura:
+- **2 vibrantes**: cor saturada como identidade, em blocos, no número-herói, em superfícies inteiras, em duotons. Nunca em gradiente de lavagem, glow ou texto em gradiente. Exemplos de direção (não de valor): cor primária forte com tinta escura; dois tons complementares em blocos; fundo colorido com cartões brancos.
+- **2 elegantes**: contenção. Neutros profundos ou quentes, um acento discreto (metal, vinho, petróleo, oliva), serifa editorial no display, mais respiro, linhas finas. Exemplos: editorial claro; escuro de verdade (noturno, premium); monocromático com um acento.
+- **1 da casa**: a base do `estilo-base.md` (minimal nativo com vidro, Inter/Geist, cinza frio, estilo Claude, Revolut e Flighty) com a primária própria do produto.
+- **Diferença real**: cada par de opções difere em pelo menos 3 destes eixos: família de cor, par de fontes, forma, densidade, superfície e modo (claro ou escuro). Duas opções que só trocam a cor são uma opção só.
+- **Sem repetir produtos anteriores**: a primária e a marca pequena não repetem os pacotes recentes (`docs/forja/paletas-usadas.md` e o `brand.py` dos builds locais).
+- **Pedido do usuário manda**: se ele disse "cores vivas ligadas à igreja" ou "algo premium", as 5 continuam diferentes, mas todas respondem ao pedido; diga como cada uma responde.
+
+## 3. O piso de refinamento (vale para as 5)
+
+- Contraste medido (`scripts/contrast.py`): texto ≥ 4,5:1, texto grande e UI ≥ 3:1, em cada paleta. Cor de marca clara nunca vira texto em branco; crie a variante escura.
+- Legibilidade da base: corpo ≥ 15 px (16–17 no mobile), nada manuscrito, `tabular-nums`, sem rótulo em caixa alta.
+- Contrato anti-slop (`anti-slop.md`): um acento por tela, uma família de cinzas, escala de raios, um conjunto de ícones de traço, sem emoji, sem eyebrow, sem palavra em itálico no título, sem seta no fim de link.
+- Detalhes do `estilo-base.md` §5 (os que separam 8 de 10) em todas, não só na da casa.
+- Vibrante bem-feita usa cor com intenção: um campo de cor, um número, uma superfície; o resto segura. Elegante bem-feita tem hierarquia por tamanho e peso, não por cor.
+
+## 4. Construir e mostrar
+
+- **Mesma tela, mesmos dados**: a tela-chave (a que mais vende o produto: primeiro valor ou visão geral), em tamanho real, com motion. Com escopo web, ao lado vai a mesma tela em 1440 reduzida. Embaixo, uma faixa com os chips da paleta (com os contrastes medidos), a amostra das fontes e a escala de raios.
+- Um HTML autocontido por opção (`build/opcoes/<n>-<nome>.html`), juntos com o seletor:
+  ```sh
+  python3 <forja>/scripts/seletor.py out/opcoes.html build/opcoes/1-coral.html:"Coral e tinta · vibrante" … --titulo "<Produto> · 5 opções" --recomendada 3
+  ```
+- Rode `slop_check.py` e `contrast.py` nas 5 antes de mostrar.
+- **Parada** (usuário presente): envie `out/opcoes.html` com SendUserFile (`display: render`) e pergunte com AskUserQuestion. A recomendada vai primeiro, com o porquê em 1 linha. Ele pode misturar ("paleta da 2 com a fonte da 4"): aplique a mistura numa sexta tela e confirme antes de seguir.
+- **Rejeitou as 5**: pergunte o que incomodou, reescreva a tabela com o motivo e diverja de novo. Não ajuste as mesmas.
+- **Ninguém para responder** ou lote: siga a recomendada e diga isso na entrega.
+
+## 5. Depois da escolha
+
+- Os tokens da opção escolhida viram o `brand.py` (cores por papel, fontes, raios, sombras, motion) e o Design System (`design-system.md`).
+- Registre em `design_brief.py` → Decisões ("Opção 3 · Coral e tinta, escolhida em <data>; descartadas: …, porque …") e acrescente a primária em `docs/forja/paletas-usadas.md`.
+- No canvas, a página **Direções** guarda as 5 opções numa linha (a escolhida marcada na legenda) e, abaixo, as 3 direções de estrutura (4.5).
+- As 3 direções de estrutura são feitas já no estilo escolhido. Se o usuário pedir menos paradas ("constrói direto"), pule a parada das direções e siga a estrutura recomendada; as 5 opções nunca se pulam com o usuário presente.

@@ -1,17 +1,17 @@
 ---
 name: forja
-description: "Transforma uma ideia de app ou micro-SaaS num pacote completo no Claude Design: veredito de produto, nome, pesquisa, direções, telas mobile e desktop com motion e todos os estados, documentação de produto imprimível, pitch, material de lançamento e handoff para código, em EN · PT · DE e com direção de arte própria para cada produto. Use quando o usuário mandar uma ideia de app (texto, link de um produto parecido, PDF ou print) para virar pacote, ou pedir para ajustar/pivotar um pacote Forja já publicado, ou pedir uma versão nova (V3, V4…) dele sem perder telas."
+description: "Transforma uma ideia de app ou micro-SaaS num pacote completo no Claude Design: veredito de produto, nome, pesquisa, 5 opções de design, direções, o app inteiro (mobile e web) com motion, todos os estados e flows, documentação de produto imprimível, pitch, leis do produto, material de lançamento, handoff para código e, no fim e só se pedido, um protótipo HTML navegável, em EN · PT · DE e com direção de arte própria para cada produto. Use quando o usuário mandar uma ideia de app (texto, link de um produto parecido, PDF ou print) para virar pacote, ou pedir para ajustar, pivotar ou acrescentar features num pacote Forja já publicado (ajuste edita o mesmo pacote, sem versão nova), ou pedir explicitamente uma versão nova (V3, V4…) sem perder telas."
 ---
 
 # Forja v2: da ideia ao pacote de produto
 
-> **Versão 2.15** (2026-11-27; v2 de 2026-11-22). A v1 está congelada em `skills/design/forja-v1` (commit `64941bb`). Se o usuário disser "usa a Forja v1" ou não gostar do resultado, use a `forja-v1`. O que mudou está em `docs/forja/CHANGELOG.md` do repositório.
+> **Versão 2.15.3** (2026-12-04; v2 de 2026-11-22). A v1 está congelada em `skills/design/forja-v1` (commit `64941bb`). Se o usuário disser "usa a Forja v1" ou não gostar do resultado, use a `forja-v1`. O que mudou está em `docs/forja/CHANGELOG.md` do repositório.
 >
 > Se os arquivos de apoio (`references/`, `scripts/`) não estiverem nesta pasta, por exemplo numa skill salva só com o SKILL.md, clone https://github.com/CarlosZiegler/zietec-skills e use `skills/design/forja/`.
 
-Uma ideia entra. Sai **um canvas do Claude Design por ideia**, com estas partes:
+Uma ideia entra. Antes de tudo, a Forja confere as ferramentas e tira as dúvidas de escopo numa pergunta só (seção 0.0). Sai **um canvas do Claude Design por ideia**, com estas partes:
 
-1. **Direções**: brief de design e 3 direções da tela-chave, com a escolhida marcada.
+1. **Direções**: brief de design, **5 opções de design** (estilo e cor: 2 vibrantes, 2 elegantes, 1 da casa) e 3 direções de estrutura da tela-chave, com as escolhidas marcadas.
 1b. **Design system** (craft-system): fundamentos por papel, regras de interação, componentes com matriz de estados e índice, publicado como artifact do tipo Design System, instalado no canvas e com páginas próprias (`references/design-system.md`).
 2. **Mobile**: 9 telas de 390 px, protótipo navegável com motion.
 3. **Desktop**: as mesmas 9 telas adaptadas para 1440 px.
@@ -21,7 +21,11 @@ Uma ideia entra. Sai **um canvas do Claude Design por ideia**, com estas partes:
 6. **Documentação de Produto**: A4 paginado, cabeçalho e rodapé em toda página, 6 seções.
 7. **Lançamento**: screenshots de App Store e roteiro do teaser em vídeo.
 
-Fora do canvas, saem também os **arquivos de handoff** para o Claude Code: `DESIGN.md`, `PRD.md` e `CLAUDE.md` (seção 10).
+Fora do canvas, saem também os **arquivos de handoff** para o Claude Code: `DESIGN.md`, `PRD.md`, `LEIS.md` (as leis do produto, para provar com o TanStack Oracles) e `CLAUDE.md` (seção 10).
+
+**No fim, só se o usuário pedir**: o **protótipo navegável**, um HTML fiel às telas para percorrer o app e checar a navegação (seção 12). É o último passo porque ainda pode haver ajustes, e montá-lo leva tempo.
+
+**Ajuste não cria versão nova.** Mudança, correção, feature nova ou pivô editam os mesmos artifacts, no mesmo link, sem perder nenhuma tela (`references/atualizar-produto.md`). Versão nova (V2, V3…) só quando o usuário pede com essas palavras, e mesmo assim confirme uma vez (`references/versoes-e-paridade.md`).
 
 Tudo sai em **três idiomas, EN · PT · DE**, com seletor de idioma em cada tela, slide e página (seção 8). Direções, Estados, App completo, Flows e Lançamento saem só no idioma-base.
 
@@ -34,6 +38,8 @@ Tudo sai em **três idiomas, EN · PT · DE**, com seletor de idioma em cada tel
 | `simplificar-design` | 9: passe de corte antes da auto-revisão |
 | `ads-video` | 10: teaser em vídeo, se o usuário pedir o vídeo pronto |
 | Codex CLI (do usuário) | 4.6: fotos, cenas e modelos 3D gerados com a geração de imagem do Codex |
+| TanStack Oracles (`@tanstack/oracles`, no repositório do produto) | 10: o agente de código prova as leis do `LEIS.md` com `oracles-design` (`references/leis-do-produto.md`) |
+| Emil Kowalski (`break-ui`, `fix-layout-shift`, `mobile-native`, `review-animations`, `emil-design-eng`) | 9: pior caso e saltos (`shift_check.py`); 10: a sequência de polimento no `CLAUDE.md` |
 | Anti-slop (uizze, ThinkUI, Taste, Vercel, Emil; destilado em `references/anti-slop.md`) | 4: contrato de design; 9: contagens + portão de 6 perguntas |
 
 **Referência de qualidade** (não de visual): o piloto "Zugang", um monitor de acessibilidade BFSG. Ele serve de régua para profundidade, verificação e acabamento. **Não copie as cores, a fonte, os layouts nem os componentes dele.** Cada produto tem direção de arte própria (seção 4).
@@ -42,9 +48,14 @@ Arquivos de apoio (leia quando a etapa pedir):
 
 | Arquivo | Quando ler |
 |---|---|
-| `references/fluxo-de-trabalho.md` | Sempre: como a Forja roda na prática (overview, delegação, lotes, portões, entrega) |
+| `references/preflight-e-escopo.md` | **Sempre, antes de tudo**: checar ferramentas (Mobbin, Codex, Chrome, subagentes…) e tirar as dúvidas de escopo (mobile + web, só web, só mobile) numa pergunta só |
+| `references/fluxo-de-trabalho.md` | Sempre: como a Forja roda na prática (overview, delegação, lotes, progresso e retomada, portões, entrega) |
+| `references/opcoes-de-design.md` | Depois da pesquisa e antes de qualquer tela: concorrentes, as 5 opções de design, piso de refinamento, seletor e escolha |
+| `references/leis-do-produto.md` | Depois do PRD: as leis que provam que cada feature funciona, aprovação, anexo do doc e `LEIS.md` para o TanStack Oracles |
+| `references/glossario-craft.md` e `references/glossario/` | Ao escrever estados, notas de flow, leis e o handoff: o nome preciso de cada garantia e como verificá-la |
+| `references/prototipo-navegavel.md` | Só no fim e só se o usuário pedir: protótipo HTML navegável, checagem da navegação e publicação |
 | `references/brief-novo-produto.md` | Ao delegar a construção de um produto novo a um subagente |
-| `references/atualizar-produto.md` | Ajuste, pivô, novos links/referências ou retrofit de idiomas num pacote já publicado |
+| `references/atualizar-produto.md` | Ajuste, pivô, feature nova, novos links/referências ou retrofit de idiomas num pacote já publicado (sempre no mesmo link, sem versão nova) |
 | `references/build-e-publicacao.md` | Motor local, verificação e publicação no tipo Design; notas aprendidas |
 | `references/estados-e-qualidade.md` | Ao desenhar as telas e na verificação: estados, pior caso, mobile-native, coreografia, alinhamento, auto-revisão |
 | `references/lancamento-e-handoff.md` | Depois dos portões: página Lançamento e arquivos de handoff para código |
@@ -55,20 +66,36 @@ Arquivos de apoio (leia quando a etapa pedir):
 | `references/padroes-ui.md` | Ao precisar de um componente além do básico: régua numérica, gráficos (linha de base pessoal, heatmap, anel com parciais), quadro de fila, estados de IA, anatomia de componente; o que não trazer das bibliotecas |
 | `references/flows.md` | Depois das 9 telas e dos Estados: inventário do app, página por flow (caminho principal, ramos, alternativos), notas por passo, protótipo tocável; e para toda feature nova pedida depois |
 | `references/anti-slop.md` | Ao fechar a direção de arte (contrato) e no passe anti-slop da seção 9: o que conta como slop, regras de copy e de interface, contagens e as 6 perguntas |
-| `references/versoes-e-paridade.md` | Quando o usuário pede uma **versão nova** (V3, V4…) de um pacote: alinhar entregáveis, inventário e paridade (nenhuma prancha some), artifacts organizados e índice de entregas, barras fixas e dobra, prints com id estável, deck a partir dos prints, diagramas medidos, marca com pessoa real, tema por plano |
-| `scripts/` | Ferramentas reutilizáveis do motor (fontes, preview, overflow, lógica, links/idioma, contraste, i18n) e os gates (holes, idioma, sobreposição, barras e dobra, truncamento, paridade, prints, deck) |
+| `references/versoes-e-paridade.md` | Quando o usuário pede **com essas palavras** uma **versão nova** (V3, V4…) de um pacote, e para a paridade antes → depois de toda rodada de ajuste: alinhar entregáveis, inventário e paridade (nenhuma prancha some), artifacts organizados e índice de entregas, barras fixas e dobra, prints com id estável, deck a partir dos prints, diagramas medidos, marca com pessoa real, tema por plano |
+| `scripts/` | Ferramentas reutilizáveis do motor (pré-voo, fontes, preview, overflow, lógica, links/idioma, contraste, i18n, seletor de variantes, runtime das pranchas, protótipo) e os gates (holes, idioma, tradução, sobreposição, barras e dobra, truncamento, saltos de layout, paridade, leis, prints, deck) |
+| `tests/` | `python3 tests/rodar.py`: produto de teste com defeitos plantados; rode depois de mexer em qualquer script |
 
 ---
 
 ## 0. Entradas (pergunte uma vez)
 
+### 0.0 Ferramentas e escopo (antes de tudo, em toda sessão)
+
+Detalhe em `references/preflight-e-escopo.md`. Antes da pesquisa e de qualquer artifact:
+
+1. **Cheque o que existe**: `python3 scripts/preflight.py --out <WS>/state/preflight.json` para a máquina do build, e as próprias ferramentas para o resto: tipos Design e Design System, subagentes, Chrome com o **Mobbin** logado (abra a busca de flows numa aba nova e leia), MCP do Appllama, computador do usuário com o **Codex**. Grave com `--agente chave=ok|falta`.
+2. **Pergunte uma vez só**, num único AskUserQuestion, o que o pedido não respondeu:
+   - **superfícies**: app completo mobile + web (padrão), só web, ou só app mobile;
+   - papéis extras;
+   - **cada ferramenta que falta**: "dar acesso agora", "usar outra coisa (qual)" ou "pular".
+   O usuário pode não ter Mobbin ou Codex (a Forja é usada por outras pessoas): a falta vira escolha dele, nunca um corte silencioso.
+3. Sem ninguém para responder: app completo mobile + web e a alternativa de cada ferramenta que falta, ditos no topo do overview.
+4. Grave as respostas (`preflight.json`, Decisões do `design_brief.py`) e não pergunte de novo na sessão.
+
+"Todo o app" é o padrão: o pacote cobre todas as telas e flows do v1 nas superfícies escolhidas, não só as 9 telas-amostra.
+
 Na prática o usuário costuma mandar a ideia já com contexto (texto colado, link de um produto parecido, PDF, prints). Nesse caso **não pergunte**: pesquise, mande um overview curto com as correções que a pesquisa trouxe (`SendUserMessage`) e comece a construir. Se ele pedir "antes me manda um overview", pare no overview e espere o "ok". Detalhes em `references/fluxo-de-trabalho.md`.
 
-Quando faltar algo essencial, use AskUserQuestion no máximo uma vez, com uma opção recomendada em cada pergunta:
+Quando faltar algo essencial, junte na mesma pergunta da 0.0 (AskUserQuestion uma vez, com uma opção recomendada em cada pergunta):
 
 - **Ideia** em 1–2 frases, **mercado/país** e **idioma-base da interface**.
 - **Público do pitch**: sócio ou mentor (padrão), investidor, ou agências/canal.
-- **Escopo**: 1 ideia piloto (recomendado) ou lote. Em lote, faça a primeira, peça aprovação e só então replique.
+- **Lote**: 1 ideia piloto (recomendado) ou várias. Em lote, faça a primeira, peça aprovação e só então replique.
 - **Nome**: vem da etapa 0.2. Se o usuário já deu um nome, use e só confira conotações nos 3 idiomas. Lição: "Anschluss" lembra a anexação da Áustria em 1938.
 - **Idiomas**: EN · PT · DE é o padrão. Só mude se o usuário pedir.
 
@@ -106,7 +133,7 @@ Pesquise antes de criar qualquer artifact:
   - Procure também quem já faz exatamente a ideia. Várias vezes a ideia "nova" já existia (GigU/StopClub, TestGerman, Estudaqui, conectores MCP open source, Wizuh para "foto da lição → revisão", BILT para instruções 3D de montagem). Aí reposicione o diferencial e diga isso ao usuário.
   - Quando a ideia vem de um produto de outro país ("versão alemã do X"), pesquise o gancho local (lei, prazo, hábito) e adapte; não traduza o produto original.
 - **Propriedade intelectual e dados**: marcas, manuais, catálogos e conteúdo de terceiros só com licença. Use marcas fictícias (`.example`) nas telas e cite a inspiração com crédito. Confira cópia privada, AI Act (transparência e alto risco) e dados de crianças quando o produto tocar nisso.
-- **Preços de alternativas** e exemplos de receita, só com fonte.
+- **Preços de alternativas** e exemplos de receita, só com fonte. Cada preço registrado em `state/fatos_conferidos.md` diz **com ou sem imposto** (brutto/netto, com/sem IVA ou ICMS), a periodicidade (mês, ano, cobrança anual) e o tamanho do plano. A matriz compara tudo na mesma base e diz qual numa nota (lição do Empore: um preço com imposto ao lado de três sem).
 - **Números**: nunca invente.
   - Metas e preços próprios vão marcados como hipótese.
   - Lacunas viram `[A DEFINIR]` ou `[medir no beta]`.
@@ -179,6 +206,10 @@ O conteúdo parte de `produto_brief.py` (etapa 0.1): ICP, aha, evento de ativaç
 - **Critério de aceite da v1** em 1 frase. Exemplo do piloto: "Da URL à declaração publicada em menos de 30 minutos — sem falar com ninguém."
 - 8 condições verificáveis, cada uma rastreada a uma US ou RNF.
 
+### Leis do produto (anexo, depois do PRD)
+
+As regras de negócio viram **leis**: uma frase sobre todo o domínio, com a autoridade do PRD, o que se observa, quando vale, um modelo independente e o defeito que ela precisa pegar. É o que prova que a feature funciona, e é a entrada do TanStack Oracles no agente de código. Critério Dado / Quando / Então continua nas histórias como exemplo, mas não substitui a lei. Escreva em `build/leis.py`, rode `python3 scripts/leis_check.py build/leis.py --ids state/ids.json` com 0 FAIL e leve a lista curta ao usuário para aprovar. Detalhes em `references/leis-do-produto.md`; termos em `references/glossario-craft.md`.
+
 ### Consistência
 
 - Personas, domínios fictícios (`.example`), números e status são os mesmos em telas, documento e pitch, nos 3 idiomas.
@@ -191,7 +222,7 @@ O conteúdo parte de `produto_brief.py` (etapa 0.1): ICP, aha, evento de ativaç
 1. **Criação**: `Artifact action=quickstart intent=design`, depois publish com `type_url` + `title` + `auto_open: after_first_write`. Siga as instruções que o tipo devolve.
 
 2. **Páginas** (`canvas.json`):
-   - `direcoes`: as 3 direções da tela-chave e a nota do brief (idioma-base).
+   - `direcoes`: as 5 opções de design (linha 1), as 3 direções de estrutura (linha 2) e a nota do brief (idioma-base).
    - `mobile`: 3 linhas, uma por idioma.
    - `desktop`: 3 blocos, um por idioma.
    - `estados`: uma linha por tela (idioma-base).
@@ -225,6 +256,7 @@ O conteúdo parte de `produto_brief.py` (etapa 0.1): ICP, aha, evento de ativaç
    - arquivo antigo sai com `null`.
    - Se o tipo pedir `canvas.json` + `Main.dc.html` primeiro, publique em duas chamadas (essas duas, depois o resto).
    - Depois, `action=list scope=files` para confirmar que tudo está sob `project/` e nada ficou solto na raiz.
+   - **Publique cedo e em lotes** (até 15 arquivos por chamada, cada bloco logo que fica pronto) e grave `state/progresso.md` a cada etapa: artifact, slug, `base_version`, o que já foi publicado e o que falta. Uma queda de sessão (o Empore caiu com 1h06 de build e 3 arquivos publicados) não pode custar o trabalho: a retomada começa lendo esse arquivo (`references/fluxo-de-trabalho.md` §3b).
 
 6. **Revisar um canvas existente**:
    - Leia `project/canvas.json` publicado logo antes de publicar.
@@ -246,7 +278,7 @@ O conteúdo parte de `produto_brief.py` (etapa 0.1): ICP, aha, evento de ativaç
 
 ## 4. Direção de arte: base minimal nativa, identidade própria por produto
 
-**Padrão de todo pacote: `references/estilo-base.md`** (minimal nativo com vidro, na linha do app novo do Claude, Revolut e Flighty). Leia antes de qualquer tela. Só saia da base se o usuário pedir outro estilo com palavras; nesse caso registre o pedido em Decisões e use a variação livre do fim desta seção.
+**Piso de qualidade de todo pacote: `references/estilo-base.md`** (minimal nativo com vidro, na linha do app novo do Claude, Revolut e Flighty). Leia antes de qualquer tela. A base é uma das 5 opções de design (a "da casa"); as outras 4 variam estilo e cor de verdade (4.2), mas todas cumprem a legibilidade, o anti-slop e os detalhes do `estilo-base.md`.
 
 Grave a direção em `brand.py` (tokens) e num parágrafo "Direção de arte" no doc (seção 01 ou anexo).
 
@@ -271,18 +303,17 @@ Grave também um `design_brief.py`, que vira a nota do topo da página Direçõe
 - **Decisões**: data, decisão, porquê. Atualize ao longo do run.
 - **Perguntas em aberto**.
 
-### 4.2 Varie dentro da base
+### 4.2 Cinco opções de design (estilo e cor), olhando os concorrentes
 
-O que muda de produto para produto (seção 9 do `estilo-base.md`): **acento**, **marca pequena**, **serifa de display** (Newsreader, Source Serif 4, Fraunces ou nenhuma), **fotografia** do Codex, **número-herói e visualização principal** (anel, número gigante, linha do tempo, barra, calendário, mapa) e **modo** (claro por padrão; escuro para uso noturno ou de cabine). Também variam a estrutura da landing (hero dividido, número gigante, produto em contexto, lista narrativa) e a assinatura de motion, sempre com as regras de 4.4.
+Detalhe em `references/opcoes-de-design.md`. Antes de qualquer tela:
 
-O que **não** muda: fundo cinza frio quase branco, Inter/Geist na interface, vidro no cromo flutuante, listas sem cartão por linha, ação primária em tinta, legibilidade (corpo ≥ 15 px, nada manuscrito).
+1. **Concorrentes primeiro**: a linguagem visual de 3 a 5 concorrentes (Mobbin se estiver ok, sites, App Store) em `build/referencias_visuais.py`, com "o que a categoria repete" e "onde há espaço".
+2. **A tabela das 5** em `build/opcoes.py`: nome descritivo, família, clima, posição frente aos concorrentes, paleta por papel, fontes, forma, superfície, densidade, motion, custo. São **2 vibrantes** (cor saturada como identidade, em blocos e no número-herói, nunca em gradiente de lavagem), **2 elegantes** (contenção, neutros profundos, acento discreto, serifa editorial) e **1 da casa** (a base com a primária do produto). Cada par difere em 3 ou mais eixos; a primária não repete pacotes anteriores (`docs/forja/paletas-usadas.md`).
+3. **Piso de refinamento** nas 5: contraste medido, legibilidade, contrato anti-slop e os detalhes do `estilo-base.md` §5.
+4. **A tela-chave nas 5**, mesmos dados, tamanho real, com motion (e a versão 1440 ao lado se o escopo tem web), juntas com `scripts/seletor.py` em `out/opcoes.html`. Envie (SendUserFile, `display: render`) e pergunte (AskUserQuestion, a recomendada primeiro). Mistura vale ("paleta da 2 com a fonte da 4").
+5. A escolhida vira `brand.py` e o Design System; registre em Decisões e em `paletas-usadas.md`.
 
-**Checagem de diferença**:
-
-- Liste os produtos Forja anteriores (`list_artifacts` com type "Design", ou `Artifact action=list type=Design`) e leia o `brand.py` dos builds locais que existirem.
-- O acento e a marca pequena não podem repetir os dos últimos pacotes. Em lotes paralelos, dê a cada subagente um acento diferente.
-
-**Variação livre (só com pedido do usuário)**: paleta própria (fundo quente, escuro de verdade, terrosos), par de fontes fora da base, formas de 0–4 px a 24+ px. Mesmo assim valem a legibilidade e o anti-slop.
+Sem ninguém para responder: siga a recomendada e diga na entrega.
 
 ### 4.3 O que não muda (qualidade mínima, vinda das skills de design)
 
@@ -341,9 +372,11 @@ button,[role="button"],[role="tab"],[role="switch"],.chip{user-select:none;-webk
 
 ### 4.5 Três direções da tela-chave (antes das 9 telas)
 
+Vêm depois da opção de design escolhida (4.2), já no estilo dela. Se o usuário pedir menos paradas ("constrói direto"), pule esta parada e siga a estrutura recomendada; as 5 opções não se pulam com o usuário presente.
+
 **Antes**, estude telas reais do mesmo tipo no Mobbin (o usuário está logado no Chrome dele) ou no Appllama (`estilo-base.md` §8) e anote os padrões em Referências. Depois de construir, aplique os detalhes do `estilo-base.md` §5 e confira as capturas em 2×.
 
-A direção de arte (4.1–4.2) fixa a marca. As direções testam a **estrutura**. Pegue a tela que mais vende o produto (normalmente Primeiro valor ou Visão geral) e desenhe 3 direções que diferem num eixo:
+A opção de design (4.2) fixa a marca. As direções testam a **estrutura**. Pegue a tela que mais vende o produto (normalmente Primeiro valor ou Visão geral) e desenhe 3 direções que diferem num eixo:
 
 | Eixo | O que muda |
 |---|---|
@@ -353,12 +386,12 @@ A direção de arte (4.1–4.2) fixa a marca. As direções testam a **estrutura
 | Ênfase | o que o olho encontra primeiro (status, resumo, próximo passo) |
 | Remoção | o que some (padrões inteligentes no lugar de opções) |
 
-- Cor, tema, fonte e raio **não são eixos** aqui: as 3 usam a mesma direção de arte, dentro da base de `references/estilo-base.md`.
+- Cor, tema, fonte e raio **não são eixos** aqui: as 3 usam a opção de design escolhida.
 - Antes de desenhar, escreva a tabela: direção (nome descritivo, nunca "A/B/C"), eixo, valor, custo. Duas linhas com o mesmo eixo e valor: troque uma.
 - Uma direção é deliberadamente mais ousada. Nenhuma é espantalho.
 - Mesmos dados realistas, mesmo tamanho, mesma fidelidade, motion incluído.
 
-**Protótipo com seletor**: um `direcoes.html` local e autocontido que mostra uma direção por vez em tamanho real:
+**Protótipo com seletor**: um `direcoes.html` local e autocontido (`scripts/seletor.py`, o mesmo das 5 opções) que mostra uma direção por vez em tamanho real:
 
 - pílula escura de vidro fixa no rodapé, centralizada (`rgba(10,10,10,.82)`, blur 12px, fonte do sistema 13 px, ativo com fundo `rgba(255,255,255,.12)`);
 - um `<button>` numerado por direção, teclas 1–3 e R para repetir a entrada;
@@ -390,6 +423,8 @@ Detalhes em `references/imagens-codex.md`.
 
 ## 5. Telas
 
+As superfícies seguem o escopo da 0.0 (tabela em `references/preflight-e-escopo.md` §3): app completo mobile + web (padrão), só web (1440 e 390 como web responsiva) ou só app mobile. Depois das 9 telas-amostra e dos Estados vem o **app inteiro** nas superfícies escolhidas (`references/flows.md`).
+
 ### Mobile (390 px)
 
 - Altura natural, mínimo 844.
@@ -419,7 +454,7 @@ O mínimo são **3 interações reais**: toggle, filtro e sheet. A lógica usa `
 
 ### Estados (página Estados)
 
-Antes de desenhar, liste os estados de cada tela em `content_*.py`, marcando cada item como **vale**, **não vale** (com o porquê) ou **em aberto**. Catálogo, regras e o fixture de pior caso estão em `references/estados-e-qualidade.md`. Resumo:
+Antes de desenhar, liste os estados de cada tela em `content_*.py`, marcando cada item como **vale**, **não vale** (com o porquê) ou **em aberto**. Ao lado de cada `vale` que não é óbvio, o termo do glossário e a verificação ("Carregando · Skeleton screen: mesma geometria; `shift_check` sem salto"; `references/glossario-craft.md`). Catálogo, regras e o fixture de pior caso estão em `references/estados-e-qualidade.md`. Resumo:
 
 - **Dados**: vazio na primeira vez, vazio por filtro, um item, muitos, texto muito longo, campos opcionais faltando.
 - **Sistema**: carregando (skeleton no layout final), não carregou, offline, falha parcial, lento, mudou enquanto via, já feito por outra pessoa, expirado.
@@ -551,7 +586,7 @@ Renderize e **olhe** os 42 slides (14 × 3 idiomas), não só uma amostra. Só p
 
 ## 9. Verificação local antes de publicar
 
-As ferramentas estão em `scripts/` (veja o cabeçalho de cada uma): `fetch_fonts.py`, `preview.py`, `verify_pages.py`, `checklogic.js`, `check_links.py`, `contrast.py`, `i18n.py`, `i18n_check.py`, `holes_check.py`, `overlap_check.py`, `bars_check.py`, `trunc_check.py`, `parity_check.py`, `prints.py` e `deck_check.py` (os cinco últimos usam a base `_common.py`).
+As ferramentas estão em `scripts/` (veja o cabeçalho de cada uma): `preflight.py`, `fetch_fonts.py`, `preview.py`, `verify_pages.py`, `checklogic.js`, `check_links.py`, `contrast.py`, `i18n.py`, `i18n_check.py`, `traducao_check.py`, `holes_check.py`, `overlap_check.py`, `bars_check.py`, `trunc_check.py`, `shift_check.py`, `parity_check.py`, `leis_check.py`, `prints.py`, `deck_check.py`, `seletor.py`, `forja_runtime.js` e `prototipo.py` (os gates por prancha usam a base `_common.py`; `shift_check` e `prototipo` rodam as pranchas com a lógica delas pelo `forja_runtime.js`). Depois de mexer em qualquer script, rode `python3 tests/rodar.py`.
 
 - **Fontes**: `curl` com user-agent de Chrome em `fonts.googleapis.com/css2?...`, depois baixe os woff2 e gere um `local.css` (`scripts/fetch_fonts.py`). Nunca desligue TLS.
 - **Pré-visualização**: um renderizador mínimo que preenche `{{hole}}`, `sc-for` e `sc-if` com o estado padrão e remove `support.js` e o bloco de lógica. Use-o para medir a altura natural e fazer screenshots.
@@ -565,12 +600,16 @@ As ferramentas estão em `scripts/` (veja o cabeçalho de cada uma): `fetch_font
   - **sobreposição**: nada de texto sobre texto, controle sobre texto, nem elemento `position:absolute` com tabela ou lista cobrindo o resto da tela. Causa mais comum: classe da tela com o mesmo nome de uma classe global (ex.: `.pm`, marcador de progresso absoluto, numa `<table>`). Use nomes com prefixo da tela e procure colisões com o CSS base antes de criar classe. Exceções já previstas: badge, knob do switch, celular do pitch, camadas (sheet, dialog, menu, toast, dock, barra de abas, painel lateral) e texto cortado por overflow. Gate: `FORJA_FONTS=build/fonts python3 scripts/overlap_check.py project/*.dc.html` com 0 FAIL, nos dois canvases;
   - **barras e dobra**: tab bar, dock, composer e CTA fixo ocupam espaço no fluxo; nada de texto ou imagem atrás deles ou do home indicator, e nenhum elemento cortado pela borda de baixo do print padrão (o último visível termina inteiro). Gate: `python3 scripts/bars_check.py project --fonts build/fonts` com 0 falhas, em todos os canvases (detalhes em `references/versoes-e-paridade.md` §4);
   - **truncamento**: nenhum texto cortado por largura, reticências ou recorte de cartão/pílula/nó. Gate: `python3 scripts/trunc_check.py project --fonts build/fonts` com 0;
+  - **saltos de layout** (base: `fix-layout-shift`, Emil Kowalski): nada pula ao carregar (skeleton com a geometria do conteúdo, imagem com dimensão) nem depois de um toque ("Salvar" → "Salvando…" não muda a largura; mensagem de erro não empurra o botão; nada acima do controle se mexe). As pranchas rodam com a lógica delas. Gate: `python3 scripts/shift_check.py project --fonts build/fonts` com 0 FAIL, em todos os canvases de telas; exceção só com `data-shift="intencional"` e o porquê no `design_brief.py`;
+  - **tradução**: nenhum trecho de outro idioma nas versões EN · PT · DE (nomes de módulo, itens de paridade, dados vindos de fonte estrangeira). Gate: `python3 scripts/traducao_check.py project --screen-base <base> --doc-base <base> --keep state/nao_traduzir.txt` com 0 FAIL; o que não se traduz (marcas, termos legais, personas) vai no `--keep`;
+  - **leis**: `python3 scripts/leis_check.py build/leis.py --ids state/ids.json` com 0 FAIL (toda regra de negócio com lei ou motivo; nenhuma lei-exemplo);
   - **paridade** (versão nova de pacote): `python3 scripts/parity_check.py --old … --new … --map state/paridade.json` com 0 problemas; feature pedida sem tela também é falha (Mapa de features);
   - **deck**: `python3 scripts/deck_check.py <pasta do deck> --blobs <id→arquivo>` com 0 (área segura, cover que corta, imagem cortada ou encavalada) e olhar os PNGs;
   - **links**: todo `href="*.dc.html"` existe em `project/`, e o seletor de cada arquivo aponta para o equivalente certo e marca o atual;
   - **idioma**: procure sobras do idioma errado em cada conjunto;
   - **diferença de design**: a checagem de 4.2.
 - **Falsos positivos conhecidos**: carrossel horizontal, conteúdo cortado dentro dos celulares do pitch, animação de entrada medida no meio.
+- **"0 FAIL" só vale se mediu algo** (vacuamente verdadeiro): cada gate imprime quantas pranchas, controles, trechos ou leis mediu; na entrega, diga as contagens. Gate que mediu 0 itens não conta como aprovado.
 - **Screenshots**: em modo reduced-motion (estado final) e alguns no meio da animação. Inclua Main nos 3 idiomas, telas em DE (o mais longo), slides 1/6/7 e a capa, o sumário e páginas densas do doc em cada idioma. Olhe todos.
 - **Passes de qualidade**, nesta ordem (detalhes em `references/estados-e-qualidade.md`):
   1. **Simplificar**: skill `simplificar-design` em modo autocheck nas telas 1–3 e 6–7. Conte elementos, ações primárias, cores e tamanhos antes e depois; corte o que não ganha seu lugar sem perder estados nem acessibilidade.
@@ -580,6 +619,7 @@ As ferramentas estão em `scripts/` (veja o cabeçalho de cada uma): `fetch_font
   - **Imagens**: toda imagem foi olhada; nenhuma pessoa real, logo ou texto embutido; `alt` nos 3 idiomas; `width`/`height` fixos.
   5. **Auto-revisão de design**: renderize e olhe. O que vejo primeiro, é o mais importante, qual é a próxima ação? Depois hierarquia, espaço, estabilidade (nada muda de tamanho ao carregar, trocar rótulo ou alternar Mensal/Anual), interação, contraste medido, texto (`text-wrap: balance` em títulos), consistência e motion. Também alvos, estados e os testes "parece feito por IA?" e "parece com o produto anterior?".
   - Classifique os achados (bloqueia > atrasa > parece descuidado), corrija dentro do escopo, renderize de novo e guarde a lista do que mudou para a entrega.
+  6. **Avaliador às cegas** (quem construiu não avalia): um subagente novo, que não viu a construção, recebe só os prints dos flows principais (sem notas, sem PRD) e uma tarefa por flow, escrita como a persona falaria ("você é a Ana; confirme o pedido de hoje"), sem nomes de botão. Ele diz onde tocaria em cada tela e por quê, onde hesitou, onde não soube voltar e o que esperava ver; depois dá nota às 10 heurísticas de Nielsen (0–4) e classifica os achados: **P0** impede ou engana, **P1** atrasa ou confunde (os dois se corrigem antes da entrega), **P2** parece descuidado, **P3** gosto. Caminho dele mais longo que o da spec, desvio ou desistência é achado. Sem subagente, diga na entrega que a avaliação foi feita por quem construiu. No Empore, só os slides foram olhados; telas, doc e flows ficaram só com os gates automáticos.
 
 O tipo Design pede para não verificar depois de publicar sem o usuário pedir. Toda verificação acontece localmente, antes.
 
@@ -598,7 +638,8 @@ Depois dos portões. Detalhes, tamanhos e modelos dos arquivos em `references/la
 
 - `DESIGN.md`: o `design_brief.py`, os tokens do `brand.py`, componentes, motion, estados e a direção escolhida.
 - `PRD.md`: o PRD e as user stories do doc, em markdown, no idioma-base.
-- `CLAUDE.md`: stack (web ou Expo), comandos, regras de qualidade, como verificar o próprio trabalho de ponta a ponta e as skills recomendadas para a implementação.
+- `LEIS.md`: as leis do produto, geradas por `scripts/leis_check.py --md` a partir do `build/leis.py`, com status (proposta ou aprovada), autoridade, domínio, observação, modelo, defeito a pegar e prova (oracle, e2e, só no app real). É a entrada do `oracles-design` do TanStack Oracles (`references/leis-do-produto.md`).
+- `CLAUDE.md`: stack (web ou Expo), comandos, regras de qualidade, como verificar o próprio trabalho de ponta a ponta, a seção **Provar que funciona** (leis com o Oracles, e2e dos flows, a sequência de polimento do Emil: `break-ui` → `fix-layout-shift` → `mobile-native` → `review-animations` → `emil-design-eng`, e `learn-taste` no fim de cada sessão) e as skills recomendadas para a implementação.
 
 ---
 
@@ -615,6 +656,9 @@ Resposta curta, no idioma do usuário:
 - as imagens geradas (quantas, com qual rota) e as que ficaram como espaço reservado;
 - os arquivos de handoff enviados;
 - o que é hipótese;
+- as leis do produto (quantas, quantas aprovadas, as propostas que esperam o ok dele);
+- as ferramentas que faltaram ou foram puladas no pré-voo e o que isso tirou do pacote (ex.: "Mobbin pulado: flows sem comparação com apps reais");
+- os achados P0/P1 do avaliador às cegas e o que foi feito com cada um (ou que a avaliação foi feita por quem construiu);
 - qualquer correção de afirmação anterior ou da própria ideia, como concorrente que já faz o mesmo ou regra legal diferente;
 - aviso de que o link é privado até ser compartilhado;
 - **Fontes** com links.
@@ -628,7 +672,26 @@ Para montar a lista, use `Artifact action=list` (limit alto) e filtre os título
 
 Ofereça o próximo passo, como replicar em outra ideia, trocar o público do pitch ou gerar o teaser em vídeo.
 
+**Por último, pergunte do protótipo navegável** (AskUserQuestion, uma vez): **Depois dos ajustes (recomendado)** · **Agora** · **Não precisa**, com o motivo numa linha: ainda pode haver ajustes, e montar e checar o protótipo leva tempo. Só monte quando ele pedir (seção 12).
+
+**Ajustes depois da entrega** editam o mesmo pacote: mesmos artifacts, mesmo link, nenhuma tela perdida (paridade antes → depois), sem "V2" no título. Versão nova só a pedido explícito (`references/atualizar-produto.md` §0b).
+
 **Aprender com as correções**: se o usuário corrigiu algo de design durante o run (pediu, editou ou rejeitou), transforme cada correção que valeria para outro produto numa regra com o porquê. Use o porquê dele; se for inferido, confirme antes. Proponha as regras como edição desta skill. Nenhuma regra que ele não expressou.
+
+---
+
+## 12. Protótipo navegável (último passo, só se pedido)
+
+Detalhe em `references/prototipo-navegavel.md`. Um HTML só, fiel às telas, em que cada prancha roda com a lógica dela (toques, sheets, filtros, campos) e os links levam de uma tela à outra, com lateral de telas, voltar/avançar e "leva para / vem de".
+
+```sh
+python3 scripts/prototipo.py <superfície>/project [...] --out out/prototipo.html --title "<Produto> · protótipo navegável" \
+        --fonts build/fonts --blobs build/blob_files.json --lang <base> --check --clicks --json state/prototipo_check.json
+```
+
+- Portão: 0 link quebrado, 0 erro de runtime (com todos os controles tocados); telas que a entrada não alcança e telas sem saída explicadas uma a uma.
+- Publique como artifact próprio ("<Produto> · protótipo navegável"), sempre no mesmo slug, e ponha o link num sticky da página Mobile do canvas.
+- Ajuste depois do protótipo: refaça-o no fim da rodada, no mesmo link.
 
 ---
 
@@ -662,6 +725,13 @@ Se houver rede, releia estas páginas para atualizar valores e buscar ideias de 
 - Bibliotecas de componentes (padrões em `references/padroes-ui.md`): bencho.dev, uiarc.dev, boardui.com, pro.beui.dev, kobra.systems, affectui.com, libraries.dev, ui.watermelon.sh
 - Flows reais: Mobbin (https://mobbin.com, logado no Chrome do usuário; menu Flows) e Appllama (MCP, skills MIT em github.com/Appllama/appllama-skills)
 - gridlines (https://github.com/pritamux/gridlines, MIT): passe de alinhamento com `probe.js`
+- emilkowalski/skills, novas de dez/2026: `fix-layout-shift` (destilado em `scripts/shift_check.py`), `break-ui`, `mobile-native`, `review-animations`, `learn-taste`, `write-swift`; a sequência de polimento vai no `CLAUDE.md`
+- TanStack Oracles (https://github.com/TanStack/oracles, MIT): leis aprovadas → oracle com modelo independente e mutantes; a Forja entrega as leis (`references/leis-do-produto.md`), o agente de código roda o Oracles
+- software-craft-glossary (https://github.com/Learnmore-smart/software-craft-glossary, MIT): copiado em `references/glossario/`, uso em `references/glossario-craft.md`
+- Frontier Design Benchmark (contralabs.com/research/frontier-design-benchmark): os sinais de página de IA que designers notam (rótulo pequeno acima do título, itálico no título, seções numeradas, setas em link) viraram regras do `slop_check.py`; o método das referências humanas (moodboard → construir → iterar) é o das 5 opções
+- interface-skills, glass-package (github.com/Mihirmodi27/interface-skills, MIT): vidro como material (blur pela incerteza do fundo, `saturate` obrigatório, tinta, aro, sombra em camadas) e a escada de durações, em `references/estilo-base.md`
+- transitions.dev (licença não declarada): catálogo de transições para nomear o motion de cada componente; só referência, nada de copiar código
+- ui-sdk.dev (Vercel Labs): comportamentos acessíveis (popup, seleção, foco, typeahead) para a implementação web; citado no `CLAUDE.md`
 - anti-ui-slop (https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop, Apache-2.0): contrato, contagens rápidas, craft e auditoria
 - thinkui-anti-slop (https://thinkui.xyz/skills, licença não declarada): só a ideia do portão de 6 perguntas, reescrita
 - taste-skill (https://github.com/Leonxlnx/taste-skill, MIT): palavras e frases de slop, regras de copy, "um sistema"

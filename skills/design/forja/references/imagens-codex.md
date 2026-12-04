@@ -16,9 +16,10 @@ Regra de ouro: se o boneco, a silhueta ou o "placeholder" deixaria a tela com ca
 
 ## 2. Rotas para rodar o Codex
 
-Escolha a primeira que funcionar:
+A rota sai do pré-voo (`preflight-e-escopo.md`): se o Codex não estiver acessível, o usuário já escolheu entre dar acesso, usar outra coisa ou pular. Escolha a primeira que funcionar:
 
-1. **Shell no Mac do usuário** (Claude Code ou Cowork local): o usuário tem o Codex CLI instalado e logado no Mac e autorizou usá-lo sempre. Rode `scripts/gen_images.py` direto. Atenção: o `device_bash` da ponte remota é uma VM Linux, não o macOS; ele não chega nesse Codex. Nesse caso use a rota 2.
+1. **Shell no computador do usuário**: Claude Code ou Cowork local, ou o `device_bash` da ponte quando ele responde no computador dele. Confira com `uname -s` (Darwin = o Mac dele) e `which codex && codex login status`. O Carlos tem o Codex CLI instalado e logado e autorizou usá-lo sempre; outra pessoa pode não ter. Rode `scripts/gen_images.py` numa pasta conectada (peça a pasta cedo, com `device_request_folder_access`) e traga os `.webp` com `device_stage_files`. Em sessões antigas, o `device_bash` era uma VM Linux sem esse Codex; se `uname` não der Darwin, ou o `codex` não existir lá, use a rota 1b ou a 2.
+1b. **ChatGPT no Chrome do usuário** (ele logado; usado no HomeFolio e no Avista): gere cada imagem numa aba e junte todas do lado do cliente (desenhe num canvas, `toDataURL`, acumule num objeto da página). No fim, baixe **um** JSON com todas: o Chrome bloqueia vários downloads seguidos da mesma origem. Traga o arquivo de `~/Downloads` com `device_request_folder_access` + `device_stage_files` e converta para WebP.
 2. **Sessão na nuvem** (sem acesso ao Mac): instale e faça login com a conta do usuário:
    ```sh
    npm i -g @openai/codex@latest
@@ -26,7 +27,7 @@ Escolha a primeira que funcionar:
    codex login status
    ```
    Mande o link e o código ao usuário com `SendUserMessage` e siga construindo o resto enquanto ele faz o login. O login vale só para a sessão.
-3. **Sem Codex**: construa com espaços reservados (seção 5) e deixe `prompts.json` pronto. Diga na entrega quais imagens faltam e o comando para gerar. Outro gerador pago (ex.: Higgsfield) só com o OK do usuário.
+3. **Sem Codex, ou o usuário mandou pular**: construa com espaços reservados (seção 5) e deixe `prompts.json` pronto. Diga na entrega quais imagens faltam e o comando para gerar. Outro gerador pago (ex.: Higgsfield) só com o OK do usuário.
 
 O terminal do Mac não aceita digitação por computer use; não tente por lá.
 

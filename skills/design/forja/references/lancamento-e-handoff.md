@@ -21,7 +21,7 @@ Detalhe da seção 10 do `SKILL.md`. Roda depois dos portões, quando o pacote j
 
 ## 2. Arquivos de handoff
 
-Gere em `build/handoff/` e envie com SendUserFile. Não vão para o canvas.
+Gere em `build/handoff/` (`DESIGN.md`, `PRD.md`, `LEIS.md`, `CLAUDE.md`) e envie com SendUserFile. Não vão para o canvas.
 
 ### `DESIGN.md`
 
@@ -40,7 +40,7 @@ Gere em `build/handoff/` e envie com SendUserFile. Não vão para o canvas.
 ## Tokens
 <cores por papel: text, text-muted, surface, fill-1, border, primary, focus, status-*; escala de tipo; espaçamento; raios; sombras; durações e easing>
 ## Componentes e matriz de estados
-## Estados de tela (do catálogo, por tela)
+## Estados de tela (do catálogo, por tela, com o termo do glossário e o Verify de cada um)
 ## Direção escolhida (e as descartadas, com o porquê)
 ## Decisões (data, decisão, porquê)
 ## Perguntas em aberto
@@ -49,6 +49,10 @@ Gere em `build/handoff/` e envie com SendUserFile. Não vão para o canvas.
 ### `PRD.md`
 
 O PRD do doc em markdown, no idioma-base: contexto, hipótese central, objetivos (com a taxa de ativação), personas, escopo, requisitos MoSCoW, RNF, regras de negócio, riscos, user stories com critério de aceite e pontos, eventos (ativação e upgrade no limite) e o critério de aceite da v1. IDs iguais aos do doc.
+
+### `LEIS.md`
+
+Gerado, nunca escrito à mão: `python3 <forja>/scripts/leis_check.py build/leis.py --ids state/ids.json --md build/handoff/LEIS.md --lang <base> --produto "<Nome>"` (com 0 FAIL). Uma seção por lei: a frase, autoridade, domínio, o que observar, checkpoint, modelo independente, histórias que importam, o defeito que a lei precisa pegar, a prova e o status. O texto de abertura diz ao agente de código como usar com o TanStack Oracles. Detalhes em `leis-do-produto.md`.
 
 ### `CLAUDE.md`
 
@@ -72,6 +76,14 @@ Antes de mexer em UI, leia DESIGN.md. Antes de mexer em escopo, leia PRD.md.
 - Mudou algo compartilhado: liste as telas afetadas antes.
 - Falhe alto: "pronto" só com a verificação abaixo passando.
 
+## Provar que funciona
+- **Leis do produto** (`LEIS.md`): para cada lei com prova `oracle`, use o TanStack Oracles (`@tanstack/oracles`; skill `oracles-design`, que parte destas leis aprovadas; para código que já existe, `oracles-explore`). Lei `aprovada` não se pergunta de novo; lei `proposta` precisa do ok do dono. Se o código e a lei discordarem, vale a lei até o dono decidir: nunca ajuste o modelo para bater com a produção. "Corrigido" só com um mutante (o defeito original) que o oracle pega.
+- Leis `e2e` e `so-app-real`: viram teste ponta a ponta ou tarefa de verificação no aparelho, listadas no PR.
+- Flows: implemente flow por flow (F1…Fn); cada um está pronto quando o e2e percorre o caminho principal e os ramos.
+- Estados: cada termo citado no DESIGN.md (Optimistic UI, Skeleton screen, Undo…) tem o seu Verify testado (rede lenta, envio duplicado, offline, rejeição do servidor).
+- Polimento, nesta ordem, antes de dizer pronto (skills do Emil Kowalski, `npx skills@latest add emilkowalski/skills`): `break-ui` (pior caso realista) → `fix-layout-shift` (rede lenta, cache frio, 390 e 1440) → `mobile-native` (hover preso, 100dvh, zoom do input, safe area; num aparelho real) → `review-animations` → `emil-design-eng`. No fim de cada sessão, `learn-taste` grava as correções do dono no DESIGN.md.
+- "0 falhas" só vale com a contagem do que foi medido (testes que rodaram, telas, leis): zero testes rodados não é aprovação.
+
 ## Verificar o próprio trabalho
 - Teste e2e do fluxo de ativação (do primeiro acesso ao evento de ativação).
 - Screenshot antes e depois em toda mudança de UI.
@@ -79,9 +91,9 @@ Antes de mexer em UI, leia DESIGN.md. Antes de mexer em escopo, leia PRD.md.
 - Itens que só um aparelho real confirma (hover preso, teclado, safe area): listar no PR.
 
 ## Skills recomendadas
-- web: emil-design-eng, gridlines, simplificar-design
+- web: emil-design-eng, fix-layout-shift, break-ui, gridlines, simplificar-design; ui-sdk.dev para comportamentos acessíveis (popup, seleção, foco, typeahead)
 - app: expo/skills, animate-expo, mobile-native, gestures
-- verificação: create-verification-skill, security-audit-skill
+- verificação: @tanstack/oracles (leis), create-verification-skill, security-audit-skill
 ```
 
 Ajuste o `CLAUDE.md` à stack escolhida no ARD. Não invente comandos: se o projeto ainda não existe, escreva os comandos padrão da stack e marque `[confirmar no setup]`.

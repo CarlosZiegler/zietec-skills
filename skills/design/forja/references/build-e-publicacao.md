@@ -49,9 +49,32 @@ python3 scripts/check_links.py project --screen-base en      # links, seletor EN
 python3 scripts/verify_pages.py project "Doc-*"              # overflow do doc (main ≤ 948)
 python3 scripts/verify_pages.py project "Pitch-*" all        # overflow + screenshots de todos os slides
 python3 scripts/contrast.py build                            # pares de cor do brand.py
+python3 scripts/shift_check.py project --fonts build/fonts   # saltos ao carregar e depois de cada toque
+python3 scripts/traducao_check.py project --screen-base en --doc-base pt --keep state/nao_traduzir.txt
+python3 scripts/leis_check.py build/leis.py --ids state/ids.json --md build/handoff/LEIS.md --lang pt --produto "<Nome>"
 ```
 
 7. Monte uma contact sheet dos slides e das páginas (Pillow ou screenshot de uma grade HTML) e **olhe** com Read, idioma por idioma.
+
+## Progresso e publicação em lotes
+
+- Publique cada bloco logo que ficar pronto, até 15 arquivos por chamada, na ordem: Design System → `canvas.json` + `Main` → Direções → Mobile (idioma-base) → outros idiomas → Desktop → Estados → doc → pitch → app e flows → Lançamento.
+- Depois de cada bloco, atualize `state/progresso.md`:
+  ```markdown
+  # Progresso · <Produto>
+  ## Artifacts
+  - Design System · slug … · base_version …
+  - <Produto> · produto · slug … · base_version …
+  ## Publicado
+  - [x] canvas.json + Main (v…)
+  - [x] Mobile DE (27 arquivos)
+  - [ ] Mobile EN/PT
+  ## Gates que já passaram
+  - checklogic, check_links (Mobile DE)
+  ## Falta
+  - …
+  ```
+- Retomada depois de uma queda: leia este arquivo e `list_files` de cada artifact; continue do primeiro bloco não publicado (`fluxo-de-trabalho.md` §3b).
 
 ## Publicação no tipo Design
 
