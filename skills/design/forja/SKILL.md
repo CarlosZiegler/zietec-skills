@@ -52,6 +52,7 @@ Arquivos de apoio (leia quando a etapa pedir):
 | `references/fluxo-de-trabalho.md` | Sempre: como a Forja roda na prática (overview, delegação, lotes, progresso e retomada, portões, entrega) |
 | `references/opcoes-de-design.md` | Depois da pesquisa e antes de qualquer tela: concorrentes, as 5 opções de design, piso de refinamento, seletor e escolha |
 | `references/leis-do-produto.md` | Depois do PRD: as leis que provam que cada feature funciona, aprovação, anexo do doc e `LEIS.md` para o TanStack Oracles |
+| right-word (`skills/product/right-word`): `scripts/lentes.py`, `references/lentes.md` | Depois do PRD e a cada ajuste de feature: as lentes de cada épico (decisão padrão + Verify) para flows, estados, ADRs e critérios; sem rodada de perguntas |
 | `references/glossario-craft.md` e `references/glossario/` (incl. `forja-extra.md`) | Ao escrever estados, notas de flow, leis e o handoff: o nome preciso de cada garantia e como verificá-la |
 | `references/figuras-e-imagens.md` | Ao listar as imagens e antes de desenhar qualquer figura grande: Codex por padrão, figura híbrida (imagem + estados em HTML), padrão mínimo de qualidade, superfícies obrigatórias |
 | `references/prototipo-navegavel.md` | Só no fim e só se o usuário pedir: protótipo HTML navegável, checagem da navegação e publicação |
@@ -200,7 +201,7 @@ O conteúdo parte de `produto_brief.py` (etapa 0.1): ICP, aha, evento de ativaç
 - 12 eventos e automações, incluindo o **evento de ativação** e o de upgrade no limite, com nome e propriedades.
 - **Proteção de dados**: DSGVO ou LGPD, conforme o mercado. Inclua sempre **um caso delicado** resolvido (ex.: invisível na interface, presente na exportação legal) e a lista de subprocessadores.
 - Ambientes.
-- 7 ADRs: contexto, decisão, consequências + e −.
+- 7 ADRs: contexto, decisão, consequências + e −. As decisões que as lentes tomaram (idempotência no pagamento, local-first com LWW por campo, fila com liveness, provedor atrás de um seam…) são ADRs desta lista, gerados com `lentes.py --formato adr` e completados com o custo de cada uma.
 
 ### 06 · Cronograma e critério de aceite
 
@@ -211,6 +212,19 @@ O conteúdo parte de `produto_brief.py` (etapa 0.1): ICP, aha, evento de ativaç
 ### Leis do produto (anexo, depois do PRD)
 
 As regras de negócio viram **leis**: uma frase sobre todo o domínio, com a autoridade do PRD, o que se observa, quando vale, um modelo independente e o defeito que ela precisa pegar. É o que prova que a feature funciona, e é a entrada do TanStack Oracles no agente de código. Critério Dado / Quando / Então continua nas histórias como exemplo, mas não substitui a lei. Escreva em `build/leis.py`, rode `python3 scripts/leis_check.py build/leis.py --ids state/ids.json` com 0 FAIL e leve a lista curta ao usuário para aprovar. Detalhes em `references/leis-do-produto.md`; termos em `references/glossario-craft.md`.
+
+### Lentes das features (depois do PRD, antes dos flows e do ARD)
+
+Cada feature passa pelas lentes da skill right-word (`skills/product/right-word`, no mesmo clone): ela reconhece o que a feature envolve (pagamento, reserva, offline, lista, exclusão, colaboração, integração, job, regra de cálculo…) e devolve as decisões padrão com o Verify de cada uma. **Sem rodada de perguntas**: decida pelo padrão, registre e siga; só o que sair em "Em aberto" vai para "Perguntas para você", já com o padrão adotado.
+
+- Rode `python3 <zietec-skills>/skills/product/right-word/scripts/lentes.py "<RF ou épico do PRD>" --formato plano` para cada épico e junte em `build/lentes.md` (uma seção por épico).
+- As decisões entram em quatro lugares:
+  - nas **notas de flow** (`--formato nota`, uma linha por lente no sticky do passo);
+  - nos **estados** das telas (Offline, Sincronizando, Pendente, Desfazer, Vazio de primeiro uso);
+  - nos **ADRs** do ARD (`--formato adr`);
+  - nos **critérios de aceite** das histórias (`--formato criterios`).
+- Pagamento nunca recebe optimistic UI, só estado pendente explícito. Ação frequente e reversível recebe optimistic UI com rollback. Exclusão recebe undo over confirm. O `lentes.py` já decide assim. Não inverta sem um motivo escrito em Decisões.
+- Ajuste de feature num pacote publicado (§0b de `atualizar-produto.md`): rode com `--antes <texto anterior>`, aplique as lentes que entram e revise as que saem.
 
 ### Consistência
 
@@ -642,7 +656,8 @@ Depois dos portões. Detalhes, tamanhos e modelos dos arquivos em `references/la
 - `DESIGN.md`: o `design_brief.py`, os tokens do `brand.py`, componentes, motion, estados e a direção escolhida.
 - `PRD.md`: o PRD e as user stories do doc, em markdown, no idioma-base.
 - `LEIS.md`: as leis do produto, geradas por `scripts/leis_check.py --md` a partir do `build/leis.py`, com status (proposta ou aprovada), autoridade, domínio, observação, modelo, defeito a pegar e prova (oracle, e2e, só no app real). É a entrada do `oracles-design` do TanStack Oracles (`references/leis-do-produto.md`).
-- `CLAUDE.md`: stack (web ou Expo), comandos, regras de qualidade, como verificar o próprio trabalho de ponta a ponta, a seção **Provar que funciona** (leis com o Oracles, e2e dos flows, a sequência de polimento do Emil: `break-ui` → `fix-layout-shift` → `mobile-native` → `review-animations` → `emil-design-eng`, e `learn-taste` no fim de cada sessão) e as skills recomendadas para a implementação.
+- `LENTES.md`: o `build/lentes.md`, as lentes de cada épico com decisão e Verify. No repo do produto, é o registro que os agentes atualizam quando uma feature muda (`lentes.py --antes`).
+- `CLAUDE.md`: stack (web ou Expo), comandos, regras de qualidade, como verificar o próprio trabalho de ponta a ponta, a seção **Provar que funciona** (leis com o Oracles, e2e dos flows, a sequência de polimento do Emil: `break-ui` → `fix-layout-shift` → `mobile-native` → `review-animations` → `emil-design-eng`, e `learn-taste` no fim de cada sessão) e as skills recomendadas para a implementação. Inclui o bloco **Lentes (right-word)**, e a instrução de instalar a skill no repo com `python3 <zietec-skills>/skills/product/right-word/scripts/instalar.py <repo>` (copia para `.claude/skills/right-word`).
 
 ---
 

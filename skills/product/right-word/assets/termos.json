@@ -1,4 +1,874 @@
 {
+ "gatilhos": [
+  {
+   "id": "dinheiro",
+   "nome": "Pagamento, cobrança ou saldo",
+   "chaves": [
+    "pagamento",
+    "pagar",
+    "cobranc",
+    "cobrar",
+    "checkout",
+    "assinatura",
+    "plano pago",
+    "pix",
+    "boleto",
+    "stripe",
+    "fatura",
+    "reembolso",
+    "estorno",
+    "saldo",
+    "carteira",
+    "payment",
+    "charge",
+    "invoice",
+    "refund",
+    "billing",
+    "subscription",
+    "rechnung"
+   ],
+   "lentes": [
+    [
+     "Idempotency",
+     "Idempotency-Key por tentativa de pagamento; repetir devolve o primeiro resultado."
+    ],
+    [
+     "Invariant",
+     "Saldo e totais nunca divergem da soma das linhas; checado no domínio e no banco."
+    ],
+    [
+     "Backoff with jitter",
+     "Retry só em falha de rede ou 5xx, com backoff e jitter; nunca em recusa do cartão."
+    ],
+    [
+     "Error prevention and recovery",
+     "Recusa explica o motivo e oferece outro meio de pagamento sem perder o carrinho."
+    ],
+    [
+     "Response time limits",
+     "Sem optimistic UI em dinheiro: estado pendente explícito até a confirmação, progresso acima de 1 s."
+    ],
+    [
+     "Peak-end rule",
+     "O momento pago tem confirmação clara e um resumo do que a pessoa ganhou."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "estoque",
+   "nome": "Reserva, agenda ou estoque limitado",
+   "chaves": [
+    "reserva",
+    "reservar",
+    "agenda",
+    "agendar",
+    "horario",
+    "vaga",
+    "estoque",
+    "lugar",
+    "assento",
+    "ingresso",
+    "booking",
+    "slot",
+    "inventory",
+    "stock",
+    "seat",
+    "termin"
+   ],
+   "lentes": [
+    [
+     "Linearizability",
+     "Reservar é uma atualização condicional única; dois pedidos pelo último item, só um vence."
+    ],
+    [
+     "Invariant",
+     "Nunca mais reservas que capacidade; checado no banco (constraint), não só na tela."
+    ],
+    [
+     "Idempotency",
+     "Reenviar a mesma reserva não cria duas."
+    ],
+    [
+     "Error prevention and recovery",
+     "Quem perde a corrida vê o próximo horário livre, sem recomeçar."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "formulario",
+   "nome": "Formulário ou cadastro",
+   "chaves": [
+    "formulario",
+    "cadastro",
+    "cadastrar",
+    "preencher",
+    "onboarding form",
+    "form",
+    "input",
+    "signup",
+    "sign up",
+    "registro"
+   ],
+   "lentes": [
+    [
+     "Poka-yoke",
+     "Escolha em vez de texto livre onde houver lista; limites no controle, não na validação."
+    ],
+    [
+     "Error prevention and recovery",
+     "Valida ao sair do campo, mantém tudo o que foi digitado e foca o campo com erro."
+    ],
+    [
+     "Sensible defaults",
+     "Preenche o que dá para inferir (país, moeda, fuso, dados já conhecidos)."
+    ],
+    [
+     "Autosave",
+     "Formulário longo salva rascunho; fechar e voltar não perde nada."
+    ],
+    [
+     "Verb-first labels",
+     "Botão final diz o resultado: “Criar conta”, não “Enviar”."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "lista",
+   "nome": "Lista, busca ou filtro",
+   "chaves": [
+    "lista",
+    "listagem",
+    "busca",
+    "buscar",
+    "pesquis",
+    "filtro",
+    "filtrar",
+    "tabela",
+    "feed",
+    "catalogo",
+    "search",
+    "filter",
+    "table",
+    "list"
+   ],
+   "lentes": [
+    [
+     "Debounce vs throttle",
+     "Busca com debounce de 250 ms e cancelamento do pedido anterior."
+    ],
+    [
+     "Empty state",
+     "Três telas distintas: primeiro uso, filtro sem resultado e falha ao carregar."
+    ],
+    [
+     "Perceived latency",
+     "Skeleton com a geometria final; resultados parciais quando houver streaming."
+    ],
+    [
+     "Prefetch on intent",
+     "Detalhe do item começa a carregar no hover ou no toque."
+    ],
+    [
+     "Information density",
+     "Densidade pelo uso: operador vê mais linhas; quem chega vê menos e maior."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "toggle",
+   "nome": "Ação rápida e frequente",
+   "chaves": [
+    "curtir",
+    "like",
+    "favoritar",
+    "favorito",
+    "marcar",
+    "concluir",
+    "check",
+    "toggle",
+    "seguir",
+    "salvar item",
+    "estrela",
+    "pin",
+    "fixar",
+    "follow",
+    "complete task"
+   ],
+   "lentes": [
+    [
+     "Optimistic UI",
+     "Muda na hora; envia em segundo plano; se falhar, volta e avisa uma vez."
+    ],
+    [
+     "Idempotency",
+     "Toque duplo não duplica: o estado final é o que vale."
+    ],
+    [
+     "Frequency-gated motion",
+     "Sem animação longa: no máximo 150 ms."
+    ],
+    [
+     "Undo over confirm",
+     "Desmarcar é o próprio desfazer; nada de diálogo."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "destrutiva",
+   "nome": "Excluir, arquivar ou cancelar",
+   "chaves": [
+    "excluir",
+    "apagar",
+    "deletar",
+    "remover",
+    "arquivar",
+    "cancelar conta",
+    "cancelar assinatura",
+    "descartar",
+    "delete",
+    "remove",
+    "archive",
+    "discard",
+    "loschen"
+   ],
+   "lentes": [
+    [
+     "Undo over confirm",
+     "Arquiva na hora com “Desfazer” por 6 s e lixeira de 30 dias; confirmação digitada só no irreversível."
+    ],
+    [
+     "Blast radius",
+     "Excluir em massa mostra quantos itens e quem é afetado antes de agir."
+    ],
+    [
+     "Verb-first labels",
+     "“Excluir projeto” e “Manter projeto”, nunca “Sim” e “Não”."
+    ],
+    [
+     "One verb per action",
+     "Arquivar (volta) e Excluir (não volta) nunca são sinônimos."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "offline",
+   "nome": "Uso em campo, offline ou rede ruim",
+   "chaves": [
+    "offline",
+    "sem internet",
+    "sem rede",
+    "em campo",
+    "de campo",
+    "obra",
+    "rural",
+    "sincroniz",
+    "sync",
+    "conexao ruim",
+    "low connectivity",
+    "field",
+    "baustelle"
+   ],
+   "lentes": [
+    [
+     "Local-first",
+     "Grava no aparelho primeiro e sincroniza depois; a tela nunca bloqueia esperando a rede."
+    ],
+    [
+     "Autosave",
+     "Cada alteração vai para o armazenamento local na hora."
+    ],
+    [
+     "Idempotency",
+     "Cada registro tem um id gerado no aparelho; reenviar a fila não duplica."
+    ],
+    [
+     "Backoff with jitter",
+     "Fila de envio com backoff e jitter quando a rede volta."
+    ],
+    [
+     "Complete state coverage",
+     "Estados Offline, Sincronizando, Conflito e Falhou, visíveis e discretos."
+    ]
+   ],
+   "aberto": "Conflito de edição no mesmo registro: last-write-wins por campo (padrão) ou revisão manual. Fica LWW por campo até alguém pedir o contrário."
+  },
+  {
+   "id": "colaboracao",
+   "nome": "Várias pessoas no mesmo dado",
+   "chaves": [
+    "equipe edita",
+    "time edita",
+    "mesmo registro",
+    "edicao simultanea",
+    "compartilhad",
+    "colaborativ",
+    "multiusuario",
+    "varios usuarios",
+    "tempo real",
+    "realtime",
+    "shared",
+    "collaborat",
+    "multiplayer"
+   ],
+   "lentes": [
+    [
+     "Last-write-wins",
+     "LWW só em campo de um dono; texto compartilhado usa merge ou aviso “editado por Ana há 2 min”."
+    ],
+    [
+     "Optimistic UI",
+     "A própria edição aparece na hora; a dos outros chega com indicação de autor."
+    ],
+    [
+     "Stable identity",
+     "Cada pessoa com a mesma cor e avatar em todo lugar."
+    ],
+    [
+     "Linearizability",
+     "Contadores e estados únicos (responsável, status) mudam por operação condicional."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "primeiro_uso",
+   "nome": "Primeiro uso e ativação",
+   "chaves": [
+    "onboarding",
+    "primeiro uso",
+    "primeiro acesso",
+    "boas-vindas",
+    "boas vindas",
+    "welcome",
+    "ativacao",
+    "activation",
+    "first run",
+    "trial"
+   ],
+   "lentes": [
+    [
+     "Time to value",
+     "Primeiro resultado real em menos de 60 s; cadastro só depois do valor."
+    ],
+    [
+     "Cold start",
+     "Importar de onde a pessoa já tem os dados, ou exemplo marcado como exemplo."
+    ],
+    [
+     "Empty state",
+     "Cada lista vazia ensina o primeiro passo com uma ação."
+    ],
+    [
+     "Sensible defaults",
+     "Configuração inicial já pronta; ajustes depois."
+    ],
+    [
+     "Progressive disclosure",
+     "Uma decisão por tela; o avançado aparece com o uso."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "numeros",
+   "nome": "Painel, relatório ou valores",
+   "chaves": [
+    "dashboard",
+    "painel",
+    "relatorio",
+    "grafico",
+    "metrica",
+    "kpi",
+    "preco",
+    "valor",
+    "total",
+    "saldo",
+    "report",
+    "chart",
+    "price",
+    "metric"
+   ],
+   "lentes": [
+    [
+     "Tabular numerals",
+     "Todo número que muda ou se alinha usa tabular-nums; colunas alinhadas à direita."
+    ],
+    [
+     "Visual hierarchy",
+     "Um número principal por tela; o resto em tamanho e cor secundários."
+    ],
+    [
+     "Information density",
+     "Tabela densa para quem opera; resumo grande para quem só consulta."
+    ],
+    [
+     "Single source of truth",
+     "Cada métrica tem uma definição só, usada no painel, no export e no e-mail."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "navegacao",
+   "nome": "Navegação, menu ou configurações",
+   "chaves": [
+    "menu",
+    "navegacao",
+    "configurac",
+    "ajustes",
+    "settings",
+    "sidebar",
+    "abas",
+    "tabs",
+    "navigation",
+    "preferenc"
+   ],
+   "lentes": [
+    [
+     "Information scent",
+     "Rótulos com a palavra do usuário; cada item com uma linha que diz o que tem dentro."
+    ],
+    [
+     "Progressive disclosure",
+     "As 4–5 opções mais usadas visíveis; o resto em “Avançado” com contagem."
+    ],
+    [
+     "Keyboard-first",
+     "No desktop, ⌘K encontra qualquer tela ou ação."
+    ],
+    [
+     "Front-loading",
+     "A palavra que diferencia vem primeiro em cada rótulo."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "gesto",
+   "nome": "Gesto, sheet ou transição",
+   "chaves": [
+    "swipe",
+    "deslizar",
+    "arrastar",
+    "drag",
+    "sheet",
+    "gaveta",
+    "modal",
+    "popover",
+    "transicao",
+    "gesto",
+    "pull to refresh",
+    "carrossel"
+   ],
+   "lentes": [
+    [
+     "Coyote time",
+     "Aceita o gesto até 120 ms depois do limite se a velocidade ainda aponta para fora."
+    ],
+    [
+     "Interruptible animation",
+     "Mola a partir da posição e velocidade atuais; inverter no meio não dá salto."
+    ],
+    [
+     "Ease-out vs ease-in",
+     "Entrada ease-out 160–220 ms; saída mais curta."
+    ],
+    [
+     "Transform-origin",
+     "Popover e menu nascem do controle que os abriu."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "sucesso",
+   "nome": "Momento de sucesso ou meta",
+   "chaves": [
+    "sucesso",
+    "concluido",
+    "meta",
+    "conquista",
+    "parabens",
+    "streak",
+    "sequencia",
+    "celebr",
+    "success",
+    "achievement",
+    "goal"
+   ],
+   "lentes": [
+    [
+     "Hitstop",
+     "Pausa de 60 ms no toque final antes do check; nada de confete por padrão."
+    ],
+    [
+     "Impact frame",
+     "Um quadro de destaque no instante da conclusão; estático com reduced motion."
+    ],
+    [
+     "Peak-end rule",
+     "Fim do flow com resumo do que foi alcançado e o próximo passo."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "espera_longa",
+   "nome": "Processamento longo, upload ou IA",
+   "chaves": [
+    "upload",
+    "importar",
+    "importacao",
+    "exportar",
+    "processando",
+    "gerar",
+    "geracao",
+    "ia ",
+    " ai ",
+    "llm",
+    "transcri",
+    "render",
+    "relatorio pdf",
+    "import",
+    "export",
+    "generate"
+   ],
+   "lentes": [
+    [
+     "Response time limits",
+     "Acima de 1 s, progresso com estimativa; acima de 10 s, a pessoa pode sair e é avisada."
+    ],
+    [
+     "Animate the result, not the wait",
+     "Sem animação decorando a espera; o resultado entra com movimento."
+    ],
+    [
+     "Liveness",
+     "Todo job termina em Concluído ou Falhou com motivo dentro de um prazo."
+    ],
+    [
+     "Graceful degradation",
+     "Se o serviço de IA cai, o resto do app segue e a ação mostra “tente de novo”."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "integracao",
+   "nome": "Integração externa, webhook ou API de terceiros",
+   "chaves": [
+    "webhook",
+    "integracao",
+    "api externa",
+    "terceiro",
+    "provedor",
+    "gateway",
+    "sincronizar com",
+    "oauth",
+    "import from",
+    "integration",
+    "third-party",
+    "provider"
+   ],
+   "lentes": [
+    [
+     "Idempotency",
+     "Webhook processado por id do evento; reentrega não repete efeito."
+    ],
+    [
+     "Backoff with jitter",
+     "Chamadas de saída com backoff, jitter e limite de tentativas."
+    ],
+    [
+     "Graceful degradation",
+     "Provedor fora do ar não derruba a tela; mostra o último dado conhecido."
+    ],
+    [
+     "Seam",
+     "Provedor atrás de uma interface própria; teste usa um fake."
+    ],
+    [
+     "Deep module",
+     "Uma função do domínio (ex.: cobrar(pedido)) esconde o SDK do provedor."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "jobs",
+   "nome": "Fila, tarefa agendada ou notificação",
+   "chaves": [
+    "fila",
+    "job",
+    "agendad",
+    "cron",
+    "lembrete",
+    "notificac",
+    "e-mail automatico",
+    "email automatico",
+    "worker",
+    "queue",
+    "scheduled",
+    "reminder",
+    "notification"
+   ],
+   "lentes": [
+    [
+     "Liveness",
+     "Todo job tem prazo; um vigia move os travados para Falhou com motivo."
+    ],
+    [
+     "Idempotency",
+     "Rodar o mesmo job duas vezes não manda duas notificações."
+    ],
+    [
+     "Deadlock freedom",
+     "Locks em ordem fixa e com timeout; nada de lock durante chamada de rede."
+    ],
+    [
+     "Vacuously true",
+     "Monitor que não processou nada alerta em vez de ficar verde."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "mudanca",
+   "nome": "Migração, refatoração ou lançamento arriscado",
+   "chaves": [
+    "migracao",
+    "migrar",
+    "refator",
+    "reescrever",
+    "lancamento",
+    "deploy",
+    "rollout",
+    "versao nova",
+    "mudar decisao",
+    "trocar provedor",
+    "migration",
+    "refactor",
+    "rewrite",
+    "release"
+   ],
+   "lentes": [
+    [
+     "Tracer bullet",
+     "Primeiro uma fatia fina de ponta a ponta em staging, depois o resto."
+    ],
+    [
+     "Feature flag",
+     "Liga por grupo (equipe → 5 % → 100 %) com botão de desligar sem deploy."
+    ],
+    [
+     "Blast radius",
+     "Plano diz quem é afetado em cada passo e o comando de volta."
+    ],
+    [
+     "Golden test",
+     "Saídas aprovadas (PDF, e-mail, export) comparadas antes e depois."
+    ],
+    [
+     "Seam",
+     "A troca acontece atrás de uma interface; o resto do código não muda."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "regra",
+   "nome": "Regra de negócio, cálculo ou preço",
+   "chaves": [
+    "regra",
+    "calculo",
+    "calcular",
+    "imposto",
+    "desconto",
+    "comissao",
+    "juros",
+    "divisao",
+    "rateio",
+    "tarifa",
+    "pricing",
+    "tax",
+    "discount",
+    "rule",
+    "formula"
+   ],
+   "lentes": [
+    [
+     "Invariant",
+     "A regra escrita como invariante no domínio, com nome e teste."
+    ],
+    [
+     "Property-based test",
+     "Teste gera milhares de entradas e checa a regra (ex.: rateio soma o total)."
+    ],
+    [
+     "Single source of truth",
+     "Tabelas de preço e alíquotas num lugar só, lidas pelo app, site e docs."
+    ],
+    [
+     "Guard clause",
+     "Entradas inválidas rejeitadas no topo, antes do cálculo."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "texto",
+   "nome": "Texto da interface, e-mail ou aviso",
+   "chaves": [
+    "texto",
+    "mensagem",
+    "botao",
+    "rotulo",
+    "copy",
+    "e-mail",
+    "email",
+    "aviso",
+    "toast",
+    "label",
+    "message",
+    "button"
+   ],
+   "lentes": [
+    [
+     "Microcopy",
+     "No ponto de decisão, o texto diz o resultado e tira o medo principal."
+    ],
+    [
+     "Verb-first labels",
+     "Botões com verbo + objeto; nada de OK, Enviar ou Sim."
+    ],
+    [
+     "One verb per action",
+     "Glossário de verbos do produto, igual na UI, nos e-mails e nos docs."
+    ],
+    [
+     "Front-loading",
+     "Assunto e título começam pelo que aconteceu."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "lento",
+   "nome": "Lentidão ou desempenho",
+   "chaves": [
+    "lento",
+    "lentidao",
+    "demora",
+    "travando",
+    "desempenho",
+    "performance",
+    "rapido",
+    "carregamento",
+    "slow",
+    "latency",
+    "fast"
+   ],
+   "lentes": [
+    [
+     "Perceived latency",
+     "Resposta visível em até 100 ms em toda ação."
+    ],
+    [
+     "Doherty threshold",
+     "Navegação abaixo de 400 ms no p75 de um celular médio."
+    ],
+    [
+     "Prefetch on intent",
+     "Rotas prováveis carregam no hover ou no toque."
+    ],
+    [
+     "Debounce vs throttle",
+     "Nenhum evento contínuo dispara trabalho sem debounce ou throttle."
+    ]
+   ],
+   "aberto": null
+  },
+  {
+   "id": "visual",
+   "nome": "Sistema visual e consistência",
+   "chaves": [
+    "design system",
+    "tema",
+    "tokens",
+    "dark mode",
+    "modo escuro",
+    "consistencia",
+    "componentes",
+    "theme",
+    "style guide"
+   ],
+   "lentes": [
+    [
+     "Design tokens",
+     "Nenhum valor solto fora dos tokens; componentes leem tokens semânticos."
+    ],
+    [
+     "Concentric radius",
+     "Raio interno = externo − espaçamento em todo aninhamento."
+    ],
+    [
+     "Optical alignment",
+     "Ícones assimétricos compensados no olho."
+    ],
+    [
+     "Stable identity",
+     "Cada entidade com o mesmo ícone, cor e nome em todo o app."
+    ]
+   ],
+   "aberto": null
+  }
+ ],
+ "sempre_feature": [
+  [
+   "Job to be done",
+   "Uma frase: quando <situação>, quero <progresso>, para <resultado>; o que não serve ao job sai."
+  ],
+  [
+   "Kano model",
+   "Classifica a feature: básica, desempenho ou encanto. Básicas antes de qualquer encanto."
+  ],
+  [
+   "Pit of success",
+   "Quem só segue os padrões termina num estado correto e seguro."
+  ],
+  [
+   "Escape hatch",
+   "Existe saída para o caso avançado (export, API, edição manual) sem pedir feature."
+  ]
+ ],
+ "sempre_revisao": [
+  [
+   "Paper cuts",
+   "Lista os pequenos atritos dos flows principais e corrige os de menos de 1 h."
+  ],
+  [
+   "Friction log",
+   "Alguém usa de ponta a ponta como usuário real e anota cada tropeço por gravidade."
+  ],
+  [
+   "Let the layout explain",
+   "Corta o texto de ajuda que só repete o que o agrupamento já mostra."
+  ],
+  [
+   "Dogfooding",
+   "O time usa para trabalho real antes do lançamento."
+  ],
+  [
+   "Low floor, high ceiling",
+   "Iniciante começa sem configurar; experiente vai longe sem outro produto."
+  ]
+ ],
  "glossario": [
   {
    "term": "Vacuously true",
@@ -944,7 +1814,8 @@
    "verify": "Record the interaction at 60 fps and count frames from keypress to first visible change.",
    "adj": "Real latency, optimistic UI, skeleton screen.",
    "forja": "Estado Carregando; §9 gate de estados.",
-   "gl": "ux/perception-and-cognition.md"
+   "gl": "ux/perception-and-cognition.md",
+   "ask": "What does the user see in the first 100 ms after acting, and can they do anything while waiting?"
   },
   {
    "term": "Optimistic UI",
@@ -960,7 +1831,8 @@
    "verify": "Throttle to offline, tap like, then restore: the heart must revert and the toast must appear once.",
    "adj": "Rollback, reconciliation, pending state.",
    "forja": "Sticky de flow em toda ação assíncrona.",
-   "gl": "ux/async-states-and-feedback.md"
+   "gl": "ux/async-states-and-feedback.md",
+   "ask": "Is the success rate high and the action reversible, so we can show the result before the server confirms?"
   },
   {
    "term": "Doherty threshold",
@@ -976,7 +1848,8 @@
    "verify": "Measure INP and route-change time at p75 on a mid-range phone.",
    "adj": "Response time limits, perceived latency.",
    "forja": "CLAUDE.md, Provar que funciona: orçamento de tempo por rota.",
-   "gl": null
+   "gl": null,
+   "ask": "Which interactions take longer than 400 ms to show a meaningful change?"
   },
   {
    "term": "Response time limits",
@@ -992,7 +1865,8 @@
    "verify": "List every async action with its measured p75 and the indicator it shows; no action is in the wrong bucket.",
    "adj": "Doherty threshold, visibility of system status.",
    "forja": "Catálogo de estados: qual indicador cada espera ganha.",
-   "gl": null
+   "gl": null,
+   "ask": "For each async action, which bucket is it in (0.1 s, 1 s, 10 s) and does its indicator match?"
   },
   {
    "term": "Prefetch on intent",
@@ -1008,7 +1882,8 @@
    "verify": "Network panel shows the request starting before the click; no prefetch fires for links merely scrolled past.",
    "adj": "Perceived latency, stale-while-revalidate.",
    "forja": "CLAUDE.md: rotas com loader (TanStack Router preload='intent').",
-   "gl": null
+   "gl": null,
+   "ask": "Which next view is predictable enough to start loading on hover or press?"
   },
   {
    "term": "Debounce vs throttle",
@@ -1024,7 +1899,8 @@
    "verify": "Type ten characters fast: exactly one request completes and stale responses never overwrite newer ones.",
    "adj": "Race condition, backpressure.",
    "forja": "Sticky de flow em busca e filtros.",
-   "gl": null
+   "gl": null,
+   "ask": "Does this input fire work on every event, and should it wait for a pause or cap the rate?"
   },
   {
    "term": "Animate the result, not the wait",
@@ -1040,7 +1916,8 @@
    "verify": "No animated element is visible while nothing has changed; every animation starts from a state change.",
    "adj": "Skeleton screen, frequency-gated motion.",
    "forja": "estilo-base.md, escada de duração; anti-slop.",
-   "gl": null
+   "gl": null,
+   "ask": "Is any motion decorating a delay instead of showing a state change?"
   },
   {
    "term": "Autosave",
@@ -1056,7 +1933,8 @@
    "verify": "Kill the tab mid-edit and reopen: the last edit is there; the status never says Saved before the server confirms.",
    "adj": "Local-first, idempotency, debounce.",
    "forja": "Estados: Salvando, Salvo, Falhou ao salvar.",
-   "gl": null
+   "gl": null,
+   "ask": "Can the user lose work by closing, crashing or losing the network before pressing Save?"
   },
   {
    "term": "Idempotency",
@@ -1073,7 +1951,8 @@
    "verify": "Fire the same request three times concurrently: one charge exists and all three responses are identical.",
    "adj": "Retry with backoff and jitter, atomicity.",
    "forja": "Leis: toda ação de dinheiro tem lei de idempotência.",
-   "gl": null
+   "gl": null,
+   "ask": "What happens if this request arrives twice: double click, retry, webhook redelivery?"
   },
   {
    "term": "Coyote time",
@@ -1089,7 +1968,8 @@
    "verify": "Slow-motion recording of near-threshold swipes: borderline releases dismiss; clear reversals don't.",
    "adj": "Input buffering, hysteresis.",
    "forja": "Flows com gesto; §9 revisão.",
-   "gl": "ux/input-forgiveness-and-errors.md"
+   "gl": "ux/input-forgiveness-and-errors.md",
+   "ask": "Is a gesture or input rejected when the user was a few milliseconds late?"
   },
   {
    "term": "Hitstop",
@@ -1105,7 +1985,8 @@
    "verify": "Frame-step the recording: the hold exists, is under 100 ms, and is skipped with reduced motion.",
    "adj": "Impact frame, follow-through.",
    "forja": "Momentos de sucesso (pagamento, meta).",
-   "gl": "ux/interaction-and-motion.md"
+   "gl": "ux/interaction-and-motion.md",
+   "ask": "Does the key success moment feel weightless because nothing pauses on impact?"
   },
   {
    "term": "Impact frame",
@@ -1121,7 +2002,8 @@
    "verify": "Frame-step shows exactly one overshoot frame; reduced motion shows the static end state.",
    "adj": "Hitstop, anticipation.",
    "forja": "Momentos de sucesso.",
-   "gl": "ux/interaction-and-motion.md"
+   "gl": "ux/interaction-and-motion.md",
+   "ask": "Is there one frame that marks the instant of completion?"
   },
   {
    "term": "Frequency-gated motion",
@@ -1137,7 +2019,8 @@
    "verify": "List interactions with their expected daily frequency and their duration; no high-frequency action exceeds 150 ms.",
    "adj": "Animate the result not the wait, reduced motion.",
    "forja": "estilo-base.md, escada de duração.",
-   "gl": null
+   "gl": null,
+   "ask": "How many times a day is this used, and is its animation short enough for that?"
   },
   {
    "term": "Ease-out vs ease-in",
@@ -1153,7 +2036,8 @@
    "verify": "Grep for transition timing: no ease-in on enter, no linear on UI movement.",
    "adj": "Transform-origin, frame budget.",
    "forja": "estilo-base.md, curvas.",
-   "gl": null
+   "gl": null,
+   "ask": "Do entering elements start fast, and do exits stay shorter?"
   },
   {
    "term": "Transform-origin",
@@ -1169,7 +2053,8 @@
    "verify": "Open each popover from each side: the scale anchor is the trigger in every placement.",
    "adj": "Spatial consistency, ease-out.",
    "forja": "Componentes de sobreposição.",
-   "gl": null
+   "gl": null,
+   "ask": "Does each popover grow from the control that opened it?"
   },
   {
    "term": "Interruptible animation",
@@ -1185,7 +2070,8 @@
    "verify": "Tap open/close rapidly 10×: no snap, no queued animations, ends in the last requested state.",
    "adj": "Velocity handoff, CSS transitions over keyframes.",
    "forja": "Sheets e gavetas.",
-   "gl": "ux/interaction-and-motion.md"
+   "gl": "ux/interaction-and-motion.md",
+   "ask": "What happens if the user reverses the action mid-animation?"
   },
   {
    "term": "Concentric radius",
@@ -1201,7 +2087,8 @@
    "verify": "Script over the tokens: every nested pair satisfies inner = outer − gap ± 1.",
    "adj": "Design tokens, optical alignment.",
    "forja": "estilo-base.md, raios.",
-   "gl": null
+   "gl": null,
+   "ask": "Do nested rounded corners follow inner = outer − padding?"
   },
   {
    "term": "Tabular numerals",
@@ -1217,7 +2104,8 @@
    "verify": "shift_check on a counter tick reports no movement; columns align at the decimal.",
    "adj": "Layout shift, visual hierarchy.",
    "forja": "§9 shift_check; tabelas de preço.",
-   "gl": null
+   "gl": null,
+   "ask": "Do changing or aligned numbers shift width as they update?"
   },
   {
    "term": "Design tokens",
@@ -1233,7 +2121,8 @@
    "verify": "Grep the components for #hex and bare px: zero hits outside the token file.",
    "adj": "Single source of truth, concentric radius.",
    "forja": "DESIGN.md; Design System.",
-   "gl": null
+   "gl": null,
+   "ask": "Are there raw colours, spacings or radii outside the token file?"
   },
   {
    "term": "Optical alignment",
@@ -1249,7 +2138,8 @@
    "verify": "Overlay screenshots at 400%: perceived centers line up.",
    "adj": "Concentric radius, visual hierarchy.",
    "forja": "Revisão visual §9.",
-   "gl": null
+   "gl": null,
+   "ask": "Does any icon or glyph look off-centre even though its box is centred?"
   },
   {
    "term": "Information density",
@@ -1265,7 +2155,8 @@
    "verify": "Count rows above the fold at 1440×900 and decisions per onboarding screen against the target.",
    "adj": "Progressive disclosure, cognitive load.",
    "forja": "Escopo de telas; desktop vs mobile.",
-   "gl": null
+   "gl": null,
+   "ask": "Does this surface show the right amount for its user: an operator or a first-timer?"
   },
   {
    "term": "Stable identity",
@@ -1281,7 +2172,8 @@
    "verify": "Table of entities × surfaces: every cell uses the same name and icon.",
    "adj": "Spatial consistency, Jakob's law.",
    "forja": "Glossário de domínio; paridade entre telas.",
-   "gl": null
+   "gl": null,
+   "ask": "Does this entity keep one name, icon, colour and place on every screen?"
   },
   {
    "term": "Visual hierarchy",
@@ -1297,7 +2189,8 @@
    "verify": "Squint test / blur screenshot: the primary element is still the first thing seen.",
    "adj": "Information density, tabular numerals.",
    "forja": "Revisão de design §9.",
-   "gl": null
+   "gl": null,
+   "ask": "What is seen first on this screen, and is it the most important thing?"
   },
   {
    "term": "Progressive disclosure",
@@ -1313,7 +2206,8 @@
    "verify": "First-time users complete the main task without opening Advanced; power users find each option within 2 clicks.",
    "adj": "Information scent, information density.",
    "forja": "Escopo; telas de configuração.",
-   "gl": "ux/navigation-and-information-architecture.md"
+   "gl": "ux/navigation-and-information-architecture.md",
+   "ask": "Which options do 80 % of users never touch, and can they move one level down?"
   },
   {
    "term": "Information scent",
@@ -1329,7 +2223,8 @@
    "verify": "First-click test: ≥80% pick the right item for 'get my money back'.",
    "adj": "Wayfinding, verb-first labels.",
    "forja": "Revisão §9; navegação.",
-   "gl": "ux/navigation-and-information-architecture.md"
+   "gl": "ux/navigation-and-information-architecture.md",
+   "ask": "Does each label predict what is behind it in the user's own words?"
   },
   {
    "term": "Empty state",
@@ -1345,7 +2240,8 @@
    "verify": "Each list has three different screens: first-use empty, filtered-to-nothing, and failed-to-load.",
    "adj": "Cold start, time to value.",
    "forja": "Catálogo de estados: Vazio (E-*vazio*) com imagem.",
-   "gl": null
+   "gl": null,
+   "ask": "What does this view show on day one, after a filter that matches nothing, and when loading fails?"
   },
   {
    "term": "Keyboard-first",
@@ -1361,7 +2257,8 @@
    "verify": "Complete the 5 core tasks with the keyboard only; every menu item shows its shortcut.",
    "adj": "Keyboard operability, frequency-gated motion.",
    "forja": "Desktop; acessibilidade.",
-   "gl": null
+   "gl": null,
+   "ask": "Can the frequent actions be done without the mouse, and is there one place to find any action?"
   },
   {
    "term": "Let the layout explain",
@@ -1377,7 +2274,8 @@
    "verify": "Remove all helper text in a test: users still fill the form correctly.",
    "adj": "Visual hierarchy, microcopy.",
    "forja": "Anti-slop: texto que só repete o layout.",
-   "gl": null
+   "gl": null,
+   "ask": "Which helper texts only restate what grouping or order could show?"
   },
   {
    "term": "Front-loading",
@@ -1393,7 +2291,8 @@
    "verify": "Truncate each label to 24 chars: it still identifies the item.",
    "adj": "Information scent, microcopy.",
    "forja": "Texto da interface; e-mails transacionais.",
-   "gl": null
+   "gl": null,
+   "ask": "Do titles and messages put the distinguishing words first?"
   },
   {
    "term": "Graceful degradation",
@@ -1409,7 +2308,8 @@
    "verify": "Kill the recommendations service in staging: the core flow completes and no error is user-visible.",
    "adj": "Fault isolation, timeout, progressive enhancement.",
    "forja": "Estados: Parcial; resiliência.",
-   "gl": "resilience/failure-design-and-flow-control.md"
+   "gl": "resilience/failure-design-and-flow-control.md",
+   "ask": "If this dependency is down, what keeps working and what quietly disappears?"
   },
   {
    "term": "Poka-yoke",
@@ -1425,7 +2325,8 @@
    "verify": "Try to submit every invalid combination: the UI makes each one unreachable.",
    "adj": "Constrained input, error prevention.",
    "forja": "Formulários; leis de produto.",
-   "gl": null
+   "gl": null,
+   "ask": "Which wrong inputs could the UI make impossible instead of validating afterwards?"
   },
   {
    "term": "Error prevention and recovery",
@@ -1441,7 +2342,8 @@
    "verify": "Trigger each error: input is preserved and the message names an action.",
    "adj": "Poka-yoke, validation timing, undo.",
    "forja": "Estados: Erro; texto.",
-   "gl": null
+   "gl": null,
+   "ask": "When this fails, does the user keep their input and see the one action that fixes it?"
   },
   {
    "term": "Complete state coverage",
@@ -1457,7 +2359,8 @@
    "verify": "State matrix screens × states with no empty cell; each state reachable in the prototype.",
    "adj": "Empty state, vacuously true.",
    "forja": "Catálogo de estados §5; gate de estados §9.",
-   "gl": null
+   "gl": null,
+   "ask": "Which of loading, empty, partial, error, offline and no-permission is not designed yet?"
   },
   {
    "term": "Undo over confirm",
@@ -1473,7 +2376,8 @@
    "verify": "Every destructive action is either undoable or behind a typed confirmation; none uses a plain 'Are you sure?'.",
    "adj": "Undo, destructive action protection, blast radius.",
    "forja": "Estados: Concluído com Desfazer.",
-   "gl": null
+   "gl": null,
+   "ask": "Is this action reversible, so it can happen now with Undo instead of a dialog?"
   },
   {
    "term": "Last-write-wins",
@@ -1489,7 +2393,8 @@
    "verify": "Two clients edit concurrently: the chosen rule is applied and no edit disappears without a trace.",
    "adj": "Race condition, linearizability, local-first.",
    "forja": "Leis: conflito de edição.",
-   "gl": null
+   "gl": null,
+   "ask": "If two people edit this at the same time, whose change survives and does anyone notice?"
   },
   {
    "term": "Local-first",
@@ -1505,7 +2410,8 @@
    "verify": "Airplane mode: create, edit, reopen; reconnect: everything syncs once with no duplicates.",
    "adj": "Eventual consistency UX, idempotency, last-write-wins.",
    "forja": "Estados: Offline; ARD.",
-   "gl": null
+   "gl": null,
+   "ask": "Does this need to work with no or bad network, and where does the truth live meanwhile?"
   },
   {
    "term": "Microcopy",
@@ -1521,7 +2427,8 @@
    "verify": "Read each screen's text alone: the user knows what each button does and what it costs.",
    "adj": "Verb-first labels, front-loading.",
    "forja": "traducao_check; anti-slop.",
-   "gl": null
+   "gl": null,
+   "ask": "At this decision point, does the text say the outcome and remove the main fear?"
   },
   {
    "term": "Verb-first labels",
@@ -1537,7 +2444,8 @@
    "verify": "No button in the app reads OK, Submit, Yes or No.",
    "adj": "One verb per action, microcopy.",
    "forja": "Texto da interface; slop_check.",
-   "gl": null
+   "gl": null,
+   "ask": "Does every button name the action and its object?"
   },
   {
    "term": "One verb per action",
@@ -1553,7 +2461,8 @@
    "verify": "Grep the strings for synonym pairs: each action maps to one verb.",
    "adj": "Stable identity, verb-first labels.",
    "forja": "Glossário de domínio; traducao_check.",
-   "gl": null
+   "gl": null,
+   "ask": "Is the same action called by different verbs anywhere?"
   },
   {
    "term": "Time to value",
@@ -1569,7 +2478,8 @@
    "verify": "Fresh-install timing: first value moment under the target in 5 out of 5 runs.",
    "adj": "Cold start, sensible defaults, empty state.",
    "forja": "Brief §1; flows de onboarding.",
-   "gl": null
+   "gl": null,
+   "ask": "How long from first open to the first real result, and what stands in the way?"
   },
   {
    "term": "Pit of success",
@@ -1585,7 +2495,8 @@
    "verify": "A new user following only defaults ends in a valid, safe configuration.",
    "adj": "Sensible defaults, poka-yoke.",
    "forja": "Leis; padrões de configuração.",
-   "gl": null
+   "gl": null,
+   "ask": "If the user only follows defaults, do they end in a correct and safe state?"
   },
   {
    "term": "Sensible defaults",
@@ -1601,7 +2512,8 @@
    "verify": "Usage data or test: most users never change the default and the ones who do find it.",
    "adj": "Pit of success, escape hatch.",
    "forja": "Brief; telas de configuração.",
-   "gl": null
+   "gl": null,
+   "ask": "Which choice would most users make, and is it already selected?"
   },
   {
    "term": "Escape hatch",
@@ -1617,7 +2529,8 @@
    "verify": "Pick 3 advanced requests from support: each is possible without a feature request.",
    "adj": "Low floor high ceiling, progressive disclosure.",
    "forja": "Roadmap; API.",
-   "gl": null
+   "gl": null,
+   "ask": "What does a power user do when the simple path is not enough?"
   },
   {
    "term": "Low floor, high ceiling",
@@ -1633,7 +2546,8 @@
    "verify": "A first-timer finishes the core task unaided; an expert can do the 3 advanced scenarios.",
    "adj": "Escape hatch, progressive disclosure.",
    "forja": "Escopo e personas.",
-   "gl": null
+   "gl": null,
+   "ask": "Can a beginner start with zero setup while experts still go far?"
   },
   {
    "term": "Paper cuts",
@@ -1649,7 +2563,8 @@
    "verify": "Paper-cut list with status; count trends down each release.",
    "adj": "Friction log, complete state coverage.",
    "forja": "Revisão §9; lista de ajustes.",
-   "gl": null
+   "gl": null,
+   "ask": "Which small frictions appear in the core flows every day?"
   },
   {
    "term": "Friction log",
@@ -1665,7 +2580,8 @@
    "verify": "The log exists, every red item has an owner, and a rerun shows fewer reds.",
    "adj": "Paper cuts, time to value.",
    "forja": "Revisor cego §9; réplica de fluxos.",
-   "gl": null
+   "gl": null,
+   "ask": "Has someone used this end to end as a real user and written down each stumble?"
   },
   {
    "term": "Kano model",
@@ -1681,7 +2597,8 @@
    "verify": "Every backlog item has a Kano class and must-haves are all done before any delighter.",
    "adj": "Time to value, peak-end rule.",
    "forja": "Roadmap e cronograma.",
-   "gl": null
+   "gl": null,
+   "ask": "Is this a must-have, a performance axis or a delighter?"
   },
   {
    "term": "Peak-end rule",
@@ -1697,7 +2614,8 @@
    "verify": "The flow has one designed peak and a designed end screen; both tested.",
    "adj": "Hitstop, time to value.",
    "forja": "Momentos de sucesso; fim de fluxo.",
-   "gl": null
+   "gl": null,
+   "ask": "What is the best moment of this flow and how does it end?"
   },
   {
    "term": "Cold start",
@@ -1713,7 +2631,8 @@
    "verify": "A new account with no import still shows useful output in the first session.",
    "adj": "Empty state, time to value.",
    "forja": "Brief; onboarding.",
-   "gl": null
+   "gl": null,
+   "ask": "Is the product useful for someone with no data, content or contacts yet?"
   },
   {
    "term": "Job to be done",
@@ -1729,7 +2648,8 @@
    "verify": "Every screen in the flow maps to a step of the job; five target users describe the job in their own words the same way.",
    "adj": "Time to value, Kano model.",
    "forja": "Brief §1 (dor, ICP); skill produto.",
-   "gl": null
+   "gl": null,
+   "ask": "What progress is the person trying to make, and what else could they hire instead?"
   },
   {
    "term": "Dogfooding",
@@ -1745,7 +2665,8 @@
    "verify": "The friction log has entries from at least 3 people across 10 working days; every red item is closed or explicitly deferred.",
    "adj": "Friction log, paper cuts.",
    "forja": "Lançamento; revisor cego §9.",
-   "gl": null
+   "gl": null,
+   "ask": "Does the team use this for real work before customers do?"
   },
   {
    "term": "Liveness",
@@ -1761,7 +2682,8 @@
    "verify": "Inject a hung worker: the job still reaches a terminal state within the bound.",
    "adj": "Safety, deadlock freedom, starvation freedom.",
    "forja": "Leis: toda espera tem fim.",
-   "gl": "systems/concurrency-and-progress.md"
+   "gl": "systems/concurrency-and-progress.md",
+   "ask": "Does every job, request or wait reach a terminal state within a bound?"
   },
   {
    "term": "Deadlock freedom",
@@ -1777,7 +2699,8 @@
    "verify": "Stress test with randomized ordering: no wait exceeds the timeout.",
    "adj": "Liveness, timeout.",
    "forja": "ARD; leis de concorrência.",
-   "gl": "systems/concurrency-and-progress.md"
+   "gl": "systems/concurrency-and-progress.md",
+   "ask": "Can two processes end up waiting on each other forever?"
   },
   {
    "term": "Linearizability",
@@ -1793,7 +2716,8 @@
    "verify": "Concurrent purchase test with 100 buyers for 1 item: exactly one succeeds.",
    "adj": "Serializability, read-your-writes, race condition.",
    "forja": "Leis de estoque e dinheiro.",
-   "gl": "systems/consistency-and-distribution.md"
+   "gl": "systems/consistency-and-distribution.md",
+   "ask": "Can two concurrent operations both succeed when only one should?"
   },
   {
    "term": "Vacuously true",
@@ -1809,7 +2733,8 @@
    "verify": "Run every check on an empty fixture: it reports 'nothing checked' as a failure.",
    "adj": "False negative, denominator blindness.",
    "forja": "§9: gate com zero entradas falha.",
-   "gl": "logic-and-measurement/truth-evidence-and-metrics.md"
+   "gl": "logic-and-measurement/truth-evidence-and-metrics.md",
+   "ask": "Would this check pass if it examined nothing?"
   },
   {
    "term": "Invariant",
@@ -1825,7 +2750,8 @@
    "verify": "Property test runs random sequences of mutations and asserts the invariant after each.",
    "adj": "Guard clause, property-based test, single source of truth.",
    "forja": "Leis do produto (cada lei é um invariante).",
-   "gl": null
+   "gl": null,
+   "ask": "What must be true about this data before and after every operation?"
   },
   {
    "term": "Tracer bullet",
@@ -1841,7 +2767,8 @@
    "verify": "The slice runs end to end in staging; the PR touches every layer and nothing else.",
    "adj": "Seam, feature flag.",
    "forja": "Roadmap por fatias; cronograma.",
-   "gl": null
+   "gl": null,
+   "ask": "What is the thinnest slice that crosses every layer and works for real?"
   },
   {
    "term": "Deep module",
@@ -1857,7 +2784,8 @@
    "verify": "Count the public surface: fewer exported functions, callers don't import provider types.",
    "adj": "Seam, single source of truth.",
    "forja": "ARD; CLAUDE.md, arquitetura.",
-   "gl": null
+   "gl": null,
+   "ask": "Does the interface hide the complexity, or leak provider and implementation details to callers?"
   },
   {
    "term": "Seam",
@@ -1873,7 +2801,8 @@
    "verify": "Tests run without network or real time; swapping the provider touches one file.",
    "adj": "Deep module, golden test.",
    "forja": "CLAUDE.md, Provar que funciona.",
-   "gl": null
+   "gl": null,
+   "ask": "Where can behaviour be swapped for a test or another provider without editing the caller?"
   },
   {
    "term": "Guard clause",
@@ -1889,7 +2818,8 @@
    "verify": "Max nesting depth 2 in the function; each guard has a test.",
    "adj": "Invariant, poka-yoke.",
    "forja": "Código do build.",
-   "gl": null
+   "gl": null,
+   "ask": "Which invalid inputs are handled deep in nested logic instead of rejected at the top?"
   },
   {
    "term": "Blast radius",
@@ -1905,7 +2835,8 @@
    "verify": "Document who is affected at each step and the rollback command; dry run on a copy.",
    "adj": "Feature flag, canary release, fault isolation.",
    "forja": "Lançamento e handoff.",
-   "gl": null
+   "gl": null,
+   "ask": "If this change is wrong, who is affected and how fast can it be undone?"
   },
   {
    "term": "Feature flag",
@@ -1921,7 +2852,8 @@
    "verify": "Flag off restores the old path in under a minute; a ticket exists to delete the flag.",
    "adj": "Blast radius, canary release.",
    "forja": "Roadmap; lançamento.",
-   "gl": "product-and-evolution/contracts-and-change.md"
+   "gl": "product-and-evolution/contracts-and-change.md",
+   "ask": "Can this be released gradually and switched off without a deploy?"
   },
   {
    "term": "Backoff with jitter",
@@ -1937,7 +2869,8 @@
    "verify": "Simulated outage with 1,000 clients: retries spread out, no synchronized spikes.",
    "adj": "Idempotency, circuit breaker.",
    "forja": "ARD; resiliência.",
-   "gl": "resilience/failure-design-and-flow-control.md"
+   "gl": "resilience/failure-design-and-flow-control.md",
+   "ask": "When this call fails, will all clients retry at the same moment?"
   },
   {
    "term": "Golden test",
@@ -1953,7 +2886,8 @@
    "verify": "Changing a margin fails the test with a visible diff.",
    "adj": "Property-based test, seam.",
    "forja": "Fixtures; tests/rodar.py.",
-   "gl": null
+   "gl": null,
+   "ask": "Which output is reviewed by a human and should not change silently?"
   },
   {
    "term": "Single source of truth",
@@ -1969,7 +2903,8 @@
    "verify": "Grep for price literals outside the source: zero; changing the source updates all three.",
    "adj": "Design tokens, invariant.",
    "forja": "Leis e DESIGN.md (tokens).",
-   "gl": null
+   "gl": null,
+   "ask": "Where is this fact defined, and how many other places copy it?"
   },
   {
    "term": "Property-based test",
@@ -1985,7 +2920,8 @@
    "verify": "The generator runs 1,000 cases; a planted rounding bug is found and shrunk.",
    "adj": "Invariant, golden test, vacuously true.",
    "forja": "Leis → oráculo (TanStack Oracles).",
-   "gl": null
+   "gl": null,
+   "ask": "Which rule must hold for every input, not just three examples?"
   }
  ]
 }

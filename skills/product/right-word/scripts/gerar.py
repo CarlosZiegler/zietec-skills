@@ -7,7 +7,7 @@ import json, os, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-from termos import TERMOS, GRUPOS, FONTES, REFERENCIAS, DESTAQUES, MAPA_57, por_grupo  # noqa: E402
+from termos import TERMOS, GRUPOS, FONTES, REFERENCIAS, DESTAQUES, MAPA_57, GATILHOS, SEMPRE_FEATURE, SEMPRE_REVISAO, por_grupo  # noqa: E402
 
 SKILL = os.path.dirname(AQUI)
 FORJA = os.path.join(SKILL, "..", "..", "design", "forja", "references", "glossario", "forja-extra.md")
@@ -22,6 +22,8 @@ def entrada_skill(t):
         f"*{t['pt']}*",
         "",
         f"**Meaning.** {t['meaning']}",
+        "",
+        f"**Ask.** {t['ask']}",
         "",
         f"**You've met it.** {t['met']}",
         "",
@@ -59,6 +61,22 @@ def ler_glossario():
     return out
 
 
+def gerar_mapa_lentes():
+    L = ["# Lentes automáticas: traço da feature → lentes", "",
+         "Gerado de `scripts/termos.py` (GATILHOS). `scripts/lentes.py` detecta os traços no texto da feature e aplica",
+         "estas decisões padrão sem perguntar. Só o que está em **Em aberto** é decisão do dono, e já vem com o padrão.", "",
+         "## Sempre, em toda feature", ""]
+    L += [f"- **{t}**: {d}" for t, d in SEMPRE_FEATURE]
+    L += ["", "## Sempre, em toda revisão", ""] + [f"- **{t}**: {d}" for t, d in SEMPRE_REVISAO] + [""]
+    for g in GATILHOS:
+        L += [f"## {g['nome']} (`{g['id']}`)", "", "Palavras que acionam: " + ", ".join(g["chaves"]) + ".", ""]
+        L += [f"- **{t}**: {d}" for t, d in g["lentes"]]
+        if g.get("aberto"):
+            L += ["", f"Em aberto: {g['aberto']}"]
+        L.append("")
+    open(os.path.join(SKILL, "references", "lentes.md"), "w").write("\n".join(L))
+
+
 def gerar_skill():
     pasta = os.path.join(SKILL, "references", "termos")
     os.makedirs(pasta, exist_ok=True)
@@ -94,7 +112,9 @@ def gerar_skill():
     open(os.path.join(SKILL, "references", "fontes.md"), "w").write("\n".join(f))
 
     os.makedirs(os.path.join(SKILL, "assets"), exist_ok=True)
-    json.dump({"glossario": ler_glossario(), "grupos": GRUPOS, "fontes": FONTES, "referencias": REFERENCIAS,
+    gerar_mapa_lentes()
+    json.dump({"gatilhos": GATILHOS, "sempre_feature": SEMPRE_FEATURE, "sempre_revisao": SEMPRE_REVISAO,
+               "glossario": ler_glossario(), "grupos": GRUPOS, "fontes": FONTES, "referencias": REFERENCIAS,
                "destaques": DESTAQUES, "termos": TERMOS},
               open(os.path.join(SKILL, "assets", "termos.json"), "w"), ensure_ascii=False, indent=1)
 
@@ -107,7 +127,7 @@ def gerar_forja():
            "",
            "Completa o software-craft-glossary com a lista de 57 palavras do @chenchengpro (resposta ao post do @poteto) e os 12 cards dumb→smart de engenharia do @vineerpasam. Os termos que o glossário já tinha (coyote time, optimistic UI, feature flag, backoff with jitter…) ficam no arquivo original.",
            "",
-           "Formato curto: **Meaning · Prompt · Verify · Adjacent · Na Forja**. O **Prompt** é o pedido já com o termo e o critério; copie o padrão para notas de flow, leis e `CLAUDE.md`.",
+           "Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O **Prompt** é o pedido já com o termo e o critério; copie o padrão para notas de flow, leis e `CLAUDE.md`.",
            ""]
     for gid, nome, sub, ts in por_grupo():
         ts = [t for t in ts if not t["gl"]]
@@ -117,6 +137,7 @@ def gerar_forja():
         for t in ts:
             out += [f"### {t['term']}", "",
                     f"**Meaning.** {t['meaning']}", "",
+                    f"**Ask.** {t['ask']}", "",
                     f"**Prompt.** {t['smart']}", "",
                     f"**Verify.** {t['verify']}", "",
                     f"**Adjacent.** {t['adj']}", "",

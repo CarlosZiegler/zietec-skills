@@ -8,6 +8,8 @@ O sistema responde antes de você duvidar.
 
 **Meaning.** The wait the user feels, shaped by feedback, motion and what they can do meanwhile, as opposed to the wait the clock measures.
 
+**Ask.** What does the user see in the first 100 ms after acting, and can they do anything while waiting?
+
 **You've met it.** A busca que mostra resultados parciais enquanto você digita parece instantânea, mesmo quando a completa leva um segundo.
 
 **Dumb prompt.** “Make the search faster.”
@@ -25,6 +27,8 @@ O sistema responde antes de você duvidar.
 *Mostra o resultado antes do servidor confirmar.*
 
 **Meaning.** The interface applies the expected result immediately and reconciles with the server later, rolling back on failure.
+
+**Ask.** Is the success rate high and the action reversible, so we can show the result before the server confirms?
 
 **You've met it.** O coração do like enche no mesmo frame do toque, mesmo sem rede.
 
@@ -44,6 +48,8 @@ O sistema responde antes de você duvidar.
 
 **Meaning.** Below about 400 ms between action and response, people stay in flow; above it attention drifts and errors rise.
 
+**Ask.** Which interactions take longer than 400 ms to show a meaningful change?
+
 **You've met it.** Trocar de aba num app nativo não “pensa”; num app lento cada toque vira uma pausa.
 
 **Dumb prompt.** “The app feels sluggish.”
@@ -61,6 +67,8 @@ O sistema responde antes de você duvidar.
 *0,1 s parece instantâneo, 1 s mantém o fluxo, 10 s perde a atenção.*
 
 **Meaning.** Nielsen's three limits: 0.1 s feels instant, 1 s keeps the train of thought, 10 s is the most attention you get without progress feedback.
+
+**Ask.** For each async action, which bucket is it in (0.1 s, 1 s, 10 s) and does its indicator match?
 
 **You've met it.** Um upload que mostra porcentagem aguenta um minuto; um botão mudo perde você em três segundos.
 
@@ -80,6 +88,8 @@ O sistema responde antes de você duvidar.
 
 **Meaning.** Start loading the next view on a signal of intent (hover, press start, focus, scroll near) so the click lands on data that is already there.
 
+**Ask.** Which next view is predictable enough to start loading on hover or press?
+
 **You've met it.** Links que abrem na hora porque o site começou a buscar quando o cursor parou em cima.
 
 **Dumb prompt.** “Make page transitions faster.”
@@ -97,6 +107,8 @@ O sistema responde antes de você duvidar.
 *Debounce espera parar; throttle limita o ritmo.*
 
 **Meaning.** Debounce runs once after input stops for N ms; throttle runs at most once per N ms while input continues.
+
+**Ask.** Does this input fire work on every event, and should it wait for a pause or cap the rate?
 
 **You've met it.** A busca que só consulta quando você para de digitar (debounce) versus o mapa que atualiza a cada 100 ms enquanto arrasta (throttle).
 
@@ -116,6 +128,8 @@ O sistema responde antes de você duvidar.
 
 **Meaning.** Spend motion on the state change the user caused, not on decorating a delay; a spinner that dances makes waiting feel longer.
 
+**Ask.** Is any motion decorating a delay instead of showing a state change?
+
 **You've met it.** O item que desliza para o lugar novo depois de ordenado, em vez de um loader girando por cima da lista.
 
 **Dumb prompt.** “Add a nice loading animation.”
@@ -134,6 +148,8 @@ O sistema responde antes de você duvidar.
 
 **Meaning.** Persist edits continuously in the background and show a quiet status, so there is no unsaved state to lose.
 
+**Ask.** Can the user lose work by closing, crashing or losing the network before pressing Save?
+
 **You've met it.** Docs que dizem “Salvo” discretamente no topo; você nunca procura o botão.
 
 **Dumb prompt.** “Don't let users lose their work.”
@@ -151,6 +167,8 @@ O sistema responde antes de você duvidar.
 *Fazer duas vezes dá o mesmo resultado que fazer uma.*
 
 **Meaning.** An operation is idempotent when repeating it has the same effect as doing it once, so retries and double clicks are safe.
+
+**Ask.** What happens if this request arrives twice: double click, retry, webhook redelivery?
 
 **You've met it.** Apertar o botão do elevador cinco vezes não chama cinco elevadores.
 

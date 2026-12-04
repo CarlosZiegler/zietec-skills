@@ -29,7 +29,11 @@ Só com o ok do usuário para instalar o three.js no workspace; sem renderizador
 
 ## 2. Arquivos de handoff
 
-Gere em `build/handoff/` (`DESIGN.md`, `PRD.md`, `LEIS.md`, `CLAUDE.md`) e envie com SendUserFile. Não vão para o canvas.
+Gere em `build/handoff/` (`DESIGN.md`, `PRD.md`, `LEIS.md`, `LENTES.md`, `CLAUDE.md`) e envie com SendUserFile. Não vão para o canvas.
+
+### `LENTES.md`
+
+Cópia do `build/lentes.md`: uma seção por épico com os traços detectados, as lentes, a decisão padrão (ajustada ao produto) e o Verify, mais os itens "Em aberto" com o padrão adotado. No repo, é o registro que o agente de código atualiza quando uma feature muda: `lentes.py -a <nova> --antes <anterior>`, data, o que entrou e o que saiu.
 
 ### `DESIGN.md`
 
@@ -92,6 +96,12 @@ Antes de mexer em UI, leia DESIGN.md. Antes de mexer em escopo, leia PRD.md.
 - Polimento, nesta ordem, antes de dizer pronto (skills do Emil Kowalski, `npx skills@latest add emilkowalski/skills`): `break-ui` (pior caso realista) → `fix-layout-shift` (rede lenta, cache frio, 390 e 1440) → `mobile-native` (hover preso, 100dvh, zoom do input, safe area; num aparelho real) → `review-animations` → `emil-design-eng`. No fim de cada sessão, `learn-taste` grava as correções do dono no DESIGN.md.
 - "0 falhas" só vale com a contagem do que foi medido (testes que rodaram, telas, leis): zero testes rodados não é aprovação.
 
+## Lentes (right-word)
+- A skill está em `.claude/skills/right-word` (instalada com `instalar.py`). O registro por feature é o `LENTES.md`.
+- Nova feature ou mudança de fluxo: `python3 .claude/skills/right-word/scripts/lentes.py -a <spec>` (mudança: `--antes <versão anterior>`). Aplique as decisões padrão sem perguntar; "Em aberto" é decisão do dono, já com o padrão.
+- Mudou uma decisão: atualize o ADR, o `LENTES.md` e a nota do flow; rode os Verify das lentes que continuam.
+- UI no ar: `python3 .claude/skills/right-word/scripts/auditar.py <url> --mobile` antes do polimento do Emil.
+
 ## Verificar o próprio trabalho
 - Teste e2e do fluxo de ativação (do primeiro acesso ao evento de ativação).
 - Screenshot antes e depois em toda mudança de UI.
@@ -104,5 +114,7 @@ Antes de mexer em UI, leia DESIGN.md. Antes de mexer em escopo, leia PRD.md.
 - app: expo/skills, animate-expo, mobile-native, gestures
 - verificação: @tanstack/oracles (leis), create-verification-skill, security-audit-skill
 ```
+
+Depois de criar o repo do produto, instale a right-word nele: `python3 <zietec-skills>/skills/product/right-word/scripts/instalar.py <repo>`. Ela copia a skill para `.claude/skills/right-word` e mantém (sem duplicar) o bloco de lentes no `CLAUDE.md`. Se o repo ainda não existe, deixe a linha no `CLAUDE.md` como primeiro passo do setup.
 
 Ajuste o `CLAUDE.md` à stack escolhida no ARD. Não invente comandos: se o projeto ainda não existe, escreva os comandos padrão da stack e marque `[confirmar no setup]`.

@@ -63,7 +63,7 @@ O glossário original não tinha 51 termos da lista de 57 palavras do @chencheng
 | Lançamento e build | Dogfooding, Tracer bullet, Feature flag, Blast radius, Seam, Deep module |
 | Leis → oráculo | Invariant, Property-based test, Golden test |
 
-Na nota de flow, use o **Prompt** do termo como molde: termo, número ou regra, falha e verificação.
+Na nota de flow, use o **Prompt** do termo como molde: termo, número ou regra, falha e verificação. Para não escolher termo por termo, rode as lentes da feature (`skills/product/right-word/scripts/lentes.py`): ela detecta os traços (pagamento, offline, lista, exclusão…) e devolve as lentes certas com a decisão padrão.
 
 ## 4. A regra do "vacuamente verdadeiro" vale para a própria Forja
 

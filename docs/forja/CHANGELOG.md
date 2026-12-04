@@ -23,6 +23,10 @@ Correções do Empore:
 - **Imagens como espaço reservado**: as rotas agora passam pelo pré-voo (`device_bash` no computador do usuário, ChatGPT no Chrome dele, ou pular).
 - **Cópia antiga da skill na conta**: carregador em `docs/forja/skill-da-conta/SKILL.md`, que clona o ramo e segue o `SKILL.md` completo.
 
+Lentes automáticas (right-word v2, mesmo dia):
+- Depois do PRD, cada épico passa pelo `lentes.py` da right-word: traços da feature (pagamento, reserva, offline, lista, exclusão, colaboração, integração, job, regra…) → lentes com decisão padrão e Verify. Sem rodada de perguntas; só "Em aberto" vai para o dono, já com o padrão.
+- As decisões alimentam as notas de dev dos flows, os estados, os ADRs do ARD e os critérios de aceite; o handoff ganha `LENTES.md` e a instrução de instalar a right-word no repo do produto (`instalar.py`), com o bloco "Lentes" no `CLAUDE.md`.
+
 Vocabulário (entrou no mesmo dia, com a skill nova `right-word`):
 - `references/glossario/forja-extra.md`: 51 termos que o glossário não tinha, da lista de 57 palavras do @chenchengpro e dos 12 cards dumb→smart do @vineerpasam (idempotency, invariant, tracer bullet, blast radius, response time limits, undo over confirm, tabular numerals, time to value…). Cada termo traz Prompt, Verify e onde entra na Forja. O `leis_check` aceita os termos nas leis.
 - O arquivo é gerado pela `right-word` (`scripts/gerar.py --forja`), que é a fonte única.

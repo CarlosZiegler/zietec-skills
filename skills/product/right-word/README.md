@@ -1,6 +1,6 @@
 # right-word
 
-Troca um pedido vago pela palavra técnica certa e pelo critério que prova que ficou pronto.
+Lentes de engenharia e produto aplicadas sozinhas: a feature diz o que envolve (pagamento, offline, lista, exclusão…) e a skill aplica as decisões certas, cada uma com o teste que prova. Também audita UI e performance e troca pedidos vagos pelo termo certo.
 
 Junta quatro fontes num só lugar:
 
@@ -12,8 +12,14 @@ Junta quatro fontes num só lugar:
 Veja `references/fontes.md` para a origem de cada parte.
 
 ```
-python3 scripts/buscar.py "não deixa cobrar duas vezes"   # acha o termo
-python3 scripts/gerar.py --forja                          # regenera refs, JSON e o forja-extra.md da Forja
+python3 scripts/lentes.py -a feature.md                    # lentes da feature: decisão padrão + Verify
+python3 scripts/lentes.py -a nova.md --antes antiga.md     # mudou: o que entra e o que sai
+python3 scripts/lentes.py "checkout com pix" --formato adr # também: nota, criterios, json
+python3 scripts/auditar.py http://localhost:3000 --mobile  # UI e performance com evidência
+python3 scripts/buscar.py "não deixa cobrar duas vezes"    # acha o termo de um pedido vago
+python3 scripts/instalar.py ~/code/produto                 # leva a skill para o repo do produto
+python3 scripts/gerar.py --forja                           # regenera refs, JSON e o forja-extra.md da Forja
+python3 tests/rodar.py                                     # testes
 ```
 
 A fonte única é `scripts/termos.py`. Os arquivos em `references/termos/`, o `assets/termos.json` e o `forja-extra.md` da Forja são gerados a partir dele.

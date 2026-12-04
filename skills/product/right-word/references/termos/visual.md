@@ -8,6 +8,8 @@ Nada parece por acaso.
 
 **Meaning.** Nested rounded corners look right only when inner radius equals outer radius minus the padding between them.
 
+**Ask.** Do nested rounded corners follow inner = outer − padding?
+
 **You've met it.** O ícone de app dentro do card da App Store: as curvas acompanham uma à outra.
 
 **Dumb prompt.** “The card corners look weird.”
@@ -25,6 +27,8 @@ Nada parece por acaso.
 *Números com largura fixa para não dançar.*
 
 **Meaning.** Digits that all share one width (font-variant-numeric: tabular-nums), so changing numbers don't shift and columns align.
+
+**Ask.** Do changing or aligned numbers shift width as they update?
 
 **You've met it.** Um cronômetro em que os dígitos não pulam a cada segundo.
 
@@ -44,6 +48,8 @@ Nada parece por acaso.
 
 **Meaning.** Named design decisions (color.surface.raised, space.3, radius.card) used everywhere instead of raw values, so the system changes in one place.
 
+**Ask.** Are there raw colours, spacings or radii outside the token file?
+
 **You've met it.** Trocar o tema escuro de um app inteiro mudando um arquivo.
 
 **Dumb prompt.** “Make the styles consistent.”
@@ -61,6 +67,8 @@ Nada parece por acaso.
 *Alinhar pelo olho, não pela caixa.*
 
 **Meaning.** Adjusting position so shapes look aligned even when their bounding boxes are not (a play triangle nudged right, a round icon slightly larger).
+
+**Ask.** Does any icon or glyph look off-centre even though its box is centred?
 
 **You've met it.** O ▶ do player levemente deslocado para a direita parece centralizado.
 
@@ -80,6 +88,8 @@ Nada parece por acaso.
 
 **Meaning.** How much useful information a surface shows per unit of space; tools want more, first-run wants less.
 
+**Ask.** Does this surface show the right amount for its user: an operator or a first-timer?
+
 **You've met it.** Um terminal de trading denso versus a tela de boas-vindas com uma frase.
 
 **Dumb prompt.** “The dashboard feels empty / cluttered.”
@@ -98,6 +108,8 @@ Nada parece por acaso.
 
 **Meaning.** An object keeps the same name, icon, color and position everywhere it appears, so people recognize it instead of re-reading it.
 
+**Ask.** Does this entity keep one name, icon, colour and place on every screen?
+
 **You've met it.** O projeto sempre com a mesma cor e emoji, na barra lateral, nas notificações e na busca.
 
 **Dumb prompt.** “Users get confused between screens.”
@@ -115,6 +127,8 @@ Nada parece por acaso.
 *O olho sabe o que ler primeiro.*
 
 **Meaning.** Order of attention created by size, weight, color and space, so the most important thing is seen first.
+
+**Ask.** What is seen first on this screen, and is it the most important thing?
 
 **You've met it.** Num recibo, o total é a primeira coisa que você vê.
 

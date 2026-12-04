@@ -8,6 +8,8 @@ O que precisa ser verdade sempre.
 
 **Meaning.** A guarantee that progress eventually happens (the request completes, the job finishes), as opposed to safety, which says something bad never happens.
 
+**Ask.** Does every job, request or wait reach a terminal state within a bound?
+
 **You've met it.** Uma fila que pode ser lenta, mas todo pedido sai um dia.
 
 **Dumb prompt.** “Make sure jobs don't get stuck.”
@@ -25,6 +27,8 @@ O que precisa ser verdade sempre.
 *Ninguém fica esperando alguém que espera de volta.*
 
 **Meaning.** No set of processes can end up each waiting on another forever.
+
+**Ask.** Can two processes end up waiting on each other forever?
 
 **You've met it.** Dois carros num cruzamento de quatro paradas, cada um esperando o outro ir.
 
@@ -44,6 +48,8 @@ O que precisa ser verdade sempre.
 
 **Meaning.** Every operation appears to take effect at a single instant between its start and end, so all readers see one consistent order.
 
+**Ask.** Can two concurrent operations both succeed when only one should?
+
 **You've met it.** O saldo do banco: depois que o pagamento confirma, nenhuma tela mostra o saldo antigo.
 
 **Dumb prompt.** “Make sure the stock count is right.”
@@ -61,6 +67,8 @@ O que precisa ser verdade sempre.
 *Verdade só porque não havia nada para checar.*
 
 **Meaning.** A statement that holds because its condition never occurs, like a test that passes because the list was empty.
+
+**Ask.** Would this check pass if it examined nothing?
 
 **You've met it.** “Todos os meus unicórnios são azuis” é verdade se você não tem unicórnios.
 

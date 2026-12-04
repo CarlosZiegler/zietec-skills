@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Fixture ruim</title>
+<style>body{font:16px sans-serif;margin:20px}.preco{font-size:24px}button{padding:2px 6px}</style></head>
+<body>
+<div id="topo"></div>
+<h1>Pedidos</h1>
+<input id="q" type="search" placeholder="Buscar">
+<p class="preco">R$ 1.234,50</p><p class="preco">R$ 99,90</p>
+<button>OK</button><button>Enviar</button><a href="#">Sim</a>
+<img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
+<ul id="lista"><li>Pedido 1</li><li>Pedido 2</li></ul>
+<script>
+setTimeout(()=>{document.getElementById('topo').innerHTML='<div style="height:120px;background:#eee">Banner que chegou tarde</div>'},600);
+fetch('/api/pedidos');fetch('/api/pedidos');
+document.getElementById('q').addEventListener('input',e=>{fetch('/api/busca?q='+encodeURIComponent(e.target.value))});
+</script></body></html>

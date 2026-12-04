@@ -8,6 +8,8 @@ A pessoa sabe onde está e para onde vai.
 
 **Meaning.** Show what most people need now and reveal advanced options on demand, without hiding what they need to decide.
 
+**Ask.** Which options do 80 % of users never touch, and can they move one level down?
+
 **You've met it.** O botão de câmera com “Mais opções” que só aparece para quem procura.
 
 **Dumb prompt.** “The settings page is overwhelming.”
@@ -25,6 +27,8 @@ A pessoa sabe onde está e para onde vai.
 *O rótulo promete o que tem atrás dele.*
 
 **Meaning.** How well a label or link predicts what the user will find, so they can choose a path without trying them all.
+
+**Ask.** Does each label predict what is behind it in the user's own words?
 
 **You've met it.** Um link “Devoluções e reembolsos” leva você direto; um link “Soluções” faz você adivinhar.
 
@@ -44,6 +48,8 @@ A pessoa sabe onde está e para onde vai.
 
 **Meaning.** The screen shown when there's no data yet; it should explain what goes here and offer the first action, not just say 'nothing here'.
 
+**Ask.** What does this view show on day one, after a filter that matches nothing, and when loading fails?
+
 **You've met it.** A caixa de entrada vazia com “Tudo em dia” e um atalho para criar a primeira regra.
 
 **Dumb prompt.** “Handle the no-data case.”
@@ -61,6 +67,8 @@ A pessoa sabe onde está e para onde vai.
 *Tudo dá para fazer sem mouse, e mais rápido.*
 
 **Meaning.** Every frequent action has a shortcut and a command palette (⌘K) reaches everything by name.
+
+**Ask.** Can the frequent actions be done without the mouse, and is there one place to find any action?
 
 **You've met it.** No Linear você cria, atribui e fecha issues sem tirar a mão do teclado.
 
@@ -80,6 +88,8 @@ A pessoa sabe onde está e para onde vai.
 
 **Meaning.** Use grouping, alignment and order to communicate relationships, instead of adding labels and helper text.
 
+**Ask.** Which helper texts only restate what grouping or order could show?
+
 **You've met it.** Num formulário bem agrupado, ninguém precisa ler “estes campos são do endereço”.
 
 **Dumb prompt.** “Add more explanations to the form.”
@@ -97,6 +107,8 @@ A pessoa sabe onde está e para onde vai.
 *A palavra que importa vem primeiro.*
 
 **Meaning.** Put the distinguishing words at the start of labels, titles and messages, because people scan the first two words.
+
+**Ask.** Do titles and messages put the distinguishing words first?
 
 **You've met it.** Notificações que começam com “Pagamento recusado…”, não com “Informamos que…”.
 

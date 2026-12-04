@@ -8,6 +8,8 @@ Cada palavra faz um trabalho.
 
 **Meaning.** The short text on buttons, labels, errors and empty states; it carries the action and the reassurance at the moment of decision.
 
+**Ask.** At this decision point, does the text say the outcome and remove the main fear?
+
 **You've met it.** “Você pode cancelar a qualquer momento” embaixo do botão de assinar.
 
 **Dumb prompt.** “Improve the copy.”
@@ -26,6 +28,8 @@ Cada palavra faz um trabalho.
 
 **Meaning.** Action labels start with the verb and name the object ('Send invoice'), never 'OK', 'Submit' or 'Yes'.
 
+**Ask.** Does every button name the action and its object?
+
 **You've met it.** Um diálogo com “Excluir projeto” e “Cancelar” não precisa ser lido duas vezes.
 
 **Dumb prompt.** “Fix the dialog buttons.”
@@ -43,6 +47,8 @@ Cada palavra faz um trabalho.
 *Uma ação, um verbo, em todo lugar.*
 
 **Meaning.** Each action has exactly one verb across the product; 'Remove', 'Delete' and 'Discard' are not synonyms.
+
+**Ask.** Is the same action called by different verbs anywhere?
 
 **You've met it.** Se “Arquivar” some num lugar e vira “Ocultar” em outro, a pessoa acha que são coisas diferentes.
 

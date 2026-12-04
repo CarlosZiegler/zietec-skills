@@ -8,6 +8,8 @@ O que fazer primeiro e o que não fazer.
 
 **Meaning.** Time from first open to the first moment the product delivers its promise; shorter predicts retention better than more features.
 
+**Ask.** How long from first open to the first real result, and what stands in the way?
+
 **You've met it.** Um app de fotos que já mostra suas fotos organizadas antes de pedir cadastro.
 
 **Dumb prompt.** “Improve onboarding.”
@@ -25,6 +27,8 @@ O que fazer primeiro e o que não fazer.
 *O caminho fácil é o certo.*
 
 **Meaning.** Design so the easiest, default path is the correct one and doing the wrong thing takes effort.
+
+**Ask.** If the user only follows defaults, do they end in a correct and safe state?
 
 **You've met it.** Um framework em que o código mais curto já é seguro contra injeção.
 
@@ -44,6 +48,8 @@ O que fazer primeiro e o que não fazer.
 
 **Meaning.** Preselect the choice most users would make so most never touch the setting.
 
+**Ask.** Which choice would most users make, and is it already selected?
+
 **You've met it.** O fuso horário que já vem certo porque o app leu do aparelho.
 
 **Dumb prompt.** “Add more settings.”
@@ -61,6 +67,8 @@ O que fazer primeiro e o que não fazer.
 *Sempre existe uma saída para quem precisa de mais.*
 
 **Meaning.** A deliberate way out of the abstraction for advanced cases (raw export, custom CSS, API), so the simple path doesn't trap anyone.
+
+**Ask.** What does a power user do when the simple path is not enough?
 
 **You've met it.** O editor visual que deixa abrir o HTML quando o bloco não basta.
 
@@ -80,6 +88,8 @@ O que fazer primeiro e o que não fazer.
 
 **Meaning.** Easy for a beginner to start (low floor) while letting experts go far (high ceiling), without separate products.
 
+**Ask.** Can a beginner start with zero setup while experts still go far?
+
 **You've met it.** Uma planilha: soma em segundos, modelo financeiro em semanas.
 
 **Dumb prompt.** “Make it simple but powerful.”
@@ -97,6 +107,8 @@ O que fazer primeiro e o que não fazer.
 *Pequenos incômodos que somados afastam.*
 
 **Meaning.** Small, individually minor annoyances that together make a product feel careless.
+
+**Ask.** Which small frictions appear in the core flows every day?
 
 **You've met it.** O campo que perde o foco, o atalho que não funciona, o texto cortado: nenhum é grave, todos juntos cansam.
 
@@ -116,6 +128,8 @@ O que fazer primeiro e o que não fazer.
 
 **Meaning.** A step-by-step written account of using the product as a real user, noting every moment of confusion or delight, with severity.
 
+**Ask.** Has someone used this end to end as a real user and written down each stumble?
+
 **You've met it.** O engenheiro que tenta integrar a própria API do zero e anota cada tropeço.
 
 **Dumb prompt.** “Review the onboarding.”
@@ -133,6 +147,8 @@ O que fazer primeiro e o que não fazer.
 *Básico, desempenho e encanto pesam diferente.*
 
 **Meaning.** Features fall into must-haves (absence angers, presence is invisible), performance (more is better) and delighters (unexpected joy) that decay into must-haves.
+
+**Ask.** Is this a must-have, a performance axis or a delighter?
 
 **You've met it.** Ninguém elogia o hotel por ter água quente; todos reclamam quando falta.
 
@@ -152,6 +168,8 @@ O que fazer primeiro e o que não fazer.
 
 **Meaning.** People judge an experience mostly by its most intense moment and its ending, not by its average.
 
+**Ask.** What is the best moment of this flow and how does it end?
+
 **You've met it.** Uma viagem cansativa que termina num jantar ótimo vira lembrança boa.
 
 **Dumb prompt.** “Make the experience better.”
@@ -169,6 +187,8 @@ O que fazer primeiro e o que não fazer.
 *O produto vazio no dia 1 não mostra seu valor.*
 
 **Meaning.** The problem of a product that needs data, content or network effects to be useful, facing a new user who has none.
+
+**Ask.** Is the product useful for someone with no data, content or contacts yet?
 
 **You've met it.** Um app social sem amigos ou um painel de métricas sem dados.
 
@@ -188,6 +208,8 @@ O que fazer primeiro e o que não fazer.
 
 **Meaning.** The progress a person is trying to make in a situation; they hire a product for that job, and it competes with every other way of getting it done.
 
+**Ask.** What progress is the person trying to make, and what else could they hire instead?
+
 **You've met it.** Quem compra uma furadeira quer o quadro na parede, não o furo.
 
 **Dumb prompt.** “Add more features for small businesses.”
@@ -205,6 +227,8 @@ O que fazer primeiro e o que não fazer.
 *Usar o próprio produto de verdade, todo dia.*
 
 **Meaning.** The team uses its own product for real work, so it feels the paper cuts before customers do.
+
+**Ask.** Does the team use this for real work before customers do?
 
 **You've met it.** A equipe de um app de notas que escreve as próprias atas nele.
 

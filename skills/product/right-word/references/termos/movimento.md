@@ -8,6 +8,8 @@ O movimento explica o que aconteceu.
 
 **Meaning.** A short grace window that still accepts an input just after the moment it technically stopped being valid.
 
+**Ask.** Is a gesture or input rejected when the user was a few milliseconds late?
+
 **You've met it.** Nos jogos de plataforma você ainda pula alguns frames depois de sair da borda.
 
 **Dumb prompt.** “Swipe to dismiss is too strict.”
@@ -25,6 +27,8 @@ O movimento explica o que aconteceu.
 *Uma pausa de poucos frames que dá peso ao impacto.*
 
 **Meaning.** Freezing motion for a few frames at the moment of impact so the hit reads as heavy and certain.
+
+**Ask.** Does the key success moment feel weightless because nothing pauses on impact?
 
 **You've met it.** Nos jogos de luta a tela “trava” um instante quando o golpe conecta.
 
@@ -44,6 +48,8 @@ O movimento explica o que aconteceu.
 
 **Meaning.** A single, exaggerated frame at the peak of an action that the eye registers more than it sees.
 
+**Ask.** Is there one frame that marks the instant of completion?
+
 **You've met it.** O quadro branco ou deformado no golpe de um anime, quase imperceptível e mesmo assim sentido.
 
 **Dumb prompt.** “The completion moment is flat.”
@@ -61,6 +67,8 @@ O movimento explica o que aconteceu.
 *Quanto mais frequente a ação, menos animação.*
 
 **Meaning.** Motion budget is inversely proportional to how often an interaction happens: rare moments can celebrate, hundred-times-a-day actions should be instant.
+
+**Ask.** How many times a day is this used, and is its animation short enough for that?
 
 **You've met it.** O atalho de teclado que abre a paleta de comandos não anima; o onboarding pode.
 
@@ -80,6 +88,8 @@ O movimento explica o que aconteceu.
 
 **Meaning.** Ease-out starts fast and settles, so the UI responds immediately; ease-in starts slow and feels laggy, so keep it for exits.
 
+**Ask.** Do entering elements start fast, and do exits stay shorter?
+
 **You've met it.** O menu que aparece rápido e desacelera parece responsivo; o que acelera devagar parece travado.
 
 **Dumb prompt.** “The dropdown feels slow.”
@@ -98,6 +108,8 @@ O movimento explica o que aconteceu.
 
 **Meaning.** Popovers and menus should scale from the point they are anchored to, so the motion says where they came from.
 
+**Ask.** Does each popover grow from the control that opened it?
+
 **You've met it.** Um menu que nasce do botão que você tocou, não do centro da tela.
 
 **Dumb prompt.** “The popover animation looks off.”
@@ -115,6 +127,8 @@ O movimento explica o que aconteceu.
 *Dá para mudar de ideia no meio da animação.*
 
 **Meaning.** An animation that can be redirected mid-flight from its current state instead of finishing or snapping.
+
+**Ask.** What happens if the user reverses the action mid-animation?
 
 **You've met it.** Fechar a gaveta enquanto ela ainda abre faz ela voltar do ponto onde está.
 
