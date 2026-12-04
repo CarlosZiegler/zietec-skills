@@ -52,7 +52,7 @@ Arquivos de apoio (leia quando a etapa pedir):
 | `references/fluxo-de-trabalho.md` | Sempre: como a Forja roda na prática (overview, delegação, lotes, progresso e retomada, portões, entrega) |
 | `references/opcoes-de-design.md` | Depois da pesquisa e antes de qualquer tela: concorrentes, as 5 opções de design, piso de refinamento, seletor e escolha |
 | `references/leis-do-produto.md` | Depois do PRD: as leis que provam que cada feature funciona, aprovação, anexo do doc e `LEIS.md` para o TanStack Oracles |
-| `references/glossario-craft.md` e `references/glossario/` | Ao escrever estados, notas de flow, leis e o handoff: o nome preciso de cada garantia e como verificá-la |
+| `references/glossario-craft.md` e `references/glossario/` (incl. `forja-extra.md`) | Ao escrever estados, notas de flow, leis e o handoff: o nome preciso de cada garantia e como verificá-la |
 | `references/figuras-e-imagens.md` | Ao listar as imagens e antes de desenhar qualquer figura grande: Codex por padrão, figura híbrida (imagem + estados em HTML), padrão mínimo de qualidade, superfícies obrigatórias |
 | `references/prototipo-navegavel.md` | Só no fim e só se o usuário pedir: protótipo HTML navegável, checagem da navegação e publicação |
 | `references/brief-novo-produto.md` | Ao delegar a construção de um produto novo a um subagente |
@@ -731,6 +731,7 @@ Se houver rede, releia estas páginas para atualizar valores e buscar ideias de 
 - emilkowalski/skills, novas de dez/2026: `fix-layout-shift` (destilado em `scripts/shift_check.py`), `break-ui`, `mobile-native`, `review-animations`, `learn-taste`, `write-swift`; a sequência de polimento vai no `CLAUDE.md`
 - TanStack Oracles (https://github.com/TanStack/oracles, MIT): leis aprovadas → oracle com modelo independente e mutantes; a Forja entrega as leis (`references/leis-do-produto.md`), o agente de código roda o Oracles
 - software-craft-glossary (https://github.com/Learnmore-smart/software-craft-glossary, MIT): copiado em `references/glossario/`, uso em `references/glossario-craft.md`
+- palavra-certa (`skills/product/palavra-certa`): gera `references/glossario/forja-extra.md` (57 palavras + cards dumb→smart; fontes em `palavra-certa/references/fontes.md`)
 - Frontier Design Benchmark (contralabs.com/research/frontier-design-benchmark): os sinais de página de IA que designers notam (rótulo pequeno acima do título, itálico no título, seções numeradas, setas em link) viraram regras do `slop_check.py`; o método das referências humanas (moodboard → construir → iterar) é o das 5 opções
 - interface-skills, glass-package (github.com/Mihirmodi27/interface-skills, MIT): vidro como material (blur pela incerteza do fundo, `saturate` obrigatório, tinta, aro, sombra em camadas) e a escada de durações, em `references/estilo-base.md`
 - ibelick/skills (https://github.com/ibelick/skills, MIT): `extract-taste` mede o "gosto" dos concorrentes para as 5 opções (`references/opcoes-de-design.md` §1); `photographing-software` e `device-frames` para a foto do produto num aparelho (`references/lancamento-e-handoff.md`); `create-design-md` e `improve-ui` para produto que já existe em código (`references/atualizar-produto.md` §0c); `fixing-accessibility`, `fixing-motion-performance`, `fixing-metadata` e `baseline-ui` no `CLAUDE.md`. Código de terceiros: só roda com o ok do usuário

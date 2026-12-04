@@ -1,0 +1,183 @@
+# Julgamento de produto
+
+O que fazer primeiro e o que não fazer.
+
+### Time to value
+
+*Quanto tempo até a pessoa ganhar algo de verdade.*
+
+**Meaning.** Time from first open to the first moment the product delivers its promise; shorter predicts retention better than more features.
+
+**You've met it.** Um app de fotos que já mostra suas fotos organizadas antes de pedir cadastro.
+
+**Dumb prompt.** “Improve onboarding.”
+
+**Smart prompt.** “Cut time to value to under 60 s: skip signup until the first result, prefill with sample or imported data, and make the first screen the core action.”
+
+**Verify.** Fresh-install timing: first value moment under the target in 5 out of 5 runs.
+
+**Adjacent.** Cold start, sensible defaults, empty state.
+
+**Source.** 57 words.
+
+### Pit of success
+
+*O caminho fácil é o certo.*
+
+**Meaning.** Design so the easiest, default path is the correct one and doing the wrong thing takes effort.
+
+**You've met it.** Um framework em que o código mais curto já é seguro contra injeção.
+
+**Dumb prompt.** “Users keep misconfiguring it.”
+
+**Smart prompt.** “Make it a pit of success: the default template is already valid, the most visible button is the safe choice, and unsafe options need an explicit toggle.”
+
+**Verify.** A new user following only defaults ends in a valid, safe configuration.
+
+**Adjacent.** Sensible defaults, poka-yoke.
+
+**Source.** 57 words.
+
+### Sensible defaults
+
+*Já vem configurado do jeito que a maioria quer.*
+
+**Meaning.** Preselect the choice most users would make so most never touch the setting.
+
+**You've met it.** O fuso horário que já vem certo porque o app leu do aparelho.
+
+**Dumb prompt.** “Add more settings.”
+
+**Smart prompt.** “Ship sensible defaults: currency and timezone from the device, reminders on at 9:00, the most common plan preselected; every default is one tap to change.”
+
+**Verify.** Usage data or test: most users never change the default and the ones who do find it.
+
+**Adjacent.** Pit of success, escape hatch.
+
+**Source.** 57 words.
+
+### Escape hatch
+
+*Sempre existe uma saída para quem precisa de mais.*
+
+**Meaning.** A deliberate way out of the abstraction for advanced cases (raw export, custom CSS, API), so the simple path doesn't trap anyone.
+
+**You've met it.** O editor visual que deixa abrir o HTML quando o bloco não basta.
+
+**Dumb prompt.** “Some users need custom stuff.”
+
+**Smart prompt.** “Provide an escape hatch: everything the UI does is also available via export and API; advanced users can override the template with raw markdown.”
+
+**Verify.** Pick 3 advanced requests from support: each is possible without a feature request.
+
+**Adjacent.** Low floor high ceiling, progressive disclosure.
+
+**Source.** 57 words.
+
+### Low floor, high ceiling
+
+*Fácil de começar, sem limite para crescer.*
+
+**Meaning.** Easy for a beginner to start (low floor) while letting experts go far (high ceiling), without separate products.
+
+**You've met it.** Uma planilha: soma em segundos, modelo financeiro em semanas.
+
+**Dumb prompt.** “Make it simple but powerful.”
+
+**Smart prompt.** “Low floor, high ceiling: first use needs zero configuration; power features live behind shortcuts and formulas, never in the first screen.”
+
+**Verify.** A first-timer finishes the core task unaided; an expert can do the 3 advanced scenarios.
+
+**Adjacent.** Escape hatch, progressive disclosure.
+
+**Source.** 57 words.
+
+### Paper cuts
+
+*Pequenos incômodos que somados afastam.*
+
+**Meaning.** Small, individually minor annoyances that together make a product feel careless.
+
+**You've met it.** O campo que perde o foco, o atalho que não funciona, o texto cortado: nenhum é grave, todos juntos cansam.
+
+**Dumb prompt.** “Polish the app.”
+
+**Smart prompt.** “Run a paper-cut pass: list every small friction in the 5 core flows, fix all under 1 hour each, and track the count to zero.”
+
+**Verify.** Paper-cut list with status; count trends down each release.
+
+**Adjacent.** Friction log, complete state coverage.
+
+**Source.** 57 words.
+
+### Friction log
+
+*Diário de uso honesto, passo a passo.*
+
+**Meaning.** A step-by-step written account of using the product as a real user, noting every moment of confusion or delight, with severity.
+
+**You've met it.** O engenheiro que tenta integrar a própria API do zero e anota cada tropeço.
+
+**Dumb prompt.** “Review the onboarding.”
+
+**Smart prompt.** “Write a friction log of signup to first value: each step with what I expected, what happened, and red/yellow/green severity; attach screenshots.”
+
+**Verify.** The log exists, every red item has an owner, and a rerun shows fewer reds.
+
+**Adjacent.** Paper cuts, time to value.
+
+**Source.** 57 words.
+
+### Kano model
+
+*Básico, desempenho e encanto pesam diferente.*
+
+**Meaning.** Features fall into must-haves (absence angers, presence is invisible), performance (more is better) and delighters (unexpected joy) that decay into must-haves.
+
+**You've met it.** Ninguém elogia o hotel por ter água quente; todos reclamam quando falta.
+
+**Dumb prompt.** “Prioritize the backlog.”
+
+**Smart prompt.** “Classify the backlog with the Kano model: ship every must-have first, invest in one performance axis, add at most one delighter per release.”
+
+**Verify.** Every backlog item has a Kano class and must-haves are all done before any delighter.
+
+**Adjacent.** Time to value, peak-end rule.
+
+**Source.** 57 words.
+
+### Peak-end rule
+
+*Lembramos do pico e do fim, não da média.*
+
+**Meaning.** People judge an experience mostly by its most intense moment and its ending, not by its average.
+
+**You've met it.** Uma viagem cansativa que termina num jantar ótimo vira lembrança boa.
+
+**Dumb prompt.** “Make the experience better.”
+
+**Smart prompt.** “Design for peak-end: invest in the success moment (hitstop on completion) and the ending (a summary of what was achieved); don't spread polish evenly.”
+
+**Verify.** The flow has one designed peak and a designed end screen; both tested.
+
+**Adjacent.** Hitstop, time to value.
+
+**Source.** 57 words.
+
+### Cold start
+
+*O produto vazio no dia 1 não mostra seu valor.*
+
+**Meaning.** The problem of a product that needs data, content or network effects to be useful, facing a new user who has none.
+
+**You've met it.** Um app social sem amigos ou um painel de métricas sem dados.
+
+**Dumb prompt.** “New users don't get it.”
+
+**Smart prompt.** “Solve cold start: import from an existing source on day 1, show sample data clearly labeled, and give single-player value before any network effect.”
+
+**Verify.** A new account with no import still shows useful output in the first session.
+
+**Adjacent.** Empty state, time to value.
+
+**Source.** 57 words.

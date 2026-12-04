@@ -1,0 +1,129 @@
+# Consistência visual
+
+Nada parece por acaso.
+
+### Concentric radius
+
+*Raio de dentro = raio de fora − espaçamento.*
+
+**Meaning.** Nested rounded corners look right only when inner radius equals outer radius minus the padding between them.
+
+**You've met it.** O ícone de app dentro do card da App Store: as curvas acompanham uma à outra.
+
+**Dumb prompt.** “The card corners look weird.”
+
+**Smart prompt.** “Make nested radii concentric: inner = outer − padding (card 20, padding 8 → inner 12); never the same radius inside and out.”
+
+**Verify.** Script over the tokens: every nested pair satisfies inner = outer − gap ± 1.
+
+**Adjacent.** Design tokens, optical alignment.
+
+**Source.** 57 words.
+
+### Tabular numerals
+
+*Números com largura fixa para não dançar.*
+
+**Meaning.** Digits that all share one width (font-variant-numeric: tabular-nums), so changing numbers don't shift and columns align.
+
+**You've met it.** Um cronômetro em que os dígitos não pulam a cada segundo.
+
+**Dumb prompt.** “The price jitters when it updates.”
+
+**Smart prompt.** “Use tabular numerals on every changing or aligned number (prices, timers, tables, counters) and right-align numeric columns.”
+
+**Verify.** shift_check on a counter tick reports no movement; columns align at the decimal.
+
+**Adjacent.** Layout shift, visual hierarchy.
+
+**Source.** 57 words.
+
+### Design tokens
+
+*Decisões visuais com nome, usadas no lugar de valores soltos.*
+
+**Meaning.** Named design decisions (color.surface.raised, space.3, radius.card) used everywhere instead of raw values, so the system changes in one place.
+
+**You've met it.** Trocar o tema escuro de um app inteiro mudando um arquivo.
+
+**Dumb prompt.** “Make the styles consistent.”
+
+**Smart prompt.** “Replace raw values with design tokens: no hex, px spacing or radius literals outside tokens.css; components read semantic tokens, not palette tokens.”
+
+**Verify.** Grep the components for #hex and bare px: zero hits outside the token file.
+
+**Adjacent.** Single source of truth, concentric radius.
+
+**Source.** 57 words.
+
+### Optical alignment
+
+*Alinhar pelo olho, não pela caixa.*
+
+**Meaning.** Adjusting position so shapes look aligned even when their bounding boxes are not (a play triangle nudged right, a round icon slightly larger).
+
+**You've met it.** O ▶ do player levemente deslocado para a direita parece centralizado.
+
+**Dumb prompt.** “The icon looks off-center.”
+
+**Smart prompt.** “Optically align icons in buttons: nudge asymmetric glyphs by their visual centroid (play +1.5 px right) and scale circles ~6% larger than squares.”
+
+**Verify.** Overlay screenshots at 400%: perceived centers line up.
+
+**Adjacent.** Concentric radius, visual hierarchy.
+
+**Source.** 57 words.
+
+### Information density
+
+*Quanto cabe por tela sem cansar.*
+
+**Meaning.** How much useful information a surface shows per unit of space; tools want more, first-run wants less.
+
+**You've met it.** Um terminal de trading denso versus a tela de boas-vindas com uma frase.
+
+**Dumb prompt.** “The dashboard feels empty / cluttered.”
+
+**Smart prompt.** “Set information density per surface: the operator table shows 20 rows at 36 px with inline actions; onboarding shows one decision per screen.”
+
+**Verify.** Count rows above the fold at 1440×900 and decisions per onboarding screen against the target.
+
+**Adjacent.** Progressive disclosure, cognitive load.
+
+**Source.** 57 words.
+
+### Stable identity
+
+*Cada coisa tem a mesma cara em todo lugar.*
+
+**Meaning.** An object keeps the same name, icon, color and position everywhere it appears, so people recognize it instead of re-reading it.
+
+**You've met it.** O projeto sempre com a mesma cor e emoji, na barra lateral, nas notificações e na busca.
+
+**Dumb prompt.** “Users get confused between screens.”
+
+**Smart prompt.** “Give each entity a stable identity: one name, one icon, one color token, reused in lists, detail, search and notifications; never rename between screens.”
+
+**Verify.** Table of entities × surfaces: every cell uses the same name and icon.
+
+**Adjacent.** Spatial consistency, Jakob's law.
+
+**Source.** 57 words.
+
+### Visual hierarchy
+
+*O olho sabe o que ler primeiro.*
+
+**Meaning.** Order of attention created by size, weight, color and space, so the most important thing is seen first.
+
+**You've met it.** Num recibo, o total é a primeira coisa que você vê.
+
+**Dumb prompt.** “Make it pop.”
+
+**Smart prompt.** “Establish visual hierarchy: one primary per screen (the total, 32/600), secondary at 15/500, metadata at 13/400 muted; only one filled button.”
+
+**Verify.** Squint test / blur screenshot: the primary element is still the first thing seen.
+
+**Adjacent.** Information density, tabular numerals.
+
+**Source.** 57 words.

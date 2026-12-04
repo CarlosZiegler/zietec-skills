@@ -31,7 +31,7 @@ Depois do PRD (seção 2 do `SKILL.md`), antes das telas. Formato no cabeçalho 
 | `historias` | as sequências que alcançam os estados que importam | "trocar a pessoa depois de aceitar; dois coordenadores escalando ao mesmo tempo" |
 | `quebra` | o defeito plausível que a lei tem que pegar (vira mutante) | "checar só o mesmo dia e não a sobreposição; ignorar escala recusada que volta" |
 | `prova` | `oracle`, `e2e`, `so-app-real` (push, pagamento real, permissão do sistema, desempenho em aparelho) ou `manual` | `oracle` |
-| `termos` | 1–3 termos do glossário que nomeiam a garantia (`glossario-craft.md`) | `["Race condition", "Linearizability"]` |
+| `termos` | 1–3 termos do glossário que nomeiam a garantia (`glossario-craft.md`, incl. `glossario/forja-extra.md`) | `["Idempotency", "Linearizability"]` |
 | `status` | `proposta` até o usuário aprovar; `aprovada` depois | |
 | `aberto` | perguntas que mudam a lei | "escala de 5 min de sobreposição conta?" |
 

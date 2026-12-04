@@ -45,6 +45,26 @@ A Forja usa o glossário para **dar nome ao que cada estado e cada passo promete
 | Métricas do pitch e do PRD | Denominator blindness, Vacuously true, Goodhart's law, Survivorship bias | `logic-and-measurement/truth-evidence-and-metrics.md` |
 | "Todos os testes passaram", "0 falhas" de um gate | Vacuously true | `logic-and-measurement/truth-evidence-and-metrics.md` |
 
+## 3b. Termos extras (`glossario/forja-extra.md`)
+
+O glossário original não tinha 49 termos da lista de 57 palavras (a resposta ao post do poteto) nem dos cards dumb→smart de engenharia. Eles estão em `glossario/forja-extra.md`, cada um com **Meaning · Prompt · Verify · Adjacent · Na Forja**, gerados pela skill `palavra-certa` (`skills/product/palavra-certa`).
+
+| Na Forja | Termo(s) extra |
+|---|---|
+| Ação de dinheiro, estoque, envio duplicado | Idempotency, Invariant, Single source of truth |
+| Toda espera (qual indicador ela ganha) | Response time limits, Doherty threshold, Animate the result not the wait |
+| Salvar, rascunho, offline | Autosave, Local-first, Last-write-wins |
+| Busca, filtros, mapa | Debounce vs throttle, Prefetch on intent |
+| Duração e curva das animações | Frequency-gated motion, Ease-out vs ease-in, Transform-origin |
+| Tokens, raios, números | Design tokens, Concentric radius, Tabular numerals, Optical alignment |
+| Vazio, erro, matriz de estados | Empty state, Complete state coverage, Error prevention and recovery, Undo over confirm, Poka-yoke |
+| Texto da interface | Microcopy, Verb-first labels, One verb per action, Front-loading |
+| Brief e onboarding | Time to value, Cold start, Sensible defaults, Pit of success |
+| Lançamento e build | Tracer bullet, Feature flag, Blast radius, Seam, Deep module |
+| Leis → oráculo | Invariant, Property-based test, Golden test |
+
+Na nota de flow, use o **Prompt** do termo como molde: termo, número ou regra, falha e verificação.
+
 ## 4. A regra do "vacuamente verdadeiro" vale para a própria Forja
 
 "0 FAIL" num gate só diz algo se o gate mediu alguma coisa. Na entrega, diga **quantas pranchas, controles, leis ou slides** cada gate mediu (os scripts imprimem a contagem). Um gate que mediu 0 itens não conta como aprovado.

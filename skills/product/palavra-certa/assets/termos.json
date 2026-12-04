@@ -1,0 +1,1180 @@
+{
+ "grupos": [
+  [
+   "resposta",
+   "Resposta e latência",
+   "O sistema responde antes de você duvidar."
+  ],
+  [
+   "movimento",
+   "Movimento e sensação",
+   "O movimento explica o que aconteceu."
+  ],
+  [
+   "visual",
+   "Consistência visual",
+   "Nada parece por acaso."
+  ],
+  [
+   "navegacao",
+   "Informação e navegação",
+   "A pessoa sabe onde está e para onde vai."
+  ],
+  [
+   "erro",
+   "Tolerância a erro",
+   "Errar é barato e voltar é fácil."
+  ],
+  [
+   "texto",
+   "Texto da interface",
+   "Cada palavra faz um trabalho."
+  ],
+  [
+   "produto",
+   "Julgamento de produto",
+   "O que fazer primeiro e o que não fazer."
+  ],
+  [
+   "sistema",
+   "Correção de sistema",
+   "O que precisa ser verdade sempre."
+  ],
+  [
+   "engenharia",
+   "Engenharia (prompts)",
+   "Os termos que trocam um prompt vago por um verificável."
+  ]
+ ],
+ "fontes": {
+  "poteto": {
+   "nome": "@poteto: “learn new words”",
+   "url": "https://x.com/poteto/status/2128224903812006072",
+   "nota": "12 palavras que mudam o que você consegue pedir (coyote time, hitstop…)."
+  },
+  "57": {
+   "nome": "57 words that can make your product better",
+   "url": null,
+   "nota": "Lista compilada em resposta ao post do poteto, em 8 grupos. Veio de um dos links do fio (ver \"fio\"); autoria a confirmar."
+  },
+  "cards": {
+   "nome": "Dumb prompt → Smart prompt (12 cards de engenharia)",
+   "url": null,
+   "nota": "Cards que trocam um pedido vago por um termo de engenharia. Vieram de um dos links do fio (ver \"fio\"); autoria a confirmar."
+  },
+  "fio": {
+   "nome": "Fio do X com as listas e os cards",
+   "url": null,
+   "links": [
+    [
+     "@vineerpasam",
+     "https://x.com/vineerpasam/status/2128536866387636702"
+    ],
+    [
+     "@chenchengpro",
+     "https://x.com/chenchengpro/status/2128692083011789077"
+    ],
+    [
+     "@noah_z_zhang",
+     "https://x.com/noah_z_zhang/status/2128679297741095391"
+    ]
+   ],
+   "nota": "Os três posts que acompanham o do poteto. O X bloqueia leitura automática, então a atribuição de cada lista fica a confirmar."
+  },
+  "glossario": {
+   "nome": "software-craft-glossary (Learnmore-smart, MIT)",
+   "url": "https://github.com/Learnmore-smart/software-craft-glossary",
+   "nota": "~110 termos com Meaning · Use · Ask · Moves · Verify · Adjacent."
+  }
+ },
+ "referencias": [
+  [
+   "Laws of UX: Doherty threshold",
+   "https://lawsofux.com/doherty-threshold/"
+  ],
+  [
+   "Nielsen: response time limits (0,1 s · 1 s · 10 s)",
+   "https://www.nngroup.com/articles/response-times-3-important-limits/"
+  ],
+  [
+   "The Pragmatic Programmer: tracer bullets",
+   "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/"
+  ],
+  [
+   "Matt Pocock: tracer bullets para agentes",
+   "https://www.aihero.dev/tracer-bullets"
+  ],
+  [
+   "John Ousterhout: A Philosophy of Software Design (deep modules)",
+   "https://web.stanford.edu/~ouster/cgi-bin/book.php"
+  ],
+  [
+   "Michael Feathers: Working Effectively with Legacy Code (seams)",
+   "https://www.oreilly.com/library/view/working-effectively-with/0131177052/"
+  ],
+  [
+   "Marc Brooker (AWS): exponential backoff and jitter",
+   "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/"
+  ],
+  [
+   "Emil Kowalski: animations.dev e skills",
+   "https://github.com/emilkowalski/skills"
+  ],
+  [
+   "Stripe: friction logs",
+   "https://stripe.com/blog/friction-logging"
+  ],
+  [
+   "Kahneman: peak-end rule",
+   "https://en.wikipedia.org/wiki/Peak%E2%80%93end_rule"
+  ],
+  [
+   "Kano model",
+   "https://en.wikipedia.org/wiki/Kano_model"
+  ],
+  [
+   "Poka-yoke (Shigeo Shingo)",
+   "https://en.wikipedia.org/wiki/Poka-yoke"
+  ],
+  [
+   "Ink & Switch: local-first software",
+   "https://www.inkandswitch.com/local-first/"
+  ],
+  [
+   "TanStack Oracles (leis → oráculo)",
+   "https://github.com/TanStack"
+  ]
+ ],
+ "destaques": {
+  "poteto": "Coyote time",
+  "57": "Undo over confirm",
+  "cards": "Idempotency"
+ },
+ "termos": [
+  {
+   "term": "Perceived latency",
+   "g": "resposta",
+   "src": [
+    "poteto"
+   ],
+   "pt": "Quanto a espera parece durar, não quanto dura.",
+   "meaning": "The wait the user feels, shaped by feedback, motion and what they can do meanwhile, as opposed to the wait the clock measures.",
+   "met": "A busca que mostra resultados parciais enquanto você digita parece instantânea, mesmo quando a completa leva um segundo.",
+   "dumb": "Make the search faster.",
+   "smart": "Cut perceived latency on search: show the input echo in under 100 ms and partial results as they stream; do not add a spinner under 300 ms.",
+   "verify": "Record the interaction at 60 fps and count frames from keypress to first visible change.",
+   "adj": "Real latency, optimistic UI, skeleton screen.",
+   "forja": "Estado Carregando; §9 gate de estados.",
+   "gl": "ux/perception-and-cognition.md"
+  },
+  {
+   "term": "Optimistic UI",
+   "g": "resposta",
+   "src": [
+    "poteto"
+   ],
+   "pt": "Mostra o resultado antes do servidor confirmar.",
+   "meaning": "The interface applies the expected result immediately and reconciles with the server later, rolling back on failure.",
+   "met": "O coração do like enche no mesmo frame do toque, mesmo sem rede.",
+   "dumb": "Make liking feel snappy.",
+   "smart": "Make like optimistic: fill the heart on tap, send in the background, roll back with a toast if the server rejects it.",
+   "verify": "Throttle to offline, tap like, then restore: the heart must revert and the toast must appear once.",
+   "adj": "Rollback, reconciliation, pending state.",
+   "forja": "Sticky de flow em toda ação assíncrona.",
+   "gl": "ux/async-states-and-feedback.md"
+  },
+  {
+   "term": "Doherty threshold",
+   "g": "resposta",
+   "src": [
+    "57"
+   ],
+   "pt": "Abaixo de ~400 ms a conversa com a máquina não quebra.",
+   "meaning": "Below about 400 ms between action and response, people stay in flow; above it attention drifts and errors rise.",
+   "met": "Trocar de aba num app nativo não “pensa”; num app lento cada toque vira uma pausa.",
+   "dumb": "The app feels sluggish.",
+   "smart": "Keep every navigation under the Doherty threshold (400 ms to first meaningful change); anything longer gets a visible acknowledgment within 100 ms.",
+   "verify": "Measure INP and route-change time at p75 on a mid-range phone.",
+   "adj": "Response time limits, perceived latency.",
+   "forja": "CLAUDE.md, Provar que funciona: orçamento de tempo por rota.",
+   "gl": null
+  },
+  {
+   "term": "Response time limits",
+   "g": "resposta",
+   "src": [
+    "57"
+   ],
+   "pt": "0,1 s parece instantâneo, 1 s mantém o fluxo, 10 s perde a atenção.",
+   "meaning": "Nielsen's three limits: 0.1 s feels instant, 1 s keeps the train of thought, 10 s is the most attention you get without progress feedback.",
+   "met": "Um upload que mostra porcentagem aguenta um minuto; um botão mudo perde você em três segundos.",
+   "dumb": "Add a loader.",
+   "smart": "Map each action to a response time limit: under 0.1 s no indicator, up to 1 s a subtle pending state, over 1 s progress with an estimate, over 10 s let the user leave and notify.",
+   "verify": "List every async action with its measured p75 and the indicator it shows; no action is in the wrong bucket.",
+   "adj": "Doherty threshold, visibility of system status.",
+   "forja": "Catálogo de estados: qual indicador cada espera ganha.",
+   "gl": null
+  },
+  {
+   "term": "Prefetch on intent",
+   "g": "resposta",
+   "src": [
+    "57"
+   ],
+   "pt": "Começa a carregar quando a pessoa sinaliza que vai clicar.",
+   "meaning": "Start loading the next view on a signal of intent (hover, press start, focus, scroll near) so the click lands on data that is already there.",
+   "met": "Links que abrem na hora porque o site começou a buscar quando o cursor parou em cima.",
+   "dumb": "Make page transitions faster.",
+   "smart": "Prefetch on intent: start the route's data on hover after 80 ms or on pointerdown, cancel if the pointer leaves; never prefetch on viewport for mobile data plans.",
+   "verify": "Network panel shows the request starting before the click; no prefetch fires for links merely scrolled past.",
+   "adj": "Perceived latency, stale-while-revalidate.",
+   "forja": "CLAUDE.md: rotas com loader (TanStack Router preload='intent').",
+   "gl": null
+  },
+  {
+   "term": "Debounce vs throttle",
+   "g": "resposta",
+   "src": [
+    "57"
+   ],
+   "pt": "Debounce espera parar; throttle limita o ritmo.",
+   "meaning": "Debounce runs once after input stops for N ms; throttle runs at most once per N ms while input continues.",
+   "met": "A busca que só consulta quando você para de digitar (debounce) versus o mapa que atualiza a cada 100 ms enquanto arrasta (throttle).",
+   "dumb": "Don't spam the API on every keystroke.",
+   "smart": "Debounce the search query by 250 ms and cancel the in-flight request when a new one starts; throttle map pan updates to one per animation frame.",
+   "verify": "Type ten characters fast: exactly one request completes and stale responses never overwrite newer ones.",
+   "adj": "Race condition, backpressure.",
+   "forja": "Sticky de flow em busca e filtros.",
+   "gl": null
+  },
+  {
+   "term": "Animate the result, not the wait",
+   "g": "resposta",
+   "src": [
+    "57"
+   ],
+   "pt": "Anime o que mudou, não o carregamento.",
+   "meaning": "Spend motion on the state change the user caused, not on decorating a delay; a spinner that dances makes waiting feel longer.",
+   "met": "O item que desliza para o lugar novo depois de ordenado, em vez de um loader girando por cima da lista.",
+   "dumb": "Add a nice loading animation.",
+   "smart": "Do not animate the wait: show a static pending state, then animate the result (the new item slides into its slot in 200 ms ease-out).",
+   "verify": "No animated element is visible while nothing has changed; every animation starts from a state change.",
+   "adj": "Skeleton screen, frequency-gated motion.",
+   "forja": "estilo-base.md, escada de duração; anti-slop.",
+   "gl": null
+  },
+  {
+   "term": "Autosave",
+   "g": "resposta",
+   "src": [
+    "57"
+   ],
+   "pt": "Salva sozinho; o botão Salvar some.",
+   "meaning": "Persist edits continuously in the background and show a quiet status, so there is no unsaved state to lose.",
+   "met": "Docs que dizem “Salvo” discretamente no topo; você nunca procura o botão.",
+   "dumb": "Don't let users lose their work.",
+   "smart": "Autosave the draft 800 ms after the last edit, show 'Saving… / Saved' in the header, keep a local copy until the server confirms, and warn only if leaving with unconfirmed changes.",
+   "verify": "Kill the tab mid-edit and reopen: the last edit is there; the status never says Saved before the server confirms.",
+   "adj": "Local-first, idempotency, debounce.",
+   "forja": "Estados: Salvando, Salvo, Falhou ao salvar.",
+   "gl": null
+  },
+  {
+   "term": "Idempotency",
+   "g": "resposta",
+   "src": [
+    "57",
+    "cards"
+   ],
+   "pt": "Fazer duas vezes dá o mesmo resultado que fazer uma.",
+   "meaning": "An operation is idempotent when repeating it has the same effect as doing it once, so retries and double clicks are safe.",
+   "met": "Apertar o botão do elevador cinco vezes não chama cinco elevadores.",
+   "dumb": "Make sure we don't charge twice.",
+   "smart": "Make the charge endpoint idempotent: the client sends an Idempotency-Key per checkout; the server stores the first result for 24 h and returns it for any repeat.",
+   "verify": "Fire the same request three times concurrently: one charge exists and all three responses are identical.",
+   "adj": "Retry with backoff and jitter, atomicity.",
+   "forja": "Leis: toda ação de dinheiro tem lei de idempotência.",
+   "gl": null
+  },
+  {
+   "term": "Coyote time",
+   "g": "movimento",
+   "src": [
+    "poteto"
+   ],
+   "pt": "Uma janela curta que aceita a ação logo depois do momento “certo”.",
+   "meaning": "A short grace window that still accepts an input just after the moment it technically stopped being valid.",
+   "met": "Nos jogos de plataforma você ainda pula alguns frames depois de sair da borda.",
+   "dumb": "Swipe to dismiss is too strict.",
+   "smart": "Add coyote time to swipe-to-dismiss: accept the release up to 120 ms after the finger crosses back under the threshold if velocity still points outward.",
+   "verify": "Slow-motion recording of near-threshold swipes: borderline releases dismiss; clear reversals don't.",
+   "adj": "Input buffering, hysteresis.",
+   "forja": "Flows com gesto; §9 revisão.",
+   "gl": "ux/input-forgiveness-and-errors.md"
+  },
+  {
+   "term": "Hitstop",
+   "g": "movimento",
+   "src": [
+    "poteto"
+   ],
+   "pt": "Uma pausa de poucos frames que dá peso ao impacto.",
+   "meaning": "Freezing motion for a few frames at the moment of impact so the hit reads as heavy and certain.",
+   "met": "Nos jogos de luta a tela “trava” um instante quando o golpe conecta.",
+   "dumb": "Make the payment success feel more satisfying.",
+   "smart": "Add a hitstop on payment success: hold the button's pressed frame 60 ms, then release into the checkmark; no confetti.",
+   "verify": "Frame-step the recording: the hold exists, is under 100 ms, and is skipped with reduced motion.",
+   "adj": "Impact frame, follow-through.",
+   "forja": "Momentos de sucesso (pagamento, meta).",
+   "gl": "ux/interaction-and-motion.md"
+  },
+  {
+   "term": "Impact frame",
+   "g": "movimento",
+   "src": [
+    "poteto"
+   ],
+   "pt": "Um quadro exagerado no instante do impacto.",
+   "meaning": "A single, exaggerated frame at the peak of an action that the eye registers more than it sees.",
+   "met": "O quadro branco ou deformado no golpe de um anime, quase imperceptível e mesmo assim sentido.",
+   "dumb": "The completion moment is flat.",
+   "smart": "Give task completion an impact frame: on the frame the box is checked, scale the check to 1.15 for one frame and settle back with a spring.",
+   "verify": "Frame-step shows exactly one overshoot frame; reduced motion shows the static end state.",
+   "adj": "Hitstop, anticipation.",
+   "forja": "Momentos de sucesso.",
+   "gl": "ux/interaction-and-motion.md"
+  },
+  {
+   "term": "Frequency-gated motion",
+   "g": "movimento",
+   "src": [
+    "57"
+   ],
+   "pt": "Quanto mais frequente a ação, menos animação.",
+   "meaning": "Motion budget is inversely proportional to how often an interaction happens: rare moments can celebrate, hundred-times-a-day actions should be instant.",
+   "met": "O atalho de teclado que abre a paleta de comandos não anima; o onboarding pode.",
+   "dumb": "Add animations to the app.",
+   "smart": "Gate motion by frequency: actions used more than ~10× a day get no transition or under 120 ms; first-run and success moments get up to 400 ms.",
+   "verify": "List interactions with their expected daily frequency and their duration; no high-frequency action exceeds 150 ms.",
+   "adj": "Animate the result not the wait, reduced motion.",
+   "forja": "estilo-base.md, escada de duração.",
+   "gl": null
+  },
+  {
+   "term": "Ease-out vs ease-in",
+   "g": "movimento",
+   "src": [
+    "57"
+   ],
+   "pt": "Entrada com ease-out; ease-in só para sair.",
+   "meaning": "Ease-out starts fast and settles, so the UI responds immediately; ease-in starts slow and feels laggy, so keep it for exits.",
+   "met": "O menu que aparece rápido e desacelera parece responsivo; o que acelera devagar parece travado.",
+   "dumb": "The dropdown feels slow.",
+   "smart": "Use ease-out (cubic-bezier(0.22, 1, 0.36, 1)) for entering elements, 160–200 ms; ease-in only on exit and shorter; never ease-in-out on a user-triggered open.",
+   "verify": "Grep for transition timing: no ease-in on enter, no linear on UI movement.",
+   "adj": "Transform-origin, frame budget.",
+   "forja": "estilo-base.md, curvas.",
+   "gl": null
+  },
+  {
+   "term": "Transform-origin",
+   "g": "movimento",
+   "src": [
+    "57"
+   ],
+   "pt": "A animação cresce a partir de quem a abriu.",
+   "meaning": "Popovers and menus should scale from the point they are anchored to, so the motion says where they came from.",
+   "met": "Um menu que nasce do botão que você tocou, não do centro da tela.",
+   "dumb": "The popover animation looks off.",
+   "smart": "Set transform-origin to the trigger's edge (Radix: var(--radix-popover-content-transform-origin)) and scale from 0.96, never from 0.",
+   "verify": "Open each popover from each side: the scale anchor is the trigger in every placement.",
+   "adj": "Spatial consistency, ease-out.",
+   "forja": "Componentes de sobreposição.",
+   "gl": null
+  },
+  {
+   "term": "Interruptible animation",
+   "g": "movimento",
+   "src": [
+    "57"
+   ],
+   "pt": "Dá para mudar de ideia no meio da animação.",
+   "meaning": "An animation that can be redirected mid-flight from its current state instead of finishing or snapping.",
+   "met": "Fechar a gaveta enquanto ela ainda abre faz ela voltar do ponto onde está.",
+   "dumb": "The sheet glitches when I tap fast.",
+   "smart": "Make the sheet interruptible: drive it with a spring from the current position and velocity; a tap mid-animation reverses from where it is.",
+   "verify": "Tap open/close rapidly 10×: no snap, no queued animations, ends in the last requested state.",
+   "adj": "Velocity handoff, CSS transitions over keyframes.",
+   "forja": "Sheets e gavetas.",
+   "gl": "ux/interaction-and-motion.md"
+  },
+  {
+   "term": "Concentric radius",
+   "g": "visual",
+   "src": [
+    "57"
+   ],
+   "pt": "Raio de dentro = raio de fora − espaçamento.",
+   "meaning": "Nested rounded corners look right only when inner radius equals outer radius minus the padding between them.",
+   "met": "O ícone de app dentro do card da App Store: as curvas acompanham uma à outra.",
+   "dumb": "The card corners look weird.",
+   "smart": "Make nested radii concentric: inner = outer − padding (card 20, padding 8 → inner 12); never the same radius inside and out.",
+   "verify": "Script over the tokens: every nested pair satisfies inner = outer − gap ± 1.",
+   "adj": "Design tokens, optical alignment.",
+   "forja": "estilo-base.md, raios.",
+   "gl": null
+  },
+  {
+   "term": "Tabular numerals",
+   "g": "visual",
+   "src": [
+    "57"
+   ],
+   "pt": "Números com largura fixa para não dançar.",
+   "meaning": "Digits that all share one width (font-variant-numeric: tabular-nums), so changing numbers don't shift and columns align.",
+   "met": "Um cronômetro em que os dígitos não pulam a cada segundo.",
+   "dumb": "The price jitters when it updates.",
+   "smart": "Use tabular numerals on every changing or aligned number (prices, timers, tables, counters) and right-align numeric columns.",
+   "verify": "shift_check on a counter tick reports no movement; columns align at the decimal.",
+   "adj": "Layout shift, visual hierarchy.",
+   "forja": "§9 shift_check; tabelas de preço.",
+   "gl": null
+  },
+  {
+   "term": "Design tokens",
+   "g": "visual",
+   "src": [
+    "57"
+   ],
+   "pt": "Decisões visuais com nome, usadas no lugar de valores soltos.",
+   "meaning": "Named design decisions (color.surface.raised, space.3, radius.card) used everywhere instead of raw values, so the system changes in one place.",
+   "met": "Trocar o tema escuro de um app inteiro mudando um arquivo.",
+   "dumb": "Make the styles consistent.",
+   "smart": "Replace raw values with design tokens: no hex, px spacing or radius literals outside tokens.css; components read semantic tokens, not palette tokens.",
+   "verify": "Grep the components for #hex and bare px: zero hits outside the token file.",
+   "adj": "Single source of truth, concentric radius.",
+   "forja": "DESIGN.md; Design System.",
+   "gl": null
+  },
+  {
+   "term": "Optical alignment",
+   "g": "visual",
+   "src": [
+    "57"
+   ],
+   "pt": "Alinhar pelo olho, não pela caixa.",
+   "meaning": "Adjusting position so shapes look aligned even when their bounding boxes are not (a play triangle nudged right, a round icon slightly larger).",
+   "met": "O ▶ do player levemente deslocado para a direita parece centralizado.",
+   "dumb": "The icon looks off-center.",
+   "smart": "Optically align icons in buttons: nudge asymmetric glyphs by their visual centroid (play +1.5 px right) and scale circles ~6% larger than squares.",
+   "verify": "Overlay screenshots at 400%: perceived centers line up.",
+   "adj": "Concentric radius, visual hierarchy.",
+   "forja": "Revisão visual §9.",
+   "gl": null
+  },
+  {
+   "term": "Information density",
+   "g": "visual",
+   "src": [
+    "57"
+   ],
+   "pt": "Quanto cabe por tela sem cansar.",
+   "meaning": "How much useful information a surface shows per unit of space; tools want more, first-run wants less.",
+   "met": "Um terminal de trading denso versus a tela de boas-vindas com uma frase.",
+   "dumb": "The dashboard feels empty / cluttered.",
+   "smart": "Set information density per surface: the operator table shows 20 rows at 36 px with inline actions; onboarding shows one decision per screen.",
+   "verify": "Count rows above the fold at 1440×900 and decisions per onboarding screen against the target.",
+   "adj": "Progressive disclosure, cognitive load.",
+   "forja": "Escopo de telas; desktop vs mobile.",
+   "gl": null
+  },
+  {
+   "term": "Stable identity",
+   "g": "visual",
+   "src": [
+    "57"
+   ],
+   "pt": "Cada coisa tem a mesma cara em todo lugar.",
+   "meaning": "An object keeps the same name, icon, color and position everywhere it appears, so people recognize it instead of re-reading it.",
+   "met": "O projeto sempre com a mesma cor e emoji, na barra lateral, nas notificações e na busca.",
+   "dumb": "Users get confused between screens.",
+   "smart": "Give each entity a stable identity: one name, one icon, one color token, reused in lists, detail, search and notifications; never rename between screens.",
+   "verify": "Table of entities × surfaces: every cell uses the same name and icon.",
+   "adj": "Spatial consistency, Jakob's law.",
+   "forja": "Glossário de domínio; paridade entre telas.",
+   "gl": null
+  },
+  {
+   "term": "Visual hierarchy",
+   "g": "visual",
+   "src": [
+    "57"
+   ],
+   "pt": "O olho sabe o que ler primeiro.",
+   "meaning": "Order of attention created by size, weight, color and space, so the most important thing is seen first.",
+   "met": "Num recibo, o total é a primeira coisa que você vê.",
+   "dumb": "Make it pop.",
+   "smart": "Establish visual hierarchy: one primary per screen (the total, 32/600), secondary at 15/500, metadata at 13/400 muted; only one filled button.",
+   "verify": "Squint test / blur screenshot: the primary element is still the first thing seen.",
+   "adj": "Information density, tabular numerals.",
+   "forja": "Revisão de design §9.",
+   "gl": null
+  },
+  {
+   "term": "Progressive disclosure",
+   "g": "navegacao",
+   "src": [
+    "poteto"
+   ],
+   "pt": "Mostra o básico primeiro; o avançado quando pedem.",
+   "meaning": "Show what most people need now and reveal advanced options on demand, without hiding what they need to decide.",
+   "met": "O botão de câmera com “Mais opções” que só aparece para quem procura.",
+   "dumb": "The settings page is overwhelming.",
+   "smart": "Apply progressive disclosure: show the 4 settings 80% of users change; group the rest under 'Advanced' with a count; never hide a required field.",
+   "verify": "First-time users complete the main task without opening Advanced; power users find each option within 2 clicks.",
+   "adj": "Information scent, information density.",
+   "forja": "Escopo; telas de configuração.",
+   "gl": "ux/navigation-and-information-architecture.md"
+  },
+  {
+   "term": "Information scent",
+   "g": "navegacao",
+   "src": [
+    "poteto"
+   ],
+   "pt": "O rótulo promete o que tem atrás dele.",
+   "meaning": "How well a label or link predicts what the user will find, so they can choose a path without trying them all.",
+   "met": "Um link “Devoluções e reembolsos” leva você direto; um link “Soluções” faz você adivinhar.",
+   "dumb": "People can't find refunds.",
+   "smart": "Strengthen information scent: rename 'Solutions' to 'Refunds and returns', put the user's word in the label, and show a preview line under each nav item.",
+   "verify": "First-click test: ≥80% pick the right item for 'get my money back'.",
+   "adj": "Wayfinding, verb-first labels.",
+   "forja": "Revisão §9; navegação.",
+   "gl": "ux/navigation-and-information-architecture.md"
+  },
+  {
+   "term": "Empty state",
+   "g": "navegacao",
+   "src": [
+    "57"
+   ],
+   "pt": "A tela vazia ensina o próximo passo.",
+   "meaning": "The screen shown when there's no data yet; it should explain what goes here and offer the first action, not just say 'nothing here'.",
+   "met": "A caixa de entrada vazia com “Tudo em dia” e um atalho para criar a primeira regra.",
+   "dumb": "Handle the no-data case.",
+   "smart": "Design the empty state: one sentence on what will appear here, one primary action to create the first item, and an example or import option; distinct from 'no results' and 'error'.",
+   "verify": "Each list has three different screens: first-use empty, filtered-to-nothing, and failed-to-load.",
+   "adj": "Cold start, time to value.",
+   "forja": "Catálogo de estados: Vazio (E-*vazio*) com imagem.",
+   "gl": null
+  },
+  {
+   "term": "Keyboard-first",
+   "g": "navegacao",
+   "src": [
+    "57"
+   ],
+   "pt": "Tudo dá para fazer sem mouse, e mais rápido.",
+   "meaning": "Every frequent action has a shortcut and a command palette (⌘K) reaches everything by name.",
+   "met": "No Linear você cria, atribui e fecha issues sem tirar a mão do teclado.",
+   "dumb": "Power users want it faster.",
+   "smart": "Make it keyboard-first: ⌘K command palette indexing every action and entity, single-key shortcuts for the top 10 actions shown in tooltips, and visible focus.",
+   "verify": "Complete the 5 core tasks with the keyboard only; every menu item shows its shortcut.",
+   "adj": "Keyboard operability, frequency-gated motion.",
+   "forja": "Desktop; acessibilidade.",
+   "gl": null
+  },
+  {
+   "term": "Let the layout explain",
+   "g": "navegacao",
+   "src": [
+    "57"
+   ],
+   "pt": "A posição diz o que é, sem precisar de texto.",
+   "meaning": "Use grouping, alignment and order to communicate relationships, instead of adding labels and helper text.",
+   "met": "Num formulário bem agrupado, ninguém precisa ler “estes campos são do endereço”.",
+   "dumb": "Add more explanations to the form.",
+   "smart": "Let the layout explain: group related fields in one card, order them as the user thinks, and delete helper text that only restates the grouping.",
+   "verify": "Remove all helper text in a test: users still fill the form correctly.",
+   "adj": "Visual hierarchy, microcopy.",
+   "forja": "Anti-slop: texto que só repete o layout.",
+   "gl": null
+  },
+  {
+   "term": "Front-loading",
+   "g": "navegacao",
+   "src": [
+    "57"
+   ],
+   "pt": "A palavra que importa vem primeiro.",
+   "meaning": "Put the distinguishing words at the start of labels, titles and messages, because people scan the first two words.",
+   "met": "Notificações que começam com “Pagamento recusado…”, não com “Informamos que…”.",
+   "dumb": "The notifications are hard to scan.",
+   "smart": "Front-load every title and notification: the object and outcome in the first 3 words ('Payment declined: card expired'), no preambles.",
+   "verify": "Truncate each label to 24 chars: it still identifies the item.",
+   "adj": "Information scent, microcopy.",
+   "forja": "Texto da interface; e-mails transacionais.",
+   "gl": null
+  },
+  {
+   "term": "Graceful degradation",
+   "g": "erro",
+   "src": [
+    "poteto"
+   ],
+   "pt": "Se uma parte falha, o resto continua.",
+   "meaning": "When a dependency fails, the product keeps its core working with reduced features instead of failing as a whole.",
+   "met": "O site da loja abre e vende mesmo com o widget de recomendações fora do ar.",
+   "dumb": "Handle errors from the recommendations service.",
+   "smart": "Degrade gracefully: if recommendations time out after 800 ms, hide the rail and keep checkout untouched; log it, don't show an error.",
+   "verify": "Kill the recommendations service in staging: the core flow completes and no error is user-visible.",
+   "adj": "Fault isolation, timeout, progressive enhancement.",
+   "forja": "Estados: Parcial; resiliência.",
+   "gl": "resilience/failure-design-and-flow-control.md"
+  },
+  {
+   "term": "Poka-yoke",
+   "g": "erro",
+   "src": [
+    "57"
+   ],
+   "pt": "Desenhar para o erro ser impossível.",
+   "meaning": "Mistake-proofing: shape the input so the wrong action can't happen, instead of detecting it afterwards.",
+   "met": "O cabo USB-C que entra dos dois lados; o pen drive antigo que só entra de um.",
+   "dumb": "Validate the date range.",
+   "smart": "Poka-yoke the date range: the end picker disables dates before the start; quantities use a stepper bounded by stock; no free-text for enums.",
+   "verify": "Try to submit every invalid combination: the UI makes each one unreachable.",
+   "adj": "Constrained input, error prevention.",
+   "forja": "Formulários; leis de produto.",
+   "gl": null
+  },
+  {
+   "term": "Error prevention and recovery",
+   "g": "erro",
+   "src": [
+    "57"
+   ],
+   "pt": "Primeiro evitar; se acontecer, dizer como sair.",
+   "meaning": "Prevent the errors you can, and for the rest say what happened, why, and the exact next step, keeping the user's input.",
+   "met": "O formulário que mantém tudo o que você digitou e aponta o único campo errado.",
+   "dumb": "Show an error message.",
+   "smart": "Write recoverable errors: say what failed in the user's terms, keep every input, focus the field, and offer the one action that fixes it ('Use another card').",
+   "verify": "Trigger each error: input is preserved and the message names an action.",
+   "adj": "Poka-yoke, validation timing, undo.",
+   "forja": "Estados: Erro; texto.",
+   "gl": null
+  },
+  {
+   "term": "Complete state coverage",
+   "g": "erro",
+   "src": [
+    "57"
+   ],
+   "pt": "Cada tela tem todos os seus estados desenhados.",
+   "meaning": "Every view is designed for loading, empty, partial, error, success, offline and permission-denied, not just the happy path.",
+   "met": "O app que, sem internet, mostra o último dado e um aviso, em vez de uma tela branca.",
+   "dumb": "Design the screen.",
+   "smart": "Cover every state for the list: loading (skeleton), empty, filtered-empty, partial, error with retry, offline with cached data, no permission.",
+   "verify": "State matrix screens × states with no empty cell; each state reachable in the prototype.",
+   "adj": "Empty state, vacuously true.",
+   "forja": "Catálogo de estados §5; gate de estados §9.",
+   "gl": null
+  },
+  {
+   "term": "Undo over confirm",
+   "g": "erro",
+   "src": [
+    "57"
+   ],
+   "pt": "Deixe desfazer em vez de perguntar “tem certeza?”.",
+   "meaning": "Let the action happen immediately and offer undo, instead of interrupting every action with a confirmation dialog.",
+   "met": "Arquivar um e-mail e ver “Desfazer” por alguns segundos.",
+   "dumb": "Add a confirmation before deleting.",
+   "smart": "Prefer undo over confirm: archive immediately with an 'Undo' toast for 6 s and soft-delete for 30 days; keep a typed confirmation only for irreversible, high-blast-radius actions.",
+   "verify": "Every destructive action is either undoable or behind a typed confirmation; none uses a plain 'Are you sure?'.",
+   "adj": "Undo, destructive action protection, blast radius.",
+   "forja": "Estados: Concluído com Desfazer.",
+   "gl": null
+  },
+  {
+   "term": "Last-write-wins",
+   "g": "erro",
+   "src": [
+    "57"
+   ],
+   "pt": "Em conflito, fica a última gravação, e alguém perde algo.",
+   "meaning": "A conflict rule where the most recent write overwrites earlier ones; simple, but silently discards concurrent edits.",
+   "met": "Duas pessoas editando a mesma planilha velha: uma salva por cima da outra.",
+   "dumb": "Handle two people editing the same item.",
+   "smart": "Decide the conflict rule explicitly: last-write-wins only for single-owner fields; for shared notes use per-field merge or show 'Edited by Ana 2 min ago — review changes'.",
+   "verify": "Two clients edit concurrently: the chosen rule is applied and no edit disappears without a trace.",
+   "adj": "Race condition, linearizability, local-first.",
+   "forja": "Leis: conflito de edição.",
+   "gl": null
+  },
+  {
+   "term": "Local-first",
+   "g": "erro",
+   "src": [
+    "57"
+   ],
+   "pt": "O dado mora no aparelho; a nuvem sincroniza.",
+   "meaning": "The app reads and writes a local copy first and syncs in the background, so it works offline and feels instant.",
+   "met": "Apps de notas que abrem e editam no avião e sincronizam ao pousar.",
+   "dumb": "Make it work offline.",
+   "smart": "Make drafts local-first: write to IndexedDB on every change, sync with a CRDT when online, and show 'Offline — changes will sync' without blocking.",
+   "verify": "Airplane mode: create, edit, reopen; reconnect: everything syncs once with no duplicates.",
+   "adj": "Eventual consistency UX, idempotency, last-write-wins.",
+   "forja": "Estados: Offline; ARD.",
+   "gl": null
+  },
+  {
+   "term": "Microcopy",
+   "g": "texto",
+   "src": [
+    "57"
+   ],
+   "pt": "Os textos pequenos que decidem se a pessoa entende.",
+   "meaning": "The short text on buttons, labels, errors and empty states; it carries the action and the reassurance at the moment of decision.",
+   "met": "“Você pode cancelar a qualquer momento” embaixo do botão de assinar.",
+   "dumb": "Improve the copy.",
+   "smart": "Rewrite microcopy at decision points: button says the outcome, the line under it removes the main fear (price, commitment), errors name the fix; max 8 words per button.",
+   "verify": "Read each screen's text alone: the user knows what each button does and what it costs.",
+   "adj": "Verb-first labels, front-loading.",
+   "forja": "traducao_check; anti-slop.",
+   "gl": null
+  },
+  {
+   "term": "Verb-first labels",
+   "g": "texto",
+   "src": [
+    "57"
+   ],
+   "pt": "Botão começa com o verbo do que vai acontecer.",
+   "meaning": "Action labels start with the verb and name the object ('Send invoice'), never 'OK', 'Submit' or 'Yes'.",
+   "met": "Um diálogo com “Excluir projeto” e “Cancelar” não precisa ser lido duas vezes.",
+   "dumb": "Fix the dialog buttons.",
+   "smart": "Use verb-first labels: 'Delete project' / 'Keep project' instead of 'Yes' / 'No'; the primary button repeats the dialog's verb.",
+   "verify": "No button in the app reads OK, Submit, Yes or No.",
+   "adj": "One verb per action, microcopy.",
+   "forja": "Texto da interface; slop_check.",
+   "gl": null
+  },
+  {
+   "term": "One verb per action",
+   "g": "texto",
+   "src": [
+    "57"
+   ],
+   "pt": "Uma ação, um verbo, em todo lugar.",
+   "meaning": "Each action has exactly one verb across the product; 'Remove', 'Delete' and 'Discard' are not synonyms.",
+   "met": "Se “Arquivar” some num lugar e vira “Ocultar” em outro, a pessoa acha que são coisas diferentes.",
+   "dumb": "Make the wording consistent.",
+   "smart": "One verb per action: build a verb glossary (Archive = reversible, Delete = permanent) and replace every synonym in UI, emails and docs.",
+   "verify": "Grep the strings for synonym pairs: each action maps to one verb.",
+   "adj": "Stable identity, verb-first labels.",
+   "forja": "Glossário de domínio; traducao_check.",
+   "gl": null
+  },
+  {
+   "term": "Time to value",
+   "g": "produto",
+   "src": [
+    "57"
+   ],
+   "pt": "Quanto tempo até a pessoa ganhar algo de verdade.",
+   "meaning": "Time from first open to the first moment the product delivers its promise; shorter predicts retention better than more features.",
+   "met": "Um app de fotos que já mostra suas fotos organizadas antes de pedir cadastro.",
+   "dumb": "Improve onboarding.",
+   "smart": "Cut time to value to under 60 s: skip signup until the first result, prefill with sample or imported data, and make the first screen the core action.",
+   "verify": "Fresh-install timing: first value moment under the target in 5 out of 5 runs.",
+   "adj": "Cold start, sensible defaults, empty state.",
+   "forja": "Brief §1; flows de onboarding.",
+   "gl": null
+  },
+  {
+   "term": "Pit of success",
+   "g": "produto",
+   "src": [
+    "57"
+   ],
+   "pt": "O caminho fácil é o certo.",
+   "meaning": "Design so the easiest, default path is the correct one and doing the wrong thing takes effort.",
+   "met": "Um framework em que o código mais curto já é seguro contra injeção.",
+   "dumb": "Users keep misconfiguring it.",
+   "smart": "Make it a pit of success: the default template is already valid, the most visible button is the safe choice, and unsafe options need an explicit toggle.",
+   "verify": "A new user following only defaults ends in a valid, safe configuration.",
+   "adj": "Sensible defaults, poka-yoke.",
+   "forja": "Leis; padrões de configuração.",
+   "gl": null
+  },
+  {
+   "term": "Sensible defaults",
+   "g": "produto",
+   "src": [
+    "57"
+   ],
+   "pt": "Já vem configurado do jeito que a maioria quer.",
+   "meaning": "Preselect the choice most users would make so most never touch the setting.",
+   "met": "O fuso horário que já vem certo porque o app leu do aparelho.",
+   "dumb": "Add more settings.",
+   "smart": "Ship sensible defaults: currency and timezone from the device, reminders on at 9:00, the most common plan preselected; every default is one tap to change.",
+   "verify": "Usage data or test: most users never change the default and the ones who do find it.",
+   "adj": "Pit of success, escape hatch.",
+   "forja": "Brief; telas de configuração.",
+   "gl": null
+  },
+  {
+   "term": "Escape hatch",
+   "g": "produto",
+   "src": [
+    "57"
+   ],
+   "pt": "Sempre existe uma saída para quem precisa de mais.",
+   "meaning": "A deliberate way out of the abstraction for advanced cases (raw export, custom CSS, API), so the simple path doesn't trap anyone.",
+   "met": "O editor visual que deixa abrir o HTML quando o bloco não basta.",
+   "dumb": "Some users need custom stuff.",
+   "smart": "Provide an escape hatch: everything the UI does is also available via export and API; advanced users can override the template with raw markdown.",
+   "verify": "Pick 3 advanced requests from support: each is possible without a feature request.",
+   "adj": "Low floor high ceiling, progressive disclosure.",
+   "forja": "Roadmap; API.",
+   "gl": null
+  },
+  {
+   "term": "Low floor, high ceiling",
+   "g": "produto",
+   "src": [
+    "57"
+   ],
+   "pt": "Fácil de começar, sem limite para crescer.",
+   "meaning": "Easy for a beginner to start (low floor) while letting experts go far (high ceiling), without separate products.",
+   "met": "Uma planilha: soma em segundos, modelo financeiro em semanas.",
+   "dumb": "Make it simple but powerful.",
+   "smart": "Low floor, high ceiling: first use needs zero configuration; power features live behind shortcuts and formulas, never in the first screen.",
+   "verify": "A first-timer finishes the core task unaided; an expert can do the 3 advanced scenarios.",
+   "adj": "Escape hatch, progressive disclosure.",
+   "forja": "Escopo e personas.",
+   "gl": null
+  },
+  {
+   "term": "Paper cuts",
+   "g": "produto",
+   "src": [
+    "57"
+   ],
+   "pt": "Pequenos incômodos que somados afastam.",
+   "meaning": "Small, individually minor annoyances that together make a product feel careless.",
+   "met": "O campo que perde o foco, o atalho que não funciona, o texto cortado: nenhum é grave, todos juntos cansam.",
+   "dumb": "Polish the app.",
+   "smart": "Run a paper-cut pass: list every small friction in the 5 core flows, fix all under 1 hour each, and track the count to zero.",
+   "verify": "Paper-cut list with status; count trends down each release.",
+   "adj": "Friction log, complete state coverage.",
+   "forja": "Revisão §9; lista de ajustes.",
+   "gl": null
+  },
+  {
+   "term": "Friction log",
+   "g": "produto",
+   "src": [
+    "57"
+   ],
+   "pt": "Diário de uso honesto, passo a passo.",
+   "meaning": "A step-by-step written account of using the product as a real user, noting every moment of confusion or delight, with severity.",
+   "met": "O engenheiro que tenta integrar a própria API do zero e anota cada tropeço.",
+   "dumb": "Review the onboarding.",
+   "smart": "Write a friction log of signup to first value: each step with what I expected, what happened, and red/yellow/green severity; attach screenshots.",
+   "verify": "The log exists, every red item has an owner, and a rerun shows fewer reds.",
+   "adj": "Paper cuts, time to value.",
+   "forja": "Revisor cego §9; réplica de fluxos.",
+   "gl": null
+  },
+  {
+   "term": "Kano model",
+   "g": "produto",
+   "src": [
+    "57"
+   ],
+   "pt": "Básico, desempenho e encanto pesam diferente.",
+   "meaning": "Features fall into must-haves (absence angers, presence is invisible), performance (more is better) and delighters (unexpected joy) that decay into must-haves.",
+   "met": "Ninguém elogia o hotel por ter água quente; todos reclamam quando falta.",
+   "dumb": "Prioritize the backlog.",
+   "smart": "Classify the backlog with the Kano model: ship every must-have first, invest in one performance axis, add at most one delighter per release.",
+   "verify": "Every backlog item has a Kano class and must-haves are all done before any delighter.",
+   "adj": "Time to value, peak-end rule.",
+   "forja": "Roadmap e cronograma.",
+   "gl": null
+  },
+  {
+   "term": "Peak-end rule",
+   "g": "produto",
+   "src": [
+    "57"
+   ],
+   "pt": "Lembramos do pico e do fim, não da média.",
+   "meaning": "People judge an experience mostly by its most intense moment and its ending, not by its average.",
+   "met": "Uma viagem cansativa que termina num jantar ótimo vira lembrança boa.",
+   "dumb": "Make the experience better.",
+   "smart": "Design for peak-end: invest in the success moment (hitstop on completion) and the ending (a summary of what was achieved); don't spread polish evenly.",
+   "verify": "The flow has one designed peak and a designed end screen; both tested.",
+   "adj": "Hitstop, time to value.",
+   "forja": "Momentos de sucesso; fim de fluxo.",
+   "gl": null
+  },
+  {
+   "term": "Cold start",
+   "g": "produto",
+   "src": [
+    "57"
+   ],
+   "pt": "O produto vazio no dia 1 não mostra seu valor.",
+   "meaning": "The problem of a product that needs data, content or network effects to be useful, facing a new user who has none.",
+   "met": "Um app social sem amigos ou um painel de métricas sem dados.",
+   "dumb": "New users don't get it.",
+   "smart": "Solve cold start: import from an existing source on day 1, show sample data clearly labeled, and give single-player value before any network effect.",
+   "verify": "A new account with no import still shows useful output in the first session.",
+   "adj": "Empty state, time to value.",
+   "forja": "Brief; onboarding.",
+   "gl": null
+  },
+  {
+   "term": "Liveness",
+   "g": "sistema",
+   "src": [
+    "poteto"
+   ],
+   "pt": "Algo bom acaba acontecendo.",
+   "meaning": "A guarantee that progress eventually happens (the request completes, the job finishes), as opposed to safety, which says something bad never happens.",
+   "met": "Uma fila que pode ser lenta, mas todo pedido sai um dia.",
+   "dumb": "Make sure jobs don't get stuck.",
+   "smart": "State the liveness property: every queued job reaches done or failed within 15 min; a watchdog moves stuck jobs to failed with a reason.",
+   "verify": "Inject a hung worker: the job still reaches a terminal state within the bound.",
+   "adj": "Safety, deadlock freedom, starvation freedom.",
+   "forja": "Leis: toda espera tem fim.",
+   "gl": "systems/concurrency-and-progress.md"
+  },
+  {
+   "term": "Deadlock freedom",
+   "g": "sistema",
+   "src": [
+    "poteto"
+   ],
+   "pt": "Ninguém fica esperando alguém que espera de volta.",
+   "meaning": "No set of processes can end up each waiting on another forever.",
+   "met": "Dois carros num cruzamento de quatro paradas, cada um esperando o outro ir.",
+   "dumb": "The app sometimes freezes.",
+   "smart": "Guarantee deadlock freedom: acquire locks in a single global order, add timeouts on every wait, and never hold a lock across a network call.",
+   "verify": "Stress test with randomized ordering: no wait exceeds the timeout.",
+   "adj": "Liveness, timeout.",
+   "forja": "ARD; leis de concorrência.",
+   "gl": "systems/concurrency-and-progress.md"
+  },
+  {
+   "term": "Linearizability",
+   "g": "sistema",
+   "src": [
+    "poteto"
+   ],
+   "pt": "Parece que só existe uma cópia, atualizada na hora.",
+   "meaning": "Every operation appears to take effect at a single instant between its start and end, so all readers see one consistent order.",
+   "met": "O saldo do banco: depois que o pagamento confirma, nenhuma tela mostra o saldo antigo.",
+   "dumb": "Make sure the stock count is right.",
+   "smart": "Make stock decrements linearizable: a single conditional update (UPDATE … WHERE stock > 0) so two buyers can never take the last item.",
+   "verify": "Concurrent purchase test with 100 buyers for 1 item: exactly one succeeds.",
+   "adj": "Serializability, read-your-writes, race condition.",
+   "forja": "Leis de estoque e dinheiro.",
+   "gl": "systems/consistency-and-distribution.md"
+  },
+  {
+   "term": "Vacuously true",
+   "g": "sistema",
+   "src": [
+    "poteto"
+   ],
+   "pt": "Verdade só porque não havia nada para checar.",
+   "meaning": "A statement that holds because its condition never occurs, like a test that passes because the list was empty.",
+   "met": "“Todos os meus unicórnios são azuis” é verdade se você não tem unicórnios.",
+   "dumb": "Make sure all tests pass.",
+   "smart": "Guard against vacuous truth: each test asserts it checked at least N items; a gate with zero inputs fails instead of passing.",
+   "verify": "Run every check on an empty fixture: it reports 'nothing checked' as a failure.",
+   "adj": "False negative, denominator blindness.",
+   "forja": "§9: gate com zero entradas falha.",
+   "gl": "logic-and-measurement/truth-evidence-and-metrics.md"
+  },
+  {
+   "term": "Invariant",
+   "g": "engenharia",
+   "src": [
+    "cards"
+   ],
+   "pt": "O que tem que ser verdade sempre, em qualquer estado.",
+   "meaning": "A condition that must hold before and after every operation (balance never negative, an order has exactly one owner).",
+   "met": "Uma conta bancária que não pode ficar com saldo negativo, aconteça o que acontecer.",
+   "dumb": "Make sure the data stays valid.",
+   "smart": "State the invariant: an invoice's total always equals the sum of its lines; enforce it in the domain constructor and a DB check, and test it after every mutation.",
+   "verify": "Property test runs random sequences of mutations and asserts the invariant after each.",
+   "adj": "Guard clause, property-based test, single source of truth.",
+   "forja": "Leis do produto (cada lei é um invariante).",
+   "gl": null
+  },
+  {
+   "term": "Tracer bullet",
+   "g": "engenharia",
+   "src": [
+    "cards"
+   ],
+   "pt": "Uma fatia fina de ponta a ponta antes de engordar.",
+   "meaning": "A minimal end-to-end slice through every layer (UI, API, DB) that works for real, built first to get feedback, then expanded.",
+   "met": "Ligar a luz de um cômodo antes de instalar a casa toda.",
+   "dumb": "Build the export feature.",
+   "smart": "Build a tracer bullet for export: one button, one hardcoded CSV column, real endpoint, real download; ship it to staging before adding formats or filters.",
+   "verify": "The slice runs end to end in staging; the PR touches every layer and nothing else.",
+   "adj": "Seam, feature flag.",
+   "forja": "Roadmap por fatias; cronograma.",
+   "gl": null
+  },
+  {
+   "term": "Deep module",
+   "g": "engenharia",
+   "src": [
+    "cards"
+   ],
+   "pt": "Interface pequena, muita coisa resolvida dentro.",
+   "meaning": "A module whose simple interface hides substantial complexity (Ousterhout); shallow modules expose as much as they hide.",
+   "met": "open(path): uma chamada esconde disco, cache, permissões e sistema de arquivos.",
+   "dumb": "Refactor this into smaller functions.",
+   "smart": "Make payments a deep module: one function charge(order) hides provider choice, retries and currency; callers never see the provider SDK.",
+   "verify": "Count the public surface: fewer exported functions, callers don't import provider types.",
+   "adj": "Seam, single source of truth.",
+   "forja": "ARD; CLAUDE.md, arquitetura.",
+   "gl": null
+  },
+  {
+   "term": "Seam",
+   "g": "engenharia",
+   "src": [
+    "cards"
+   ],
+   "pt": "Um ponto onde dá para trocar o comportamento sem editar o código.",
+   "meaning": "A place where you can change behavior without editing in that place (Feathers), usually an injected dependency or interface, used to test and to swap.",
+   "met": "A tomada da parede: você troca o aparelho sem mexer na fiação.",
+   "dumb": "Make this testable.",
+   "smart": "Add a seam at the clock and the email sender: inject them as parameters so tests pass a fake clock and an in-memory outbox.",
+   "verify": "Tests run without network or real time; swapping the provider touches one file.",
+   "adj": "Deep module, golden test.",
+   "forja": "CLAUDE.md, Provar que funciona.",
+   "gl": null
+  },
+  {
+   "term": "Guard clause",
+   "g": "engenharia",
+   "src": [
+    "cards"
+   ],
+   "pt": "Sai cedo quando a entrada é inválida.",
+   "meaning": "An early return at the top of a function that rejects invalid input, so the main path is flat and assumptions are explicit.",
+   "met": "O porteiro que barra quem não tem convite antes da festa, em vez de procurar dentro.",
+   "dumb": "Clean up this nested if mess.",
+   "smart": "Use guard clauses: validate and return early for missing user, empty cart and closed store at the top; the happy path has no nesting.",
+   "verify": "Max nesting depth 2 in the function; each guard has a test.",
+   "adj": "Invariant, poka-yoke.",
+   "forja": "Código do build.",
+   "gl": null
+  },
+  {
+   "term": "Blast radius",
+   "g": "engenharia",
+   "src": [
+    "cards"
+   ],
+   "pt": "Até onde o estrago vai se der errado.",
+   "meaning": "How much breaks, and for whom, if a change or failure goes wrong; design to keep it small.",
+   "met": "Um disjuntor por cômodo: um curto apaga a cozinha, não a casa.",
+   "dumb": "Be careful with this migration.",
+   "smart": "Limit the blast radius: run the migration per tenant behind a flag, start with internal accounts, keep the old column for rollback, and cap writes per minute.",
+   "verify": "Document who is affected at each step and the rollback command; dry run on a copy.",
+   "adj": "Feature flag, canary release, fault isolation.",
+   "forja": "Lançamento e handoff.",
+   "gl": null
+  },
+  {
+   "term": "Feature flag",
+   "g": "engenharia",
+   "src": [
+    "cards"
+   ],
+   "pt": "Ligar e desligar uma função sem novo deploy.",
+   "meaning": "A runtime switch that decouples deploying code from releasing a feature, for gradual rollout and instant rollback.",
+   "met": "Um interruptor que acende a nova sala só para alguns convidados primeiro.",
+   "dumb": "Release the new checkout carefully.",
+   "smart": "Put the new checkout behind a feature flag: on for staff, then 5%, 25%, 100% with a kill switch; remove the flag within two sprints of 100%.",
+   "verify": "Flag off restores the old path in under a minute; a ticket exists to delete the flag.",
+   "adj": "Blast radius, canary release.",
+   "forja": "Roadmap; lançamento.",
+   "gl": "product-and-evolution/contracts-and-change.md"
+  },
+  {
+   "term": "Backoff with jitter",
+   "g": "engenharia",
+   "src": [
+    "cards"
+   ],
+   "pt": "Tentar de novo cada vez mais devagar, com um pouco de sorteio.",
+   "meaning": "Retry after exponentially growing delays with randomness added, so clients don't retry in sync and stampede the recovering service.",
+   "met": "Depois de uma queda, se todo mundo liga ao mesmo tempo a linha cai de novo.",
+   "dumb": "Retry if the request fails.",
+   "smart": "Retry with exponential backoff and full jitter: base 200 ms, cap 10 s, max 5 attempts, only for idempotent requests and 5xx/timeouts, never for 4xx.",
+   "verify": "Simulated outage with 1,000 clients: retries spread out, no synchronized spikes.",
+   "adj": "Idempotency, circuit breaker.",
+   "forja": "ARD; resiliência.",
+   "gl": "resilience/failure-design-and-flow-control.md"
+  },
+  {
+   "term": "Golden test",
+   "g": "engenharia",
+   "src": [
+    "cards"
+   ],
+   "pt": "Compara a saída com uma versão aprovada guardada.",
+   "meaning": "A test that compares output to a reviewed, stored 'golden' file; any diff must be reviewed and re-approved.",
+   "met": "A foto de referência do produto que a fábrica compara com cada peça.",
+   "dumb": "Make sure the PDF doesn't break.",
+   "smart": "Add golden tests for invoice rendering: render 5 fixtures to PDF text and PNG, compare with approved files, and require review to update them.",
+   "verify": "Changing a margin fails the test with a visible diff.",
+   "adj": "Property-based test, seam.",
+   "forja": "Fixtures; tests/rodar.py.",
+   "gl": null
+  },
+  {
+   "term": "Single source of truth",
+   "g": "engenharia",
+   "src": [
+    "cards"
+   ],
+   "pt": "Cada fato vive em um lugar só.",
+   "meaning": "Each piece of data or rule is defined in exactly one place and everything else reads from it.",
+   "met": "Um calendário da família: se cada um tem o seu, alguém perde o dentista.",
+   "dumb": "Keep prices in sync between app and site.",
+   "smart": "Make the price table the single source of truth: one prices.json generates the app constants, the site and the docs; no price literal elsewhere.",
+   "verify": "Grep for price literals outside the source: zero; changing the source updates all three.",
+   "adj": "Design tokens, invariant.",
+   "forja": "Leis e DESIGN.md (tokens).",
+   "gl": null
+  },
+  {
+   "term": "Property-based test",
+   "g": "engenharia",
+   "src": [
+    "cards"
+   ],
+   "pt": "Testa uma regra contra milhares de entradas geradas.",
+   "meaning": "Instead of example cases, state a property that must hold for all inputs and let a generator search for counterexamples.",
+   "met": "Em vez de testar 3 contas, garantir que dividir e somar a conta sempre dá o total.",
+   "dumb": "Add tests for the split-bill function.",
+   "smart": "Write a property-based test for split: for any total and 1–20 people, the shares sum exactly to the total and differ by at most 1 cent (fast-check).",
+   "verify": "The generator runs 1,000 cases; a planted rounding bug is found and shrunk.",
+   "adj": "Invariant, golden test, vacuously true.",
+   "forja": "Leis → oráculo (TanStack Oracles).",
+   "gl": null
+  }
+ ]
+}
