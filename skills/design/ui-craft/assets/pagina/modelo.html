@@ -49,7 +49,7 @@ h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:18px;letter-spacing:-0.01em}p{m
 </style>
 <header class="band hero">
  <div class="wrap">
-  <nav class="nav scroll" aria-label="Seções"><a href="#tokens">Tokens ao vivo</a><a href="#regras">66 regras</a><a href="#sintomas">Sintomas</a><a href="#ia">Erros de IA</a><a href="#uso">Como usar</a></nav>
+  <nav class="nav scroll" aria-label="Seções"><a href="#tokens">Tokens ao vivo</a><a href="#regras">66 regras, antes e depois</a><a href="#sintomas">Sintomas</a><a href="#ia">Erros de IA</a><a href="#uso">Como usar</a></nav>
   <h1>ui-craft<span>.</span></h1>
   <p class="sub">Interface com cara de designer de produto, não de IA.</p>
   <p class="lead">Regras com número e verificação, tokens gerados da cor da marca com contraste checado e uma auditoria que abre a página e diz qual regra quebrou. A mesma tela de teste, antes e depois:</p>
@@ -115,7 +115,18 @@ h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:18px;letter-spacing:-0.01em}p{m
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .tools input{font:16px Inter;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 260px}
 .cnt{font-size:14px;color:var(--mut);margin-bottom:12px}
-.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:16px}
+.ru.largo{grid-column:1/-1}
+.ru.largo .pair{grid-template-columns:minmax(0,1fr)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:4px}
+.pair figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.pair figcaption{font:600 12px "JetBrains Mono";display:flex;align-items:center;gap:6px}
+.pair figcaption::before{content:"";width:8px;height:8px;border-radius:50%;background:#d1d1cc}
+.pair figure:last-child figcaption::before{background:#1f9d63}
+.pair figure:first-child figcaption{color:var(--acci)}
+.mud{font-size:14px;background:var(--soft);border-radius:10px;padding:10px 12px}
+.mud b{font-weight:600}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}}
 .ru{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .ru .hd{display:flex;gap:10px;align-items:baseline}.ru .id{font:600 13px "JetBrains Mono";color:var(--acci)}
 .ru p{font-size:14px}.ru .ck{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
@@ -125,8 +136,8 @@ h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:18px;letter-spacing:-0.01em}p{m
 </style>
 <section class="band" id="regras">
  <div class="wrap">
-  <h2>As 66 regras</h2>
-  <p class="lead">Dez blocos na ordem em que as decisões aparecem num projeto. As marcadas como <span class="auto">auditoria</span> são medidas sozinhas pelo <code>auditar.py</code>; as outras são de julgamento.</p>
+  <h2>As 66 regras, cada uma com antes e depois</h2>
+  <p class="lead">Todas mostradas no mesmo app de banco fictício (Banco Exemplo): o antes quebra a regra, o depois usa os tokens gerados pela skill para a cor #0f766e. As marcadas como <span class="auto">auditoria</span> são medidas sozinhas pelo <code>auditar.py</code>; as outras são de julgamento.</p>
   <div class="blks" id="blks" role="group" aria-label="Blocos"></div>
   <div class="tools"><input id="q" type="search" placeholder="Busque: contraste, sombra, botão, cinza, título" aria-label="Buscar regra"><button class="chip" id="soauto" aria-pressed="false">Só as medidas</button></div>
   <p class="cnt" id="cnt"></p>
@@ -200,6 +211,9 @@ buscar.py fonte "editorial"</pre></article>
 <footer>ui-craft · zietec-skills · skills/design/ui-craft · a página usa o mesmo algoritmo de tokens do script</footer>
 
 <script>
+__BANCO__
+</script>
+<script>
 {
 const D=__DATA__;
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -253,7 +267,9 @@ document.getElementById('copy').addEventListener('click',async()=>{if(!T)return;
  try{await navigator.clipboard.writeText(L.join('\n'));document.getElementById('copied').textContent='CSS copiado.'}catch(_){document.getElementById('copied').textContent='Não deu para copiar aqui; use o tokens.py.'}});
 render();
 
-/* regras */
+/* regras + exemplos do banco */
+document.head.insertAdjacentHTML('beforeend','<style>'+BANCO_CSS+'</style>');
+const EX=Object.fromEntries(BANCO.map(x=>[x.id,x]));
 let bl='todos',q='',so=false;
 const blks=document.getElementById('blks');
 blks.innerHTML=[['todos','Todos']].concat(D.blocos.filter(b=>b[0]!=='K')).map(([k,n])=>`<button class="chip" data-b="${k}" aria-pressed="${k==='todos'}">${k==='todos'?n:e(k+' · '+n)}</button>`).join('');
@@ -261,7 +277,7 @@ const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function rr(){const ws=nz(q).split(/\s+/).filter(w=>w.length>2);
  const l=R.filter(r=>(bl==='todos'||r.bloco===bl)&&(!so||r.auto)&&(!ws.length||ws.some(w=>nz(r.id+' '+r.nome+' '+r.texto+' '+r.checa).includes(w))));
  document.getElementById('cnt').textContent=`${l.length} de ${R.length} regras`;
- document.getElementById('rg').innerHTML=l.length?l.map(r=>`<article class="ru"><div class="hd"><span class="id">${e(r.id)}</span><h3>${e(r.nome)}</h3>${r.auto?'<span class="auto">auditoria</span>':''}</div><p>${e(r.texto)}</p><p class="ck"><b>Checa:</b> ${e(r.checa)}</p></article>`).join(''):'<p class="empty">Nenhuma regra com essas palavras.</p>'}
+ document.getElementById('rg').innerHTML=l.length?l.map(r=>`<article class="ru${EX[r.id]&&EX[r.id].largo?' largo':''}"><div class="hd"><span class="id">${e(r.id)}</span><h3>${e(r.nome)}</h3>${r.auto?'<span class="auto">auditoria</span>':''}</div><p>${e(r.texto)}</p>${EX[r.id]?`<div class="pair"><figure><figcaption>Antes</figcaption><div class="bk">${EX[r.id].a}</div></figure><figure><figcaption>Depois</figcaption><div class="bk">${EX[r.id].d}</div></figure></div><p class="mud"><b>O que mudou:</b> ${e(EX[r.id].mud)}</p>`:''}<p class="ck"><b>Checa:</b> ${e(r.checa)}</p></article>`).join(''):'<p class="empty">Nenhuma regra com essas palavras.</p>'}
 blks.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;bl=b.dataset.b;for(const c of blks.children)c.setAttribute('aria-pressed',c===b);rr()});
 document.getElementById('q').addEventListener('input',ev=>{q=ev.target.value;rr()});
 document.getElementById('soauto').addEventListener('click',ev=>{so=!so;ev.currentTarget.setAttribute('aria-pressed',so);rr()});

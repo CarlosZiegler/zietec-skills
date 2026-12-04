@@ -48,6 +48,15 @@ for dom, q in [("paleta", "fintech banco"), ("fonte", "editorial elegante"), ("u
 ok("licença MIT junto do catálogo", os.path.exists(os.path.join(RAIZ, "references", "dados", "LICENSE")))
 ok("licença MIT junto do guia web", os.path.exists(os.path.join(RAIZ, "references", "guia-web", "LICENSE")))
 
+# exemplos: um par por regra
+import re, shutil
+if shutil.which("node"):
+    r = __import__("subprocess").run(["node", "-e", "const {BANCO}=require('./assets/exemplos/banco.js');console.log(JSON.stringify(BANCO.map(b=>[b.id,!!b.a,!!b.d,!!b.mud])))"], capture_output=True, text=True, cwd=RAIZ)
+    pares = json.loads(r.stdout)
+    ids_regras = re.findall(r"^\*\*([A-J]\d+) · ", open(os.path.join(RAIZ, "references", "regras.md")).read(), re.M)
+    ok("um antes e depois para cada regra", sorted(p[0] for p in pares) == sorted(ids_regras) and all(all(p[1:]) for p in pares),
+       str(set(ids_regras) ^ {p[0] for p in pares}))
+
 # auditoria
 try:
     import playwright  # noqa: F401

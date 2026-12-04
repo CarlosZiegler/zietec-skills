@@ -20,6 +20,7 @@ Interface bonita é, na maior parte, disciplina: poucas escolhas feitas antes e 
 | `references/sintomas.md` | quando alguém diz “está estranho”, “amador”, “apertado”, “sem graça”, “parece IA”: sintoma → regras |
 | `references/tokens.md` | ao montar ou revisar tokens: o que o gerador faz e como ajustar |
 | `references/dados/README.md` | antes de usar o catálogo: o que tem em cada CSV |
+| `assets/exemplos/banco.js` | antes e depois de cada regra num app de banco fictício, com o que mudou em número; use para explicar uma correção |
 | `references/guia-web/regras.md` | detalhes de engenharia de interface web (foco, formulários, URL, performance); MIT |
 
 ## Modo 1: criar (tela, landing, app)
