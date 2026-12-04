@@ -1,0 +1,20 @@
+<section id="comousar" data-transition="fade">
+<p class="eyebrow">Como usar</p>
+<h2>Cinco passos, de vago a verificável</h2>
+<div class="split">
+<div class="col" style="gap:16px">
+<div class="in" style="--i:0;display:flex;flex-direction:row;gap:24px;align-items:flex-start;border-top:1px solid #D9DED9;padding-top:16px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:700;width:48px">1</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:600">Ache o verbo vago</p><p class="small">“mais rápido”, “mais bonito”, “não quebrar”</p></div></div>
+<div class="in" style="--i:1;display:flex;flex-direction:row;gap:24px;align-items:flex-start;border-top:1px solid #D9DED9;padding-top:16px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:700;width:48px">2</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:600">Busque 1 a 3 termos</p><p class="small">buscar.py aceita português ou inglês</p></div></div>
+<div class="in" style="--i:2;display:flex;flex-direction:row;gap:24px;align-items:flex-start;border-top:1px solid #D9DED9;padding-top:16px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:700;width:48px">3</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:600">Separe os vizinhos</p><p class="small">debounce ≠ throttle, undo ≠ confirmação</p></div></div>
+<div class="in" style="--i:3;display:flex;flex-direction:row;gap:24px;align-items:flex-start;border-top:1px solid #D9DED9;padding-top:16px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:700;width:48px">4</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:600">Reescreva com número</p><p class="small">250 ms, 6 s, p75, nunca “razoável”</p></div></div>
+<div class="in" style="--i:4;display:flex;flex-direction:row;gap:24px;align-items:flex-start;border-top:1px solid #D9DED9;padding-top:16px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:700;width:48px">5</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:600">Feche com o Verify</p><p class="small">um teste que o agente consegue rodar</p></div></div>
+</div>
+<div style="flex:1;background:#111412;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:20px">
+<p class="mono" style="color:#B9C4BD;font-size:24px">$ python3 scripts/buscar.py “não deixa cobrar duas vezes”</p>
+<p class="mono" style="color:#B8F5D0;font-size:28px">Idempotency</p>
+<p class="mono" style="color:#FAFAF7;font-size:24px">smart: Make the charge endpoint idempotent: the client sends an Idempotency-Key per checkout; the server stores the first result for 24 h and returns it for any repeat.</p>
+<p class="mono" style="color:#B9C4BD;font-size:24px">verify: Fire the same request three times concurrently: one charge exists and all three responses are identical.</p>
+</div>
+</div>
+<aside>A skill tem quatro modos: afiar um pedido, revisar, especificar e provar, ensinar. Este slide é o modo afiar.</aside>
+</section>

@@ -1,0 +1,30 @@
+<section id="cards" data-transition="fade">
+<p class="eyebrow">Fonte 3 · cards dumb prompt → smart prompt</p>
+<h2>12 termos de engenharia que viram teste</h2>
+<div class="split">
+<div class="col">
+<div class="wordgrid">
+<p class="word">Idempotent</p>
+<p class="word">Invariant</p>
+<p class="word">Tracer bullet</p>
+<p class="word">Deep module</p>
+<p class="word">Seam</p>
+<p class="word">Guard clause</p>
+<p class="word">Blast radius</p>
+<p class="word">Feature flag</p>
+<p class="word">Backoff with jitter</p>
+<p class="word">Golden test</p>
+<p class="word">Single source of truth</p>
+<p class="word">Property-based test</p>
+</div>
+<p class="small">Cada card troca “cuidado com isso” por uma propriedade que dá para verificar.</p>
+</div>
+<div class="excard in" style="--i:1;flex:1">
+<p class="lab">Exemplo · Idempotency</p>
+<p style="font-size:28px">Apertar o botão do elevador cinco vezes não chama cinco elevadores.</p>
+<p class="mono strike">Make sure we don’t charge twice.</p>
+<p class="mono">Make the charge endpoint idempotent: the client sends an Idempotency-Key per checkout; the server returns the first result for any repeat.</p>
+</div>
+</div>
+<aside>Verify do exemplo: dispare o mesmo pedido três vezes ao mesmo tempo; existe uma cobrança só e as três respostas são iguais.</aside>
+</section>

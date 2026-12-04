@@ -17,3 +17,8 @@ python3 scripts/gerar.py --forja                          # regenera refs, JSON 
 ```
 
 A fonte única é `scripts/termos.py`. Os arquivos em `references/termos/`, o `assets/termos.json` e o `forja-extra.md` da Forja são gerados a partir dele.
+
+Material para compartilhar (gerado a partir da mesma fonte):
+
+- `assets/pagina/modelo.html`: a página explicativa. Para gerá-la, troque `__DATA__` pelo `assets/termos.json`.
+- `assets/deck/project/`: o deck de 12 slides no formato do Claude Slides (deck.json, deck.css e um HTML por slide).
