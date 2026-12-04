@@ -20,29 +20,24 @@ Campos:
 
 FONTES = {
     "poteto": {
-        "nome": "@poteto: “learn new words”",
+        "nome": "@poteto (Lauren): “learn new words”",
         "url": "https://x.com/poteto/status/2128224903812006072",
-        "nota": "12 palavras que mudam o que você consegue pedir (coyote time, hitstop…).",
+        "nota": "“You can only ask for what you can imagine”: 12 palavras de jogo, animação e sistemas (coyote time, hitstop…).",
     },
     "57": {
-        "nome": "57 words that can make your product better",
-        "url": None,
-        "nota": "Lista compilada em resposta ao post do poteto, em 8 grupos. Veio de um dos links do fio (ver \"fio\"); autoria a confirmar.",
+        "nome": "@chenchengpro (陈成): “Compiled 57 words that can make your product better”",
+        "url": "https://x.com/chenchengpro/status/2128692083011789077",
+        "nota": "Resposta ao post do poteto: 57 termos em 8 grupos (resposta, movimento, navegação, erro, visual, texto, produto e palavras de sistema que vazam para a UI).",
     },
     "cards": {
-        "nome": "Dumb prompt → Smart prompt (12 cards de engenharia)",
-        "url": None,
-        "nota": "Cards que trocam um pedido vago por um termo de engenharia. Vieram de um dos links do fio (ver \"fio\"); autoria a confirmar.",
+        "nome": "@vineerpasam (Vineer): “the words that turn AI slop into production code”",
+        "url": "https://x.com/vineerpasam/status/2128536866387636702",
+        "nota": "Cards com dumb prompt → smart prompt, a ideia e “You've met it” para termos de engenharia (idempotent, invariant, tracer bullet…).",
     },
-    "fio": {
-        "nome": "Fio do X com as listas e os cards",
-        "url": None,
-        "links": [
-            ("@vineerpasam", "https://x.com/vineerpasam/status/2128536866387636702"),
-            ("@chenchengpro", "https://x.com/chenchengpro/status/2128692083011789077"),
-            ("@noah_z_zhang", "https://x.com/noah_z_zhang/status/2128679297741095391"),
-        ],
-        "nota": "Os três posts que acompanham o do poteto. O X bloqueia leitura automática, então a atribuição de cada lista fica a confirmar.",
+    "noah": {
+        "nome": "@noah_z_zhang: o glossário como “a única skill”",
+        "url": "https://x.com/noah_z_zhang/status/2128679297741095391",
+        "nota": "Apresenta o software-craft-glossary como a skill que junta tudo, a partir da lista do poteto e das explicações do Vineer.",
     },
     "glossario": {
         "nome": "software-craft-glossary (Learnmore-smart, MIT)",
@@ -542,6 +537,24 @@ TERMOS = [
       "Empty state, time to value.",
       "Brief; onboarding.", None),
 
+    T("Job to be done", "produto", ["57"],
+      "A pessoa “contrata” o produto para um progresso, não por uma função.",
+      "The progress a person is trying to make in a situation; they hire a product for that job, and it competes with every other way of getting it done.",
+      "Quem compra uma furadeira quer o quadro na parede, não o furo.",
+      "Add more features for small businesses.",
+      "Frame the feature as a job to be done: 'When an invoice is overdue, I want to nudge the client without sounding rude, so I get paid this week'; cut anything that doesn't serve that job.",
+      "Every screen in the flow maps to a step of the job; five target users describe the job in their own words the same way.",
+      "Time to value, Kano model.",
+      "Brief §1 (dor, ICP); skill produto.", None),
+    T("Dogfooding", "produto", ["57"],
+      "Usar o próprio produto de verdade, todo dia.",
+      "The team uses its own product for real work, so it feels the paper cuts before customers do.",
+      "A equipe de um app de notas que escreve as próprias atas nele.",
+      "Make sure the app is good before launch.",
+      "Dogfood for two weeks before launch: the team runs its real workflow in the app, logs every friction in a shared friction log, and fixes all reds before release.",
+      "The friction log has entries from at least 3 people across 10 working days; every red item is closed or explicitly deferred.",
+      "Friction log, paper cuts.",
+      "Lançamento; revisor cego §9.", None),
     # ── sistema ─────────────────────────────────────────────────────────────
     T("Liveness", "sistema", ["poteto"],
       "Algo bom acaba acontecendo.",
@@ -680,6 +693,19 @@ TERMOS = [
       "The generator runs 1,000 cases; a planted rounding bug is found and shrunk.",
       "Invariant, golden test, vacuously true.",
       "Leis → oráculo (TanStack Oracles).", None),
+]
+
+# termos da lista de 57 que não viraram entrada própria aqui: onde estão
+MAPA_57 = [
+    ("skeleton screen, stale-while-revalidate", "glossario/ux/async-states-and-feedback.md"),
+    ("rubber-banding, hitstop / juice", "glossario/ux/interaction-and-motion.md (juice = Hitstop + Impact frame)"),
+    ("spatial continuity", "Transform-origin (aqui) e Spatial consistency no glossário"),
+    ("reduced motion", "glossario/ux/accessibility-and-inclusion.md"),
+    ("affordance / signifier, recognition over recall, Hick's law, Fitts's law, Jakob's law, mental model", "glossario/ux/perception-and-cognition.md"),
+    ("layout shift (CLS)", "glossario/ux/layout-stability.md"),
+    ("aha moment", "Time to value (aqui)"),
+    ("race condition", "glossario/systems/concurrency-and-progress.md (last-write-wins aqui)"),
+    ("tail latency (p99), backpressure, eventual consistency", "glossario/systems/ e glossario/resilience/"),
 ]
 
 # exemplos lado a lado usados na página e no deck (um por fonte)

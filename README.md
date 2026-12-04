@@ -36,7 +36,7 @@ This repository follows the folder layout supported by the [Skills CLI](https://
 
 ## What's new
 
-- **2026-12-04**: new **palavra-certa** skill: turns a vague ask into the precise term plus the check that proves it is done. 64 terms from poteto's 12 words, the 57-word product list and the dumb→smart engineering prompt cards, on top of the software-craft glossary. It also generates Forja's `glossario/forja-extra.md`.
+- **2026-12-04**: new **palavra-certa** skill: turns a vague ask into the precise term plus the check that proves it is done. 66 terms from @poteto's 12 words, @chenchengpro's 57-word product list and @vineerpasam's dumb→smart engineering prompt cards, on top of the software-craft glossary. It also generates Forja's `glossario/forja-extra.md`.
 - **2026-12-04**: **forja v2.15.3**: a preflight that checks tools (Mobbin, Codex) and settles scope (mobile + web, web only, mobile only) in one question, 5 design options (2 vivid, 2 elegant, 1 house style), edits that never spawn a new product version, product laws for TanStack Oracles (`LEIS.md`), a vendored software-craft glossary, new gates (layout shift, untranslated text, laws), a blind evaluator, progress and resume, and a navigable HTML prototype as the optional last step. See [the changelog](./docs/forja/CHANGELOG.md).
 - **2026-11-22**: **forja v2**: product verdict and name before the screens, 3 directions with a picker, a States page, onboarding and upgrade screens, quality passes (simplify, gridlines, worst case, self-review), a Launch page and handoff files for Claude Code. **forja-v1** stays frozen next to it (commit `64941bb`); see [the changelog](./docs/forja/CHANGELOG.md). New **produto**, **nome** and **simplificar-design** skills, and a [survey of saved skills and tools](./docs/referencias/2026-11-skills-salvas-no-x.md).
 - **2026-11-02**: new **ads-video** skill: short app ads and store promo videos (9:16, 4:5, 1:1, 16:9) with cards, device frames, voice-over, music and sound effects from one JSON config.
@@ -53,7 +53,7 @@ Deciding what to build and what to call it, before any design.
 
 - **[produto](./skills/product/produto/SKILL.md)**: Decide whether an app or micro-SaaS idea is worth building and sharpen it before design: pain with evidence, ICP, value proposition, pricing, activation, retention, distribution and a Build / Adjust / Stop verdict. Also audits existing products. (Portuguese.)
 - **[nome](./skills/product/nome/SKILL.md)**: Name apps, products and companies: strategy, wide generation, deal-breaker filter, a pairwise tournament, checks in Portuguese, German and English, and availability signals. Also evaluates names you bring. (Portuguese.)
-- **[palavra-certa](./skills/product/palavra-certa/SKILL.md)**: Swap a vague ask ("make it faster", "don't charge twice") for the right term and the check that proves it: 64 terms with meaning, a "you've met it" example, dumb → smart prompt and verify, plus the software-craft glossary. For prompts, specs, acceptance criteria and reviews. (Portuguese, terms in English.)
+- **[palavra-certa](./skills/product/palavra-certa/SKILL.md)**: Swap a vague ask ("make it faster", "don't charge twice") for the right term and the check that proves it: 66 terms with meaning, a "you've met it" example, dumb → smart prompt and verify, plus the software-craft glossary. For prompts, specs, acceptance criteria and reviews. (Portuguese, terms in English.)
 
 ## Design
 

@@ -181,3 +181,39 @@ O que fazer primeiro e o que não fazer.
 **Adjacent.** Empty state, time to value.
 
 **Source.** 57 words.
+
+### Job to be done
+
+*A pessoa “contrata” o produto para um progresso, não por uma função.*
+
+**Meaning.** The progress a person is trying to make in a situation; they hire a product for that job, and it competes with every other way of getting it done.
+
+**You've met it.** Quem compra uma furadeira quer o quadro na parede, não o furo.
+
+**Dumb prompt.** “Add more features for small businesses.”
+
+**Smart prompt.** “Frame the feature as a job to be done: 'When an invoice is overdue, I want to nudge the client without sounding rude, so I get paid this week'; cut anything that doesn't serve that job.”
+
+**Verify.** Every screen in the flow maps to a step of the job; five target users describe the job in their own words the same way.
+
+**Adjacent.** Time to value, Kano model.
+
+**Source.** 57 words.
+
+### Dogfooding
+
+*Usar o próprio produto de verdade, todo dia.*
+
+**Meaning.** The team uses its own product for real work, so it feels the paper cuts before customers do.
+
+**You've met it.** A equipe de um app de notas que escreve as próprias atas nele.
+
+**Dumb prompt.** “Make sure the app is good before launch.”
+
+**Smart prompt.** “Dogfood for two weeks before launch: the team runs its real workflow in the app, logs every friction in a shared friction log, and fixes all reds before release.”
+
+**Verify.** The friction log has entries from at least 3 people across 10 working days; every red item is closed or explicitly deferred.
+
+**Adjacent.** Friction log, paper cuts.
+
+**Source.** 57 words.

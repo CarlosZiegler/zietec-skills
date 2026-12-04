@@ -1,13 +1,13 @@
 ---
 name: palavra-certa
-description: "Troca um pedido vago pela palavra técnica certa e pelo critério que prova que ficou pronto. Junta as 12 palavras do poteto, a lista de 57 palavras de produto, os cards dumb→smart prompt de engenharia e o software-craft-glossary. Use ao escrever um prompt para um agente, uma spec, um critério de aceite ou uma revisão de UI e código, e sempre que o pedido for “deixa mais rápido”, “mais bonito”, “não deixa quebrar”."
+description: "Troca um pedido vago pela palavra técnica certa e pelo critério que prova que ficou pronto. Junta as 12 palavras do @poteto, as 57 palavras de produto do @chenchengpro, os cards dumb→smart prompt de engenharia do @vineerpasam e o software-craft-glossary. Use ao escrever um prompt para um agente, uma spec, um critério de aceite ou uma revisão de UI e código, e sempre que o pedido for “deixa mais rápido”, “mais bonito”, “não deixa quebrar”."
 ---
 
 # Palavra certa
 
 Você só consegue pedir o que consegue nomear. “Deixa o like mais rápido” vira “optimistic UI com rollback”, e o agente sabe o que fazer **e** como provar que fez.
 
-Esta skill guarda 64 termos de produto, movimento, texto, sistema e engenharia. Cada termo traz:
+Esta skill guarda 66 termos de produto, movimento, texto, sistema e engenharia. Cada termo traz:
 
 - o significado;
 - um lugar do dia a dia onde você já o viu;
@@ -88,4 +88,4 @@ Cite a fonte de cada termo (veja `references/fontes.md`). Não copie o texto dos
 
 ## Junto com a Forja
 
-A Forja usa esta lista como `references/glossario/forja-extra.md`. O arquivo é gerado daqui com `python3 scripts/gerar.py --forja` e contém os 49 termos que o glossário original não tinha. O `leis_check` da Forja aceita esses termos nas leis do produto.
+A Forja usa esta lista como `references/glossario/forja-extra.md`. O arquivo é gerado daqui com `python3 scripts/gerar.py --forja` e contém os 51 termos que o glossário original não tinha. O `leis_check` da Forja aceita esses termos nas leis do produto.

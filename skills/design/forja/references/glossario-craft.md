@@ -47,7 +47,7 @@ A Forja usa o glossário para **dar nome ao que cada estado e cada passo promete
 
 ## 3b. Termos extras (`glossario/forja-extra.md`)
 
-O glossário original não tinha 49 termos da lista de 57 palavras (a resposta ao post do poteto) nem dos cards dumb→smart de engenharia. Eles estão em `glossario/forja-extra.md`, cada um com **Meaning · Prompt · Verify · Adjacent · Na Forja**, gerados pela skill `palavra-certa` (`skills/product/palavra-certa`).
+O glossário original não tinha 51 termos da lista de 57 palavras do @chenchengpro (a resposta ao post do @poteto) nem dos cards dumb→smart de engenharia do @vineerpasam. Eles estão em `glossario/forja-extra.md`, cada um com **Meaning · Prompt · Verify · Adjacent · Na Forja**, gerados pela skill `palavra-certa` (`skills/product/palavra-certa`).
 
 | Na Forja | Termo(s) extra |
 |---|---|
@@ -59,8 +59,8 @@ O glossário original não tinha 49 termos da lista de 57 palavras (a resposta a
 | Tokens, raios, números | Design tokens, Concentric radius, Tabular numerals, Optical alignment |
 | Vazio, erro, matriz de estados | Empty state, Complete state coverage, Error prevention and recovery, Undo over confirm, Poka-yoke |
 | Texto da interface | Microcopy, Verb-first labels, One verb per action, Front-loading |
-| Brief e onboarding | Time to value, Cold start, Sensible defaults, Pit of success |
-| Lançamento e build | Tracer bullet, Feature flag, Blast radius, Seam, Deep module |
+| Brief e onboarding | Job to be done, Time to value, Cold start, Sensible defaults, Pit of success |
+| Lançamento e build | Dogfooding, Tracer bullet, Feature flag, Blast radius, Seam, Deep module |
 | Leis → oráculo | Invariant, Property-based test, Golden test |
 
 Na nota de flow, use o **Prompt** do termo como molde: termo, número ou regra, falha e verificação.

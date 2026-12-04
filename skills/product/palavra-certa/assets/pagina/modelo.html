@@ -11,7 +11,7 @@
    IDEA: a dictionary entry that rewrites a prompt: the vague ask is struck through and the precise one appears.
    PICTURE: the live rewrite (vague ask → term → sharp ask → check), one example per source, switchable.
    COLOUR and TYPE: black and white plus one mint field; Space Grotesk 700 titles, Inter body, mono for prompts.
-   LAYOUT: rewrite on top, then the sources merging (diagram), how to use it, the 64 terms to browse, the sources. */
+   LAYOUT: rewrite on top, then the sources merging (diagram), how to use it, the 66 terms to browse, the sources. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f2);--mut:light-dark(#5c5c5c,#a3a3a0);--line:light-dark(#e4e4e1,#262626);--mint:light-dark(#b8f5d0,#b8f5d0);--mintink:#0b0b0b;--card:light-dark(#f6f6f4,#151515);--acc:light-dark(#0a7a45,#7debb0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -55,9 +55,9 @@ html{scroll-padding-top:72px}pre,.scroll{overflow-x:auto}
 </style>
 <header class="band hero">
  <div class="wrap">
-  <nav class="nav scroll" aria-label="Seções"><a href="#fontes">As 3 fontes</a><a href="#como">Como usar</a><a href="#termos">Os 64 termos</a><a href="#refs">Referências</a></nav>
+  <nav class="nav scroll" aria-label="Seções"><a href="#fontes">As 3 fontes</a><a href="#como">Como usar</a><a href="#termos">Os 66 termos</a><a href="#refs">Referências</a></nav>
   <h1>Você só consegue pedir o que consegue nomear</h1>
-  <p class="lead" style="margin-top:14px">Três listas que circularam no X depois do post do poteto, juntas numa skill: <b>palavra-certa</b>. A troca é sempre a mesma: sai o pedido vago, entra o termo, a regra com número e o teste que prova.</p>
+  <p class="lead" style="margin-top:14px">Três listas que circularam no X, do @poteto, do @chenchengpro e do @vineerpasam, juntas numa skill: <b>palavra-certa</b>. A troca é sempre a mesma: sai o pedido vago, entra o termo, a regra com número e o teste que prova.</p>
   <div class="tabs" role="tablist" aria-label="Exemplo por fonte" id="tabs"></div>
   <div class="rw fade" id="rw" aria-live="polite"></div>
   <p class="met" id="met"></p>
@@ -99,11 +99,11 @@ figure{margin:36px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10p
      </g>
      <rect x="330" y="110" width="150" height="80" rx="12" fill="#b8f5d0"/>
      <text x="405" y="145" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="16" fill="#0b0b0b">termos.py</text>
-     <text x="405" y="166" text-anchor="middle" fill="#0b0b0b">64 termos</text>
-     <text x="26" y="50">poteto · 12 palavras</text><text x="26" y="120">57 words · 41 novas</text>
-     <text x="26" y="190">cards dumb→smart · 12</text><text x="26" y="260">glossário · ~110, por baixo</text>
+     <text x="405" y="166" text-anchor="middle" fill="#0b0b0b">66 termos</text>
+     <text x="26" y="50">@poteto · 12 palavras</text><text x="26" y="120">@chenchengpro · 43 novas</text>
+     <text x="26" y="190">@vineerpasam · 12 cards</text><text x="26" y="260">glossário · ~110, por baixo</text>
      <text x="626" y="50">skill palavra-certa · refs por grupo + buscar.py</text>
-     <text x="626" y="120">Forja · glossario/forja-extra.md · 49 termos</text>
+     <text x="626" y="120">Forja · glossario/forja-extra.md · 51 termos</text>
      <text x="626" y="190">esta página · termos.json</text>
      <text x="626" y="260">deck para compartilhar · PDF</text>
      <text x="270" y="12" text-anchor="middle" font-size="12" opacity=".7">entra</text>
@@ -179,7 +179,7 @@ figure{margin:36px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10p
 </style>
 <section class="band" id="termos" style="border-top:1px solid var(--line)">
  <div class="wrap">
-  <h2>Os 64 termos</h2>
+  <h2>Os 66 termos</h2>
   <p class="lead" style="margin-top:12px">Cada card tem o significado, onde você já viu, o pedido vago riscado, o pedido afiado e como provar. Busque em português ou inglês.</p>
   <div class="tools"><input id="q" type="search" placeholder="Ex.: cobrar duas vezes, lento, excluir" aria-label="Buscar termo"></div>
   <div class="tools" id="chips" role="group" aria-label="Filtrar por grupo"></div>
@@ -199,7 +199,7 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px
  <div class="wrap">
   <h2>Fontes e referências</h2>
   <div class="refs"><div><h3 style="font-size:20px;margin-bottom:8px">As fontes</h3><ul id="fl"></ul></div><div><h3 style="font-size:20px;margin-bottom:8px">Por termo</h3><ul id="rl"></ul></div></div>
-  <p class="note">O X bloqueia leitura automática, então qual dos três posts do fio trouxe a lista de 57 e qual trouxe os cards fica a confirmar. As definições, os exemplos e os prompts desta página foram escritos para a skill; não copiam os posts. O software-craft-glossary é MIT.</p>
+  <p class="note">Dos 57 termos do @chenchengpro, 43 viraram entrada aqui; os outros já estavam no glossário (lista em references/fontes.md). As definições, os exemplos e os prompts desta página foram escritos para a skill; não copiam os posts. O software-craft-glossary é MIT.</p>
  </div>
 </section>
 <footer>palavra-certa · zietec-skills · skills/product/palavra-certa · gerado de termos.py</footer>
@@ -209,9 +209,9 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px
 const D=__DATA__;
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T=D.termos, byName=Object.fromEntries(T.map(t=>[t.term,t]));
-const SRC={poteto:'poteto',"57":'57 words',cards:'cards dumb→smart'};
+const SRC={poteto:'@poteto',"57":'@chenchengpro',cards:'@vineerpasam'};
 const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#0b0b0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const ex=[["poteto","poteto · coyote time"],["57","57 words · undo over confirm"],["cards","cards · idempotency"]];
+const ex=[["poteto","@poteto · coyote time"],["57","@chenchengpro · undo over confirm"],["cards","@vineerpasam · idempotency"]];
 const tabs=document.getElementById('tabs');
 tabs.innerHTML=ex.map(([k,l],i)=>`<button class="tab" role="tab" id="t-${k}" aria-selected="${i?'false':'true'}" data-k="${k}">${e(l)}</button>`).join('');
 function show(k){
@@ -231,10 +231,10 @@ show('poteto');
 
 const cnt=k=>T.filter(t=>t.src.includes(k)).length;
 const card=[
- ['poteto',cnt('poteto'),'poteto: “learn new words”','Palavras de jogo, animação e sistemas que mudam o que você consegue pedir.',D.destaques.poteto],
- ['57',cnt('57'),'57 words','A resposta ao poteto: produto, movimento, texto e julgamento, em 8 grupos.',D.destaques['57']],
- ['cards',cnt('cards'),'Dumb → smart prompt','Cards de engenharia que trocam “não deixa quebrar” por um termo testável.',D.destaques.cards],
- ['glossario','~110','software-craft-glossary','Profundidade por termo: Use, Ask, Moves, Verify. Fica por baixo, MIT.',null]];
+ ['poteto',cnt('poteto'),'@poteto','“Learn new words”: palavras de jogo, animação e sistemas que mudam o que você consegue pedir.',D.destaques.poteto],
+ ['57',cnt('57'),'@chenchengpro','“57 words”, a resposta ao poteto: produto, movimento, texto e julgamento, em 8 grupos.',D.destaques['57']],
+ ['cards',cnt('cards'),'@vineerpasam','Cards dumb → smart de engenharia que trocam “não deixa quebrar” por um termo testável.',D.destaques.cards],
+ ['glossario','~110','software-craft-glossary','Profundidade por termo: Use, Ask, Moves, Verify. MIT, divulgado pelo @noah_z_zhang.',null]];
 document.getElementById('src').innerHTML=card.map(([k,n,h,p,ex])=>{
  const t=ex&&byName[ex];
  return `<article class="sc"><span class="n">${e(n)}</span><h3>${e(h)}</h3><p>${e(p)}</p><div class="ex">${t?`<b>${e(t.term)}</b>${e(t.pt)}`:'<b>Ex.: Linearizability</b>Parece que só existe uma cópia, atualizada na hora.'}</div></article>`}).join('');

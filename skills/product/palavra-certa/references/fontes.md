@@ -2,33 +2,49 @@
 
 Gerado a partir de `scripts/termos.py`.
 
-## @poteto: “learn new words”
+## @poteto (Lauren): “learn new words”
 
 https://x.com/poteto/status/2128224903812006072
 
-12 palavras que mudam o que você consegue pedir (coyote time, hitstop…).
+“You can only ask for what you can imagine”: 12 palavras de jogo, animação e sistemas (coyote time, hitstop…).
 
-## 57 words that can make your product better
+## @chenchengpro (陈成): “Compiled 57 words that can make your product better”
 
-Lista compilada em resposta ao post do poteto, em 8 grupos. Veio de um dos links do fio (ver "fio"); autoria a confirmar.
+https://x.com/chenchengpro/status/2128692083011789077
 
-## Dumb prompt → Smart prompt (12 cards de engenharia)
+Resposta ao post do poteto: 57 termos em 8 grupos (resposta, movimento, navegação, erro, visual, texto, produto e palavras de sistema que vazam para a UI).
 
-Cards que trocam um pedido vago por um termo de engenharia. Vieram de um dos links do fio (ver "fio"); autoria a confirmar.
+## @vineerpasam (Vineer): “the words that turn AI slop into production code”
 
-## Fio do X com as listas e os cards
+https://x.com/vineerpasam/status/2128536866387636702
 
-- @vineerpasam: https://x.com/vineerpasam/status/2128536866387636702
-- @chenchengpro: https://x.com/chenchengpro/status/2128692083011789077
-- @noah_z_zhang: https://x.com/noah_z_zhang/status/2128679297741095391
+Cards com dumb prompt → smart prompt, a ideia e “You've met it” para termos de engenharia (idempotent, invariant, tracer bullet…).
 
-Os três posts que acompanham o do poteto. O X bloqueia leitura automática, então a atribuição de cada lista fica a confirmar.
+## @noah_z_zhang: o glossário como “a única skill”
+
+https://x.com/noah_z_zhang/status/2128679297741095391
+
+Apresenta o software-craft-glossary como a skill que junta tudo, a partir da lista do poteto e das explicações do Vineer.
 
 ## software-craft-glossary (Learnmore-smart, MIT)
 
 https://github.com/Learnmore-smart/software-craft-glossary
 
 ~110 termos com Meaning · Use · Ask · Moves · Verify · Adjacent.
+
+## Lista de 57: o que está no glossário
+
+Os termos da lista do @chenchengpro que já existiam no software-craft-glossary ficam lá:
+
+- skeleton screen, stale-while-revalidate: glossario/ux/async-states-and-feedback.md
+- rubber-banding, hitstop / juice: glossario/ux/interaction-and-motion.md (juice = Hitstop + Impact frame)
+- spatial continuity: Transform-origin (aqui) e Spatial consistency no glossário
+- reduced motion: glossario/ux/accessibility-and-inclusion.md
+- affordance / signifier, recognition over recall, Hick's law, Fitts's law, Jakob's law, mental model: glossario/ux/perception-and-cognition.md
+- layout shift (CLS): glossario/ux/layout-stability.md
+- aha moment: Time to value (aqui)
+- race condition: glossario/systems/concurrency-and-progress.md (last-write-wins aqui)
+- tail latency (p99), backpressure, eventual consistency: glossario/systems/ e glossario/resilience/
 
 ## Referências por termo
 

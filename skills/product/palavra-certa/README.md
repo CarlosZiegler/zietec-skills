@@ -5,9 +5,9 @@ Troca um pedido vago pela palavra técnica certa e pelo critério que prova que 
 Junta quatro fontes num só lugar:
 
 - as 12 palavras do [@poteto](https://x.com/poteto/status/2128224903812006072);
-- a lista de 57 palavras de produto;
-- os 12 cards dumb→smart prompt de engenharia;
-- o [software-craft-glossary](https://github.com/Learnmore-smart/software-craft-glossary) (MIT).
+- a lista de 57 palavras de produto do [@chenchengpro](https://x.com/chenchengpro/status/2128692083011789077);
+- os 12 cards dumb→smart prompt de engenharia do [@vineerpasam](https://x.com/vineerpasam/status/2128536866387636702);
+- o [software-craft-glossary](https://github.com/Learnmore-smart/software-craft-glossary) (MIT), divulgado como skill por [@noah_z_zhang](https://x.com/noah_z_zhang/status/2128679297741095391).
 
 Veja `references/fontes.md` para a origem de cada parte.
 

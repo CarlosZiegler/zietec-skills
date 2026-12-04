@@ -2,7 +2,7 @@
 
 Gerado pela skill `palavra-certa` (`skills/product/palavra-certa/scripts/gerar.py --forja`). Não edite à mão: mude `termos.py` lá e gere de novo.
 
-Completa o software-craft-glossary com a lista de 57 palavras (resposta ao post do poteto) e os 12 cards dumb→smart de engenharia. Os termos que o glossário já tinha (coyote time, optimistic UI, feature flag, backoff with jitter…) ficam no arquivo original.
+Completa o software-craft-glossary com a lista de 57 palavras do @chenchengpro (resposta ao post do @poteto) e os 12 cards dumb→smart de engenharia do @vineerpasam. Os termos que o glossário já tinha (coyote time, optimistic UI, feature flag, backoff with jitter…) ficam no arquivo original.
 
 Formato curto: **Meaning · Prompt · Verify · Adjacent · Na Forja**. O **Prompt** é o pedido já com o termo e o critério; copie o padrão para notas de flow, leis e `CLAUDE.md`.
 
@@ -499,6 +499,30 @@ Formato curto: **Meaning · Prompt · Verify · Adjacent · Na Forja**. O **Prom
 **Adjacent.** Empty state, time to value.
 
 **Na Forja.** Brief; onboarding.
+
+### Job to be done
+
+**Meaning.** The progress a person is trying to make in a situation; they hire a product for that job, and it competes with every other way of getting it done.
+
+**Prompt.** Frame the feature as a job to be done: 'When an invoice is overdue, I want to nudge the client without sounding rude, so I get paid this week'; cut anything that doesn't serve that job.
+
+**Verify.** Every screen in the flow maps to a step of the job; five target users describe the job in their own words the same way.
+
+**Adjacent.** Time to value, Kano model.
+
+**Na Forja.** Brief §1 (dor, ICP); skill produto.
+
+### Dogfooding
+
+**Meaning.** The team uses its own product for real work, so it feels the paper cuts before customers do.
+
+**Prompt.** Dogfood for two weeks before launch: the team runs its real workflow in the app, logs every friction in a shared friction log, and fixes all reds before release.
+
+**Verify.** The friction log has entries from at least 3 people across 10 working days; every red item is closed or explicitly deferred.
+
+**Adjacent.** Friction log, paper cuts.
+
+**Na Forja.** Lançamento; revisor cego §9.
 
 ## Engenharia (prompts)
 

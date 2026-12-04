@@ -7,7 +7,7 @@ import json, os, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-from termos import TERMOS, GRUPOS, FONTES, REFERENCIAS, DESTAQUES, por_grupo  # noqa: E402
+from termos import TERMOS, GRUPOS, FONTES, REFERENCIAS, DESTAQUES, MAPA_57, por_grupo  # noqa: E402
 
 SKILL = os.path.dirname(AQUI)
 FORJA = os.path.join(SKILL, "..", "..", "design", "forja", "references", "glossario", "forja-extra.md")
@@ -64,6 +64,9 @@ def gerar_skill():
             f.append("")
         f.append(v["nota"])
         f.append("")
+    f += ["## Lista de 57: o que está no glossário", "",
+          "Os termos da lista do @chenchengpro que já existiam no software-craft-glossary ficam lá:", ""]
+    f += [f"- {a}: {b}" for a, b in MAPA_57] + [""]
     f += ["## Referências por termo", ""] + [f"- [{n}]({u})" for n, u in REFERENCIAS] + [""]
     f += ["## Licença", "",
           "As definições, os exemplos e os prompts foram escritos para esta skill; não são cópia dos posts.",
@@ -82,7 +85,7 @@ def gerar_forja():
            "",
            "Gerado pela skill `palavra-certa` (`skills/product/palavra-certa/scripts/gerar.py --forja`). Não edite à mão: mude `termos.py` lá e gere de novo.",
            "",
-           "Completa o software-craft-glossary com a lista de 57 palavras (resposta ao post do poteto) e os 12 cards dumb→smart de engenharia. Os termos que o glossário já tinha (coyote time, optimistic UI, feature flag, backoff with jitter…) ficam no arquivo original.",
+           "Completa o software-craft-glossary com a lista de 57 palavras do @chenchengpro (resposta ao post do @poteto) e os 12 cards dumb→smart de engenharia do @vineerpasam. Os termos que o glossário já tinha (coyote time, optimistic UI, feature flag, backoff with jitter…) ficam no arquivo original.",
            "",
            "Formato curto: **Meaning · Prompt · Verify · Adjacent · Na Forja**. O **Prompt** é o pedido já com o termo e o critério; copie o padrão para notas de flow, leis e `CLAUDE.md`.",
            ""]

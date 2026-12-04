@@ -24,7 +24,7 @@ Correções do Empore:
 - **Cópia antiga da skill na conta**: carregador em `docs/forja/skill-da-conta/SKILL.md`, que clona o ramo e segue o `SKILL.md` completo.
 
 Vocabulário (entrou no mesmo dia, com a skill nova `palavra-certa`):
-- `references/glossario/forja-extra.md`: 49 termos que o glossário não tinha, da lista de 57 palavras e dos 12 cards dumb→smart (idempotency, invariant, tracer bullet, blast radius, response time limits, undo over confirm, tabular numerals, time to value…). Cada termo traz Prompt, Verify e onde entra na Forja. O `leis_check` aceita os termos nas leis.
+- `references/glossario/forja-extra.md`: 51 termos que o glossário não tinha, da lista de 57 palavras do @chenchengpro e dos 12 cards dumb→smart do @vineerpasam (idempotency, invariant, tracer bullet, blast radius, response time limits, undo over confirm, tabular numerals, time to value…). Cada termo traz Prompt, Verify e onde entra na Forja. O `leis_check` aceita os termos nas leis.
 - O arquivo é gerado pela `palavra-certa` (`scripts/gerar.py --forja`), que é a fonte única.
 
 ibelick/skills (MIT, entrou no mesmo dia):
