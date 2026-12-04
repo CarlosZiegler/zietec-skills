@@ -69,7 +69,7 @@ Palavras que acionam: curtir, like, favoritar, favorito, marcar, concluir, check
 
 ## Excluir, arquivar ou cancelar (`destrutiva`)
 
-Palavras que acionam: excluir, apagar, deletar, remover, arquivar, cancelar conta, cancelar assinatura, descartar, delete, remove, archive, discard, loschen.
+Palavras que acionam: excluir, apagar, deletar, remover, arquivar, cancelar conta, cancelar a conta, cancelar assinatura, cancelar a assinatura, cancelar o plano, descartar, cancel subscription, delete, remove, archive, discard, loschen.
 
 - **Undo over confirm**: Arquiva na hora com “Desfazer” por 6 s e lixeira de 30 dias; confirmação digitada só no irreversível.
 - **Blast radius**: Excluir em massa mostra quantos itens e quem é afetado antes de agir.

@@ -828,7 +828,7 @@ GATILHOS = [
        ("Frequency-gated motion", "Sem animação longa: no máximo 150 ms."),
        ("Undo over confirm", "Desmarcar é o próprio desfazer; nada de diálogo.")]),
     G("destrutiva", "Excluir, arquivar ou cancelar",
-      ["excluir", "apagar", "deletar", "remover", "arquivar", "cancelar conta", "cancelar assinatura", "descartar",
+      ["excluir", "apagar", "deletar", "remover", "arquivar", "cancelar conta", "cancelar a conta", "cancelar assinatura", "cancelar a assinatura", "cancelar o plano", "descartar", "cancel subscription",
        "delete", "remove", "archive", "discard", "loschen"],
       [("Undo over confirm", "Arquiva na hora com “Desfazer” por 6 s e lixeira de 30 dias; confirmação digitada só no irreversível."),
        ("Blast radius", "Excluir em massa mostra quantos itens e quem é afetado antes de agir."),
