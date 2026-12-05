@@ -1,5 +1,8 @@
 # Forja: changelog
 
+### v2.16.3 (2026-12-05) — verdade única antes das telas
+Da avaliação às cegas do App da aluna (Salles): 4 achados graves, todos de coerência entre telas. Regra nova na seção 5: dados de exemplo e regras de privacidade num arquivo só cada, com um gate de coerência do produto antes da avaliação. `entrega_check.py` ganha `rascunho-na-tela` ("[A DEFINIR]", "preço a confirmar", TODO no texto visível). `gen_images.py` roda com a entrada padrão fechada (sem terminal o Codex esperava até o timeout).
+
 ### v2.16.2 (2026-12-05) — o que o build do App da aluna (Salles) achou
 - `gen_images.py`: o prompt não pede mais para salvar o arquivo (o Codex chamava outra ferramenta e esperava aprovação até o timeout de 420 s); aceita `ref` (imagens de referência) por item.
 - `shift_check.py`: arquivo temporário por processo; as fatias de `--parte` rodando em paralelo escreviam no mesmo.

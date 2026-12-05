@@ -18,6 +18,7 @@ O que confere:
   landing      seções marcadas com data-sec: hero, prova, como-funciona, diferencial, planos, faq, cta-final;
                todo item do menu aponta para uma seção que existe
   amostra      as telas-amostra do app (M-*) contam uma história só: data-cenario igual, ou data-cenario-nota visível
+  rascunho     nenhum marcador de rascunho no texto visível das telas ([A DEFINIR], "preço a confirmar", TODO)
   idiomas      quantas pranchas existem num idioma só (a entrega precisa dizer)
   doc e pitch  (--render) página de doc com menos de 12 % ocupado; slide com mais de 30 % vazio embaixo
   fase final   state/entrega.json: handoff_enviado, lista_de_produtos, fontes_listadas, pergunta_prototipo, guardado_em
@@ -132,6 +133,22 @@ def main():
         rep = sorted({f for f in fotos if fotos.count(f) > 1})
         if rep:
             W("foto-repetida", f"{n}: a mesma imagem aparece {max(fotos.count(f) for f in rep)} vezes na página")
+    # marcador de rascunho no texto visível de uma tela (não vale para doc e pitch, onde "[A DEFINIR]" pode ser decisão pendente dita ao leitor)
+    RASC = re.compile(r"\[[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{3,}\]|\[[^\]<]{0,80}(a confirmar|a definir)[^\]<]{0,20}\]|\b(preço|valor|texto) a (confirmar|definir)\b|\bTODO\b|lorem ipsum", re.I)
+    nr = 0
+    for n in sorted(files):
+        if re.match(r"(Doc|Pitch|L-|Dir-|DS-|MAPA|PAR-)", n):
+            continue
+        src = open(files[n], encoding="utf-8").read()
+        if "data-indice" in src or "data-interno" in src:
+            continue
+        vis = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", src, flags=re.S)
+        vis = re.sub(r"<[^>]+>", " ", vis)
+        m = RASC.search(vis)
+        nr += 1
+        if m:
+            F("rascunho-na-tela", f"{n}: “{m.group(0)[:50]}” aparece para a pessoa; use um valor de exemplo e diga isso na nota da prancha")
+    medidos += nr
     # amostra do app: uma história só
     por_idioma = {}
     for n in sorted(files):

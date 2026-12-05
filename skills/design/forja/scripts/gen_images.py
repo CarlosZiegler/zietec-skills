@@ -62,7 +62,7 @@ def gerar(item: dict, estilo: str, evitar: str, outdir: pathlib.Path, timeout: i
     for ref in refs:
         cmd += ["-i", str(ref)]
     cmd += ["--", prompt] if refs else [prompt]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)   # sem terminal o Codex esperava a entrada até o timeout
     if r.returncode != 0:
         raise RuntimeError(f"codex exec falhou para {item['id']}: {r.stderr[-800:]}")
     if alvo.exists() and alvo.stat().st_mtime >= inicio:

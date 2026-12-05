@@ -5,7 +5,7 @@ description: "Transforma uma ideia de app ou micro-SaaS num pacote completo no C
 
 # Forja v2: da ideia ao pacote de produto
 
-> **Versão 2.16.2** (2026-12-05; v2 de 2026-11-22). A v1 está congelada em `skills/design/forja-v1` (commit `64941bb`). Se o usuário disser "usa a Forja v1" ou não gostar do resultado, use a `forja-v1`. O que mudou está em `docs/forja/CHANGELOG.md` do repositório.
+> **Versão 2.16.3** (2026-12-05; v2 de 2026-11-22). A v1 está congelada em `skills/design/forja-v1` (commit `64941bb`). Se o usuário disser "usa a Forja v1" ou não gostar do resultado, use a `forja-v1`. O que mudou está em `docs/forja/CHANGELOG.md` do repositório.
 >
 > Se os arquivos de apoio (`references/`, `scripts/`) não estiverem nesta pasta, por exemplo numa skill salva só com o SKILL.md, clone https://github.com/CarlosZiegler/zietec-skills e use `skills/design/forja/`.
 
@@ -475,6 +475,8 @@ As superfícies seguem o escopo da 0.0 (tabela em `references/preflight-e-escopo
 7. **Upgrade no limite**: o momento em que a pessoa bate no limite do plano, enquadrado como o que ela perde, com os 3 planos (o do meio em destaque). Nunca um paywall que interrompe sem motivo.
 8. **Recurso secundário**, conforme o produto.
 9. **Visão do canal** (agência, escritório, clínica, time) com white-label.
+
+**Verdade única antes das telas**: os dados de exemplo (pessoas, datas, saldo, plano, preços por canal, protocolo, prazos) moram num arquivo só (`build/cenarios.py`) e as regras de quem vê o quê (aluna, cada papel da equipe, a IA; consentimentos; registro de acessos) em outro (`build/privacidade.py`); as telas leem dali, nunca digitam o valor. Um `build/gates/coerencia.py` do produto confere que o mesmo fato aparece igual em todas as pranchas do mesmo cenário, que dado com consentimento desligado não é usado em tela nenhuma e que não há marcador de rascunho. Roda antes da avaliação às cegas (no App do Salles, os 4 achados graves da avaliação eram todos disso: privacidade dita de três jeitos, consentimento desligado com o dado em uso, números diferentes entre telas).
 
 **Uma história só na amostra**: as telas-amostra do app mostram a mesma pessoa, no mesmo dia, com os mesmos números (saldo, semana, plano). Cada uma leva `data-cenario="<id>"`; a que precisar de outra pessoa (ex.: checkout de quem mora fora) mostra isso na tela e leva `data-cenario-nota`. Título que conta ("8 status") bate com o que a tela mostra.
 
