@@ -12,6 +12,9 @@ Para cada superfície obrigatória, procura um <img> com src "/_blob/<id>" (asse
 Achados:
   FAIL sem-imagem       superfície sem imagem quando o Codex estava ok (state/preflight.json: codex ou codex_local ok)
   WARN sem-imagem       o mesmo quando o Codex faltou ou foi pulado (a entrega lista o que ficou para gerar)
+  FAIL codex-sem-escolha Codex faltou e o pré-voo não tem a escolha do usuário (v2.16)
+  FAIL figura-desenhada  corpo ou pessoa desenhados em SVG em qualquer prancha (WARN sem Codex)
+  FAIL anatomia-*        figura anatômica sem o grupo destacado ou sem pontos medidos (--figuras)
   FAIL imagem-local     <img src> com caminho local (./img, build/, file:) que não aparece no canvas
   WARN imagem-sem-alt   <img> sem alt (o slop_check também acusa)
 Superfície que não existe no pacote (ex.: escopo só web sem M-Welcome) é ignorada; o resumo diz quantas mediu.
@@ -41,11 +44,36 @@ def codex_ok(path):
     return False
 
 
+def escolha_do_usuario(path):
+    """Sem Codex, o pré-voo registra o que o usuário escolheu (`--agente codex_escolha=chatgpt-chrome|pular|outro:<qual>`)."""
+    if not path or not os.path.exists(path):
+        return ""
+    return str(json.load(open(path)).get("agente", {}).get("codex_escolha", ""))
+
+
+# figura de corpo desenhada à mão em SVG (o "boneco"): viewBox alto, grande, com traço. A moldura de enquadramento da
+# câmera é interface e fica de fora com data-figura="guia-de-camera".
+def bonecos(src):
+    out = []
+    for m in re.finditer(r"<svg\b([^>]*)>(.*?)</svg>", src, flags=re.S | re.I):
+        at, corpo = m.group(1), m.group(2)
+        if 'data-figura="guia-de-camera"' in at or "data-figura='guia-de-camera'" in at:
+            continue
+        vb = re.search(r'viewBox="\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', at)
+        if not vb:
+            continue
+        w, h = float(vb.group(1)), float(vb.group(2))
+        if w >= 60 and h >= 150 and h / w >= 1.8 and len(re.findall(r"<(path|ellipse|circle)\b", corpo)) >= 2:
+            out.append(f"svg {int(w)}×{int(h)}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("projects", nargs="+")
     ap.add_argument("--preflight", default="")
     ap.add_argument("--json", default="")
+    ap.add_argument("--figuras", default="", help="state/figuras.json: toda superfície com pessoa, corpo ou objeto central e a imagem dela")
     a = ap.parse_args()
     ok = codex_ok(a.preflight)
     files = {}
@@ -69,7 +97,40 @@ def main():
                 lvl = "FAIL" if ok else "WARN"
                 why = "o Codex estava ok no pré-voo" if ok else ("Codex faltou ou foi pulado" if ok is False else "sem state/preflight.json")
                 finds.append((lvl, "sem-imagem", n, f"{sup}: nenhum <img src=\"/_blob/…\"> ({why})"))
-    print(f"imagens_check · {medidas} superfícies medidas · Codex: {'ok' if ok else ('falta' if ok is False else 'desconhecido')}")
+    # Codex faltando sem a escolha do usuário registrada: o corte foi do agente, não dele
+    if ok is False and not escolha_do_usuario(a.preflight):
+        finds.append(("FAIL", "codex-sem-escolha", "state/preflight.json",
+                      "Codex faltou e não há `codex_escolha` do usuário: tente a rota da nuvem (preflight: codex_nuvem) e pergunte antes de trocar de rota"))
+    # boneco em SVG em qualquer prancha
+    nb = 0
+    for n, path in sorted(files.items()):
+        b = bonecos(open(path, encoding="utf-8").read())
+        if b:
+            nb += 1
+            finds.append(("FAIL" if ok else "WARN", "figura-desenhada", n,
+                          f"{len(b)} figura(s) de corpo em SVG ({b[0]}): use imagem gerada; moldura de câmera leva data-figura=\"guia-de-camera\""))
+    # inventário de figuras: cada uma com imagem; anatomia com o grupo destacado e os pontos medidos
+    nfig = 0
+    if a.figuras and os.path.exists(a.figuras):
+        base = os.path.dirname(os.path.dirname(os.path.abspath(a.figuras)))
+        for g in json.load(open(a.figuras, encoding="utf-8")).get("figuras", []):
+            nfig += 1
+            gid = g.get("id", "?")
+            for pr in g.get("pranchas", []):
+                src = open(files[pr + ".dc.html"], encoding="utf-8").read() if pr + ".dc.html" in files else None
+                if src is None:
+                    finds.append(("FAIL", "figura-sem-prancha", pr, f"{gid}: prancha não existe"))
+                elif not re.search(r'<img\b[^>]*src="/_blob/', src):
+                    finds.append(("FAIL", "figura-sem-imagem", pr, f"{gid} ({g.get('tipo')}): sem imagem gerada"))
+                elif g.get("tipo") == "anatomia" and "data-destaque" not in src:
+                    finds.append(("FAIL", "anatomia-sem-destaque", pr, f"{gid}: o grupo muscular trabalhado precisa aparecer destacado sobre o corpo (data-destaque)"))
+            if g.get("tipo") == "anatomia" and not os.path.exists(os.path.join(base, g.get("pontos", "build/imagens/pontos.json"))):
+                finds.append(("FAIL", "anatomia-sem-pontos", gid, "falta o arquivo de pontos medidos sobre a imagem"))
+            if not g.get("olhada"):
+                finds.append(("FAIL", "figura-nao-olhada", gid, "abra a imagem e julgue (anatomia, mãos, rosto, cara de app premium) antes de usar: `olhada` com o veredito"))
+    elif a.figuras:
+        finds.append(("FAIL", "sem-inventario-de-figuras", a.figuras, "liste as superfícies com pessoa, corpo ou objeto central"))
+    print(f"imagens_check · {medidas} superfícies medidas · {len(files)} pranchas varridas ({nb} com figura em SVG) · {nfig} figuras no inventário · Codex: {'ok' if ok else ('falta' if ok is False else 'desconhecido')}")
     for lvl, fid, n, ex in sorted(finds, key=lambda x: (x[0] != "FAIL", x[1], x[2])):
         print(f"{lvl:4} {fid:15} {n}: {ex}")
     nf = sum(1 for x in finds if x[0] == "FAIL")

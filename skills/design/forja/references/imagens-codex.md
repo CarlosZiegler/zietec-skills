@@ -26,6 +26,7 @@ A rota sai do pré-voo (`preflight-e-escopo.md`): se o Codex não estiver acess�
    codex login --device-auth   # mostra um link e um código; o usuário entra e digita o código
    codex login status
    ```
+   O login fica esperando o código: rode o comando **em segundo plano de verdade** (a opção de segundo plano da ferramenta de shell). Com `nohup … &` dentro de um comando que termina, o processo morre, o usuário digita o código e o login não grava (Salles Platform, 05/12). Esta rota vem **antes** da 1b quando a ponte não alcança o computador dele.
    Isso acontece **no pré-voo**, nunca no fim do build: o código vale 15 minutos e o usuário precisa estar presente (no Heimo o código foi pedido depois do pacote pronto e as figuras ficaram em CSS). Mande o link e o código com `SendUserMessage` junto da pergunta do pré-voo e siga com a pesquisa enquanto ele entra. Antes da primeira imagem, `codex login status`. O login vale para a sessão.
 3. **Sem Codex, ou o usuário mandou pular**: construa com espaços reservados (seção 5) e deixe `prompts.json` pronto. Diga na entrega quais imagens faltam e o comando para gerar. Outro gerador pago (ex.: Higgsfield) só com o OK do usuário.
 

@@ -103,8 +103,14 @@ def main():
     ap.add_argument("--wait", type=int, default=3000)
     ap.add_argument("--max-controls", type=int, default=30)
     ap.add_argument("--json", default="")
+    ap.add_argument("--parte", default="", help="i/n: mede só a fatia i de n (rode as n fatias em paralelo; 400 pranchas levam mais de 8 min numa só)")
     a = ap.parse_args()
     boards, _, order = PR.load(a.projects, a.only, "", "")
+    total = len(order)
+    if a.parte:
+        i, n = (int(x) for x in a.parte.split("/"))
+        order = order[i - 1::n]
+        print(f"shift_check · parte {i}/{n}: {len(order)} de {total} pranchas (o gate só vale com as {n} partes rodadas)")
     fonts = PR.fonts_css(a.fonts) if a.fonts else ""
     runtime = open(os.path.join(HERE, "forja_runtime.js"), encoding="utf-8").read()
     finds = []

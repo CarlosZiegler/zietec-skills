@@ -1,5 +1,7 @@
 # Antes de começar: ferramentas e escopo (Forja v2.15.3)
 
+> **Antes do pré-voo das ferramentas vem o passo 0** (v2.16): fontes e história do produto, em `fontes-e-legado.md`. Produto com história só começa a ser construído depois que o usuário confirma a lista de fontes. E a rota do Codex na nuvem (`codex_nuvem` no `preflight.py`) vem antes de trocar para o ChatGPT no Chrome.
+
 Detalhe da seção 0.0 do `SKILL.md`. Roda **antes** da pesquisa e de qualquer artifact, em toda sessão nova, mesmo quando a ideia chega com contexto de sobra. Dois motivos:
 
 - a Forja é usada por outras pessoas (amigos do Carlos), que podem não ter Mobbin, Codex ou o app do Claude no computador. Descobrir isso no meio do build custa uma rodada inteira;

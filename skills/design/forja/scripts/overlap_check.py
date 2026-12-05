@@ -4,6 +4,7 @@
 #   texto-sobre-texto   caixas de nós de texto visíveis que se cruzam (> 2 px nos dois eixos), fora de ancestral comum direto
 #   controle-sobre-texto botão, link, campo ou switch cobrindo texto que não é dele
 #   absoluto-com-lista  elemento position:absolute (ou fixed) que contém <table>, <ul> ou <ol>
+#   moldura-sobre-texto mockup (celular do pitch, tela dentro do slide) cobrindo texto de fora dele (v2.16)
 # Ficam de fora as sobreposições intencionais conhecidas: decorativo (aria-hidden, data-skip), vitrine Stageshow (.stg,
 # .phwrap, moldura do celular no pitch), badge/contador (.badge, .n, .tapn, .dot), knob dentro do switch, e camadas de
 # sobreposição (sheet, diálogo, toast, dock, tab bar, topo de vidro) contra o que fica por trás delas.
@@ -74,6 +75,16 @@ JS = r"""(maxOut) => {
     const b = e.getBoundingClientRect(); const box = {x1: b.left, x2: b.right, y1: b.top, y2: b.bottom};
     const under = texts.find(T => !e.contains(T.el) && !T.el.contains(e) && !layerOf(T.el) && hit(box, T));
     if (under) out.push('absoluto-com-lista: ' + desc(e) + ' (' + cs.position + ', ' + lst.tagName.toLowerCase() + ') cobre "' + under.t + '"');
+  }
+  // moldura de mockup (celular ou tela dentro do slide) cobrindo texto de fora dela: o conteúdo de dentro é decorativo,
+  // a moldura não pode tapar título, parágrafo nem rodapé (Salles Platform, pitch 04 e 05: celular sobre o rodapé)
+  const MOCK = '.phwrap,.phone,.phbox,.stg,.mock,[data-mock]';
+  for (const e of root.querySelectorAll(MOCK)) { if (out.length >= maxOut) break;
+    if (e.parentElement && e.parentElement.closest(MOCK)) continue;   // só a moldura mais externa
+    if (!vis(e)) continue; const b = e.getBoundingClientRect(); if (b.width < 20 || b.height < 20) continue;
+    const box = {x1: b.left, x2: b.right, y1: b.top, y2: b.bottom};
+    const under = texts.find(T => !e.contains(T.el) && !layerOf(T.el) && hit(box, T));
+    if (under) out.push('moldura-sobre-texto: ' + desc(e) + ' cobre "' + under.t + '"');
   }
   return out;
 }"""

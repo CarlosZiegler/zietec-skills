@@ -5,7 +5,7 @@ description: "Transforma uma ideia de app ou micro-SaaS num pacote completo no C
 
 # Forja v2: da ideia ao pacote de produto
 
-> **Versão 2.15.3** (2026-12-04; v2 de 2026-11-22). A v1 está congelada em `skills/design/forja-v1` (commit `64941bb`). Se o usuário disser "usa a Forja v1" ou não gostar do resultado, use a `forja-v1`. O que mudou está em `docs/forja/CHANGELOG.md` do repositório.
+> **Versão 2.16.0** (2026-12-05; v2 de 2026-11-22). A v1 está congelada em `skills/design/forja-v1` (commit `64941bb`). Se o usuário disser "usa a Forja v1" ou não gostar do resultado, use a `forja-v1`. O que mudou está em `docs/forja/CHANGELOG.md` do repositório.
 >
 > Se os arquivos de apoio (`references/`, `scripts/`) não estiverem nesta pasta, por exemplo numa skill salva só com o SKILL.md, clone https://github.com/CarlosZiegler/zietec-skills e use `skills/design/forja/`.
 
@@ -79,10 +79,11 @@ Arquivos de apoio (leia quando a etapa pedir):
 
 ### 0.0 Ferramentas e escopo (antes de tudo, em toda sessão)
 
-Detalhe em `references/preflight-e-escopo.md`. Antes da pesquisa e de qualquer artifact:
+Detalhe em `references/preflight-e-escopo.md` e `references/fontes-e-legado.md`. Antes da pesquisa e de qualquer artifact:
 
+0. **Fontes e história (antes de tudo)**: procure o cliente e o produto por **todos os nomes** nos artifacts, nas conversas anteriores e na memória. Achou qualquer coisa: é **produto com história**, mesmo que o pedido diga "refazer" ou traga nome novo. Liste **toda** fonte em `state/fontes.json` (cada arquivo enviado, cada conversa, cada artifact de todas as gerações, cada página do site buscada nesta rodada) e leia cada uma, com a extração gravada; resumo não substitui a fonte. Com história: mande a lista ao usuário, com o que foi lido e o que falta, e **só construa depois do "ok" dele**; inventarie as pranchas antigas (`state/legado/`), dê destino a cada uma (`state/paridade.json`) e monte o mapa de features (`state/features.json`), que passa a ser o escopo. O que o usuário elogiar entra em `state/guardados.json` na hora. Gate: `python3 scripts/fontes_check.py --state state --so-fontes --uploads <envios>` com 0 FAIL antes do build. (Salles Platform: 40 artifacts, 5 áudios e 4 PDFs sem ler, e o dono dizendo "sempre que cria uma nova versão algo se perde".)
 1. **Cheque o que existe e se está logado**: `python3 scripts/preflight.py --out <WS>/state/preflight.json` para a máquina do build, e as próprias ferramentas para o resto: tipos Design e Design System, subagentes, Chrome respondendo, **Mobbin logado** (abra a busca de flows numa aba nova e leia), MCP do Appllama, **Codex logado** (`codex login status`). Instalado sem login = falta. Grave com `--agente chave=ok|sem-login|falta`.
-1b. **Login no começo, nunca no fim**: o que está sem login se resolve agora, com o usuário presente. O Codex na nuvem roda `codex login --device-auth` no pré-voo, e o link e o código (válido por 15 min) vão junto da pergunta. As imagens são geradas logo depois da opção de design escolhida (no Heimo o login foi pedido no fim e as figuras ficaram em CSS).
+1b. **Login no começo, nunca no fim**: o que está sem login se resolve agora, com o usuário presente. O Codex na nuvem roda `codex login --device-auth` no pré-voo, e o link e o código (válido por 15 min) vão junto da pergunta. **A ponte não alcançar o Mac do usuário não é "Codex inacessível"**: se o `preflight.py` disser `codex_nuvem: rota 2 disponível`, instale e faça o login aqui antes de pensar em ChatGPT no Chrome (no Salles Platform a rota foi pulada e 24 imagens saíram à mão). O processo do login precisa **continuar vivo** até o usuário digitar o código: rode em segundo plano de verdade (não `nohup … &` dentro de um comando que termina) e confira `codex login status` antes da primeira imagem. Trocar de rota é escolha do usuário, gravada com `--agente codex_escolha=…`. As imagens são geradas logo depois da opção de design escolhida (no Heimo o login foi pedido no fim e as figuras ficaram em CSS).
 2. **Pergunte uma vez só**, num único AskUserQuestion, o que o pedido não respondeu:
    - **superfícies**: app completo mobile + web (padrão), só web, ou só app mobile;
    - papéis extras;
@@ -246,6 +247,8 @@ Cada feature passa pelas lentes da skill right-word (`skills/product/right-word`
    - `pitch`, `pitch-en`, `pitch-de` e `doc`, `doc-en`, `doc-de`: uma página por idioma. Assim o Export PDF gera um PDF por idioma.
    - `lancamento`: screenshots de loja e storyboard do teaser (idioma-base).
    - Abertura: `{"view":"canvas","page":"mobile"}`.
+
+2b. **Pacote grande = um canvas por superfície**: passou de 150 pranchas, divida em App, Plataforma, Site e checkout e Produto (doc, flows, pitch, mapa de features, paridade), mais o Design System e um índice com os links (`references/fontes-e-legado.md` §7). Um canvas de 400 pranchas esconde o que falta.
 
 3. **Nomes de arquivo**: ASCII, sem espaço.
    - `Main.dc.html` é a landing mobile (a entrada); depois `M-*`, `D-*`, `Dir-*`, `E-*`, `L-*`, `Pitch-NN`, `Doc-NN`.
@@ -430,7 +433,10 @@ Registre a escolha em Decisões. A página Direções guarda as 3 variantes, com
 - **Logo depois da direção de arte**, liste as imagens do pacote (10 a 16, com as superfícies obrigatórias de `figuras-e-imagens.md` §4) em `build/imagens/prompts.json`: um prefixo `estilo` que amarra todas à direção de arte, a descrição de cada uma, o formato e o `alt` em PT, EN e DE.
 - **Gere** com `scripts/gen_images.py` (chama `codex exec` com a geração de imagem nativa e converte para WebP). Rotas: shell no Mac do usuário; na nuvem, `npm i -g @openai/codex` + `codex login --device-auth`, com o link e o código enviados ao usuário; sem Codex, espaço reservado e `prompts.json` pronto para depois.
 - **Comece cedo** (o pré-voo já disse se o Codex está ok; se faltou, a recomendação na pergunta é **dar acesso**) e siga construindo enquanto as imagens são geradas; elas só precisam estar prontas antes das telas finais.
-- **Olhe cada imagem** antes de usar (mãos, rosto, texto inventado, anatomia) e regere só a que falhar.
+- **Olhe cada imagem** antes de usar (mãos, rosto, texto inventado, anatomia) e regere só a que falhar. Quem julga é você: imagem musculosa demais para o público, academia que não parece real ou figura com cara de banco de imagens volta para o Codex com o prompt corrigido.
+- **Nenhum boneco desenhado**: corpo, silhueta ou pessoa em SVG não entra em tela nenhuma, nem como miniatura de foto ("confira as fotos" mostra fotos geradas, não quatro contornos). A única exceção é a moldura de enquadramento da câmera, que é interface e leva `data-figura="guia-de-camera"`.
+- **Grupo muscular, peça ou parte destacada**: a figura é o corpo (ou o objeto) gerado em render neutro, com a parte trabalhada **destacada sobre ele** em pontos medidos (`data-destaque`, `build/imagens/pontos.json`). Um chip com o nome do músculo ao lado de uma foto não explica onde o exercício pega. Antes de gerar, veja como os bons apps da categoria mostram isso (pesquisa de referência) e descreva o padrão no prompt.
+- **Inventário de figuras** (`state/figuras.json`): toda superfície com pessoa, corpo ou objeto central, o tipo (`pessoa`, `anatomia`, `objeto`), as pranchas e o veredito de quem olhou (`olhada`). Gate: `imagens_check.py … --figuras state/figuras.json`.
 - **Nunca**: pessoa real identificável (o cliente, o fundador), logos ou marcas, texto dentro da imagem, antes/depois de corpo como promessa.
 - **Publicação das imagens**: o tipo Design não serve imagem solta em `project/`. Suba cada `.webp` como asset do canvas (`upload_asset`, ou `asset: true` no Artifact) e use a url `/_blob/<id>` no `<img src>`. Guarde o mapa id → url em `build/img_blobs.json` e aplique-o no fim do build, para que um rebuild não volte aos caminhos locais. As mesmas imagens servem aos 3 idiomas, aos slides e às screenshots de loja; só o `alt` muda.
 
@@ -457,7 +463,7 @@ As superfícies seguem o escopo da 0.0 (tabela em `references/preflight-e-escopo
 
 ### Conjunto padrão (9 telas; os papéis são fixos, a forma varia)
 
-1. **Landing**: promessa, prova (fatos com fonte), como funciona, diferencial, preços com toggle interativo, bloco de canal/agência, CTA, rodapé.
+1. **Landing**: promessa, prova (fatos com fonte), como funciona, diferencial, preços com toggle interativo, perguntas frequentes, bloco de canal/agência, CTA final, rodapé. Cada seção leva `data-sec` (`hero`, `prova`, `como-funciona`, `diferencial`, `planos`, `faq`, `cta-final`) e todo item do menu aponta para uma seção que existe; o `entrega_check.py` cobra. Os planos e preços são **todos** os do catálogo do cliente, conferidos no site dele nesta rodada.
 2. **Primeiro valor**: o "aha" em menos de 1 minuto, com animação. O resultado entra depois do progresso, com um atraso de cerca de 2,5 s. Entrega o resultado prometido antes de pedir cadastro ou ensinar mecânica.
 3. **Visão geral**: a métrica principal, blocos de contagem, próximo passo, alertas. Nunca vazia: dado de exemplo ou primeiro passo guiado.
 4. **Lista com filtro**: filtro interativo, `sc-for` sobre dados JSON na lógica.
@@ -466,6 +472,8 @@ As superfícies seguem o escopo da 0.0 (tabela em `references/preflight-e-escopo
 7. **Upgrade no limite**: o momento em que a pessoa bate no limite do plano, enquadrado como o que ela perde, com os 3 planos (o do meio em destaque). Nunca um paywall que interrompe sem motivo.
 8. **Recurso secundário**, conforme o produto.
 9. **Visão do canal** (agência, escritório, clínica, time) com white-label.
+
+**Uma história só na amostra**: as telas-amostra do app mostram a mesma pessoa, no mesmo dia, com os mesmos números (saldo, semana, plano). Cada uma leva `data-cenario="<id>"`; a que precisar de outra pessoa (ex.: checkout de quem mora fora) mostra isso na tela e leva `data-cenario-nota`. Título que conta ("8 status") bate com o que a tela mostra.
 
 O mínimo são **3 interações reais**: toggle, filtro e sheet. A lógica usa `class Component extends DCLogic` com `this.state` e `setState`.
 
@@ -603,7 +611,7 @@ Renderize e **olhe** os 42 slides (14 × 3 idiomas), não só uma amostra. Só p
 
 ## 9. Verificação local antes de publicar
 
-As ferramentas estão em `scripts/` (veja o cabeçalho de cada uma): `preflight.py`, `fetch_fonts.py`, `preview.py`, `verify_pages.py`, `checklogic.js`, `check_links.py`, `contrast.py`, `i18n.py`, `i18n_check.py`, `traducao_check.py`, `holes_check.py`, `overlap_check.py`, `bars_check.py`, `trunc_check.py`, `shift_check.py`, `imagens_check.py`, `parity_check.py`, `leis_check.py`, `prints.py`, `deck_check.py`, `seletor.py`, `forja_runtime.js` e `prototipo.py` (os gates por prancha usam a base `_common.py`; `shift_check` e `prototipo` rodam as pranchas com a lógica delas pelo `forja_runtime.js`). Depois de mexer em qualquer script, rode `python3 tests/rodar.py`.
+As ferramentas estão em `scripts/` (veja o cabeçalho de cada uma): `preflight.py`, `fontes_check.py`, `entrega_check.py`, `fetch_fonts.py`, `preview.py`, `verify_pages.py`, `checklogic.js`, `check_links.py`, `contrast.py`, `i18n.py`, `i18n_check.py`, `traducao_check.py`, `holes_check.py`, `overlap_check.py`, `bars_check.py`, `trunc_check.py`, `shift_check.py`, `imagens_check.py`, `parity_check.py`, `leis_check.py`, `prints.py`, `deck_check.py`, `seletor.py`, `forja_runtime.js` e `prototipo.py` (os gates por prancha usam a base `_common.py`; `shift_check` e `prototipo` rodam as pranchas com a lógica delas pelo `forja_runtime.js`). Depois de mexer em qualquer script, rode `python3 tests/rodar.py`.
 
 - **Auditoria visual (ui-craft)**: renderize as telas-chave com `preview.py` (ou o `prototipo.py`) e rode `python3 <zietec-skills>/skills/design/ui-craft/scripts/auditar.py <html> --mobile` e `--tema dark`. Zere os FAIL (contraste, rótulos, fonte de input) e corrija os WARN com o id da regra (D1 tamanhos de fonte, C2 grade de espaço, I1 um primário por área, D8 tracking em caixa alta, G1 borda + sombra…). Detalhes em `skills/design/ui-craft/references/regras.md`.
 - **Fontes**: `curl` com user-agent de Chrome em `fonts.googleapis.com/css2?...`, depois baixe os woff2 e gere um `local.css` (`scripts/fetch_fonts.py`). Nunca desligue TLS.
@@ -618,21 +626,23 @@ As ferramentas estão em `scripts/` (veja o cabeçalho de cada uma): `preflight.
   - **sobreposição**: nada de texto sobre texto, controle sobre texto, nem elemento `position:absolute` com tabela ou lista cobrindo o resto da tela. Causa mais comum: classe da tela com o mesmo nome de uma classe global (ex.: `.pm`, marcador de progresso absoluto, numa `<table>`). Use nomes com prefixo da tela e procure colisões com o CSS base antes de criar classe. Exceções já previstas: badge, knob do switch, celular do pitch, camadas (sheet, dialog, menu, toast, dock, barra de abas, painel lateral) e texto cortado por overflow. Gate: `FORJA_FONTS=build/fonts python3 scripts/overlap_check.py project/*.dc.html` com 0 FAIL, nos dois canvases;
   - **barras e dobra**: tab bar, dock, composer e CTA fixo ocupam espaço no fluxo; nada de texto ou imagem atrás deles ou do home indicator, e nenhum elemento cortado pela borda de baixo do print padrão (o último visível termina inteiro). Gate: `python3 scripts/bars_check.py project --fonts build/fonts` com 0 falhas, em todos os canvases (detalhes em `references/versoes-e-paridade.md` §4);
   - **truncamento**: nenhum texto cortado por largura, reticências ou recorte de cartão/pílula/nó. Gate: `python3 scripts/trunc_check.py project --fonts build/fonts` com 0;
-  - **saltos de layout** (base: `fix-layout-shift`, Emil Kowalski): nada pula ao carregar (skeleton com a geometria do conteúdo, imagem com dimensão) nem depois de um toque ("Salvar" → "Salvando…" não muda a largura; mensagem de erro não empurra o botão; nada acima do controle se mexe). As pranchas rodam com a lógica delas. Gate: `python3 scripts/shift_check.py project --fonts build/fonts` com 0 FAIL, em todos os canvases de telas; exceção só com `data-shift="intencional"` e o porquê no `design_brief.py`;
+  - **saltos de layout** (base: `fix-layout-shift`, Emil Kowalski): nada pula ao carregar (skeleton com a geometria do conteúdo, imagem com dimensão) nem depois de um toque ("Salvar" → "Salvando…" não muda a largura; mensagem de erro não empurra o botão; nada acima do controle se mexe). As pranchas rodam com a lógica delas. Gate: `python3 scripts/shift_check.py project --fonts build/fonts` com 0 FAIL, em todos os canvases de telas (acima de 150 pranchas, rode em fatias paralelas com `--parte 1/4` … `--parte 4/4`; amostra não é gate); exceção só com `data-shift="intencional"` e o porquê no `design_brief.py`;
   - **tradução**: nenhum trecho de outro idioma nas versões EN · PT · DE (nomes de módulo, itens de paridade, dados vindos de fonte estrangeira). Gate: `python3 scripts/traducao_check.py project --screen-base <base> --doc-base <base> --keep state/nao_traduzir.txt` com 0 FAIL; o que não se traduz (marcas, termos legais, personas) vai no `--keep`;
   - **leis**: `python3 scripts/leis_check.py build/leis.py --ids state/ids.json` com 0 FAIL (toda regra de negócio com lei ou motivo; nenhuma lei-exemplo);
-  - **imagens**: `python3 scripts/imagens_check.py project --preflight state/preflight.json` com 0 FAIL (landing, boas-vindas, estado vazio, capa do pitch e loja com imagem gerada quando o Codex estava ok; nada com caminho local);
-  - **paridade** (versão nova de pacote): `python3 scripts/parity_check.py --old … --new … --map state/paridade.json` com 0 problemas; feature pedida sem tela também é falha (Mapa de features);
+  - **imagens**: `python3 scripts/imagens_check.py project --preflight state/preflight.json --figuras state/figuras.json` com 0 FAIL (landing, boas-vindas, estado vazio, capa do pitch e loja com imagem gerada quando o Codex estava ok; nada com caminho local; nenhum corpo desenhado em SVG; anatomia com o grupo destacado; Codex faltando só com a escolha do usuário gravada);
+  - **paridade** (versão nova de pacote **ou produto com história**, com qualquer nome): `python3 scripts/parity_check.py --old … --new … --map state/paridade.json` com 0 problemas; feature pedida sem tela também é falha (Mapa de features);
   - **deck**: `python3 scripts/deck_check.py <pasta do deck> --blobs <id→arquivo>` com 0 (área segura, cover que corta, imagem cortada ou encavalada) e olhar os PNGs;
-  - **links**: todo `href="*.dc.html"` existe em `project/`, e o seletor de cada arquivo aponta para o equivalente certo e marca o atual;
+  - **links**: todo `href="*.dc.html"` existe em `project/`, e o seletor de cada arquivo aponta para o equivalente certo e marca o atual. Gate: `python3 scripts/check_links.py project --langs <idiomas do pacote> [--screen-base …] [--doc-pages build/doc_pages.json]` com 0 problemas (qualquer conjunto de idiomas; `--doc-pages` é obrigatório quando o doc tem contagem diferente por idioma). O script diz quantas pranchas existem num idioma só: repita na entrega;
+  - **fontes, legado e features**: `python3 scripts/fontes_check.py --state state --project <pastas> --uploads <envios>` com 0 FAIL (toda fonte lida com prova, toda prancha antiga com destino, toda feature do v1 com tela e flow, nenhum guardado sumido);
+  - **workflow**: `python3 scripts/entrega_check.py --ws . --project project --render [--historico]` com 0 FAIL antes de publicar (cada passo deixou seu arquivo: referências visuais, simplificar com contagens, gridlines fechado, anti-slop, avaliação às cegas; landing com todas as seções; amostra com uma história só; nenhuma página de doc quase vazia) e de novo com `--fase final` antes da mensagem de entrega;
   - **idioma**: procure sobras do idioma errado em cada conjunto;
   - **diferença de design**: a checagem de 4.2.
 - **Falsos positivos conhecidos**: carrossel horizontal, conteúdo cortado dentro dos celulares do pitch, animação de entrada medida no meio.
 - **"0 FAIL" só vale se mediu algo** (vacuamente verdadeiro): cada gate imprime quantas pranchas, controles, trechos ou leis mediu; na entrega, diga as contagens. Gate que mediu 0 itens não conta como aprovado.
 - **Screenshots**: em modo reduced-motion (estado final) e alguns no meio da animação. Inclua Main nos 3 idiomas, telas em DE (o mais longo), slides 1/6/7 e a capa, o sumário e páginas densas do doc em cada idioma. Olhe todos.
 - **Passes de qualidade**, nesta ordem (detalhes em `references/estados-e-qualidade.md`):
-  1. **Simplificar**: skill `simplificar-design` em modo autocheck nas telas 1–3 e 6–7. Conte elementos, ações primárias, cores e tamanhos antes e depois; corte o que não ganha seu lugar sem perder estados nem acessibilidade.
-  2. **Alinhamento (gridlines)**: `probe.js` de `pritamux/gridlines` (MIT) no preview local, a 390 e 1440 px, com sheets abertos. Cada contêiner com linha de texto, linha de caixa e linha final; corrija no padding do contêiner. Aprovado: todo item a no máximo 1 px da sua linha.
+  1. **Simplificar**: skill `simplificar-design` em modo autocheck nas telas 1–3 e 6–7. Conte elementos, ações primárias, cores e tamanhos antes e depois; corte o que não ganha seu lugar sem perder estados nem acessibilidade. Grave as contagens em `state/simplificar.md`. **Simplificar a tela não é cortar feature**: o que sai da tela vai para um nível abaixo (aba, sheet, passo), e o mapa de features continua inteiro.
+  2. **Alinhamento (gridlines)**: `probe.js` de `pritamux/gridlines` (MIT) no preview local, a 390 e 1440 px, com sheets abertos. Cada contêiner com linha de texto, linha de caixa e linha final; corrija no padding do contêiner. Aprovado: todo item a no máximo 1 px da sua linha. Grave `state/gridlines.json` (`desvios` e, se sobrar algum, `justificados` com o porquê de cada um).
   3. **Pior caso**: renderize a lista com o fixture de pior caso e corrija o que quebrar.
   4. **Anti-slop**: `python3 build/slop_check.py project --radii <escala>` até zerar os FAIL (cada WARN corrigido ou com porquê no `design_brief.py`); depois responda as 6 perguntas (específico, evidência, estados, conteúdo, hierarquia, limites honestos) em `build/anti_slop.md`. Regras de copy e de interface e as metas em `references/anti-slop.md`.
   - **Imagens**: toda imagem foi olhada; nenhuma pessoa real, logo ou texto embutido; `alt` nos 3 idiomas; `width`/`height` fixos.
@@ -681,7 +691,11 @@ Resposta curta, no idioma do usuário:
 - os achados P0/P1 do avaliador às cegas e o que foi feito com cada um (ou que a avaliação foi feita por quem construiu);
 - qualquer correção de afirmação anterior ou da própria ideia, como concorrente que já faz o mesmo ou regra legal diferente;
 - aviso de que o link é privado até ser compartilhado;
-- **Fontes** com links.
+- **Fontes** com links;
+- as contagens do `fontes_check.py` (fontes lidas, pranchas antigas por destino, features por status, guardados) e o que ficou em aberto;
+- onde o build foi guardado.
+
+Antes de escrever a mensagem, `entrega_check.py --fase final` com 0 FAIL: handoff **enviado** (não só gerado), lista de produtos, Fontes, pergunta do protótipo e o lugar onde o build ficou, marcados em `state/entrega.json`.
 
 **Sempre no fim** (pedido do usuário): uma lista com **todos** os produtos Forja já criados, não só o novo. Cada item leva:
 

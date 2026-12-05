@@ -132,6 +132,7 @@ def main():
     radii = {float(x) for x in a.radii.split(',') if x.strip()}
 
     finds = []  # (nivel, id, arquivo, exemplo)
+    grad = []   # (arquivo, n): gradientes de lavagem, somados no fim (v2.16)
     hues = Counter()
     hue_ex = {}
     labels_by_href = defaultdict(set)
@@ -169,7 +170,7 @@ def main():
                 continue
             ng += 1
         if ng and os.path.basename(f) not in a.allow_gradient:
-            add('WARN', 'gradiente', f, f'{ng} gradiente(s) de lavagem: mantenha só com motivo de marca escrito no design_brief')
+            grad.append((f, ng))
         # vidro: obrigatório no cromo flutuante, proibido em conteúdo (estilo-base.md §3)
         for m in re.finditer(r'class="([^"]*\b(card|row|item|cell|tile)[^"]*)"[^>]*style="[^"]*backdrop-filter', low):
             add('WARN', 'vidro-no-conteudo', f, f'backdrop-filter em .{m.group(2)}: vidro só no cromo flutuante')
@@ -319,6 +320,14 @@ def main():
         if len(lbls) > 2:
             finds.append(('INFO', 'rotulos-diferentes', '(todos)', f'{href}: ' + ' | '.join(sorted(lbls))[:120]))
 
+    # o mesmo gradiente em mais da metade das pranchas vem do kit: um aviso só, para resolver na origem
+    # (Salles Platform: 417 de 422 pranchas com o mesmo WARN, que deixou de informar)
+    if grad and len(grad) > max(3, len(files) // 2):
+        add('WARN', 'gradiente-no-kit', os.path.basename(grad[0][0]),
+            f'gradiente de lavagem em {len(grad)} de {len(files)} pranchas: vem do CSS comum; tire na origem ou escreva o motivo de marca uma vez no design_brief')
+    else:
+        for gf, ng in grad:
+            add('WARN', 'gradiente', gf, f'{ng} gradiente(s) de lavagem: mantenha só com motivo de marca escrito no design_brief')
     # relatório
     by = Counter((l, i) for l, i, _, _ in finds)
     print(f'slop_check · {len(files)} artboards')

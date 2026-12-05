@@ -86,6 +86,17 @@ def main():
         add("codex_local", False, OPCIONAL, "imagens geradas (4.6) nesta máquina",
             "Codex no computador do usuário (device_bash), `npm i -g @openai/codex` + login aqui, ChatGPT no Chrome dele, ou SVG refinado + prompts.json",
             "não instalado")
+        # a ponte não alcançar o Mac NÃO é "Codex inacessível": se os hosts da OpenAI respondem daqui, a rota 2
+        # (instalar nesta máquina + login por código) funciona e vem ANTES do ChatGPT no Chrome (Salles Platform:
+        # a rota foi pulada e 24 imagens saíram à mão pelo Chrome)
+        ok_a, _ = net("https://auth.openai.com")
+        ok_n, det = sh("npm view @openai/codex version", 25)
+        pode = ok_a and ok_n
+        add("codex_nuvem", False, OPCIONAL, "imagens geradas (4.6) nesta máquina, com a conta do usuário",
+            ("POSSÍVEL AGORA: `npm i -g @openai/codex@latest` e `codex login --device-auth` em segundo plano de verdade "
+             "(o processo precisa continuar vivo até o usuário digitar o código); mande o link e o código já") if pode
+            else "hosts da OpenAI ou o npm não respondem daqui: ChatGPT no Chrome do usuário, ou prompts.json para ele rodar",
+            "rota 2 disponível: instale e faça login no pré-voo" if pode else "rota 2 indisponível")
 
     agente = {}
     for kv in a.agente:

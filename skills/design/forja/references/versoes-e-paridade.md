@@ -1,6 +1,6 @@
 # Versões, paridade e deck (V2 → V3 → V4 sem perder nada)
 
-Vale quando o pacote já passou da primeira entrega e o usuário pede **com essas palavras** uma nova versão (V3, V4…) e confirmou que não é um ajuste no mesmo link (`atualizar-produto.md` §0b: ajuste nunca cria versão). A paridade (§3) e os gates de barras, truncamento e deck (§4–6) valem também em toda rodada de ajuste. Nasceu no Salles Club. Foram 4 versões em 5 dias, com mais de 500 pranchas, deck de 73 slides e reunião com o cliente. As reclamações que viraram regra:
+Vale quando o pacote já passou da primeira entrega e o usuário pede **com essas palavras** uma nova versão (V3, V4…) e confirmou que não é um ajuste no mesmo link (`atualizar-produto.md` §0b: ajuste nunca cria versão). **Desde a v2.16 o inventário e a paridade (§1 e §3) valem também para todo produto com história**, mesmo quando o pedido chega como produto novo ou com outro nome (`fontes-e-legado.md`): o Salles Platform foi tratado como produto novo e perdeu o que as cinco gerações anteriores tinham. A paridade (§3) e os gates de barras, truncamento e deck (§4–6) valem também em toda rodada de ajuste. Nasceu no Salles Club. Foram 4 versões em 5 dias, com mais de 500 pranchas, deck de 73 slides e reunião com o cliente. As reclamações que viraram regra:
 
 - "não quero a cada versão perder conteúdos";
 - "quero os artifacts organizados";

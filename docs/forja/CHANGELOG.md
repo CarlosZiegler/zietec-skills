@@ -1,5 +1,26 @@
 # Forja: changelog
 
+### v2.16.0 (2026-12-05) — fontes e legado, portão do workflow, figuras sem boneco
+Nasceu da revisão do Salles Platform (a primeira rodada grande com a v2.15.3) e do que o Carlos disse em 05/12: "sempre que cria uma nova versão algo se perde, uma tela boa, uma foto legal, um flow", "me liste os documentos, files e conversas que você vai analisar", "imagens de bonecos têm que ter qualidade", "por que você não tem acesso ao meu Codex?". Todos os gates por prancha davam 0 FAIL e o pacote tinha 5 áudios e 4 PDFs sem ler, features encolhidas, passos pulados e metade da landing.
+
+Não perder nada:
+- **Fontes e legado** (`references/fontes-e-legado.md`, `scripts/fontes_check.py`): passo 0 da seção 0.0. Produto com história (qualquer artifact, conversa ou build anterior, com qualquer nome) não é produto novo. Toda fonte entra em `state/fontes.json`, lida com prova; a lista vai para o usuário e o build espera o "ok". Cada prancha antiga ganha destino, o mapa de features vira o escopo (feature do v1 sem tela ou flow é falha; feature que encolheu pede motivo) e o que o usuário elogia entra em `guardados.json`.
+- **Pacote grande em vários canvases**: acima de 150 pranchas, um canvas por superfície mais Produto, Design System e índice.
+- **Onde o build mora**: guardado fora da sessão no fim de cada rodada, com o lugar dito na entrega.
+
+Provar que os passos aconteceram:
+- **Portão do workflow** (`scripts/entrega_check.py`): cada passo deixa um arquivo (referências visuais com 3 concorrentes de fora, simplificar com contagens, gridlines fechado, anti-slop, avaliação às cegas). Confere também a landing por `data-sec` e o menu sem seção, a amostra do app com uma história só (`data-cenario`), página de doc quase vazia, slide pela metade e, na fase final, handoff enviado, lista de produtos, Fontes, pergunta do protótipo e onde o build ficou.
+
+Figuras e Codex:
+- **Rota da nuvem antes de desistir** (`preflight.py`: `codex_nuvem`): a ponte não alcançar o Mac não é "Codex inacessível". O login por código roda em segundo plano de verdade. Trocar de rota é escolha do usuário (`codex_escolha`); sem ela, `imagens_check.py` falha.
+- **Nenhum boneco desenhado** (`imagens_check.py`: `figura-desenhada`): corpo ou pessoa em SVG em qualquer prancha. Anatomia com o grupo destacado em pontos medidos e inventário de figuras com o veredito de quem olhou (`--figuras`).
+
+Gates corrigidos:
+- `check_links.py`: qualquer conjunto de idiomas (`--langs`, `--screen-base`, `--doc-base`); doc com contagem diferente por idioma pede `--doc-pages` numa falha só; diz quantas pranchas existem num idioma só. Antes era fixo em EN · PT · DE (442 falsos problemas no Salles).
+- `overlap_check.py`: `moldura-sobre-texto` (celular ou tela de mockup cobrindo título ou rodapé).
+- `shift_check.py`: `--parte i/n` para rodar em fatias paralelas; amostra não é gate.
+- `slop_check.py`: o mesmo gradiente em mais da metade das pranchas vira um aviso só (`gradiente-no-kit`).
+
 ### v2.15.3 (2026-12-04) — pré-voo, 5 opções, ajuste sem versão, leis do produto, protótipo no fim
 Nasceu da análise do Empore (a primeira rodada com a v2.15.2) e dos pedidos do Carlos de 04/12: "ajustes não criam versão nova", "5 opções de design, vibrantes e elegantes", "checar se tem tudo antes de começar (um amigo pode não ter Mobbin)", "o app todo, mobile e web, tirando as dúvidas antes" e "um HTML fiel às telas para verificar a navegação, só no final".
 
