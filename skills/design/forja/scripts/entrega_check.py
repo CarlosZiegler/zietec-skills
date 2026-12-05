@@ -134,7 +134,8 @@ def main():
         if rep:
             W("foto-repetida", f"{n}: a mesma imagem aparece {max(fotos.count(f) for f in rep)} vezes na página")
     # marcador de rascunho no texto visível de uma tela (não vale para doc e pitch, onde "[A DEFINIR]" pode ser decisão pendente dita ao leitor)
-    RASC = re.compile(r"\[[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{3,}\]|\[[^\]<]{0,80}(a confirmar|a definir)[^\]<]{0,20}\]|\b(preço|valor|texto) a (confirmar|definir)\b|\bTODO\b|lorem ipsum", re.I)
+    RASC = re.compile(r"\[[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{3,}\]|\[[^\]<]{0,80}(a confirmar|a definir)[^\]<]{0,20}\]|\b(preço|valor|texto) a (confirmar|definir)\b|lorem ipsum", re.I)
+    TODO = re.compile(r"\bTODO\b|\bFIXME\b")   # só em maiúsculas: "todo mês" e "Todo" (ES) são texto normal
     nr = 0
     for n in sorted(files):
         if re.match(r"(Doc|Pitch|L-|Dir-|DS-|MAPA|PAR-)", n):
@@ -144,7 +145,7 @@ def main():
             continue
         vis = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", src, flags=re.S)
         vis = re.sub(r"<[^>]+>", " ", vis)
-        m = RASC.search(vis)
+        m = RASC.search(vis) or TODO.search(vis)
         nr += 1
         if m:
             F("rascunho-na-tela", f"{n}: “{m.group(0)[:50]}” aparece para a pessoa; use um valor de exemplo e diga isso na nota da prancha")
