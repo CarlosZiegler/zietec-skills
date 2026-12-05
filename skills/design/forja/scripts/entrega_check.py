@@ -116,8 +116,10 @@ def main():
     for n in sorted(files):
         if not re.fullmatch(r"(Main|D-Landing|S-Landing)(-[A-Z]{2})?\.dc\.html", n):
             continue
-        medidos += 1
         src = open(files[n], encoding="utf-8").read()
+        if "data-indice" in src:   # o Main de um canvas sem landing é um índice
+            continue
+        medidos += 1
         tem = set(re.findall(r'data-sec="([^"]+)"', src))
         falta = [x for x in secoes if x not in tem]
         if falta:

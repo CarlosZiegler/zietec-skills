@@ -86,6 +86,9 @@ def main():
         for n in alvo:
             medidas += 1
             src = open(files[n], encoding="utf-8").read()
+            if "data-indice" in src:   # índice do canvas: não é landing nem superfície de imagem
+                medidas -= 1
+                continue
             imgs = re.findall(r"<img\b[^>]*>", src, flags=re.I)
             blobs = [i for i in imgs if re.search(r'src="/_blob/[0-9A-Za-z_-]+"', i)]
             for i in imgs:

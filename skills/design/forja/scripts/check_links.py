@@ -102,7 +102,8 @@ for f in files:
         problems.append((f, f"<html lang> = {m.group(1)}, esperado {HL[l]}"))
     nav = re.search(r'<nav[^>]*aria-label="Language · Idioma[^"]*"[^>]*>(.*?)</nav>', s, re.S)
     if not nav:
-        problems.append((f, "sem seletor " + " · ".join(x.upper() for x in LANGS)))
+        if len(LANGS) > 1:   # pacote de um idioma só não tem seletor
+            problems.append((f, "sem seletor " + " · ".join(x.upper() for x in LANGS)))
     else:
         if nav.group(1).count('aria-current="true"') != 1:
             problems.append((f, "seletor sem exatamente 1 aria-current"))

@@ -5,7 +5,7 @@ description: "Transforma uma ideia de app ou micro-SaaS num pacote completo no C
 
 # Forja v2: da ideia ao pacote de produto
 
-> **Versão 2.16.1** (2026-12-05; v2 de 2026-11-22). A v1 está congelada em `skills/design/forja-v1` (commit `64941bb`). Se o usuário disser "usa a Forja v1" ou não gostar do resultado, use a `forja-v1`. O que mudou está em `docs/forja/CHANGELOG.md` do repositório.
+> **Versão 2.16.2** (2026-12-05; v2 de 2026-11-22). A v1 está congelada em `skills/design/forja-v1` (commit `64941bb`). Se o usuário disser "usa a Forja v1" ou não gostar do resultado, use a `forja-v1`. O que mudou está em `docs/forja/CHANGELOG.md` do repositório.
 >
 > Se os arquivos de apoio (`references/`, `scripts/`) não estiverem nesta pasta, por exemplo numa skill salva só com o SKILL.md, clone https://github.com/CarlosZiegler/zietec-skills e use `skills/design/forja/`.
 
@@ -248,6 +248,8 @@ Cada feature passa pelas lentes da skill right-word (`skills/product/right-word`
    - `pitch`, `pitch-en`, `pitch-de` e `doc`, `doc-en`, `doc-de`: uma página por idioma. Assim o Export PDF gera um PDF por idioma.
    - `lancamento`: screenshots de loja e storyboard do teaser (idioma-base).
    - Abertura: `{"view":"canvas","page":"mobile"}`.
+
+2a. **Canvas sem landing** (App, Plataforma, Produto num pacote dividido): o `Main` é um índice e leva `data-indice` na raiz; os gates de landing e de imagem pulam essa prancha.
 
 2b. **Pacote grande = um canvas por superfície**: passou de 150 pranchas, divida em App, Plataforma, Site e checkout e Produto (doc, flows, pitch, mapa de features, paridade), mais o Design System e um índice com os links (`references/fontes-e-legado.md` §7). Um canvas de 400 pranchas esconde o que falta.
 

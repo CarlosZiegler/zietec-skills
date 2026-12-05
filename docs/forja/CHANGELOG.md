@@ -1,5 +1,11 @@
 # Forja: changelog
 
+### v2.16.2 (2026-12-05) — o que o build do App da aluna (Salles) achou
+- `gen_images.py`: o prompt não pede mais para salvar o arquivo (o Codex chamava outra ferramenta e esperava aprovação até o timeout de 420 s); aceita `ref` (imagens de referência) por item.
+- `shift_check.py`: arquivo temporário por processo; as fatias de `--parte` rodando em paralelo escreviam no mesmo.
+- `check_links.py`: pacote de um idioma só não exige seletor.
+- Índice não é landing: `Main` com `data-indice` fica fora de `entrega_check.py` e `imagens_check.py`.
+
 ### v2.16.1 (2026-12-05) — diário do processo
 Pedido do Carlos: "faz changelog do que está acontecendo no processo de usar a Forja, pois quero estes dados para termos análises e corrigir a skill". Todo run mantém `state/forja-log.md` (quando, etapa, esperado, aconteceu, custo, causa, correção), cobrado pelo `entrega_check.py`. Com história, as páginas Paridade e Mapa de features do último pacote são lidas primeiro. `fontes_check.py` resolve a `prova` relativa à pasta do build.
 

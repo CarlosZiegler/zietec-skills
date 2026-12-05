@@ -114,7 +114,7 @@ def main():
     fonts = PR.fonts_css(a.fonts) if a.fonts else ""
     runtime = open(os.path.join(HERE, "forja_runtime.js"), encoding="utf-8").read()
     finds = []
-    tmp = "/tmp/forja_shift.html"
+    tmp = f"/tmp/forja_shift_{os.getpid()}.html"   # um por processo: as fatias de --parte rodam em paralelo
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         exe = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None

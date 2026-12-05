@@ -44,14 +44,24 @@ def newest_generated(since: float) -> pathlib.Path | None:
 def gerar(item: dict, estilo: str, evitar: str, outdir: pathlib.Path, timeout: int) -> pathlib.Path:
     alvo = outdir / f"{item['id']}.png"
     tamanho = FORMATOS.get(item.get("formato", "1:1"), "1024x1024")
+    # `ref`: lista de imagens de referência (a mesma pessoa ou o mesmo corpo-base em várias imagens)
+    refs = [pathlib.Path(x) if os.path.isabs(x) else outdir / x for x in item.get("ref", [])]
+    refs = [x for x in refs if x.exists()]
+    ref_txt = "Keep the same subject, style and framing as the attached reference image(s). " if refs else ""
     prompt = (
         "Use your image generation tool to create exactly one image. Do not write code, do not use any other tool.\n"
         f"Size/aspect: {tamanho} ({item.get('formato', '1:1')}).\n"
-        f"Image description: {estilo} {item['prompt']} {evitar}\n"
-        f"Save the final image as {alvo.name} in the current working directory and reply only with the file name."
+        f"Image description: {ref_txt}{estilo} {item['prompt']} {evitar}\n"
+        "Do not try to save, move or rename the file. When the image is generated, reply only with the word done."
     )
+    # v2.16.2: pedir "Save the final image as <id>.png" fazia o Codex chamar outra ferramenta para copiar o arquivo e
+    # ficar esperando aprovação até o timeout (Salles, 05/12: 420 s por imagem). A imagem fica em
+    # ~/.codex/generated_images e é recolhida abaixo.
     inicio = time.time() - 1
-    cmd = ["codex", "exec", "--skip-git-repo-check", "-s", "workspace-write", "-C", str(outdir), prompt]
+    cmd = ["codex", "exec", "--skip-git-repo-check", "-s", "workspace-write", "-C", str(outdir)]
+    for ref in refs:
+        cmd += ["-i", str(ref)]
+    cmd += ["--", prompt] if refs else [prompt]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     if r.returncode != 0:
         raise RuntimeError(f"codex exec falhou para {item['id']}: {r.stderr[-800:]}")
