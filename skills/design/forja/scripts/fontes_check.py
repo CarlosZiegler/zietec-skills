@@ -84,6 +84,8 @@ def main():
             F("fonte-nao-lida", f"{i} · {f.get('titulo', '')[:60]}: leia, ou marque `fora` com a decisão do usuário")
         elif st == "lida":
             pr = f.get("prova", "")
+            if pr and not os.path.isabs(pr) and not os.path.exists(pr):   # caminho relativo à pasta do build (a que contém state/)
+                pr = os.path.join(os.path.dirname(os.path.abspath(S)), pr)
             if not pr or not os.path.exists(pr) or os.path.getsize(pr) < 200:
                 F("fonte-sem-prova", f"{i}: `prova` aponta para o arquivo de extração (transcrição, notas, inventário); {pr or 'vazio'}")
             if not f.get("itens"):
