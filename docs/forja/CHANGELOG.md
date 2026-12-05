@@ -1,5 +1,8 @@
 # Forja: changelog
 
+### v2.16.1 (2026-12-05) — diário do processo
+Pedido do Carlos: "faz changelog do que está acontecendo no processo de usar a Forja, pois quero estes dados para termos análises e corrigir a skill". Todo run mantém `state/forja-log.md` (quando, etapa, esperado, aconteceu, custo, causa, correção), cobrado pelo `entrega_check.py`. Com história, as páginas Paridade e Mapa de features do último pacote são lidas primeiro. `fontes_check.py` resolve a `prova` relativa à pasta do build.
+
 ### v2.16.0 (2026-12-05) — fontes e legado, portão do workflow, figuras sem boneco
 Nasceu da revisão do Salles Platform (a primeira rodada grande com a v2.15.3) e do que o Carlos disse em 05/12: "sempre que cria uma nova versão algo se perde, uma tela boa, uma foto legal, um flow", "me liste os documentos, files e conversas que você vai analisar", "imagens de bonecos têm que ter qualidade", "por que você não tem acesso ao meu Codex?". Todos os gates por prancha davam 0 FAIL e o pacote tinha 5 áudios e 4 PDFs sem ler, features encolhidas, passos pulados e metade da landing.
 

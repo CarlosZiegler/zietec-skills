@@ -68,6 +68,7 @@ def main():
     # ---------- passos do workflow
     passos = [
         ("preflight", ("state/preflight.json",), "pré-voo gravado"),
+        ("diario", ("state/forja-log.md", "FORJA-LOG.md"), "diário do processo: desvios, custo, causa e correção"),
         ("referencias-visuais", ("build/referencias_visuais.py",), "análise visual dos concorrentes (opcoes-de-design.md §1)"),
         ("simplificar", ("state/simplificar.md", "build/simplificar.md"), "passada de simplificar com as contagens antes e depois"),
         ("gridlines", ("state/gridlines.json",), "alinhamento medido (desvios por tela)"),
