@@ -11,8 +11,9 @@
 # Uso: python3 scripts/overlap_check.py project/*.dc.html [--fonts <pasta com local.css>] [--max 4]
 #      sai com código 1 se houver FAIL. Precisa de node (renderVals) e playwright (chromium).
 import os, re, sys, json, subprocess, tempfile
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _S)
 import preview as P
+sys.path.remove(_S); sys.path.append(_S)   # a pasta da skill volta para o fim do caminho de importação
 
 CTX_JS = r"""
 const fs = require('fs');
@@ -32,7 +33,8 @@ JS = r"""(maxOut) => {
   // texto cortado por overflow (ellipsis, máscara) conta só a parte visível
   const clipOf = (el) => { let c = null; for (let p = el; p && p !== root; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o !== 'visible') { const b = p.getBoundingClientRect(); c = c ? {l: Math.max(c.l, b.left), r: Math.min(c.r, b.right), t: Math.max(c.t, b.top), b: Math.min(c.b, b.bottom)} : {l: b.left, r: b.right, t: b.top, b: b.bottom}; } } return c; };
   const vis = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const cs = getComputedStyle(e);
-      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) return false; } return true; };
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) return false;
+      const d = e.parentElement; if (d && d.tagName === 'DETAILS' && !d.open && e.tagName !== 'SUMMARY') return false; } return true; };   // <details> fechado não conta (v2.17)
   const layerOf = (el) => { const l = el.closest(LAYER); return l || null; };
   const desc = (el) => (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : el.tagName.toLowerCase());
   // nós de texto visíveis
@@ -107,7 +109,7 @@ def prev(path, js_file, fonts):
     raw = open(path).read()
     m = re.search(r"<x-dc>(.*)</x-dc>", raw, re.S)
     html = raw[:m.start(1)] + P.fill(m.group(1), ctx_of(path, js_file)) + raw[m.end(1):]
-    if fonts and os.path.exists(os.path.join(fonts, "local.css")):
+    if fonts:   # localize confere a pasta (existe, local.css, arquivos) e para com mensagem se não der para medir com ela
         html = P.localize(html, fonts)
     else:
         html = html.replace('<script src="./support.js"></script>', "")
@@ -126,22 +128,31 @@ def main():
     if "--max" in args:
         i = args.index("--max"); mx = int(args[i + 1]); del args[i:i + 2]
     files = [f for f in args if f.endswith(".dc.html")]
-    js_file = os.path.join(tempfile.gettempdir(), "forja_overlap_ctx.js")
+    js_file = os.path.join(tempfile.gettempdir(), "forja_overlap_ctx_%d.js" % os.getpid())
     open(js_file, "w").write(CTX_JS)
-    bad = 0
-    tmp = os.path.join(tempfile.gettempdir(), "forja_overlap_prev.html")
+    bad, sem_fonte = 0, {}
+    fams = None
+    if fonts:
+        fonts = P.fontes_dir(fonts); fams = P.familias_de(fonts)
+    else:
+        P.aviso_sem_fontes()
+    tmp = os.path.join(tempfile.gettempdir(), "forja_overlap_prev_%d.html" % os.getpid())   # um por processo
     with P.Browser() as br:
         for f in files:
             w, h = size_of(open(f).read())
             pg = br.page(w, h, reduced=True)
             open(tmp, "w").write(prev(f, js_file, fonts))
             pg.goto("file://" + tmp); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(60)
+            if fams is not None:
+                sem_fonte[f] = P.fontes_no_navegador(pg, fams)
             o = pg.evaluate(JS, mx); pg.context.close()
             if o:
                 bad += 1
                 print("FAIL", os.path.basename(f))
                 for x in o:
                     print("   ", x)
+    if fams is not None:
+        P.relata_fontes(sem_fonte, fonts)
     print("files:", len(files), "fail:", bad)
     sys.exit(1 if bad else 0)
 

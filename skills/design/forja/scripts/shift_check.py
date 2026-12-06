@@ -15,15 +15,20 @@ Achados (FAIL, a não ser onde está escrito WARN):
   conteudo-acima-pulou     texto que estava inteiro acima do controle tocado mudou de lugar (> 2 px).
 Movimento pedido pelo usuário (abrir sheet, acordeão abaixo do controle, trocar aba) não conta: o que está dentro
 de camadas (sheet, diálogo, menu, toast, popover) e o que fica abaixo do controle ficam de fora.
-Exceção declarada: data-shift="intencional" no elemento (com o porquê no design_brief.py).
+Exceção declarada: data-shift="intencional" no elemento (com o porquê no design_brief.py). Vale para o toque e, desde a
+v2.17, para o salto ao carregar: um salto em que tudo o que se moveu está dentro de elementos marcados sai da soma e
+aparece como INFO salto-declarado (ex.: tabela longa de coluna estreita, que troca de quebra quando a fonte chega).
+Com --fonts, o gate confere no navegador que as fontes da pasta carregaram; se não, para com a mensagem (v2.17).
 
 Uso: python3 scripts/shift_check.py project [outra pasta …] [--only "<regex>"] [--fonts build/fonts]
                                     [--wait 3000] [--max-controls 30] [--json saida.json]
 Sai com código 1 se houver FAIL.
 """
 import argparse, json, os, re, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _S)
 import prototipo as PR
+import preview as P
+sys.path.remove(_S); sys.path.append(_S)   # a pasta da skill volta para o fim do caminho de importação
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAYER = '[role="dialog"],[role="menu"],[role="listbox"],[role="tooltip"],[role="alertdialog"],.sheet,.dlg,.sysdlg,.toast,.menu,.popover,.drawer,.scrim,[data-camada]'
@@ -31,7 +36,9 @@ LAYER = '[role="dialog"],[role="menu"],[role="listbox"],[role="tooltip"],[role="
 BOOT = r"""
 window.__errs = []; window.__shifts = []; window.__nav = null;
 try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) {
+  var fs = (e.sources || []).map(function (s) { var n = s.node; return n && n.nodeType !== 1 ? n.parentElement : n; });
   window.__shifts.push({v: e.value, input: e.hadRecentInput, t: Math.round(e.startTime),
+    decl: fs.length > 0 && fs.every(function (n) { return n && n.closest && !!n.closest('[data-shift="intencional"]'); }),
     src: (e.sources || []).map(function (s) { var n = s.node; if (!n || !n.tagName) return '?';
       return n.tagName.toLowerCase() + (n.className && typeof n.className === 'string' ? '.' + n.className.trim().split(/\s+/).slice(0,2).join('.') : '') + ' "' + (n.textContent || '').trim().slice(0, 24) + '"'; }) }); }); })
   .observe({type: 'layout-shift', buffered: true}); } catch (e) {}
@@ -111,6 +118,11 @@ def main():
         i, n = (int(x) for x in a.parte.split("/"))
         order = order[i - 1::n]
         print(f"shift_check · parte {i}/{n}: {len(order)} de {total} pranchas (o gate só vale com as {n} partes rodadas)")
+    fams, vistos = None, {}
+    if a.fonts:
+        a.fonts = P.fontes_dir(a.fonts); fams = P.familias_de(a.fonts)   # confere a pasta antes de abrir o navegador
+    else:
+        P.aviso_sem_fontes()
     fonts = PR.fonts_css(a.fonts) if a.fonts else ""
     runtime = open(os.path.join(HERE, "forja_runtime.js"), encoding="utf-8").read()
     finds = []
@@ -127,6 +139,12 @@ def main():
             ctx = br.new_context(viewport={"width": w, "height": h})
             pg = ctx.new_page(); pg.goto("file://" + tmp); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(a.wait)
             sh = pg.evaluate("() => window.__shifts"); errs = pg.evaluate("() => window.__errs")
+            if fams is not None:
+                vistos[k] = P.fontes_no_navegador(pg, fams)
+            decl = [s for s in sh if not s["input"] and s.get("decl")]
+            if decl:
+                finds.append(("INFO", "salto-declarado", k, f"{len(decl)} salto(s) ao carregar dentro de data-shift=\"intencional\" (CLS {round(sum(s['v'] for s in decl), 4)}), fora da soma"))
+            sh = [s for s in sh if not s.get("decl")]
             cls = round(sum(s["v"] for s in sh if not s["input"]), 4)
             if cls >= 0.001:
                 src = "; ".join(sorted({x for s in sh for x in s["src"]}))[:150]
@@ -167,8 +185,10 @@ def main():
     for f in finds:
         if f not in uniq:
             uniq.append(f)
+    if fams is not None:
+        P.relata_fontes(vistos, a.fonts)
     print(f"shift_check · {len(order)} pranchas")
-    for lvl, fid, f, ex in sorted(uniq, key=lambda x: (x[0] != "FAIL", x[1], x[2])):
+    for lvl, fid, f, ex in sorted(uniq, key=lambda x: (("FAIL", "WARN", "INFO").index(x[0]), x[1], x[2])):
         print(f"{lvl:4} {fid:26} {f}: {ex}")
     nf = sum(1 for x in uniq if x[0] == "FAIL")
     print(f"\n{nf} FAIL, {sum(1 for x in uniq if x[0] == 'WARN')} WARN")

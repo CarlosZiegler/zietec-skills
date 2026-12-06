@@ -124,10 +124,11 @@ def fonts_css(d):
         return ""
     css = open(os.path.join(d, "local.css"), encoding="utf-8").read()
 
-    def emb(m):
+    def emb(m):   # qualquer formato que o local.css declare (woff2 do fetch_fonts; ttf, otf ou woff de uma fonte própria)
         p = os.path.join(d, m.group(1))
-        return "url(data:font/woff2;base64," + base64.b64encode(open(p, "rb").read()).decode() + ")" if os.path.exists(p) else m.group(0)
-    return re.sub(r"url\(([A-Za-z0-9_.-]+\.woff2)\)", emb, css)
+        tipo = {"woff2": "font/woff2", "woff": "font/woff", "ttf": "font/ttf", "otf": "font/otf"}[m.group(2).lower()]
+        return f"url(data:{tipo};base64," + base64.b64encode(open(p, "rb").read()).decode() + ")" if os.path.exists(p) else m.group(0)
+    return re.sub(r"""url\(\s*['"]?(?!data:|https?:)([^'")]+?\.(woff2?|ttf|otf))['"]?\s*\)""", emb, css)
 
 
 def blobs_js(path):
