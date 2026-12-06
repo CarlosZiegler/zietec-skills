@@ -3,7 +3,7 @@
 ### v2.17.1 (2026-12-06) — skill sem nome de cliente
 A skill precisa servir a qualquer produto. Os arquivos anteriores à v2.17 ainda citavam o projeto em que cada regra nasceu.
 
-- **Nome de cliente fora da skill** (26 trechos em `SKILL.md`, `README.md`, 8 references e 11 scripts): cada lição continua lá, com o número e o porquê, mas como "caso de origem" ou "num produto real". Os exemplos de `fontes-e-legado.md` usam um produto fictício (Acme).
+- **Nome de cliente fora da skill** (30 trechos em `SKILL.md`, `README.md`, 8 references e 10 scripts): cada lição continua lá, com o número e o porquê, mas como "caso de origem" ou "num produto real". Os exemplos de `fontes-e-legado.md` usam um produto fictício (Acme).
 - **Crédito a autor fora do glossário**: "Nielsen's three limits" virou "Three limits". Os nomes de leis que são o próprio termo técnico (Hick, Fitts, Jakob, Postel, Hyrum, Goodhart, Little, Doherty) ficam: o glossário é consultado por esses nomes.
 - **O que não mudou**: nenhuma regra, script ou teste (57 testes, 0 falhando). A história por projeto continua neste changelog e em `docs/forja/paletas-usadas.md`, que são registro, não instrução.
 
