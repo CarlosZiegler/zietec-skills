@@ -17,10 +17,18 @@ Confere quatro arquivos de `state/` (formato em references/fontes-e-legado.md):
   features.json   toda feature pedida ou já desenhada: origem (id da fonte), superfície, telas, flows e status.
                   Feature do v1 sem tela ou sem flow é falha. Feature que encolheu sem motivo é aviso.
   guardados.json  o que o usuário elogiou ou aprovou (tela, imagem, flow): continua existindo, igual ou trocado com ok.
+  ficou-de-fora.json  (v2.17) o que saiu do pacote de propósito: seção cortada, tela adiada, conteúdo que não coube.
+                  Cada item diz `o_que`, `motivo` e `origem` (de onde saiu); `para_onde` se foi para outro lugar.
+                  São dois arquivos porque são dois sentidos: o guardado tem de continuar no pacote; o que ficou de
+                  fora tem de continuar registrado. Misturar os dois dava `guardado-sumiu` em tudo o que foi cortado.
 
 Uso:
   python3 scripts/fontes_check.py --state state --project app/project plataforma/project [--uploads /mnt/user-data/uploads]
   python3 scripts/fontes_check.py --state state --so-fontes        # antes do build: só a lista e a confirmação
+  python3 scripts/fontes_check.py --state state --project app/project --superficie app   # etapa de um canvas (v2.17)
+--superficie: num pacote em vários canvases, a etapa de um canvas só responde pelas features dessa superfície; as das
+outras e as pranchas antigas ainda sem destino saem resumidas numa linha (pendentes), sem contar como FAIL. O gate do
+pacote é a rodada final, sem a opção e com as pastas de todos os canvases.
 Sai com código 1 se houver FAIL. Imprime quantas fontes, pranchas antigas, features e guardados mediu.
 """
 import argparse, hashlib, json, os, re, sys
@@ -57,7 +65,10 @@ def main():
     ap.add_argument("--project", nargs="*", default=[])
     ap.add_argument("--uploads", default="")
     ap.add_argument("--so-fontes", action="store_true")
+    ap.add_argument("--superficie", default="", help="etapa de um canvas: só as features desta superfície contam como FAIL; o resto sai resumido como pendente")
     a = ap.parse_args()
+    sup = [x.strip().lower() for x in a.superficie.split(",") if x.strip()]
+    pend = {"pranchas": 0, "features": 0}
     S = a.state
     fails, warns = [], []
     F = lambda fid, msg: fails.append((fid, msg))
@@ -145,14 +156,20 @@ def main():
             for k in antigas:
                 e = mapa.get(k)
                 if not e:
-                    F("prancha-sem-destino", k)
+                    if sup:   # etapa de um canvas: o destino das outras fecha nos próximos
+                        pend["pranchas"] += 1
+                    else:
+                        F("prancha-sem-destino", k)
                     continue
                 st = e.get("status")
                 cont[st] = cont.get(st, 0) + 1
                 if st == "faltando" or st not in PARIDADE_OK:
                     F("prancha-faltando", f"{k}: {st}")
                 elif st in PRECISA_DESTINO and e.get("destino", "").split("/")[-1] not in files:
-                    F("destino-inexistente", f"{k} → {e.get('destino')}")
+                    if sup and "/" in e.get("destino", "") and not any(q in c or c in q for c in e.get("destino", "").lower().split("/")[:-1] for q in sup):
+                        pend["pranchas"] += 1   # destino num canvas que não é o desta etapa
+                    else:
+                        F("destino-inexistente", f"{k} → {e.get('destino')}")
                 elif st == "descontinuada" and not e.get("motivo"):
                     F("descontinuada-sem-motivo", k)
             print(f"  legado: {len(arts)} artifacts, {len(antigas)} pranchas antigas · " + ", ".join(f"{n} {s}" for s, n in sorted(cont.items(), key=lambda x: -x[1])))
@@ -165,6 +182,11 @@ def main():
             feats = ft.get("features", [])
             for x in feats:
                 i = x.get("id", "?")
+                xs = x.get("superficie", "")
+                xs = [str(v).lower() for v in (xs if isinstance(xs, list) else [xs]) if v]
+                if sup and xs and not any(q in v or v in q for v in xs for q in sup):
+                    pend["features"] += 1
+                    continue
                 if not x.get("origem") or any(o.split("#")[0] not in ids for o in x.get("origem", [])):
                     F("feature-sem-origem", f"{i}: `origem` lista ids de fontes.json (de onde o pedido veio)")
                 st = x.get("status")
@@ -197,7 +219,20 @@ def main():
                 F("guardado-sumiu", f"{g.get('id', alvo)}: o usuário aprovou ({g.get('frase', '')[:50]}) e não está mais no pacote")
             elif existe and g.get("sha") and os.path.exists(alvo) and sha(alvo) != g["sha"] and not g.get("ok_do_usuario"):
                 W("guardado-mudou", f"{g.get('id', alvo)}: mudou desde que foi aprovado")
+        for g in gd:
+            if g.get("status") in ("fora", "cortado", "adiado") or g.get("ficou_de_fora"):
+                F("guardado-com-dois-sentidos", f"{g.get('id', '?')}: guardados.json é só do que o usuário aprovou; o que saiu de propósito vai em state/ficou-de-fora.json, com `motivo` e `origem`")
         print(f"  guardados: {len(gd)}")
+        # ---------- 5. ficou de fora: o que saiu de propósito continua registrado
+        ff = load(os.path.join(S, "ficou-de-fora.json"), {"itens": []}).get("itens", [])
+        for g in ff:
+            if not g.get("o_que") or not g.get("motivo") or not g.get("origem"):
+                F("fora-sem-motivo", f"{g.get('id', g.get('o_que', '?'))}: cada item de ficou-de-fora.json diz `o_que`, `motivo` e `origem` (de onde saiu)")
+        if ff:
+            print(f"  ficou de fora: {len(ff)} (liste na entrega)")
+        if sup and (pend["pranchas"] or pend["features"]):
+            print(f"  pendentes fora de {', '.join(sup)}: {pend['pranchas']} pranchas antigas e {pend['features']} features de outras superfícies "
+                  "(não contam nesta etapa; o gate do pacote roda sem --superficie, com todas as pastas)")
 
     for fid, msg in fails:
         print(f"FAIL {fid:26} {msg}")

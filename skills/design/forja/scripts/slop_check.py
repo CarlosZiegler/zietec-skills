@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """Forja · passe anti-slop: contagens objetivas sobre os artboards (.dc.html).
 
-Uso:
-  python3 slop_check.py <pasta project/> [--radii 4,8,12,16,999] [--max-hues 3]
+Uso (rode sempre o da skill; uma cópia em build/ envelhece e volta a dar os avisos que a skill já juntou):
+  python3 scripts/slop_check.py <pasta project/> [--radii 4,8,12,16,999] [--max-hues 3]
                         [--allow-gradient arquivo.dc.html ...] [--only M-,D-] [--json saida.json]
+                        [--base-css build/kit_base.css]
 
 Sai com código 1 se houver FAIL. Cada achado traz id, arquivo e exemplo, para corrigir
 pela regra e não "deixar mais bonito".
+
+--base-css: o CSS-base do kit do produto, o que entra igual em toda prancha. Com ele, o CSS próprio de cada prancha
+é o que sobra, e uma classe do kit que reaparece num seletor desse resto vira WARN classe-colide-com-o-kit: nome curto
+da tela (.sub, .ph, .bar) igual ao de uma peça do kit herda o estilo dela sem ninguém pedir. Classe de tela leva o
+prefixo do canvas.
 
 Origem das regras (adaptadas, não copiadas):
 - contagens rápidas e contrato de design: uizze anti-ui-slop (Apache-2.0) e o guia AI UI Slop;
@@ -123,7 +129,10 @@ def main():
     ap.add_argument('--allow-gradient', nargs='*', default=[])
     ap.add_argument('--only', default='', help='prefixos de arquivo separados por vírgula (ex.: M-,D-,Main)')
     ap.add_argument('--json', default='')
+    ap.add_argument('--base-css', default='', help='arquivo com o CSS-base do kit: avisa quando o CSS da prancha reusa um nome de classe dele')
     a = ap.parse_args()
+    base_css = open(a.base_css, encoding='utf-8').read().strip() if a.base_css else ''
+    base_cls = set(re.findall(r'\.([A-Za-z_][\w-]*)(?=[^{}]*\{)', re.sub(r'/\*.*?\*/', ' ', base_css, flags=re.S)))
 
     files = sorted(glob.glob(os.path.join(a.project, '*.dc.html')))
     if a.only:
@@ -281,11 +290,21 @@ def main():
                 if re.search(r'(→|↗|⟶|->|&rarr;)\s*$', inner):
                     add('FAIL', 'seta-em-link', f, f'<{tag}> {inner[:50]} (seta no fim do rótulo: tique de IA; o rótulo basta)')
 
-        for m in re.finditer(r'([^{}]+)\{[^}]*hyphens\s*:\s*auto', low):
-            sel = m.group(1)
-            if re.search(r'(^|[\s,>+~])h[1-3]\b|\.(t1|title|tit|titulo|headline|hero)\b|\.[\w-]*(title|titulo)\b', sel):
-                add('WARN', 'hifen-em-titulo', f, sel.strip()[-60:] + ' { hyphens: auto }: título quebra com hífen ("1º an-dar"); use text-wrap: balance e &shy; só onde precisar')
-                break
+        # só o CSS (blocos <style>) e regra a regra: varrer o HTML inteiro com um seletor aberto custava segundos por prancha
+        # numa tabela longa (v2.17)
+        css = ' '.join(re.findall(r'<style\b[^>]*>(.*?)</style>', low, flags=re.S))
+        if 'hyphens' in css:
+            for m in re.finditer(r'([^{}]+)\{([^{}]*)\}', css):
+                sel = m.group(1)
+                if re.search(r'hyphens\s*:\s*auto', m.group(2)) and re.search(r'(^|[\s,>+~])h[1-3]\b|\.(t1|title|tit|titulo|headline|hero)\b|\.[\w-]*(title|titulo)\b', sel):
+                    add('WARN', 'hifen-em-titulo', f, sel.strip()[-60:] + ' { hyphens: auto }: título quebra com hífen ("1º an-dar"); use text-wrap: balance e &shy; só onde precisar')
+                    break
+        if base_cls:
+            proprio = ' '.join(re.findall(r'<style\b[^>]*>(.*?)</style>', src, flags=re.S)).replace(base_css, ' ')
+            proprio = re.sub(r'/\*.*?\*/', ' ', proprio, flags=re.S)
+            rep = sorted({c for sel in re.findall(r'([^{}]+)\{', proprio) for c in re.findall(r'\.([A-Za-z_][\w-]*)', sel) if c in base_cls})
+            if rep:
+                add('WARN', 'classe-colide-com-o-kit', f, '.' + ', .'.join(rep[:6]) + ': nome do kit-base reusado no CSS da prancha; se não é sobrescrita de propósito, dê à classe o prefixo do canvas')
 
         nd = len(re.findall(r'\w\s?—\s?\w', text))  # só travessão entre palavras (o "—" sozinho de valor vazio não conta)
         if nd > 2:

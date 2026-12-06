@@ -11,9 +11,14 @@
 #   doc:    Doc-NN.dc.html (base) · Doc-EN-NN · Doc-ES-NN
 # doc_pages.json = {"start": {"pt": {"s01": 3, ...}, "en": {...}}}: início de cada seção por idioma. É obrigatório quando o
 # doc tem contagem de páginas diferente por idioma (o seletor leva ao início da mesma seção, não à mesma página).
-# Pranchas fora da convenção (app completo, flows, estados: um idioma só) têm só os links conferidos e são contadas à
-# parte; com --estrito 1 viram falha. Antes da v2.16 os idiomas eram fixos em EN · PT · DE e todo pacote com outro
-# conjunto precisava de uma cópia local do script (Salles Platform: 442 falsos problemas).
+# Prefixos reservados: Main, M- e D- (telas-amostra mobile e desktop) existem em TODOS os idiomas do pacote e levam o
+# seletor. Uma prancha de um idioma só não usa esses prefixos (tema escuro: E-Escuro-…, não D-…); se precisar usar,
+# leva data-um-idioma na raiz e fica só com os links conferidos.
+# Pranchas fora da convenção (app completo, flows, estados) têm os links conferidos; a que traz o seletor de idioma
+# tem o seletor conferido também (um atual, e cada idioma levando a <nome>-<IDIOMA>.dc.html), desde a v2.17. As que
+# existem num idioma só são contadas à parte; com --estrito 1 viram falha.
+# O resumo separa: "na convenção" (nome reservado), "fora da convenção com seletor" e "um idioma só".
+# Antes da v2.16 os idiomas eram fixos em EN · PT · DE e todo pacote com outro conjunto precisava de uma cópia local.
 import os, re, sys, json
 
 args = sys.argv[1:]
@@ -75,6 +80,8 @@ def visible_text(s):
 
 
 problems, leftovers, nonconv = [], [], []
+conv = fora_com_seletor = 0
+NAV = re.compile(r'<nav[^>]*aria-label="Language · Idioma[^"]*"[^>]*>(.*?)</nav>', re.S)
 # doc com contagem diferente por idioma e sem mapa de seções: uma falha clara em vez de dezenas de falsos problemas
 ndoc = {l: 0 for l in LANGS}
 for f in files:
@@ -92,6 +99,16 @@ for f in files:
     for h in set(re.findall(r'href="([^"#?]+\.dc\.html)', s)):
         if h not in FS:
             problems.append((f, "link quebrado → " + h))
+    nav = NAV.search(s)
+    if kind == "screen" and not nav and "data-um-idioma" in s:
+        kind = None   # prancha de um idioma só com nome reservado, declarada
+    if not kind and nav and len(LANGS) > 1:
+        # fora da convenção de nomes, mas com seletor: vale a mesma regra de nome (<base>[-IDIOMA].dc.html)
+        m = re.fullmatch(rf"(.+?)(?:-({SUF}))?\.dc\.html", f)
+        kind, l, key = "screen", (m.group(2) or SB.upper()).lower(), m.group(1)
+        fora_com_seletor += 1
+    elif kind:
+        conv += 1
     if not kind:
         nonconv.append(f)
         if ESTRITO:
@@ -100,10 +117,11 @@ for f in files:
     m = re.search(r'<html[^>]*\blang="([^"]+)"', s)
     if m and m.group(1) != HL[l]:
         problems.append((f, f"<html lang> = {m.group(1)}, esperado {HL[l]}"))
-    nav = re.search(r'<nav[^>]*aria-label="Language · Idioma[^"]*"[^>]*>(.*?)</nav>', s, re.S)
     if not nav:
         if len(LANGS) > 1:   # pacote de um idioma só não tem seletor
-            problems.append((f, "sem seletor " + " · ".join(x.upper() for x in LANGS)))
+            problems.append((f, "sem seletor " + " · ".join(x.upper() for x in LANGS)
+                             + " (Main, M- e D- são nomes reservados para telas que existem em todos os idiomas: "
+                               "prancha de um idioma só usa outro prefixo ou leva data-um-idioma na raiz)"))
     else:
         if nav.group(1).count('aria-current="true"') != 1:
             problems.append((f, "seletor sem exatamente 1 aria-current"))
@@ -122,8 +140,9 @@ for f in files:
         if hits >= 3:
             leftovers.append((f, other, hits))
 
-print("arquivos", len(files), "· idiomas", " · ".join(x.upper() for x in LANGS), "· com seletor", len(files) - len(nonconv),
-      "· um idioma só (só links)", len(nonconv), "· problemas", len(problems), "· possíveis sobras de idioma", len(leftovers))
+print("arquivos", len(files), "· idiomas", " · ".join(x.upper() for x in LANGS), "· na convenção de nomes (Main, M-, D-, Pitch-, Doc-)", conv,
+      "· fora da convenção com seletor", fora_com_seletor, "· um idioma só (só links)", len(nonconv),
+      "· problemas", len(problems), "· possíveis sobras de idioma", len(leftovers))
 if nonconv and len(nonconv) > (len(files) - len(nonconv)):
     print(f"  ! {len(nonconv)} de {len(files)} pranchas existem num idioma só: diga isso na entrega (o pacote não está inteiro em {len(LANGS)} idiomas)")
 for f, p in problems[:200]:

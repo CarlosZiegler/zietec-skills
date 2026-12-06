@@ -20,6 +20,9 @@ Achados:
 Superfície que não existe no pacote (ex.: escopo só web sem M-Welcome) é ignorada; o resumo diz quantas mediu.
 
 Uso: python3 scripts/imagens_check.py project [outra pasta …] [--preflight state/preflight.json] [--json saida.json]
+Pacote em vários canvases: o inventário de figuras (--figuras) é do pacote inteiro, então passe as pastas project de
+TODOS os canvases juntas (app/project plataforma/project …). Com uma pasta só, as figuras dos outros canvases saem
+num achado único, figura-de-outro-canvas, que diz isso (v2.17; antes era um FAIL por prancha).
 """
 import argparse, glob, json, os, re, sys
 
@@ -116,13 +119,23 @@ def main():
     nfig = 0
     if a.figuras and os.path.exists(a.figuras):
         base = os.path.dirname(os.path.dirname(os.path.abspath(a.figuras)))
-        for g in json.load(open(a.figuras, encoding="utf-8")).get("figuras", []):
+        figs = json.load(open(a.figuras, encoding="utf-8")).get("figuras", [])
+        fora = [(g.get("id", "?"), pr) for g in figs for pr in g.get("pranchas", []) if pr + ".dc.html" not in files]
+        todas = sum(len(g.get("pranchas", [])) for g in figs)
+        # muitas pranchas do inventário fora das pastas passadas = o inventário é do pacote e veio um canvas só
+        outro_canvas = len(fora) > 5 and len(fora) * 4 > todas
+        if outro_canvas:
+            finds.append(("FAIL", "figura-de-outro-canvas", a.figuras,
+                          f"{len(fora)} de {todas} pranchas do inventário não estão nas pastas passadas (ex.: {', '.join(p for _, p in fora[:3])}): "
+                          "o inventário é do pacote inteiro; passe as pastas project de todos os canvases juntas"))
+        for g in figs:
             nfig += 1
             gid = g.get("id", "?")
             for pr in g.get("pranchas", []):
                 src = open(files[pr + ".dc.html"], encoding="utf-8").read() if pr + ".dc.html" in files else None
                 if src is None:
-                    finds.append(("FAIL", "figura-sem-prancha", pr, f"{gid}: prancha não existe"))
+                    if not outro_canvas:
+                        finds.append(("FAIL", "figura-sem-prancha", pr, f"{gid}: prancha não existe"))
                 elif not re.search(r'<img\b[^>]*src="/_blob/', src):
                     finds.append(("FAIL", "figura-sem-imagem", pr, f"{gid} ({g.get('tipo')}): sem imagem gerada"))
                 elif g.get("tipo") == "anatomia" and "data-destaque" not in src:

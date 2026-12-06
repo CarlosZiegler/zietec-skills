@@ -7,18 +7,31 @@ Um passo que só existe no texto da skill é pulado sob pressão; aqui cada pass
 é falha.
 
 Uso (a partir da pasta do build, a que tem build/, state/ e project/):
+  python3 scripts/entrega_check.py --ws . --fase inicio                     # antes do primeiro canvas de telas (v2.17)
   python3 scripts/entrega_check.py --ws . --project project                 # antes de publicar
   python3 scripts/entrega_check.py --ws . --project project --fase final    # antes da mensagem de entrega
+  … --canvas app --project app/project                                      # pacote em vários canvases: um por vez
   … --render                                                                # mede também página de doc quase vazia e slide pela metade
   … --historico                                                             # produto com versões anteriores: exige fontes, paridade e features
+  … --secoes hero,planos,faq                                                # seções exigidas na landing; sem valor = a lista padrão; "" = nenhuma
+
+Fases. `inicio` confere o que pertence à primeira etapa e vale para o produto inteiro: pré-voo, diário, progresso,
+referências visuais, brief de design, leis, lentes e a verdade única (build/cenarios.py com pessoas e fluxos). Roda
+antes de qualquer canvas de telas: pesquisa deixada para o fim aparece como o mesmo FAIL em toda etapa seguinte, e um
+FAIL que se repete deixa de ser lido. `pre` relê esses registros no workspace (nada se repete por canvas) e
+acrescenta os do canvas: simplificar, gridlines, anti-slop, coerência e avaliação às cegas. `final` acrescenta a entrega,
+uma vez por workspace, mesmo com vários canvases.
 
 O que confere:
   passos       referencias_visuais.py (>= 3 concorrentes de fora), simplificar (contagens antes e depois), gridlines
-               (0 desvios ou cada um com porquê), anti_slop.md, avaliação às cegas, leis aprovadas, lentes
+               (0 desvios ou cada um com porquê), anti_slop.md, avaliação às cegas, leis aprovadas, lentes,
+               cenarios.py, state/coerencia.json (saída do coerencia_check.py, com 0 FAIL), state/progresso.md
   landing      seções marcadas com data-sec: hero, prova, como-funciona, diferencial, planos, faq, cta-final;
                todo item do menu aponta para uma seção que existe
   amostra      as telas-amostra do app (M-*) contam uma história só: data-cenario igual, ou data-cenario-nota visível
-  rascunho     nenhum marcador de rascunho no texto visível das telas ([A DEFINIR], "preço a confirmar", TODO)
+  rascunho     nenhum marcador de rascunho nem frase de bastidor no texto visível das telas ([A DEFINIR], "preço a
+               confirmar", TODO, "valor de exemplo", "a confirmar com")
+  altura       nenhuma prancha acima de --altura-max (8000 px, o limite do tipo Design): divide-se em duas, não se corta
   idiomas      quantas pranchas existem num idioma só (a entrega precisa dizer)
   doc e pitch  (--render) página de doc com menos de 12 % ocupado; slide com mais de 30 % vazio embaixo
   fase final   state/entrega.json: handoff_enviado, lista_de_produtos, fontes_listadas, pergunta_prototipo, guardado_em
@@ -28,7 +41,7 @@ import argparse, glob, json, os, re, sys
 
 SECOES = ["hero", "prova", "como-funciona", "diferencial", "planos", "faq", "cta-final"]
 FINAL = {
-    "handoff_enviado": "os arquivos de handoff foram enviados ao usuário (não só gerados)",
+    "handoff_enviado": "os arquivos de handoff chegaram ao usuário (enviados, ou copiados para a pasta dele com a cópia confirmada), não só gerados",
     "lista_de_produtos": "a lista de todos os produtos Forja, com link, está na mensagem",
     "fontes_listadas": "a lista de Fontes com link está na mensagem",
     "pergunta_prototipo": "a pergunta do protótipo navegável foi feita",
@@ -55,49 +68,51 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ws", default=".")
     ap.add_argument("--project", nargs="+", default=["project"])
-    ap.add_argument("--fase", choices=["pre", "final"], default="pre")
+    ap.add_argument("--fase", choices=["inicio", "pre", "final"], default="pre")
+    ap.add_argument("--canvas", default="", help="pacote em vários canvases: o nome deste (app, plataforma…); os registros por canvas são procurados com o sufixo -<canvas> antes do nome comum")
     ap.add_argument("--historico", action="store_true")
     ap.add_argument("--render", action="store_true")
-    ap.add_argument("--secoes", default=",".join(SECOES))
+    ap.add_argument("--secoes", nargs="?", const=",".join(SECOES), default=",".join(SECOES),
+                    help="seções exigidas na landing, separadas por vírgula; sem valor = a lista padrão (%(const)s); \"\" = nenhuma")
+    ap.add_argument("--altura-max", type=int, default=8000, help="altura máxima de uma prancha em px (o tipo Design aceita até 8000)")
     ap.add_argument("--fonts", default=os.environ.get("FORJA_FONTS", ""), help="pasta com local.css (padrão: <ws>/build/fonts)")
     a = ap.parse_args()
     ws = a.ws
     fails, warns, medidos = [], [], 0
     F = lambda i, m: fails.append((i, m))
     W = lambda i, m: warns.append((i, m))
+    cv = a.canvas
+    do_canvas = lambda *nomes: tuple(x for n in nomes for x in ((re.sub(r"(\.\w+)$", rf"-{cv}\1", n), n) if cv else (n,)))
 
     # ---------- passos do workflow
+    # (id, candidatos, o que é, pertence à primeira etapa?)
     passos = [
-        ("preflight", ("state/preflight.json",), "pré-voo gravado"),
-        ("diario", ("state/forja-log.md", "FORJA-LOG.md"), "diário do processo: desvios, custo, causa e correção"),
-        ("referencias-visuais", ("build/referencias_visuais.py",), "análise visual dos concorrentes (opcoes-de-design.md §1)"),
-        ("simplificar", ("state/simplificar.md", "build/simplificar.md"), "passada de simplificar com as contagens antes e depois"),
-        ("gridlines", ("state/gridlines.json",), "alinhamento medido (desvios por tela)"),
-        ("anti-slop", ("build/anti_slop.md",), "as 6 respostas do portão anti-slop"),
-        ("leis", ("build/leis.py",), "leis do produto"),
-        ("lentes", ("build/lentes.md",), "lentes das features (right-word)"),
-        ("design-brief", ("build/design_brief.py",), "brief de design com as decisões"),
+        ("preflight", ("state/preflight.json",), "pré-voo gravado", True),
+        ("diario", ("state/forja-log.md", "FORJA-LOG.md"), "diário do processo: desvios, custo, causa e correção", True),
+        ("progresso", ("state/progresso.md",), "o que está feito e o que falta, por etapa: é por onde a retomada começa", True),
+        ("referencias-visuais", ("build/referencias_visuais.py",), "análise visual dos concorrentes (opcoes-de-design.md §1)", True),
+        ("design-brief", ("build/design_brief.py",), "brief de design com as decisões", True),
+        ("leis", ("build/leis.py",), "leis do produto", True),
+        ("lentes", ("build/lentes.md",), "lentes das features (right-word)", True),
+        ("verdade-unica", ("build/cenarios.py",), "pessoas, fatos e fluxos de exemplo num arquivo só (references/coerencia.md)", True),
+        ("simplificar", do_canvas("state/simplificar.md", "build/simplificar.md"), "passada de simplificar com as contagens antes e depois", False),
+        ("gridlines", do_canvas("state/gridlines.json"), "alinhamento medido (desvios por tela)", False),
+        ("anti-slop", do_canvas("build/anti_slop.md"), "as 6 respostas do portão anti-slop", False),
+        ("coerencia", ("state/coerencia.json",), "saída do coerencia_check.py --json (fluxos, fatos por pessoa, contas, papel × dado)", False),
     ]
-    for pid, cands, oque in passos:
+    for pid, cands, oque, primeira in passos:
+        if a.fase == "inicio" and not primeira:
+            continue
         medidos += 1
         if not first(ws, *cands):
-            F("passo-sem-registro", f"{pid}: falta {' ou '.join(cands)} ({oque})")
+            depois = " · pertence à primeira etapa: rode --fase inicio antes do primeiro canvas de telas" if primeira and a.fase != "inicio" else ""
+            F("passo-sem-registro", f"{pid}: falta {' ou '.join(cands)} ({oque}){depois}")
     rv = rd(os.path.join(ws, "build/referencias_visuais.py")) or ""
     if rv and len(re.findall(r"https?://", rv)) < 3:
         F("referencias-rasas", "referencias_visuais.py com menos de 3 concorrentes com URL: a análise é de produtos de fora, não das ferramentas internas do cliente")
-    sp = rd(first(ws, "state/simplificar.md", "build/simplificar.md") or "") or ""
-    if sp and not (re.search(r"antes", sp, re.I) and re.search(r"depois", sp, re.I) and re.search(r"\d", sp)):
-        F("simplificar-sem-contagem", "simplificar: faltam as contagens antes e depois (elementos, ações primárias, cores, tamanhos)")
-    gl = first(ws, "state/gridlines.json")
-    if gl:
-        g = json.load(open(gl))
-        dv = g.get("desvios", None)
-        if dv is None:
-            F("gridlines-sem-total", "gridlines.json sem `desvios`")
-        elif dv > 0 and len(g.get("justificados", [])) < dv:
-            F("gridlines-aberto", f"{dv} desvios acima de 1 px e {len(g.get('justificados', []))} justificados: corrija no padding do contêiner")
-    if not first(ws, "out/avaliacao/README.md", "state/avaliacao.md"):
-        F("sem-avaliacao", "avaliador às cegas: falta out/avaliacao/README.md (ou state/avaliacao.md dizendo quem avaliou)")
+    cn = rd(os.path.join(ws, "build/cenarios.py")) or ""
+    if cn and not (re.search(r"^PESSOAS\s*=", cn, re.M) and re.search(r"^FLUXOS\s*(=|\+=)", cn, re.M)):
+        F("verdade-unica-sem-contrato", "build/cenarios.py sem PESSOAS ou sem FLUXOS: o gate de coerência e os prints da avaliação leem dali (references/coerencia.md)")
     lz = rd(os.path.join(ws, "build/leis.py")) or ""
     if lz and re.search(r'status\s*=\s*"proposta"', lz):
         W("leis-propostas", f"{len(re.findall(r'status\s*=\s*\"proposta\"', lz))} leis ainda como proposta: liste na entrega")
@@ -107,13 +122,58 @@ def main():
             medidos += 1
             if not first(ws, n):
                 F("historico-sem-registro", f"{n}: {oque} (rode fontes_check.py)")
+    if a.fase == "inicio":
+        print(f"entrega_check · fase inicio · {medidos} itens medidos (o que vale para o produto inteiro, antes das telas)")
+        for i, m in fails:
+            print(f"FAIL {i:26} {m}")
+        for i, m in warns:
+            print(f"WARN {i:26} {m}")
+        print(f"\n{len(fails)} FAIL, {len(warns)} WARN")
+        sys.exit(1 if fails else 0)
+    sp = rd(first(ws, *do_canvas("state/simplificar.md", "build/simplificar.md")) or "") or ""
+    if sp and not (re.search(r"antes", sp, re.I) and re.search(r"depois", sp, re.I) and re.search(r"\d", sp)):
+        F("simplificar-sem-contagem", "simplificar: faltam as contagens antes e depois (elementos, ações primárias, cores, tamanhos)")
+    gl = first(ws, *do_canvas("state/gridlines.json"))
+    if gl:
+        g = json.load(open(gl))
+        dv = g.get("desvios", None)
+        if dv is None:
+            F("gridlines-sem-total", "gridlines.json sem `desvios`")
+        elif dv > 0 and len(g.get("justificados", [])) < dv:
+            F("gridlines-aberto", f"{dv} desvios acima de 1 px e {len(g.get('justificados', []))} justificados: corrija no padding do contêiner")
+    cj = first(ws, "state/coerencia.json")
+    if cj:
+        c = json.load(open(cj, encoding="utf-8"))
+        if c.get("fail", 1) > 0:
+            F("coerencia-aberta", f"state/coerencia.json com {c.get('fail', '?')} FAIL: corrija na verdade única e rode o coerencia_check.py de novo")
+        elif not c.get("medidos"):
+            F("coerencia-vazia", "state/coerencia.json não mediu nada (0 FAIL sem medir não vale)")
+    # avaliação às cegas: material (README), relatório de quem avaliou (AVALIACAO.md) e registro achado por achado
+    pasta = [f"out/avaliacao-{cv}"] if cv else sorted({os.path.relpath(os.path.dirname(x), ws) for x in glob.glob(os.path.join(ws, "out/avaliacao*/README.md"))}) or ["out/avaliacao"]
+    mat = [d for d in pasta if first(ws, d + "/README.md")]
+    rel = [d for d in pasta if first(ws, d + "/AVALIACAO.md")]
+    reg = first(ws, "state/avaliacao.md")
+    medidos += 1
+    if not mat and not reg:
+        F("sem-avaliacao", f"avaliador às cegas: falta {pasta[0]}/README.md (prints.py --fluxos gera o material; molde em references/avaliacao-as-cegas.md) ou state/avaliacao.md dizendo quem avaliou")
+    elif mat and not rel and not reg:
+        W("avaliacao-nao-feita", f"{', '.join(mat)}: material pronto e nenhum relatório (AVALIACAO.md): a avaliação ainda não aconteceu; diga na entrega")
+    elif rel and not reg:
+        (F if a.fase == "final" else W)("avaliacao-sem-registro", f"{', '.join(rel)}/AVALIACAO.md existe e state/avaliacao.md não: registre achado por achado (corrigido, em parte, em aberto com o motivo)")
 
     # ---------- pranchas
     files = {}
     for p in a.project:
         for f in glob.glob(os.path.join(ws, p, "*.dc.html")) + glob.glob(os.path.join(p, "*.dc.html")):
             files[os.path.basename(f)] = f
-    secoes = [x for x in a.secoes.split(",") if x]
+    secoes = [x.strip() for x in a.secoes.split(",") if x.strip()]
+    # altura: o tipo Design aceita prancha de até 8000 px; acima disso ela não publica, e cortar conteúdo para caber é perda
+    for n in sorted(files):
+        m = re.search(r'"\$preview": ?\{"width": ?(\d+), ?"height": ?(\d+)\}', open(files[n], encoding="utf-8").read())
+        if m:
+            medidos += 1
+            if int(m.group(2)) > a.altura_max:
+                F("prancha-alta-demais", f"{n}: {m.group(2)} px (limite {a.altura_max}): divida em duas pranchas com a costura dita na nota (“continua em …”); não corte conteúdo para caber")
     for n in sorted(files):
         if not re.fullmatch(r"(Main|D-Landing|S-Landing)(-[A-Z]{2})?\.dc\.html", n):
             continue
@@ -136,6 +196,8 @@ def main():
     # marcador de rascunho no texto visível de uma tela (não vale para doc e pitch, onde "[A DEFINIR]" pode ser decisão pendente dita ao leitor)
     RASC = re.compile(r"\[[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{3,}\]|\[[^\]<]{0,80}(a confirmar|a definir)[^\]<]{0,20}\]|\b(preço|valor|texto) a (confirmar|definir)\b|lorem ipsum", re.I)
     TODO = re.compile(r"\bTODO\b|\bFIXME\b")   # só em maiúsculas: "todo mês" e "Todo" (ES) são texto normal
+    # frase de bastidor: o que quem construiu diria a quem aprova, escrito na tela de quem usa (v2.17)
+    BAST = re.compile(r"\b(valor|valores|regra|regras|preço|preços) de exemplo\b|\ba (confirmar|definir|validar) com\b|\bainda não (definid|decidid)[oa]s?\b|\bpergunta para (o|a) (cliente|time|jurídico)\b|\bexample (value|price)s?\b|\bto be confirmed\b", re.I)
     nr = 0
     for n in sorted(files):
         if re.match(r"(Doc|Pitch|L-|Dir-|DS-|MAPA|PAR-)", n):
@@ -149,6 +211,8 @@ def main():
         nr += 1
         if m:
             F("rascunho-na-tela", f"{n}: “{m.group(0)[:50]}” aparece para a pessoa; use um valor de exemplo e diga isso na nota da prancha")
+        elif BAST.search(vis):
+            F("rascunho-na-tela", f"{n}: frase de bastidor na tela (“{BAST.search(vis).group(0)[:50]}”): quem usa o produto não lê recado de quem construiu; o aviso vai na nota da prancha, fora da tela (página interna do pacote, como decisões ou flow com notas, leva data-interno na raiz)")
     medidos += nr
     # amostra do app: uma história só
     por_idioma = {}
@@ -176,9 +240,14 @@ def main():
 
     # ---------- ocupação de doc e pitch
     if a.render:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from preview import localize
+        _S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _S)
+        from preview import localize, aviso_sem_fontes
+        sys.path.remove(_S); sys.path.append(_S)
         from playwright.sync_api import sync_playwright
+        fd = a.fonts or os.path.join(ws, "build", "fonts")
+        com_fontes = bool(a.fonts) or os.path.exists(os.path.join(fd, "local.css"))   # --fonts dado e quebrado: o localize para com a mensagem
+        if not com_fontes:
+            aviso_sem_fontes()
         alvo = sorted(n for n in files if re.fullmatch(r"(Doc|Pitch)(-[A-Z]{2})?-\d\d\.dc\.html", n))
         ult = {}
         for n in alvo:
@@ -192,10 +261,9 @@ def main():
                 if not m:
                     continue
                 w, h = int(m.group(1)), int(m.group(2))
-                tmp = "/tmp/forja_entrega.html"
-                fd = a.fonts or os.path.join(ws, "build", "fonts")
-                if os.path.exists(os.path.join(fd, "local.css")):
-                    html = localize(raw, os.path.abspath(fd))
+                tmp = f"/tmp/forja_entrega_{os.getpid()}.html"
+                if com_fontes:
+                    html = localize(raw, fd)
                 else:   # sem fontes locais: mede com a fonte do sistema (a ocupação muda pouco)
                     html = re.sub(r'<script type="text/x-dc".*?</script>', "", raw.replace('<script src="./support.js"></script>', ""), flags=re.S)
                 open(tmp, "w", encoding="utf-8").write(html)
@@ -239,6 +307,8 @@ def main():
         for hf in ("DESIGN.md", "PRD.md", "CLAUDE.md"):
             if not first(ws, f"build/handoff/{hf}"):
                 F("handoff-faltando", f"build/handoff/{hf}")
+        if not first(ws, "state/publicado.json"):
+            W("sem-publicado", "state/publicado.json não existe: lote.py --marcar grava canvas, lote, versão e sha de cada arquivo (é o que diz o que está no ar sem listar o canvas)")
 
     print(f"entrega_check · fase {a.fase} · {medidos} itens medidos · {len(files)} pranchas")
     for i, m in fails:
