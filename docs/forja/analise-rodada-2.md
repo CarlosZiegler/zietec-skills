@@ -10,7 +10,7 @@ Como ler: cada linha do diário foi atribuída a **uma** causa (a que explica o 
 |---|---|---|---|---|
 | C1 | **Coerência entre telas**: os gates medem prancha por prancha; nada conferia a mesma pessoa, o mesmo papel, a mesma conta e a mesma regra de privacidade de uma tela para a outra | 26 | 7, 44, 45, 54a, 54b, 59, 60, 71, 77, 78, 79, 80, 81, 83, 84, 94, 97, 104, 105b, 106, 108, 117, 119, 120, 126, 131 | 6 rodadas de correção inteiras (uma por avaliação); 40 + 25 + 25 min só para levar os números à verdade única antes de tocar em prancha |
 | C4 | **Scripts e passes da skill**: bug ou aresta que deu falso achado, erro de uso ou medida errada | 22 | 9, 20, 28, 29, 36, 42, 47, 49, 55b, 68, 70, 92, 99, 100, 102, 109, 121, 122, 127, 130, 136, 143 | ~1 h 50 em minutos anotados e 12 rodadas de gate; 442 falsos problemas (linha 9), 10 falsos cortes (136), 74 falsos FAIL (68), 17 (102) |
-| C9 | **Fontes e legado**: custo de ler o que já existia (ferramenta devolve texto demais, pasta de downloads misturada, contagens que não batem) | 17 | 2, 3, 15, 16, 17, 19, 21, 22, 23, 24, 25, 27, 33, 34, 66, 89, 116 | na rodada 1, o escopo errado do pacote inteiro; na 2, ~1 h e ~60 mil tokens de retorno de ferramenta |
+| C9 | **Fontes e legado**: custo de ler o que já existia (ferramenta devolve texto demais, pasta de downloads misturada, contagens que não batem) | 17 | 2, 3, 15, 16, 17, 19, 21, 22, 23, 24, 25, 27, 33, 34, 66, 89, 116 | na rodada 1, o escopo errado do pacote inteiro; na 2, ~45 min e ~50 mil tokens de retorno de ferramenta |
 | C11 | **Bug do build do projeto** (não da skill): substituição cega em string, `hash()` instável, módulo importado duas vezes, lista vazia tratada como falsa | 13 | 26, 40, 41, 61, 62, 64, 69, 82, 96, 111, 114, 133, 134 | ~13 builds ou folhas refeitas |
 | C10 | **Imagens e Codex**: rota, login, filtro do gerador, imagem usada sem abrir | 12 | 1, 5, 12, 14, 37, 38, 56, 67, 72, 86, 90, 118 | 24 imagens à mão e 12 regeradas na rodada 1; ~50 min e 16 gerações para 7 figuras na 2 |
 | C3 | **Publicação**: lotes, `canvas.json` apontando para prancha que não subiu, listar o canvas inteiro para trocar um arquivo, prancha escura esquecida num patch | 11 | 31, 32, 43, 65, 73, 87, 103, 105a, 112, 132, 139 | pouco relógio; muito contexto (60 KB de `list_files` para publicar 1 arquivo; 15 mil tokens em 5 chamadas de asset) |
@@ -18,7 +18,7 @@ Como ler: cada linha do diário foi atribuída a **uma** causa (a que explica o 
 | C13 | **Sem causa na skill**: passo que funcionou, decisão registrada, limite do ambiente | 9 | 4, 13, 50, 58, 113, 115, 135, 140, 141 | nenhum |
 | C2 | **Queda de sessão**: o servidor reiniciou quatro vezes (mais um limite de conta e um contexto cheio) | 7 | 6, 55a, 57, 88, 95, 123, 137 | 6 h 21 de relógio na rodada 2 (1 h 12 + 12 min + 29 min + 4 h 25 + 3 min) e ~1 h na rodada 1; **nenhum arquivo perdido** em nenhuma |
 | C8 | **CSS do kit**: classe curta da tela colidindo com o CSS-base (`.r`, `.sub`, `.ph`), cor herdada sem contraste, estilo em linha que escapa do tema escuro | 7 | 46, 74, 85, 93, 101, 124, 125 | 7 rodadas, todas pegas na folha de contato ou no `auditar.py` |
-| C7 | **Fonte de reserva e salto ao carregar**: a troca da reserva pela fonte baixada muda a quebra de linha | 5 | 39, 63, 98, 110, 138 | ~65 min e 12 rodadas de `shift_check` |
+| C7 | **Fonte de reserva e salto ao carregar**: a troca da reserva pela fonte baixada muda a quebra de linha | 5 | 39, 63, 98, 110, 138 | ~65 min e 11 rodadas de `shift_check` |
 | C6 | **Altura da prancha**: o tipo Design aceita até 8.000 px e a landing passou | 3 | 30, 91, 107 | ~35 min em 7 rodadas de corte; conteúdo saiu da página para caber |
 | C12 | **Passo sem portão** (rodada 1; corrigido na v2.16.0) | 3 | 8, 10, 11 | 1 h de revisão manual, handoff não enviado |
 | | **Total** | **146** | | |
@@ -75,7 +75,7 @@ Legenda: **script** = correção num script que existe · **novo** = script novo
 | Linha | Script | Achado | Decisão |
 |---|---|---|---|
 | 136 | `preview.py` | `url(file://build/fonts/…)` com caminho relativo: as fontes não carregam e ninguém avisa | **script** (item 1) |
-| 109 | `bars_check.py` | "cortado embaixo" só em espanhol, 4 rodadas; "o gate mede antes das fontes assentarem" | **script**: é o mesmo defeito da 136 (o gate media com a fonte de reserva, mais larga); a prova com as pranchas reais confirma ou desmente |
+| 109 | `bars_check.py` | "cortado embaixo" só em espanhol, 4 rodadas; "o gate mede antes das fontes assentarem" | **script**: é o mesmo defeito da 136. A medida do projeto usava caminho absoluto (fontes carregadas) e o gate, relativo (fonte de reserva). Na prova (seção 5), essa mesma prancha tem 2 linhas de texto a mais e 73 px a mais de altura com a fonte de reserva |
 | 99 | `trunc_check.py` | texto só para leitor de tela (caixa de 1 px com `clip`) acusado como corte | **script**: ancestral visualmente escondido fica de fora |
 | 70 | `check_links.py` | o prefixo `D-` é lido como tela com todos os idiomas, sem aviso | **script** + **regra**: a mensagem diz que `Main`, `M-` e `D-` são reservados; `data-um-idioma` na raiz tira a prancha da exigência; os prefixos entram em `build-e-publicacao.md` |
 | 130 | `check_links.py` | resumo "com seletor 3" num canvas com 12 arquivos com seletor | **script**: o resumo separa "na convenção de nomes" de "com seletor"; prancha fora da convenção que tem seletor passa a ter o seletor conferido (antes não era) |
@@ -142,4 +142,61 @@ Legenda: **script** = correção num script que existe · **novo** = script novo
 - **References novas**: `coerencia.md`, `avaliacao-as-cegas.md`, `retomada-e-publicacao.md`.
 - **Regras**: `SKILL.md` (0.0 diário, 3 publicação, 5 verdade única, 9 gates e avaliação, 11 entrega) e uma linha em cada reference de assunto.
 
-O resultado dos testes e da prova com pranchas reais está no fim deste arquivo, na seção 5, escrita depois das mudanças.
+## 5. Resultado (depois das mudanças)
+
+### 5.1 Testes da skill
+
+`python3 skills/design/forja/tests/rodar.py`: **57 testes, 0 falhando** (eram 18, com 1 falhando desde a v2.16.0: o teste de `imagens_check` sem a escolha do usuário no pré-voo, corrigido). Os 39 novos:
+
+| Tema | Testes | O que provam |
+|---|---|---|
+| Fontes | 14 | caminho relativo e absoluto dão o mesmo resultado em `bars_check`, `trunc_check`, `overlap_check`, `shift_check` e `prints`; pasta que não existe, arquivo declarado que falta e arquivo corrompido param o gate (código 2, linhas `FONTES`); sem `--fonts` o gate avisa e mede |
+| Consertos dos gates | 15 | texto só para leitor de tela e `<details>` fechado não são corte, e o corte de verdade continua pego; `data-shift` ao carregar; `check_links` (prefixo reservado, um idioma declarado, seletor fora da convenção); `slop_check` numa tabela de 4.000 linhas em menos de 10 s e `--base-css`; `imagens_check` com um canvas e com todos; `fontes_check` (guardado com dois sentidos, ficou de fora sem motivo, `--superficie`); `entrega_check` (`--fase inicio`, `--secoes` de três jeitos, prancha alta, frase de bastidor) |
+| Coerência | 4 | mini-produto coerente (2 canvases, 2 fluxos, matriz papel × dado, regra do produto) passa com 0 FAIL e 64 fatos medidos; o mesmo com um erro plantado de cada família dá 30 FAIL em 18 regras, com 21 achados conferidos um a um; sem `cenarios.py` é falha; o `entrega_check` lê o resultado |
+| Prints por fluxo | 2 | uma pasta por fluxo com todos os passos e `TAREFA.md`; o relatório de quem avaliou e os prints anteriores (`--antes`) ficam |
+| Lotes | 4 | o `canvas.json` do lote só lista o que sobe nele (pranchas, páginas e notas); `--marcar` grava versão e sha; o segundo lote fecha o canvas; a correção de uma prancha sobe 1 arquivo, sem o `canvas.json` |
+
+### 5.2 Prova com pranchas reais (cópias; o projeto não foi alterado)
+
+Dez pranchas copiadas do projeto para uma pasta temporária, com a cópia das fontes: duas do App, duas do dono, uma da Plataforma, três do Site (entre elas a landing em espanhol da linha 109) e duas do Produto (uma página de doc e uma de paridade). Medidas: faces da pasta carregadas, soma das larguras das linhas de texto, número de linhas e base do último texto.
+
+| | Caminho relativo | Caminho absoluto |
+|---|---|---|
+| **Antes** (scripts da v2.16.3) | 0 faces carregadas nas 10 pranchas (44 com erro de carga); geometria **diferente da absoluta nas 10** | 43 faces carregadas |
+| **Depois** (v2.17.0) | 41 faces carregadas; geometria **igual à absoluta nas 10** | 42 faces carregadas; geometria igual à de antes com caminho absoluto |
+
+(A contagem de faces varia em uma ou duas por execução, conforme o momento em que o navegador marca uma face de símbolos como carregada; largura, linhas e altura são idênticas.)
+
+Com a fonte de reserva, a landing em espanhol tinha 217 linhas de texto em vez de 215 e terminava 73 px mais abaixo; uma tela da Plataforma, 131 linhas em vez de 130 e 16 px a mais. É o tamanho de erro que faz um rodapé "cortar" só no gate.
+
+Os quatro gates corrigidos, nas mesmas dez pranchas, com `--fonts build/fonts` e com o caminho absoluto: `bars_check` 0 falhas e 0 falhas; `trunc_check` 0 cortes e 0 cortes; `overlap_check` 0 e 0; `shift_check` 0 FAIL e 0 FAIL; em todos, "carregadas nas 10 pranchas que as usam".
+
+O `shift_check` não tinha o defeito do caminho (ele embute as fontes na página), ao contrário do que a linha 136 supôs; ganhou a mesma conferência de pasta e de carga.
+
+### 5.3 Os mesmos gates em todas as pranchas (cópias dos seis canvases, 796 pranchas, caminho relativo)
+
+| Gate | Antes (v2.16.3) | Depois (v2.17.0) |
+|---|---|---|
+| `bars_check` | 0 falhas, medindo com a fonte de reserva | 0 falhas, fontes carregadas nas 796 |
+| `trunc_check` | 0 cortes, idem | 0 cortes, fontes carregadas nas 796 |
+| `overlap_check` | (não rodado antes) | 0 FAIL, fontes carregadas nas 796 |
+
+Nenhuma prancha boa passou a falhar, e nenhuma parada por fonte apareceu onde as fontes existem. O resultado de hoje é o mesmo nos dois caminhos porque as pranchas foram endurecidas durante a rodada (respiro no rodapé, células em fonte do sistema); o que mudou é que agora o 0 foi medido com a fonte certa.
+
+### 5.4 Outras conferências no projeto real (só leitura)
+
+- `slop_check.py`: saída idêntica à anterior em dois canvases (171 pranchas); o canvas de 117 pranchas com as tabelas de paridade roda em 1,4 s (o diário anotou ~20 min).
+- `check_links.py`: no canvas com 4 telas em 3 idiomas fora da convenção de nomes, o resumo passa de "com seletor 3" para "na convenção 3 · fora da convenção com seletor 9", com os 9 seletores agora conferidos e 0 problemas.
+- `imagens_check.py`: com um canvas, 1 achado (`figura-de-outro-canvas`, 211 de 227 pranchas do inventário) no lugar de 74; com os cinco, 0 FAIL.
+- `fontes_check.py`: mesmo resultado de antes sem a opção nova; com `--superficie` e um canvas, 0 FAIL e uma linha de pendentes no lugar de 2.431 FAIL.
+- `entrega_check.py`: a frase de bastidor não acusa nenhuma das 679 pranchas de telas; acusa 5 páginas internas do canvas Produto (decisões, conflitos e três flows com nota), que passam a levar `data-interno`.
+- `coerencia_check.py` em volume: 679 pranchas, 37 fluxos e 176 passos em 7 s, lidos por um adaptador temporário (o `cenarios.py` do projeto não está no contrato genérico). As regras que não dependem da declaração de fatos deram 0 em continuidade de fluxo, parcela, percentual e dia da semana, e 4 `fluxo-sem-depois` (quatro fluxos cujo último passo não declara o estado final). Um falso positivo de percentual apareceu aqui e foi corrigido (dois elementos vizinhos lidos como um número só). Os achados de valor e data fora dos fatos nesse teste vêm do adaptador, que não declara os fatos de todas as pessoas, e não dizem nada sobre o projeto.
+
+## 6. Em aberto
+
+- **O projeto de origem ainda não está no contrato da v2.17**: o `cenarios.py` dele usa outros nomes (`CEN`, passos com `id` e `aluna`) e o gate próprio de 64 regras. Migrar é trabalho do projeto: declarar `PESSOAS`, `FATOS` e `FLUXOS` no contrato e levar as regras do domínio para `coerencia_regras.py`.
+- **Menções antigas ao projeto e créditos a autores** em arquivos da skill escritos antes desta versão (casos de origem dentro do `SKILL.md` e dos cabeçalhos de scripts; créditos de licença a skills de terceiros) não foram mexidos. O que entrou na v2.17 não cita projeto, livro nem autor.
+- **`telas-plano.json` com gate próprio** (linha 27), **`hub.json` para o Hub** (linha 140) e **folhas de sprites para assets** (linha 139): boas ideias com um caso só; ficam como propostas.
+- **Colisão de classe** continua dependendo de o projeto gravar o CSS-base do kit num arquivo e passar `--base-css`; sem isso não há aviso.
+- **Avaliação do canvas Produto** (doc e pitch) da rodada: material pronto, sem relatório no registro. O molde novo pede perguntas e gabarito em arquivos separados; o material daquela rodada tem os dois no mesmo `README.md`.
+- **O carregador em `docs/forja/skill-da-conta/SKILL.md`** clona o ramo `forja-v2`; a v2.17.0 está no ramo de trabalho `forja-v2.15.3` até o merge.
