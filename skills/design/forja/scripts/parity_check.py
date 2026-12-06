@@ -12,12 +12,20 @@
 #   obrigatório, decisão do usuário ou registrada) · fora do canvas · em aberto (pergunta para o usuário) · faltando.
 # O mapa vira página "Paridade <antiga> → <nova>" no canvas Produto (tabela com link de cada prancha) e resumo no deck.
 #
-# Uso: python3 scripts/parity_check.py --old <proj_v2> <proj_v3> ... --new <proj_v4> ... --map state/paridade.json
+# --comparadas (v3.1): a prancha ter destino não prova que ela continua boa. Com esta opção, toda prancha "mantida",
+#    "trazida de volta" ou "equivalente" precisa do campo `comparada` no mapa, com o resultado da comparação 1:1 do print
+#    antigo com o novo (versoes-e-paridade.md §3): "igual", "pedida: <qual pedido>", "melhoria: <porquê>" ou
+#    "perda corrigida: <o que voltou>"; "fora da amostra" para as que não foram comparadas num pacote grande (o gate
+#    conta quantas). Campo vazio, "perda" sem "corrigida" ou resultado sem porquê é FAIL.
+#
+# Uso: python3 scripts/parity_check.py --old <proj_v2> <proj_v3> ... --new <proj_v4> ... --map state/paridade.json [--comparadas]
 import os, re, sys, json
 
 OK = ["mantida", "trazida de volta", "equivalente", "incorporada na doc", "mudou de canvas", "descontinuada",
       "fora do canvas", "em aberto", "faltando"]
 PRECISA_DESTINO = ("mantida", "trazida de volta", "equivalente", "mudou de canvas")
+PRECISA_COMPARAR = ("mantida", "trazida de volta", "equivalente")
+COMPARADA = re.compile(r"^(igual|fora da amostra|(?:pedida|melhoria|perda corrigida)\s*:\s*\S.{4,})$", re.I)
 
 
 def boards(dirs):
@@ -44,6 +52,9 @@ def norm(n):
 
 def main():
     a = sys.argv[1:]
+    comparadas = "--comparadas" in a
+    if comparadas:
+        a.remove("--comparadas")
     def take(flag):
         if flag not in a:
             return []
@@ -83,11 +94,22 @@ def main():
             erros.append(f"descontinuada sem motivo: {nome}")
         if st == "faltando":
             erros.append(f"faltando: {nome}")
+        if comparadas and st in PRECISA_COMPARAR:
+            c = (r.get("comparada") or "").strip()
+            if not c:
+                erros.append(f"sem-comparacao: {nome} está como '{st}' sem o campo `comparada` (print antigo e novo lado a lado, na ordem do §3)")
+            elif not COMPARADA.match(c):
+                erros.append(f"comparacao-sem-dono: {nome} com comparada='{c[:40]}': use igual, 'pedida: …', 'melhoria: …', 'perda corrigida: …' (com o porquê) ou 'fora da amostra'")
     for s in OK:
         if cont.get(s):
             print(f"  {s}: {cont[s]}")
     for e in erros[:40]:
         print("FAIL", e)
+    if comparadas:
+        n = sum(1 for r in rows if (r.get("status") or "").split(" (")[0].strip() in PRECISA_COMPARAR)
+        val = [(r.get("comparada") or "").strip().lower() for r in rows if (r.get("status") or "").split(" (")[0].strip() in PRECISA_COMPARAR]
+        fora = sum(1 for c in val if c == "fora da amostra")
+        print(f"comparadas 1:1: {sum(1 for c in val if COMPARADA.match(c)) - fora} de {n}" + (f" · fora da amostra: {fora}" if fora else ""))
     print("pranchas antigas:", len(O) or len(rows), "· problemas:", len(erros))
     sys.exit(1 if erros else 0)
 

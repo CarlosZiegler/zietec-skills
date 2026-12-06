@@ -41,6 +41,29 @@ Cada prancha antiga precisa de um destino no `state/paridade.json`, com um deste
 
 `parity_check.py` falha se houver prancha sem destino, destino inexistente, descontinuada sem motivo ou qualquer "faltando". O mapa vira a página **"Paridade V<n-1> → V<n>"** no canvas Produto, com link para cada prancha. O resumo (contagens por status) vai para a entrega.
 
+**Ter destino não basta: compare 1:1, numa ordem fixa** (v3.1; é o passo de comparação da `extract-taste`, ibelick/skills, aplicado ao próprio pacote). A paridade prova que a prancha existe, não que ela continua boa: uma tela pode estar "mantida" e ter perdido o peso do título, o respiro ou a foto de que o dono gostava. Para cada prancha `mantida`, `trazida de volta` ou `equivalente` (e, num ajuste, para cada prancha tocada), ponha o print antigo e o novo lado a lado, no mesmo tamanho (prints de id estável, §5; `prints.py --antes` guarda os anteriores), e procure a **primeira** diferença nesta ordem:
+
+1. tamanho e peso do maior texto;
+2. entrelinha e tracking;
+3. níveis de tinta (texto, secundário, terciário);
+4. fios e raios;
+5. espaçamento;
+6. estados e tempos (o que entra, em quanto tempo, o que fica parado).
+
+Corrija ou classifique a primeira, olhe de novo, passe para a seguinte. Cada diferença tem um dono, e só três são aceitos:
+
+- **pedida**: está no Mapa de features ou num pedido do usuário (aponte qual);
+- **melhoria**: decisão desta rodada, com o porquê em Decisões;
+- **perda**: ninguém pediu e não melhorou. Volta ao que era antes da entrega.
+
+Diferença sem dono é perda. O que o usuário elogiou (`state/guardados.json`) é comparado primeiro e só muda com pedido dele. Grave o resultado no campo `comparada` de cada linha do `state/paridade.json` (`"igual"`, `"pedida: …"`, `"melhoria: …"` ou `"perda corrigida: …"`) e rode o gate com `--comparadas`:
+
+```sh
+python3 scripts/parity_check.py --old <proj_antigo> --new <proj_novo> --map state/paridade.json --comparadas
+```
+
+Com muitas pranchas, compare todas as elogiadas, todas as telas-chave e todas as tocadas na rodada, e o resto por amostra de uma em cada cinco; as demais levam `"fora da amostra"`. Diga na entrega quantas foram comparadas (o gate imprime "comparadas 1:1: n de m · fora da amostra: k").
+
 Variantes também contam: escuro, EN/ES, 130 %, cores de coleção ou de plano e dobráveis. A documentação também conta: épicos, histórias e regras de negócio da versão anterior continuam na nova.
 
 ## 4. Barras fixas e a dobra (o "encavalado")

@@ -23,7 +23,8 @@ acrescenta os do canvas: simplificar, gridlines, anti-slop, coerência e avalia�
 uma vez por workspace, mesmo com vários canvases.
 
 O que confere:
-  passos       referencias_visuais.py (>= 3 concorrentes de fora), simplificar (contagens antes e depois), gridlines
+  passos       referencias_visuais.py (>= 3 concorrentes de fora), build/gosto.md (bloco de gosto das opções, v3.1),
+               simplificar (contagens antes e depois), gridlines
                (0 desvios ou cada um com porquê), anti_slop.md, avaliação às cegas, leis aprovadas, lentes,
                cenarios.py, state/coerencia.json (saída do coerencia_check.py, com 0 FAIL), state/progresso.md
   landing      seções marcadas com data-sec: hero, prova, como-funciona, diferencial, planos, faq, cta-final;
@@ -92,6 +93,7 @@ def main():
         ("progresso", ("state/progresso.md",), "o que está feito e o que falta, por etapa: é por onde a retomada começa", True),
         ("referencias-visuais", ("build/referencias_visuais.py",), "análise visual dos concorrentes (opcoes-de-design.md §1)", True),
         ("design-brief", ("build/design_brief.py",), "brief de design com as decisões", True),
+        ("gosto", ("build/gosto.md",), "bloco de gosto (Feels / Rules / Swaps / Avoid) das opções de design, conferido com o gosto_check.py; produto começado antes da v3.1: o bloco da opção escolhida", True),
         ("leis", ("build/leis.py",), "leis do produto", True),
         ("lentes", ("build/lentes.md",), "lentes das features (right-word)", True),
         ("verdade-unica", ("build/cenarios.py",), "pessoas, fatos e fluxos de exemplo num arquivo só (references/coerencia.md)", True),

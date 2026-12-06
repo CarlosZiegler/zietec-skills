@@ -1,12 +1,25 @@
 # -*- coding: utf-8 -*-
-"""Forja · seletor.py: junta N variantes (as 5 opções de design ou as 3 direções) num HTML só, com uma pílula de
-vidro escura no rodapé para trocar entre elas (botões numerados, teclas 1–9, R repete a entrada).
+"""Forja · seletor.py: junta N variantes (as 5 opções de design ou as 3 direções) num HTML só, com duas vistas.
+
+- Mesa (v3.1): todas as variantes lado a lado numa mesa com zoom e pan, cada uma com o nome em cima. Serve para
+  comparar e para misturar ("paleta da 2 com a fonte da 4"): clicar no nome copia o nome; duplo clique ou Enter
+  numa variante abre ela sozinha.
+- Sozinha: uma variante por vez, em tamanho real e com o motion, como antes.
+
+Uma pílula de vidro escura no rodapé troca entre as vistas e entre as variantes. Teclas: M mesa, 1–9 abre a
+variante, R repete a entrada, Esc volta para a mesa; na mesa, 0 enquadra tudo, + e − dão zoom, as setas movem.
+Zoom com ⌘/Ctrl + rolagem ou pinça; rolagem simples ou arrastar movem a mesa.
 
 Cada variante é um HTML completo e autocontido (a tela-chave em tamanho real, com motion). A troca é instantânea,
-sem animação, e o seletor não leva os tokens do produto (SKILL.md 4.2 e 4.5).
+sem animação, e o seletor não leva os tokens do produto (SKILL.md 4.2 e 4.5). A interação da mesa segue as
+convenções da `create-canvas` (ibelick/skills, MIT): nome acima da peça, clique copia, 0 enquadra, a posição
+vem do arquivo. Nenhum código de lá foi copiado.
 
 Uso: python3 scripts/seletor.py out/opcoes.html opcoes/1-vivo.html:"Vivo · coral e tinta" opcoes/2-editorial.html:"Editorial" …
      [--titulo "Empore · 5 opções de design"] [--recomendada 2]
+     [--abrir mesa|sozinha]   vista inicial (padrão: mesa com 2 ou mais variantes)
+     [--largura 1280] [--altura 860]   tamanho de cada variante na mesa; a altura cresce até o conteúdo
+     [--colunas N]            colunas da mesa (padrão: até 3 numa linha; 4 em 2×2; 5 ou mais em 3 colunas)
 """
 import argparse, html, json, os
 
@@ -14,29 +27,188 @@ PAGE = r"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__T__</title>
 <style>
-html,body{margin:0;height:100%;background:#fff}
-iframe{border:0;width:100%;height:100%;display:block}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+#f{border:0;width:100%;height:100%;display:block}
+#mesa{position:fixed;inset:0;background:#efefec;overflow:hidden;touch-action:none;cursor:grab;font:13px/1.2 ui-sans-serif,system-ui,-apple-system,sans-serif;color:#1c1c1a}
+#mesa.pan{cursor:grabbing}
+#palco{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.peca{position:absolute}
+.peca .nome{position:absolute;left:0;bottom:100%;margin-bottom:10px;display:flex;gap:8px;align-items:center;white-space:nowrap;
+  font:inherit;font-size:var(--rot,13px);color:#55554f;background:transparent;border:0;padding:4px 6px;margin-left:-6px;border-radius:6px;cursor:copy}
+.peca .nome:hover{color:#1c1c1a;background:rgba(0,0,0,.06)}
+.peca .nome:focus-visible,.peca .abre:focus-visible{outline:2px solid #1c1c1a;outline-offset:2px}
+.peca .nome .rec{opacity:.7}
+.peca .nome .ok{color:#0a6b3d}
+.peca iframe{border:0;display:block;width:100%;height:100%;background:#fff;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.peca .abre{position:absolute;inset:0;background:transparent;border:0;padding:0;border-radius:4px;cursor:inherit}
 #pill{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:6px;border-radius:999px;
   background:rgba(10,10,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:13px/1 ui-sans-serif,system-ui,-apple-system,sans-serif;color:#fff;z-index:9;max-width:calc(100vw - 24px);overflow-x:auto}
 #pill button{font:inherit;color:inherit;background:transparent;border:0;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap;min-height:34px}
 #pill button[aria-pressed="true"]{background:rgba(255,255,255,.12)}
 #pill button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 #pill .rec{opacity:.7;margin-left:4px}
+#pill .sep{width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 4px;flex:none}
+[hidden]{display:none!important}
 </style></head><body>
 <iframe id="f" title="Variante"></iframe>
+<main id="mesa" aria-label="Mesa: todas as variantes lado a lado" hidden><div id="palco"></div></main>
 <nav id="pill" aria-label="Variantes"></nav>
 <script>
-var V = __V__, REC = __R__, cur = 0;
+var V = __V__, REC = __R__, CFG = __C__, cur = 0, vista = '';
 var pill = document.getElementById('pill'), f = document.getElementById('f');
-V.forEach(function (v, i) {
+var mesa = document.getElementById('mesa'), palco = document.getElementById('palco');
+var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); };
+var cam = {x: 0, y: 0, z: 1}, pecas = [], montada = false;
+var ZMIN = 0.05, ZMAX = 3, FOLGA = 96, ROTULO = 44;
+
+// ---------- pílula
+var bMesa = document.createElement('button'); bMesa.type = 'button'; bMesa.textContent = 'Mesa'; bMesa.title = 'Todas lado a lado (M)';
+bMesa.onclick = function () { abrirMesa(); }; pill.appendChild(bMesa);
+var sep = document.createElement('span'); sep.className = 'sep'; sep.setAttribute('aria-hidden', 'true'); pill.appendChild(sep);
+var bots = V.map(function (v, i) {
   var b = document.createElement('button'); b.type = 'button';
-  b.innerHTML = (i + 1) + ' · ' + v.n.replace(/[&<>]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }) + (REC === i + 1 ? '<span class="rec">(recomendada)</span>' : '');
-  b.onclick = function () { show(i); }; pill.appendChild(b);
+  b.innerHTML = (i + 1) + ' · ' + esc(v.n) + (REC === i + 1 ? '<span class="rec">(recomendada)</span>' : '');
+  b.onclick = function () { show(i); }; pill.appendChild(b); return b;
 });
-function show(i) { cur = i; f.srcdoc = V[i].h; Array.prototype.forEach.call(pill.children, function (b, k) { b.setAttribute('aria-pressed', k === i); }); }
-document.addEventListener('keydown', function (e) { var n = parseInt(e.key, 10); if (n >= 1 && n <= V.length) show(n - 1); if (e.key === 'r' || e.key === 'R') show(cur); });
-f.addEventListener('load', function () { try { f.contentDocument.addEventListener('keydown', function (e) { document.dispatchEvent(new KeyboardEvent('keydown', {key: e.key})); }); } catch (e) {} });
-show(0);
+if (V.length < 2) { bMesa.hidden = true; sep.hidden = true; }
+function marca() {
+  bMesa.setAttribute('aria-pressed', vista === 'mesa');
+  bots.forEach(function (b, k) { b.setAttribute('aria-pressed', vista === 'sozinha' && k === cur); });
+}
+
+// ---------- sozinha
+function show(i) { cur = i; vista = 'sozinha'; mesa.hidden = true; f.hidden = false; f.srcdoc = V[i].h; marca(); }
+
+// ---------- mesa
+function aplica() { palco.style.transform = 'translate(' + cam.x + 'px,' + cam.y + 'px) scale(' + cam.z + ')'; palco.style.setProperty('--rot', Math.min(40, Math.max(13, 13 / cam.z)) + 'px'); }
+function colunas() { var n = V.length; return CFG.colunas || (n <= 3 ? n : n === 4 ? 2 : 3); }
+function arruma() {
+  var c = colunas(), y = ROTULO, i = 0;
+  while (i < pecas.length) {
+    var linha = pecas.slice(i, i + c), alt = 0;
+    linha.forEach(function (p, k) { p.x = k * (CFG.largura + FOLGA); p.y = y; alt = Math.max(alt, p.h); });
+    y += alt + FOLGA + ROTULO; i += c;
+  }
+  pecas.forEach(function (p) { p.el.style.left = p.x + 'px'; p.el.style.top = p.y + 'px'; p.el.style.width = CFG.largura + 'px'; p.el.style.height = p.h + 'px'; });
+}
+function limites() {
+  var w = 0, h = 0;
+  pecas.forEach(function (p) { w = Math.max(w, p.x + CFG.largura); h = Math.max(h, p.y + p.h); });
+  return {w: w, h: h};
+}
+function enquadra() {
+  var b = limites(), mw = mesa.clientWidth, mh = mesa.clientHeight - 72, m = 40;
+  if (!b.w || !mw) return;
+  cam.z = Math.max(ZMIN, Math.min(1, (mw - 2 * m) / b.w, (mh - 2 * m) / b.h));
+  cam.x = (mw - b.w * cam.z) / 2; cam.y = Math.max(m, (mh - b.h * cam.z) / 2); aplica();
+}
+function zoomEm(px, py, fator) {
+  var z = Math.max(ZMIN, Math.min(ZMAX, cam.z * fator)), k = z / cam.z;
+  cam.x = px - (px - cam.x) * k; cam.y = py - (py - cam.y) * k; cam.z = z; aplica();
+}
+function monta() {
+  montada = true;
+  V.forEach(function (v, i) {
+    var el = document.createElement('section'); el.className = 'peca'; el.setAttribute('aria-label', (i + 1) + ' · ' + v.n);
+    var nome = document.createElement('button'); nome.type = 'button'; nome.className = 'nome'; nome.title = 'Copiar o nome';
+    var rot = (i + 1) + ' · ' + esc(v.n) + (REC === i + 1 ? ' <span class="rec">(recomendada)</span>' : '');
+    nome.innerHTML = rot;
+    nome.onclick = function (e) {
+      e.stopPropagation();
+      var feito = function () { nome.innerHTML = rot + ' <span class="ok">copiado</span>'; setTimeout(function () { nome.innerHTML = rot; }, 1200); };
+      try { navigator.clipboard.writeText((i + 1) + ' · ' + v.n).then(feito, function () {}); } catch (err) {}
+    };
+    var fr = document.createElement('iframe'); fr.title = v.n; fr.setAttribute('tabindex', '-1');
+    var abre = document.createElement('button'); abre.type = 'button'; abre.className = 'abre';
+    abre.setAttribute('aria-label', 'Abrir ' + (i + 1) + ' · ' + v.n + ' sozinha');
+    abre.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); show(i); } };
+    var p = {el: el, fr: fr, x: 0, y: 0, h: CFG.altura};
+    fr.addEventListener('load', function () {
+      try {
+        var d = fr.contentDocument, h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);
+        h = Math.max(CFG.altura, Math.min(4000, h));
+        if (Math.abs(h - p.h) > 1) { p.h = h; arruma(); if (!mexeu) enquadra(); }
+      } catch (err) {}
+    });
+    el.appendChild(nome); el.appendChild(fr); el.appendChild(abre); palco.appendChild(el); pecas.push(p);
+    fr.srcdoc = v.h;
+  });
+  arruma();
+}
+var mexeu = false;
+function abrirMesa() {
+  if (V.length < 2) return show(0);
+  vista = 'mesa'; f.hidden = true; f.srcdoc = ''; mesa.hidden = false;
+  if (!montada) monta();
+  if (!mexeu) enquadra();
+  marca();
+}
+
+// ---------- gestos da mesa: rolagem move, ⌘/Ctrl + rolagem e pinça dão zoom, arrastar move
+mesa.addEventListener('wheel', function (e) {
+  e.preventDefault(); mexeu = true;
+  if (e.ctrlKey || e.metaKey) zoomEm(e.clientX, e.clientY, Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * 0.01));  // um degrau da roda ≈ 1,6×
+  else { cam.x -= e.deltaX; cam.y -= e.deltaY; aplica(); }
+}, {passive: false});
+var dedos = {}, pinca = 0;
+function nDedos() { return Object.keys(dedos).length; }
+mesa.addEventListener('pointerdown', function (e) {
+  if (e.target.closest && e.target.closest('.nome')) return;
+  dedos[e.pointerId] = {x: e.clientX, y: e.clientY}; pinca = 0;
+  try { mesa.setPointerCapture(e.pointerId); } catch (err) {}
+  mesa.classList.add('pan');
+});
+mesa.addEventListener('pointermove', function (e) {
+  var d = dedos[e.pointerId]; if (!d) return;
+  var ids = Object.keys(dedos);
+  if (ids.length === 1) {
+    var dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (Math.abs(dx) + Math.abs(dy) > 0) { cam.x += dx; cam.y += dy; mexeu = true; aplica(); }
+  }
+  d.x = e.clientX; d.y = e.clientY;
+  if (ids.length === 2) {
+    var a = dedos[ids[0]], b = dedos[ids[1]], dist = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinca) { mexeu = true; zoomEm((a.x + b.x) / 2, (a.y + b.y) / 2, dist / pinca); }
+    pinca = dist;
+  }
+});
+mesa.addEventListener('dblclick', function (e) {
+  // com a captura do ponteiro o duplo clique chega na mesa, não no botão da peça: acha a peça pela posição
+  var sx = (e.clientX - cam.x) / cam.z, sy = (e.clientY - cam.y) / cam.z;
+  for (var i = 0; i < pecas.length; i++) { var p = pecas[i]; if (sx >= p.x && sx <= p.x + CFG.largura && sy >= p.y && sy <= p.y + p.h) return show(i); }
+});
+function solta(e) { delete dedos[e.pointerId]; pinca = 0; if (!nDedos()) mesa.classList.remove('pan'); }
+mesa.addEventListener('pointerup', solta); mesa.addEventListener('pointercancel', solta); mesa.addEventListener('lostpointercapture', solta);
+window.addEventListener('blur', function () { dedos = {}; pinca = 0; mesa.classList.remove('pan'); });
+window.addEventListener('resize', function () { if (vista === 'mesa' && !mexeu) enquadra(); });
+
+// ---------- teclas
+function tecla(e) {
+  var k = e.key, n = parseInt(k, 10);
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (n >= 1 && n <= V.length) return show(n - 1);
+  if (k === 'm' || k === 'M') return abrirMesa();
+  if (vista === 'sozinha') {
+    if (k === 'r' || k === 'R') show(cur);
+    if (k === 'Escape' && V.length > 1) abrirMesa();
+    return;
+  }
+  var cx = mesa.clientWidth / 2, cy = mesa.clientHeight / 2, passo = 80;
+  if (k === '0') { mexeu = false; enquadra(); }
+  else if (k === '+' || k === '=') { mexeu = true; zoomEm(cx, cy, 1.2); }
+  else if (k === '-' || k === '_') { mexeu = true; zoomEm(cx, cy, 1 / 1.2); }
+  else if (k === 'ArrowLeft') { mexeu = true; cam.x += passo; aplica(); }
+  else if (k === 'ArrowRight') { mexeu = true; cam.x -= passo; aplica(); }
+  else if (k === 'ArrowUp') { mexeu = true; cam.y += passo; aplica(); }
+  else if (k === 'ArrowDown') { mexeu = true; cam.y -= passo; aplica(); }
+  else return;
+  if (k.indexOf('Arrow') === 0) e.preventDefault();
+}
+document.addEventListener('keydown', tecla);
+f.addEventListener('load', function () { try { f.contentDocument.addEventListener('keydown', function (e) { tecla(e); }); } catch (e) {} });
+
+window.__seletor = {cam: cam, pecas: pecas, vista: function () { return vista; }};
+if (CFG.abrir === 'mesa' && V.length > 1) abrirMesa(); else show(0);
 </script></body></html>"""
 
 
@@ -46,15 +218,23 @@ def main():
     ap.add_argument("variantes", nargs="+", help="arquivo.html:Nome descritivo")
     ap.add_argument("--titulo", default="Variantes")
     ap.add_argument("--recomendada", type=int, default=0)
+    ap.add_argument("--abrir", choices=("mesa", "sozinha"), default="mesa", help="vista inicial (padrão: mesa com 2 ou mais variantes)")
+    ap.add_argument("--largura", type=int, default=1280, help="largura de cada variante na mesa, em px")
+    ap.add_argument("--altura", type=int, default=860, help="altura mínima de cada variante na mesa, em px; cresce até o conteúdo")
+    ap.add_argument("--colunas", type=int, default=0, help="colunas da mesa (padrão: automático)")
     a = ap.parse_args()
     vs = []
     for x in a.variantes:
         path, _, nome = x.partition(":")
         vs.append({"n": nome or os.path.splitext(os.path.basename(path))[0], "h": open(path, encoding="utf-8").read()})
     js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
+    cfg = dict(abrir=a.abrir, largura=max(320, a.largura), altura=max(320, a.altura), colunas=max(0, a.colunas))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    open(a.out, "w", encoding="utf-8").write(PAGE.replace("__T__", html.escape(a.titulo)).replace("__V__", js(vs)).replace("__R__", str(a.recomendada)))
-    print("gravado", a.out, "·", len(vs), "variantes")
+    # as variantes entram por último: o HTML delas pode conter qualquer texto, inclusive os marcadores
+    page = PAGE.replace("__T__", html.escape(a.titulo)).replace("__R__", str(a.recomendada)).replace("__C__", js(cfg))
+    open(a.out, "w", encoding="utf-8").write(page.replace("__V__", js(vs)))
+    vista = a.abrir if len(vs) > 1 else "sozinha"
+    print("gravado", a.out, "·", len(vs), "variantes", "· abre em:", vista)
 
 
 if __name__ == "__main__":

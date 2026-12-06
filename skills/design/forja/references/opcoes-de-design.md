@@ -1,4 +1,4 @@
-# 5 opções de design (Forja v2.15.3)
+# 5 opções de design (Forja v2.15.3; bloco de gosto, pacotes próprios medidos e mesa na v3.1)
 
 Detalhe da seção 4.2 do `SKILL.md`. Substitui a escolha entre 4 paletas aplicadas numa mini tela (v2.10). O usuário escolhe entre **5 opções de design completas**: estilo e cor, não só o acento. Duas são mais vibrantes, duas mais elegantes e uma é a base da casa nas cores do produto. Todas são refinadas. "Vibrante" não quer dizer barulhenta, e "elegante" não quer dizer apagada.
 
@@ -37,6 +37,31 @@ Use-a nos 2 ou 3 concorrentes que mais pesam e numa referência de qualidade, e 
 - **Fontes**: fonte paga da fonte vira a aberta mais próxima, anotada em "Swaps". Nunca se copiam os arquivos de fonte do concorrente.
 - **Imagens do concorrente**: aparecem só no canvas de referência (o `source.<ext>`, que não vai para o repositório nem para o pacote). Nenhuma peça do pacote usa nome, logo, texto ou foto deles.
 
+**O que foi medido vira um bloco de gosto por referência** (v3.1). Em `build/referencias_visuais.py`, cada concorrente medido e cada referência de qualidade leva, além dos campos acima, o bloco no formato do cabeçalho de um canvas da `extract-taste`:
+
+```
+Feels:  denso e técnico; fundo escuro, quase sem cor; motion que mal se nota
+Rules:  - Tinta #ededed / #a1a1a1 / #6e6e6e sobre #0b0b0c; nunca texto branco puro
+        - Títulos 500 em 44/46, tracking -0.025em; corpo 15/24 em 400
+        - Uma coluna de texto ≈ 45% da largura, à esquerda; seções 3× o espaço interno
+Swaps:  nenhuma
+Avoid:  acento saturado fora de status, sombra em fundo escuro, peso acima de 500
+```
+
+- De 3 a 6 regras, **uma linha cada** (até 130 caracteres), **cada uma com número**.
+- Uma regra só entra se um modelo capaz, ouvindo "faça parecido com isto", erraria sem ela: um peso estranho, um tracking, um cinza tingido no lugar do cinza puro.
+- Números exatos para tipo, cor, borda e tempo. **Layout em proporção e relação** ("coluna ≈ 45% da largura", "a imagem sangra na borda direita"), nunca em coordenada: a regra precisa caber numa página que a referência nunca teve.
+- Valor lido a olho leva `≈`.
+
+**Os seus pacotes também se medem** (v3.1). Antes da tabela das 5, leia os pacotes anteriores do mesmo dono que ele elogiou (`state/guardados.json`, quando o produto tem história, e o que ele disse nas conversas: "esse ficou 8", "gostei dessa tela"):
+
+- os valores vêm **do código, não do print**: o `brand.py` e o `tokens.json` do pacote dizem a tinta, a escala de tipo, os raios, as sombras e as curvas. Código que você tem vale mais que qualquer medição;
+- escreva um bloco de gosto para cada pacote elogiado em `referencias_visuais.py`, com `origem: "proprio"`, e o que o dono disse dele em uma linha;
+- uso: a opção **da casa** parte desses números (o que ele já aprovou em tipo, densidade, raio e motion) e troca o que é do produto (primária, marca pequena, figura). As outras quatro dizem em `posição` como se afastam dela;
+- o que **não** se repete continua valendo: a primária e a marca pequena de um pacote anterior não voltam (`docs/forja/paletas-usadas.md`).
+
+Sem pacote anterior elogiado, a opção da casa parte do `estilo-base.md`, como antes.
+
 ## 2. A tabela das 5 (antes de desenhar)
 
 Escreva em `build/opcoes.py` uma linha por opção:
@@ -54,6 +79,7 @@ Escreva em `build/opcoes.py` uma linha por opção:
 | densidade | arejada, média ou densa |
 | motion | a assinatura (ex.: "número que conta", "sheet com mola curta", "corte seco") |
 | custo/risco | o que ela exige ou arrisca (ex.: "foto forte para funcionar", "contraste do coral no branco") |
+| gosto | o bloco **Feels / Rules / Swaps / Avoid** da opção (formato da seção 1), em `build/gosto.md`: um título `## <n> · <nome>` e o bloco embaixo |
 
 Regras da mistura:
 - **2 vibrantes**: cor saturada como identidade, em blocos, no número-herói, em superfícies inteiras, em duotons. Nunca em gradiente de lavagem, glow ou texto em gradiente. Exemplos de direção (não de valor): cor primária forte com tinta escura; dois tons complementares em blocos; fundo colorido com cartões brancos.
@@ -62,6 +88,14 @@ Regras da mistura:
 - **Diferença real**: cada par de opções difere em pelo menos 3 destes eixos: família de cor, par de fontes, forma, densidade, superfície e modo (claro ou escuro). Duas opções que só trocam a cor são uma opção só.
 - **Sem repetir produtos anteriores**: a primária e a marca pequena não repetem os pacotes recentes (`docs/forja/paletas-usadas.md` e o `brand.py` dos builds locais).
 - **Pedido do usuário manda**: se ele disse "cores vivas ligadas à igreja" ou "algo premium", as 5 continuam diferentes, mas todas respondem ao pedido; diga como cada uma responde.
+
+**O bloco de gosto é o contrato da opção** (v3.1). A tabela descreve; o bloco é o que quem constrói obedece, e é ele que impede a opção de derivar para a base da casa na décima tela. Escreva os 5 em `build/gosto.md` **antes** de desenhar e confira:
+
+```sh
+python3 <forja>/scripts/gosto_check.py build/gosto.md --min 5
+```
+
+O gate falha com regra sem número, regra de mais de uma linha, coordenada no lugar de proporção, menos de 3 ou mais de 6 regras, bloco sem `Swaps` ou sem `Avoid`, e duas opções com as mesmas regras (são uma opção só). Regra que aparece nas 5 é piso da casa (seção 3), não o que diferencia: o gate avisa e ela sai do bloco. Cada tela-chave é construída **a partir do bloco**, não o contrário; se a tela pedir algo que o bloco proíbe, mude o bloco e diga por quê. O `entrega_check.py` cobra o `build/gosto.md` como passo da primeira etapa.
 
 ## 3. O piso de refinamento (vale para as 5)
 
@@ -78,7 +112,10 @@ Regras da mistura:
   ```sh
   python3 <forja>/scripts/seletor.py out/opcoes.html build/opcoes/1-coral.html:"Coral e tinta · vibrante" … --titulo "<Produto> · 5 opções" --recomendada 3
   ```
-- Rode `slop_check.py` e `contrast.py` nas 5 antes de mostrar.
+- **O arquivo abre na mesa** (v3.1): as 5 lado a lado, cada uma com o nome em cima, com zoom (⌘/Ctrl + rolagem ou pinça) e pan (arrastar ou rolar). É onde se compara e se mistura: clicar no nome copia "2 · Dois tons" para colar na resposta. Duplo clique numa opção, ou a tecla do número, abre ela **sozinha**, em tamanho real e com o motion; `Esc` ou `M` volta para a mesa, `0` enquadra tudo. A mesa é para comparar; **a escolha se confirma olhando a opção sozinha**, porque reduzida ninguém julga tipo nem motion.
+  - `--largura` e `--altura` dão o tamanho de cada opção na mesa (padrão 1280 × 860; a altura cresce até o conteúdo). Só mobile: `--largura 520`.
+  - `--abrir sozinha` volta ao comportamento antigo (uma por vez). As 3 direções de estrutura (4.5) usam o mesmo seletor.
+- Rode `slop_check.py` e `contrast.py` nas 5 antes de mostrar, e o `gosto_check.py` no `build/gosto.md`.
 - **Parada** (usuário presente): envie `out/opcoes.html` com SendUserFile (`display: render`) e pergunte com AskUserQuestion. A recomendada vai primeiro, com o porquê em 1 linha. Ele pode misturar ("paleta da 2 com a fonte da 4"): aplique a mistura numa sexta tela e confirme antes de seguir.
 - **Rejeitou as 5**: pergunte o que incomodou, reescreva a tabela com o motivo e diverja de novo. Não ajuste as mesmas.
 - **Ninguém para responder** ou lote: siga a recomendada e diga isso na entrega.
@@ -86,6 +123,7 @@ Regras da mistura:
 ## 5. Depois da escolha
 
 - Os tokens da opção escolhida viram o `brand.py` (cores por papel, fontes, raios, sombras, motion) e o Design System (`design-system.md`).
+- O **bloco de gosto** da escolhida vai para o `design_brief.py` e, no handoff, para a seção "Gosto" do `DESIGN.md` (`lancamento-e-handoff.md`). Numa mistura ("paleta da 2 com a fonte da 4"), reescreva o bloco da sexta tela e passe o `gosto_check.py` de novo. Os blocos das descartadas ficam em `build/gosto.md`, com o motivo em Decisões.
 - Registre em `design_brief.py` → Decisões ("Opção 3 · Coral e tinta, escolhida em <data>; descartadas: …, porque …") e acrescente a primária em `docs/forja/paletas-usadas.md`.
 - No canvas, a página **Direções** guarda as 5 opções numa linha (a escolhida marcada na legenda) e, abaixo, as 3 direções de estrutura (4.5).
 - As 3 direções de estrutura são feitas já no estilo escolhido. Se o usuário pedir menos paradas ("constrói direto"), pule a parada das direções e siga a estrutura recomendada; as 5 opções nunca se pulam com o usuário presente.
