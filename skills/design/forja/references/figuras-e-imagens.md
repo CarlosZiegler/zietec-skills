@@ -34,6 +34,12 @@ As telas tinham bom acabamento; as figuras pareciam desenho infantil e puxaram o
 
 O teste em uma frase, na auto-revisão e no avaliador às cegas: **"isto parece um app premium de 2026 ou um desenho de livro infantil?"** Se é desenho infantil, refaça. Ilustração lúdica só quando a opção escolhida é lúdica, e com estilo nomeado.
 
+Três regras de uso, para qualquer imagem:
+
+- **Abra toda imagem antes de usar, mesmo as que já estão no kit.** O nome do arquivo não diz o que ela mostra; uma foto usada pelo nome, desfocada atrás de um aviso, pode ser imprópria ali.
+- **Imagem gerada não leva legenda que afirme autenticidade.** "Foto real de cliente", "sem edição", "resultado em 60 dias" ao lado de uma imagem gerada é uma afirmação falsa. A tela diz como o material real entra ("fotos publicadas com autorização por escrito") e a nota da prancha diz que a imagem é ilustrativa. Par de antes e depois gerado tem de diferir de verdade (roupa, luz, dia), ou parece a mesma foto duas vezes.
+- **Mapa e globo**: imagem gerada não garante o ponto no lugar certo. O caminho é dado geográfico aberto projetado no build para um `<path>` SVG, com os pontos na latitude e longitude reais; a escolha da fonte do dado é do projeto, com o ok do usuário.
+
 ## 4. Onde o pacote precisa de imagem (mínimo com Codex ok)
 
 | Superfície | Imagem |

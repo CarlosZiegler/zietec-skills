@@ -35,6 +35,7 @@ Esta base é a **direção**. A **disciplina** de acabamento, com número e veri
 - **Números**: sans 600–700, `tabular-nums`, tracking levemente negativo nos grandes (estilo Flighty/Revolut). Um número-herói por tela, no máximo.
 - **Proibido**: fonte manuscrita ou script (Caveat, Kalam, Pacifico, Dancing Script, Indie Flower, Permanent Marker, Shadows Into Light…), condensada no corpo, monoespaçada fora de produto dev, caixa-alta longa com tracking largo.
 - Títulos com `text-wrap: balance`; nenhum texto abaixo de 12 px (legendas 12–13 px com contraste ≥ 4,5:1).
+- **Fonte de reserva com a métrica casada, no kit.** Enquanto a fonte baixada não chega, o texto aparece na reserva; se ela é mais larga, a linha quebra diferente e a tela pula ao carregar. O kit declara, para **cada família** que usa, uma face de reserva local com `size-adjust` medido (`@font-face{font-family:"<família>-fb";src:local("Arial"),local("Liberation Sans");size-adjust:<n>%}`, uma por peso quando a diferença muda) e a põe logo depois da família em `font-family`. Uma reserva casada para a sans não serve para a serifa: meça cada uma. Título no limite da largura, que quebra em uma ou duas linhas conforme a fonte, se resolve encurtando o título. Gate: `shift_check.py`.
 
 ## 3. Vidro (regra, não enfeite)
 

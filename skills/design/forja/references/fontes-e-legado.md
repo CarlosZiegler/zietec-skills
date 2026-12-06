@@ -57,6 +57,14 @@ Para cada artifact do tipo Design do inventário, grave `state/legado/<slug>.jso
 
 Antes de desenhar, **olhe** as pranchas antigas das features que continuam (renderize ou abra): o que estava bom entra como ponto de partida, não é redesenhado do zero pior.
 
+Ler o legado sem gastar o contexto:
+
+- **Uma pasta por artifact.** Baixe as pranchas de cada artifact para uma pasta própria (a pasta de downloads da sessão mistura tudo) e renderize de lá.
+- **Não liste os arquivos de um canvas grande** para saber o que ele tem: o índice já está em `state/legado/`. Para o inventário, bastam o `canvas.json` e as páginas de mapa.
+- **`variante_de`**: no inventário, marque a prancha que é a mesma tela em outro tema, idioma ou cor de plano (`"variante_de": "A-Loja-01"`). Quem vai olhar o legado sabe o que pode pular; a paridade continua cobrando o destino de todas.
+- **Documento longo** (doc de outra ferramenta): leia aba por aba, nó por nó, gravando em disco, na etapa que usa o documento.
+- **Página montada no navegador**: quando a leitura normal devolve só título e descrição, leia os textos no pacote que a própria página serve ou abra no navegador; não é bloqueio do site.
+
 ## 4. Mapa de features (`state/features.json`)
 
 Toda feature pedida em qualquer fonte ou já desenhada em qualquer geração:
@@ -79,16 +87,25 @@ Toda feature pedida em qualquer fonte ou já desenhada em qualquer geração:
 
 Quando o usuário elogia ou aprova algo específico ("gostei do design", "essa tela ficou boa", "essa foto"), registre **na hora**: `{"id": "g03", "arquivo": "build/imagens/luiz.webp", "sha": "…", "frase": "ele é imagem do produto", "data": "2026-12-05"}`. Um guardado só sai ou muda com `substituido_por` e `ok_do_usuario`. Rodada nova começa lendo os guardados.
 
+### 5b. Ficou de fora: o que saiu de propósito continua registrado (`state/ficou-de-fora.json`)
+
+É outro arquivo porque é outro sentido. O guardado **tem de continuar no pacote**; o que ficou de fora **saiu por decisão** (seção que não coube, tela adiada para outro canvas, conteúdo sem fonte) e tem de continuar **registrado**, para aparecer na entrega e voltar na próxima rodada: `{"itens": [{"id": "x04", "o_que": "Segundo depoimento na landing do celular", "motivo": "a prancha passava do limite de altura", "origem": "M-Landing", "para_onde": "página Depoimentos"}]}`. Cada item diz `o_que`, `motivo` e `origem`. Guardar um corte em `guardados.json` faz o gate acusar `guardado-sumiu` em tudo o que foi cortado.
+
 ## 6. Onde o build mora
 
 O workspace da sessão some. No fim de cada rodada, guarde `build/`, `state/`, `contexto/` e `project/` num lugar que dure: o repositório dos produtos ou uma pasta do usuário (peça a pasta no pré-voo). A entrega diz onde ficou (`state/entrega.json`: `guardado_em`).
+
+Ao trocar de workspace (rodada nova, sessão nova), `state/`, `contexto/` e os arquivos de `prova` **viajam juntos**: a `prova` de uma fonte é um caminho relativo ao workspace, e uma fonte lida numa rodada vira `fonte-sem-prova` na seguinte se a extração ficou para trás.
 
 ## 7. Pacote grande: um canvas por superfície
 
 Passou de **150 pranchas**, divida: App, Plataforma (painel), Site e checkout, e Produto (doc, flows, pitch, mapa de features, paridade), mais o Design System e um índice com todos os links. Um canvas de 400 pranchas fica lento, difícil de revisar e esconde o que falta. Os títulos seguem `<Produto> · <superfície>` e os flows que cruzam superfícies moram no canvas Produto, com link para as telas.
 
+**Ordem.** O canvas Produto abre o trabalho, não fecha: fontes, pesquisa, referências visuais dos concorrentes, brief de design, leis, mapa de features e a verdade única (`build/cenarios.py`) ficam prontos **antes do primeiro canvas de telas** (`entrega_check.py --fase inicio`). Os canvases de telas leem esses registros do workspace; nenhum repete a pesquisa. O doc, o pitch e os flows de ponta a ponta do canvas Produto fecham no fim, quando as telas existem. Tela que depende de um canvas que ainda não existe fica em `ficou-de-fora.json` com `para_onde`.
+
 ## 8. Gates
 
 - Antes do build: `fontes_check.py --so-fontes` (lista completa, lida e confirmada).
-- Antes de publicar: `fontes_check.py --state state --project <pastas> --uploads <envios>` (paridade, features e guardados) e `entrega_check.py --historico`.
+- Antes de publicar: `fontes_check.py --state state --project <pastas> --uploads <envios>` (paridade, features, guardados e o que ficou de fora) e `entrega_check.py --historico`.
+- Na etapa de um canvas, num pacote dividido: `fontes_check.py … --project <pasta do canvas> --superficie <nome>`. Só as features dessa superfície contam como FAIL; as das outras e as pranchas antigas ainda sem destino saem numa linha, como pendentes. O gate do pacote é a rodada final, sem `--superficie` e com todas as pastas.
 - Na entrega: contagens por status (fontes lidas, pranchas antigas por destino, features por status, guardados) e a lista do que ficou `em aberto`.

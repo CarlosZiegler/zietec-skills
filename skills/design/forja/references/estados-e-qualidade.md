@@ -38,6 +38,9 @@ Para cada tela, marque cada item como **vale** (com o que a tela mostra), **não
 - Um só componente de estado vazio no produto.
 - Carregar ou trocar rótulo não muda o tamanho do elemento (o rótulo fica invisível sob o spinner; o elemento tem a largura do rótulo mais longo). Mensagem de erro de formulário não empurra o botão: o espaço dela já existe, ou ela aparece abaixo do botão. Skeleton tem a geometria do conteúdo final. Gate: `scripts/shift_check.py`.
 - Estados de interação (hover, pressionado, foco, desabilitado, carregando, selecionado) vêm de uma matriz no `brand.py`, não são redesenhados em cada tela.
+- **Sessão expirada e aviso por cima de dado ganham fundo neutro.** Atrás do diálogo fica um esqueleto, sem nome, valor, e-mail inteiro nem conversa: quem pega o aparelho com a sessão vencida não pode ler o que estava na tela.
+- **Ação que publica algo para o cliente tem confirmação e desfazer.** A confirmação diz o que sai, para quem e quando (agora ou agendado); depois, a tela diz a hora em que a pessoa é avisada e oferece desfazer enquanto der. O mesmo padrão em toda superfície do produto: publicar de um jeito no celular e de outro no painel é incoerência.
+- **Uma prancha por momento.** "Antes de responder", "rascunho", "enviado" são pranchas diferentes; uma tela só não serve para quatro passos de um fluxo (`coerencia.md` §4).
 
 ## 2. Fixture de pior caso
 
@@ -113,3 +116,12 @@ Renderize e olhe; não revise só o HTML.
 | Motion | Só onde ajuda; abrir mais devagar que fechar; respeita reduced motion |
 
 Classifique os achados (bloqueia ou engana > atrasa > parece descuidado), corrija dentro do escopo, renderize de novo e guarde a lista do que mudou.
+
+**Olhe em tamanho de leitura.** A folha de contato em escala reduzida serve para ver o conjunto; ela esconde o estouro de 100 px, o texto apertado e o cabeçalho que quebrou. Toda prancha que mudou é aberta no tamanho em que a pessoa lê, **o índice do canvas inclusive** (é a primeira coisa que o usuário abre). O que não foi olhado nesse tamanho é dito na entrega, sem arredondar.
+
+## 7. Dinheiro na tela
+
+- **Custo recorrente e taxas ficam à vista junto do preço, com o total do período.** Onde aparece o preço aparece o que mais será cobrado (taxa mensal, frete, taxa da loja) e a soma do período mínimo ("R$ 1.200 + 12 × R$ 25,00 = R$ 1.500,00 em 12 meses"). Taxa que só aparece no checkout, ou só no fim da página, é o achado mais comum de quem avalia de fora.
+- **Uma moeda só por cobrança.** A tela diz em que moeda a pessoa é cobrada e o botão repete esse valor ("Pagar R$ 1.200"). A conversão para a moeda dela é uma linha de apoio, marcada como estimativa ("cerca de US$ 226 no câmbio de hoje; o valor final é o do seu banco"); nunca dois valores com cara de preço.
+- **Parcela, percentual e total batem na mesma tela**, e a legenda da parcela usa o total que a tela mostra (com o cupom, com o item a mais). O `coerencia_check.py` refaz as contas.
+- **Prazo em dinheiro tem data.** "Cai em até 1 dia útil" e "libera depois de 7 dias" aparecem com a data calculada ao lado, a mesma em toda tela.

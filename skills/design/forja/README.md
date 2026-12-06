@@ -1,6 +1,6 @@
-# Forja (v2.15.3)
+# Forja (v2.17.0)
 
-> Versão atual: **v2.15.3** (2026-12-04). A v2 começou em 2026-11-22. A v1 continua congelada em [forja-v1](../forja-v1/) (commit `64941bb`), para comparar ou voltar. Histórico completo: [CHANGELOG](../../../docs/forja/CHANGELOG.md).
+> Versão atual: **v2.17.0** (2026-12-06). A v2 começou em 2026-11-22. A v1 continua congelada em [forja-v1](../forja-v1/) (commit `64941bb`), para comparar ou voltar. Histórico completo: [CHANGELOG](../../../docs/forja/CHANGELOG.md).
 
 **Da ideia ao pacote de produto, e de uma versão à próxima sem perder nada.** Uma ideia de app ou micro-SaaS entra (texto, link de um produto parecido, PDF ou print). Sai um pacote completo no Claude Design, pronto para mostrar a sócio, investidor ou cliente e para entregar ao Claude Code.
 
@@ -12,6 +12,9 @@
 | **Veredito de produto** | Antes de qualquer tela: vale construir? ICP, ativação, preço e canal (skill `produto`). |
 | **Nome** | Torneio de nomes, com checagem de conotação em PT, DE e EN (skill `nome`). |
 | **Pesquisa** | Mercado, concorrentes, preços e flows reais (Mobbin, Appllama), sempre com fonte. |
+| **Fontes e legado (v2.16)** | Produto com história: toda fonte lida com prova, cada prancha antiga com destino, mapa de features como escopo, o que o usuário aprovou guardado e o que saiu de propósito registrado. |
+| **Verdade única e coerência (v2.17)** | Pessoas, fatos e fluxos de exemplo num arquivo só, antes das telas, e um gate que confere as telas contra ele: continuidade de fluxo, agregados que fecham, papel × dado. |
+| **Avaliação às cegas (v2.17)** | Quem não construiu percorre os fluxos pelos prints (os mesmos fluxos do gate), com pedido pronto, P0 a P3, dez heurísticas e uma ordem de correção. |
 | **5 opções de design (v2.15.3)** | 2 vibrantes, 2 elegantes e 1 da casa, a partir dos concorrentes (medidos com a `extract-taste`, se aprovada), com a tela-chave real e um seletor; o usuário escolhe ou mistura. |
 | **Direções** | Brief de design e 3 direções de estrutura da tela-chave no estilo escolhido, com a escolhida marcada. |
 | **Design system** | Artifact do tipo Design System com tokens, componentes, matriz de estados e auditoria, instalado no canvas. |
@@ -35,7 +38,8 @@ Cada produto tem **direção de arte própria**: estilo e cor escolhidos entre 5
 1. **Overview antes de construir**, com as correções que a pesquisa trouxe. Se o usuário pedir, a sessão para aqui até o "ok".
 2. **Um subagente por produto**. Em lote, a Forja faz o primeiro, espera a aprovação e só então replica.
 3. **Gates locais antes de publicar**: tudo é medido no Chromium. Nada é verificado depois de publicado.
-3b. **Progresso e retomada**: publicação em lotes e `state/progresso.md` a cada etapa; uma queda de sessão retoma de onde parou.
+3b. **Progresso e retomada**: a seção de cada etapa no `state/progresso.md` antes de começar, publicação em lotes pequenos com `lote.py` e `state/publicado.json` a cada um; uma queda de sessão retoma pelo disco.
+3c. **O que vale para o produto inteiro vem primeiro**: pesquisa, referências, leis e verdade única antes do primeiro canvas de telas (`entrega_check.py --fase inicio`).
 4. **Atualização no mesmo link** para ajuste, pivô ou feature nova, sem versão nova. **Versão nova** só a pedido explícito: abre artifacts novos, e as versões antigas ficam congeladas.
 4b. **Protótipo navegável** por último, só se o usuário pedir.
 5. **Entrega** com a lista de todos os links, agrupados por versão.
@@ -53,6 +57,10 @@ forja/
 │   ├── glossario/                   # v2.15.3: cópia do software-craft-glossary (MIT)
 │   ├── figuras-e-imagens.md         # v2.15.3: Codex por padrão, figura híbrida, padrão mínimo de qualidade, superfícies obrigatórias
 │   ├── prototipo-navegavel.md       # v2.15.3: protótipo HTML navegável, último passo, só se pedido
+│   ├── fontes-e-legado.md           # v2.16: inventário de fontes, destino de cada prancha antiga, mapa de features, guardados × ficou de fora
+│   ├── coerencia.md                 # v2.17: a verdade única (cenarios.py), o que cada prancha declara e o gate de coerência entre telas
+│   ├── avaliacao-as-cegas.md        # v2.17: pedidos prontos (telas; doc e pitch), P0 a P3, dez heurísticas, regra de correção
+│   ├── retomada-e-publicacao.md     # v2.17: os quatro registros, lote.py, retomar depois de queda, corrigir uma prancha publicada
 │   ├── fluxo-de-trabalho.md         # como a sessão anda: ideia → overview → subagente → portões → entrega
 │   ├── brief-novo-produto.md        # modelo de prompt para o subagente que constrói um produto
 │   ├── atualizar-produto.md         # ajuste, pivô, links/referências, retrofit de idiomas (mesmo link)
@@ -68,38 +76,42 @@ forja/
 │   ├── imagens-codex.md             # imagens geradas com o Codex CLI do usuário
 │   └── lancamento-e-handoff.md      # screenshots de loja, storyboard do teaser, DESIGN.md/PRD.md/CLAUDE.md
 ├── scripts/                         # veja a tabela abaixo
-└── tests/                           # v2.15.3: fixture.py (produto de teste com defeitos plantados) e rodar.py
+└── tests/                           # fixture.py e fixture_v217.py (produtos de teste com defeitos plantados) e rodar.py (57 testes)
 ```
 
 ## Scripts
 
-Os gates saem com código 1 quando há falha. A entrega só sai com todos em zero.
+Os gates saem com código 1 quando há falha, e com código 2 e linhas `FONTES` quando não dá para medir com as fontes do produto (v2.17). A entrega só sai com todos em zero. Rode sempre os scripts desta pasta; uma cópia em `build/` envelhece.
 
 | Script | O que faz |
 |---|---|
 | `preflight.py` | **v2.15.3.** O que a máquina do build tem (Python, Chromium, Node, git, rede, Codex) e o que o agente viu (Mobbin, Codex remoto, subagentes), em `state/preflight.json`. |
+| `fontes_check.py` | **v2.16.** Gate: toda fonte lida com prova, cada prancha antiga com destino, cada feature com tela e flow, guardados no pacote. **v2.17**: `ficou-de-fora.json` (o que saiu de propósito, com motivo) e `--superficie` para a etapa de um canvas. |
+| `entrega_check.py` | **v2.16.** Portão do workflow: cada passo deixou seu arquivo; landing completa, amostra com uma história só, doc e pitch ocupados, fase final. **v2.17**: `--fase inicio` (antes do primeiro canvas de telas), `--canvas`, prancha acima de 8.000 px, frase de bastidor na tela, `state/coerencia.json`. |
+| `coerencia_check.py` | **v2.17.** Gate de coerência entre telas contra `build/cenarios.py`: continuidade de fluxo, valor e data fora dos fatos da pessoa, parcela × total, percentual × base, dia da semana, contadores e somas, aviso indiscreto, papel × dado; carrega as regras do produto de `build/gates/coerencia_regras.py`. |
+| `lote.py` | **v2.17.** Publicação em lotes: monta cada lote com um `canvas.json` que só aponta para o que já subiu, grava `state/publicado.json` (versão e sha por arquivo), confere o disco contra o publicado e contra a cópia anterior. |
 | `fetch_fonts.py` | Baixa as fontes do Google Fonts para woff2 e gera um `local.css`, para medir e fotografar sem rede. |
-| `preview.py` | Renderizador mínimo de `.dc.html`: preenche holes (escapados, como no runtime), `sc-for` e `sc-if`, e mede no Playwright. |
+| `preview.py` | Renderizador mínimo de `.dc.html`: preenche holes (escapados, como no runtime), `sc-for` e `sc-if`, e mede no Playwright. **v2.17**: caminho de fontes absoluto, pasta e arquivos conferidos, e `document.fonts` conferido em cada prancha. |
 | `verify_pages.py` | Overflow das páginas de tamanho fixo (doc A4 e pitch), com screenshots. |
 | `checklogic.js` | Roda cada `class Component` no Node: JSON do `data-props`, holes do template contra `renderVals()` e todos os handlers. |
-| `check_links.py` | Links entre arquivos, seletor EN·PT·DE, `<html lang>`, `{{` solto e sobras do idioma errado. |
+| `check_links.py` | Links entre arquivos, seletor de idioma (qualquer conjunto, `--langs`), `<html lang>`, `{{` solto e sobras do idioma errado. **v2.17**: prefixos reservados ditos na mensagem, `data-um-idioma`, seletor conferido também fora da convenção de nomes. |
 | `contrast.py` | Contraste WCAG dos pares de cor declarados em `brand.py`. |
 | `i18n.py` | `T(pt, en, de)`, nomes de arquivo por idioma e formatos de número, data e moeda. |
 | `i18n_check.py` | Gate: `T()` no topo do módulo congela o idioma (EN/DE saíam em PT). |
 | `holes_check.py` | Gate: hole com HTML no valor (um `<svg>` de ícone) aparece como código na tela. |
-| `overlap_check.py` | Gate: texto sobre texto, controle sobre texto, elemento absoluto com lista cobrindo a tela. |
+| `overlap_check.py` | Gate: texto sobre texto, controle sobre texto, elemento absoluto com lista cobrindo a tela, moldura de mockup sobre texto. **v2.17**: `<details>` fechado fica de fora. |
 | `bars_check.py` | **v2.15.** Gate: conteúdo atrás de tab bar, dock, composer, CTA fixo ou home indicator, e elemento cortado pela dobra ou pela lateral. |
-| `trunc_check.py` | **v2.15.** Gate: texto cortado por largura, por reticências ou pelo recorte de cartão, pílula ou nó. |
+| `trunc_check.py` | **v2.15.** Gate: texto cortado por largura, por reticências ou pelo recorte de cartão, pílula ou nó. **v2.17**: texto só para leitor de tela e `<details>` fechado não são corte. |
 | `parity_check.py` | **v2.15.** Gate entre versões: cada prancha antiga tem destino (mantida, equivalente, descontinuada com motivo…). Zero "faltando". |
-| `prints.py` | **v2.15.** Prints 2x de todas as pranchas com id estável em `prints/index.json`, e versão longa das telas que rolam. |
+| `prints.py` | **v2.15.** Prints 2x de todas as pranchas com id estável em `prints/index.json`, e versão longa das telas que rolam. **v2.17**: `--fluxos build/cenarios.py` gera o material da avaliação às cegas (uma pasta por fluxo, todos os passos, `TAREFA.md`). |
 | `deck_check.py` | **v2.15.** Gate do deck (tipo Slides): área segura, `object-fit: cover` que corta a tela, imagem cortada, celulares encavalados. Grava um PNG por slide. |
-| `_common.py` | **v2.15.** Base dos gates por prancha: pré-visualização, fontes locais, `/_blob/<id>` trocado pelo arquivo local. |
-| `slop_check.py` | Passe anti-slop: contagens objetivas de gradiente, sombra, cartão dentro de cartão, travessão etc. **v2.15.3**: eyebrow, palavra em itálico no título, seções numeradas em landing e pitch, seta no fim de link (Frontier Design Benchmark). |
+| `_common.py` | **v2.15.** Base dos gates por prancha: pré-visualização, fontes locais (conferidas, v2.17), `/_blob/<id>` trocado pelo arquivo local. |
+| `slop_check.py` | Passe anti-slop: contagens objetivas de gradiente, sombra, cartão dentro de cartão, travessão etc. **v2.15.3**: eyebrow, palavra em itálico no título, seções numeradas em landing e pitch, seta no fim de link (Frontier Design Benchmark).  **v2.17**: tabela longa sem custo quadrático; `--base-css` avisa classe da tela que repete um nome do kit. |
 | `forja_runtime.js` | **v2.15.3.** Runtime mínimo das pranchas fora do canvas (holes, `sc-for`, `sc-if`, eventos, `setState`, `<dc-import>`, links), com reconciliação de nós. Base do protótipo e do `shift_check`. |
-| `shift_check.py` | **v2.15.3.** Gate: salto de layout ao carregar (CLS) e depois de cada toque (controle que muda de tamanho ou sai do lugar, conteúdo acima que se mexe). Base: `fix-layout-shift` do Emil. |
+| `shift_check.py` | **v2.15.3.** Gate: salto de layout ao carregar (CLS) e depois de cada toque (controle que muda de tamanho ou sai do lugar, conteúdo acima que se mexe). Base: `fix-layout-shift` do Emil.  **v2.17**: `data-shift="intencional"` vale também ao carregar. |
 | `traducao_check.py` | **v2.15.3.** Gate: trecho de outro idioma nas versões EN · PT · DE (o defeito dos itens de paridade em alemão no Empore). |
 | `leis_check.py` | **v2.15.3.** Gate das leis do produto (lei-exemplo, regra sem lei, autoridade, campos) e gerador do `LEIS.md`. |
-| `imagens_check.py` | **v2.15.3.** Gate: landing, boas-vindas, estado vazio, capa do pitch e loja com imagem gerada (`/_blob/`) quando o Codex estava ok no pré-voo; nada de caminho local. Nasceu no Heimo (0 imagens). |
+| `imagens_check.py` | **v2.15.3.** Gate: landing, boas-vindas, estado vazio, capa do pitch e loja com imagem gerada (`/_blob/`) quando o Codex estava ok no pré-voo; nada de caminho local. Nasceu no Heimo (0 imagens).  **v2.16**: nenhum corpo desenhado em SVG, inventário de figuras. **v2.17**: pacote em vários canvases, todas as pastas juntas. |
 | `seletor.py` | **v2.15.3.** Junta N variantes (5 opções, 3 direções) num HTML com a pílula de troca. |
 | `prototipo.py` | **v2.15.3.** Protótipo navegável num HTML só e a checagem da navegação (links quebrados, erros ao tocar, telas inalcançáveis). |
 | `gen_images.py` | Gera as imagens do pacote com o Codex CLI do usuário. |
@@ -118,8 +130,19 @@ FORJA_FONTS=build/fonts python3 scripts/overlap_check.py project/*.dc.html
 python3 scripts/bars_check.py project --fonts build/fonts --blobs build/blobmap.json
 python3 scripts/trunc_check.py project --fonts build/fonts
 python3 scripts/shift_check.py project --fonts build/fonts
+python3 scripts/coerencia_check.py --ws . --project project --json state/coerencia.json
 python3 scripts/traducao_check.py project --screen-base de --doc-base de --keep state/nao_traduzir.txt
 python3 scripts/leis_check.py build/leis.py --ids state/ids.json --md build/handoff/LEIS.md --lang de --produto "Nome"
+
+# portão do workflow: antes das telas, antes de publicar, antes da mensagem de entrega
+python3 scripts/entrega_check.py --ws . --fase inicio
+python3 scripts/entrega_check.py --ws . --project project --render
+python3 scripts/entrega_check.py --ws . --project project --fase final
+
+# publicação em lotes e material da avaliação às cegas
+python3 scripts/lote.py app l1 --n 15            # depois de publicar: lote.py app l1 --marcar <versão>
+python3 scripts/lote.py --estado
+python3 scripts/prints.py app=app/project --fluxos build/cenarios.py --out out/avaliacao-app --fonts build/fonts
 
 # antes de tudo, e no fim (só se pedido)
 python3 scripts/preflight.py --out state/preflight.json --agente mobbin=ok codex=falta
@@ -145,7 +168,7 @@ python3 scripts/deck_check.py deck --blobs deck/blobs_local.json --shots /tmp/de
 | **Doc e pitch** | 6 seções A4 e 14 slides | Iguais, mais ativação, canal, 10 primeiros pagantes, papéis, configurações em 3 níveis e página de IA |
 | **Depois do pitch** | — | **Lançamento** (loja e teaser) e **handoff** (`DESIGN.md`, `PRD.md`, `CLAUDE.md`) |
 | **Verificação** | Overflow, lógica, links, contraste | Isso e mais: simplificar, gridlines, pior caso, anti-slop, holes, idioma congelado, sobreposição, **barras e dobra, truncamento, paridade e deck** |
-| **Scripts** | 7 | 25 (v2.15.3), com testes |
+| **Scripts** | 7 | 30 (v2.17.0), com 57 testes |
 | **Versões** | Atualizar no mesmo link | Isso e mais: **versão nova sem perder conteúdo** (paridade), artifacts organizados com índice, prints com id estável, deck a partir dos prints, diagramas medidos |
 | **Imagens** | Geradas no fluxo | Codex CLI do usuário, como assets `/_blob/`; pessoa real só em moldura |
 
@@ -157,6 +180,8 @@ Resumo por versão da v2:
 - **2.13–2.14**: gates de hole, idioma e sobreposição.
 - **2.15**: versões, paridade, barras e dobra, truncamento, prints e deck.
 - **2.15.3**: pré-voo e escopo, 5 opções de design, ajuste sem versão nova, leis do produto (TanStack Oracles), glossário de craft, saltos de layout, tradução, regras do benchmark da Contra, avaliador às cegas, progresso e retomada, protótipo navegável no fim, testes dos gates.
+- **2.16**: fontes e legado com prova de leitura, portão do workflow, figuras sem boneco, diário do processo, verdade única antes das telas.
+- **2.17**: fontes conferidas nos gates de layout, coerência entre telas como gate, moldes da avaliação às cegas, retomada e publicação em lotes com registro, ordem em pacote de vários canvases.
 
 ## Voltar para a v1
 

@@ -91,6 +91,7 @@ Designers profissionais compararam sites e apps feitos por modelos com os de des
 - Voz ativa, segunda pessoa, números em algarismos ("8 dias úteis").
 - `…` e não `...`; "Carregando…"; aspas tipográficas (“ ” em PT/EN, „ “ em DE).
 - Leia em voz alta: se a frase serve para o concorrente sem mudar nada, reescreva com um fato do brief.
+- **Frase de bastidor na tela conta como rascunho.** "Valor de exemplo", "a confirmar com o jurídico", "o site ainda não publica isso" são recados de quem construiu para quem aprova; quem usa o produto não os lê. O valor de exemplo aparece na tela como valor, e o aviso vai na nota da prancha, fora da tela (o `entrega_check.py` acusa como `rascunho-na-tela`).
 
 ## 4. Regras de interface (Vercel, adaptadas ao `.dc.html`)
 
@@ -112,8 +113,10 @@ Designers profissionais compararam sites e apps feitos por modelos com os de des
 1. **Contagens**:
 
    ```bash
-   python3 build/slop_check.py project --radii <escala do contrato> [--allow-gradient <arquivo>]
+   python3 scripts/slop_check.py project --radii <escala do contrato> [--allow-gradient <arquivo>] [--base-css build/kit_base.css]
    ```
+
+   Rode o script **da skill**, nunca uma cópia em `build/`: a cópia envelhece e volta a dar, prancha por prancha, o aviso que a skill já junta num só (o gradiente do CSS do kit sai como um `gradiente-no-kit`). Com `--base-css`, o CSS de uma prancha que reusa um nome de classe do kit sai como `classe-colide-com-o-kit`.
 
    Metas: matizes saturados ≤ 4 (acento + apoio + erro + ok), **0** raio fora da escala, **0** emoji em navegação, botão ou título, **0** gradiente de lavagem sem motivo escrito, **0** palavra ou frase de slop, **0** FAIL de interface. Corrija todo FAIL. Para cada WARN, corrija ou escreva o porquê no `design_brief.py`. Os INFO de rótulos diferentes para o mesmo destino você confere à mão: a navegação pode ter nome curto, a ação primária não pode mudar de nome.
 
@@ -129,7 +132,7 @@ Designers profissionais compararam sites e apps feitos por modelos com os de des
 
    **Crítica com rubrica** (do `critique` do Impeccable), gravada no mesmo arquivo para as telas-chave:
    - **Carga cognitiva**, 8 itens: foco único, grupos de ≤ 4, agrupamento visível, hierarquia, uma decisão por vez, ≤ 4 opções visíveis num ponto de decisão, nada para decorar de uma tela para outra, revelação progressiva. 0–1 falha = ok; 2–3 = corrigir; 4+ = crítico.
-   - **Heurísticas de Nielsen** de 0 a 4 cada (4 é excelente de verdade), e cada problema com severidade **P0–P3** (P0 bloqueia a tarefa).
+   - **As dez heurísticas de uso** de 0 a 4 cada (4 é excelente de verdade; lista em `avaliacao-as-cegas.md` §5), e cada problema com severidade **P0–P3** (P0 bloqueia a tarefa).
    - **Revisão de movimento** (Emil, `review-animations`): liste cada animação com a causa; aprove ou bloqueie; o que não ajuda a entender sai (`remove-animations`); 60 fps; overshoot só em celebração.
    - **Originalidade** (MengTo, `audit-reference-originality`): compare as telas com as referências do Mobbin/Appllama usadas; se alguma tela parece cópia de uma referência (layout, texto e ordem iguais), refaça.
 

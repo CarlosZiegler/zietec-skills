@@ -6,8 +6,9 @@ Este é o jeito que a Forja foi usada em mais de 30 produtos, com as etapas nova
 Ideia → Pré-voo (ferramentas + escopo, uma pergunta) → Produto (veredito) → Nome
       → Pesquisa + checagem por outro agente + Mobbin (orquestrador) → Overview
       → 5 opções de design → escolha → leis do produto (aprovar)
-      → Subagente: direções → escolha → construção em lotes publicados → passes de qualidade
-        → avaliador às cegas → portões
+      → verdade única (cenarios.py: pessoas, fatos, fluxos) → entrega_check --fase inicio
+      → Subagente: direções → escolha → construção em lotes publicados (lote.py) → gate de coerência
+        → passes de qualidade → avaliador às cegas → correção (verdade → gate → pranchas) → portões
       → Lançamento + handoff (DESIGN, PRD, LEIS, CLAUDE) → Entrega + lista de todos os apps
       → [só se pedido, depois dos ajustes] Protótipo navegável
 ```
@@ -58,6 +59,8 @@ Se o usuário corrigir a ideia depois ("não, o que eu queria era…"), confirme
 
 - **5 opções de design** (`opcoes-de-design.md`): o orquestrador olha os concorrentes, monta as 5 com o seletor e pergunta. Com o usuário presente, a escolha acontece antes de delegar; o subagente recebe a opção escolhida, não as 5.
 - **Leis do produto** (`leis-do-produto.md`): saem do PRD; a lista curta vai ao usuário para aprovar junto do overview ou logo depois da escolha da opção.
+- **Verdade única** (`coerencia.md`): `build/cenarios.py` com as pessoas, os fatos e os fluxos sai do PRD e dos flows, antes de qualquer tela; o subagente recebe o arquivo pronto ou a tarefa de escrevê-lo primeiro.
+- **O que vale para o produto inteiro fecha aqui.** Num pacote em vários canvases, pesquisa, referências visuais, brief, leis e verdade única são da primeira etapa (o canvas Produto abre o trabalho). `python3 scripts/entrega_check.py --ws . --fase inicio` com 0 FAIL antes de delegar o primeiro canvas de telas; os seguintes leem o workspace e não repetem nada.
 - **Mobbin e Chrome são do orquestrador.** O subagente não tem o Chrome do usuário: a pesquisa de flows no Mobbin (`flows.md` §1b) e de referências visuais é feita aqui, antes de delegar, e vai para o subagente como `build/referencias_flows.py` e `build/referencias_visuais.py`. No Empore isso não foi feito e os flows saíram sem referência real.
 
 ## 3. Delegar a construção
@@ -75,15 +78,20 @@ Cada pacote é grande: ~220 arquivos, pesquisa, 3 idiomas, verificação. Delegu
 
 Em **lote** (2–5 produtos), dispare os subagentes juntos, cada um com uma direção de arte inicial diferente (fonte + paleta + arquétipo).
 
+**Pacote em vários canvases** (acima de 150 pranchas): pergunte no pré-voo como rodar e, por padrão, use **um subagente por canvas, em sequência**, todos no mesmo workspace. A ordem é: o que vale para o produto inteiro (fontes, pesquisa, referências, leis, verdade única; `entrega_check.py --fase inicio`), depois cada canvas de telas com o gate de coerência rodando sobre **todos** os canvases que já existem, e por último o doc, o pitch e os flows de ponta a ponta. A avaliação às cegas de cada canvas é pedida pelo orquestrador, por fora do subagente que construiu.
+
 **Parada de direções**: com o usuário presente e fora de lote, o subagente devolve primeiro o `direcoes.html` e a tabela das 3 direções. Envie o arquivo ao usuário (SendUserFile, `display: render`), pergunte com AskUserQuestion e retome o mesmo subagente com a escolha.
 
 ### 3b. Progresso e retomada
 
 Um build leva mais de uma hora e a sessão pode cair (o Empore caiu com 1h06 de trabalho e só 3 arquivos publicados). Por isso:
 
-- O subagente **publica cedo e em lotes**: Design System assim que existir; depois Direções, Mobile no idioma-base, os outros idiomas, Desktop, Estados, doc, pitch, app e flows, cada bloco logo que fica pronto (até 15 arquivos por chamada).
-- A cada etapa, ele grava `state/progresso.md`: artifacts (título, slug, `base_version`), arquivos publicados por bloco, gates que já passaram e o que falta.
-- **Retomada**: se a sessão ou o subagente cair, leia `state/progresso.md` e `list_files` de cada artifact. Retome o mesmo subagente (`SendMessage`) se ele existir; senão, um novo com o brief original + "retome a partir de state/progresso.md". Nunca recomece do zero com arquivos no disco.
+Detalhe em `retomada-e-publicacao.md`. O essencial:
+
+- O subagente **publica cedo e em lotes pequenos** com `scripts/lote.py`: Design System assim que existir; depois Direções, Mobile no idioma-base, os outros idiomas, Desktop, Estados, doc, pitch, app e flows, cada bloco logo que fica pronto. O `canvas.json` de cada lote só aponta para o que já subiu.
+- **Antes de começar** cada etapa, ele escreve a seção dela em `state/progresso.md` (o que entra, feito, falta); logo depois de cada publicação, `lote.py --marcar <versão>` grava `state/publicado.json` e uma linha com a hora vai para o changelog do projeto. Comandos longos rodam separados, com a saída em arquivo.
+- **O diário é de quem executa**: o subagente escreve as linhas dele em `state/forja-log.md`, numeradas, na hora; o orquestrador acrescenta o que ele mesmo conferiu (o que abriu e rodou, não só o que leu no relatório).
+- **Retomada**: se a sessão ou o subagente cair, leia `state/progresso.md`, as últimas linhas do changelog e `lote.py --estado`; `lote.py <canvas> --conferir` diz se o disco é igual ao publicado. Não liste os arquivos de um canvas grande. Retome o mesmo subagente (`SendMessage`) se ele existir; senão, um novo com o brief original + "retome a partir de state/progresso.md". Nunca recomece do zero com arquivos no disco.
 
 O orquestrador (você) não reconstrói nada: lê o retorno, confere se os portões foram cumpridos e, se faltar algo, **retoma o mesmo subagente** com `SendMessage` (ele mantém o contexto e o build). Exemplos de retomada:
 
@@ -99,7 +107,8 @@ O orquestrador (você) não reconstrói nada: lê o retorno, confere se os port�
 - Estados: catálogo marcado por tela, página Estados com os de tela inteira e o pior caso da lista.
 - Passes de qualidade feitos (simplificar, gridlines, pior caso, anti-slop, auto-revisão) e a lista do que mudou, com as contagens do `slop_check.py` e as 6 respostas.
 - Saltos de layout (`shift_check.py`), tradução (`traducao_check.py`), leis (`leis_check.py`) e imagens (`imagens_check.py`) com 0 FAIL, com as contagens do que cada um mediu.
-- Avaliador às cegas feito por um subagente que não construiu (P0 e P1 corrigidos), ou a entrega diz que não houve.
+- Coerência entre telas (`coerencia_check.py`, todas as pastas `project` juntas) com 0 FAIL e as contagens.
+- Avaliador às cegas feito por um subagente que não construiu, com o pedido de `avaliacao-as-cegas.md` e os prints de `prints.py --fluxos` (P0 e P1 corrigidos na ordem verdade única → gate → pranchas, cada achado registrado em `state/avaliacao.md`), ou a entrega diz que não houve.
 - Lançamento: 6 screenshots e storyboard; handoff: `DESIGN.md`, `PRD.md`, `LEIS.md`, `CLAUDE.md` gerados.
 - Nenhum e-mail do usuário em lugar nenhum; contato no pitch = só o nome.
 - `Artifact action=list scope=files` confirma tudo sob `project/`.

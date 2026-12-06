@@ -50,38 +50,42 @@ python3 scripts/verify_pages.py project "Doc-*"              # overflow do doc (
 python3 scripts/verify_pages.py project "Pitch-*" all        # overflow + screenshots de todos os slides
 python3 scripts/contrast.py build                            # pares de cor do brand.py
 python3 scripts/shift_check.py project --fonts build/fonts   # saltos ao carregar e depois de cada toque
+python3 scripts/coerencia_check.py --ws . --project project --json state/coerencia.json   # as telas contam a mesma história (coerencia.md)
 python3 scripts/traducao_check.py project --screen-base en --doc-base pt --keep state/nao_traduzir.txt
 python3 scripts/leis_check.py build/leis.py --ids state/ids.json --md build/handoff/LEIS.md --lang pt --produto "<Nome>"
 ```
 
-7. Monte uma contact sheet dos slides e das páginas (Pillow ou screenshot de uma grade HTML) e **olhe** com Read, idioma por idioma.
+7. Monte uma contact sheet dos slides e das páginas (Pillow ou screenshot de uma grade HTML) e **olhe** com Read, idioma por idioma. A folha em escala reduzida mostra o conjunto; o que mudou (e o índice do canvas) é aberto em tamanho de leitura.
+
+Os gates de layout (`bars_check`, `trunc_check`, `overlap_check`, `shift_check`, `prints`) medem com as fontes de `--fonts` ou `FORJA_FONTS`, com caminho relativo ou absoluto. Se a pasta não existe, falta um arquivo ou uma fonte declarada não carrega, eles param com as linhas `FONTES` (código 2) em vez de medir com a fonte de reserva; confira a linha `fontes  …: carregadas nas N pranchas` em cada resultado.
+
+## Nomes, classes e scripts do projeto
+
+- **Prefixos de arquivo reservados**: `Main`, `M-` e `D-` são telas que existem em todos os idiomas do pacote e levam o seletor (o `check_links.py` cobra o seletor nelas); `Pitch-NN` e `Doc-NN` são os slides e as páginas; `N-` é aviso fora do app (notificação, tela de bloqueio, widget), que o `coerencia_check.py` lê com a regra do aviso discreto. Uma prancha de um idioma só usa outro prefixo (tema escuro: `E-Escuro-…`, não `D-…`); se o nome reservado for inevitável, `data-um-idioma` na raiz.
+- **Classe de tela leva o prefixo do canvas** (`sk-`, `pl-`, `dn-`). O CSS-base do kit usa nomes curtos (`.sub`, `.ph`, `.bar`, a raiz do tema); uma classe nova com o mesmo nome herda o estilo da peça do kit sem ninguém pedir, e o defeito só aparece na folha. Grave o CSS-base do kit num arquivo (`build/kit_base.css`) e rode `slop_check.py … --base-css build/kit_base.css`: o reuso sai como `classe-colide-com-o-kit`.
+- **CSS novo entra no fim do bloco**, nunca por substituição de um trecho que "deve existir": a substituição que não acha o trecho não avisa.
+- **Ids gerados são estáveis**: `hash()` do Python muda a cada execução e marca toda prancha como alterada; use `zlib.crc32` do conteúdo.
+- **Script do projeto que importa um script da skill** acrescenta a pasta da skill no **fim** do caminho (`sys.path.append`), nunca na frente: a pasta tem moldes com nomes comuns (`i18n.py`) que sombreiam os módulos do projeto. Os scripts da skill já se põem no fim sozinhos.
+- **Rode os scripts da skill, não cópias.** Uma cópia de um gate em `build/` envelhece em silêncio e volta a dar o ruído que a skill já corrigiu. Quando um gate da skill precisar de contorno, registre no diário com o trecho e proponha a correção na skill.
+- **Altura da prancha**: até 8.000 px (limite do tipo Design; o `entrega_check.py` reprova acima). Página que passa disso vira **duas pranchas** (parte 1 e parte 2, lado a lado, com "continua em…" na nota); encolher em rodadas de corte tira conteúdo que o usuário pediu. O que sair mesmo assim vai para `state/ficou-de-fora.json`.
 
 ## Progresso e publicação em lotes
 
-- Publique cada bloco logo que ficar pronto, até 15 arquivos por chamada, na ordem: Design System → `canvas.json` + `Main` → Direções → Mobile (idioma-base) → outros idiomas → Desktop → Estados → doc → pitch → app e flows → Lançamento.
-- Depois de cada bloco, atualize `state/progresso.md`:
-  ```markdown
-  # Progresso · <Produto>
-  ## Artifacts
-  - Design System · slug … · base_version …
-  - <Produto> · produto · slug … · base_version …
-  ## Publicado
-  - [x] canvas.json + Main (v…)
-  - [x] Mobile DE (27 arquivos)
-  - [ ] Mobile EN/PT
-  ## Gates que já passaram
-  - checklogic, check_links (Mobile DE)
-  ## Falta
-  - …
-  ```
-- Retomada depois de uma queda: leia este arquivo e `list_files` de cada artifact; continue do primeiro bloco não publicado (`fluxo-de-trabalho.md` §3b).
+Detalhe, modelo do `progresso.md` e a retomada em `retomada-e-publicacao.md`.
+
+- A seção da etapa em `state/progresso.md` é escrita **antes** de começar (o que entra, Feito, Falta, próximo passo exato) e atualizada a cada passo.
+- Publique cada bloco logo que ficar pronto, na ordem: Design System → `canvas.json` + `Main` → Direções → Mobile (idioma-base) → outros idiomas → Desktop → Estados → doc → pitch → app e flows → Lançamento.
+- Cada lote é montado por `python3 scripts/lote.py <canvas> <lote> [--n 15]`, que grava um `canvas.json` só com o que já subiu mais o lote (o canvas nunca aponta para prancha que ainda não está no ar) e imprime a lista de arquivos da publicação.
+- Logo depois de cada publicação: `python3 scripts/lote.py <canvas> <lote> --marcar <versão>` (grava `state/publicado.json`: canvas, lote, versão, arquivos, sha) e uma linha com a hora no changelog do projeto.
+- Retomada depois de uma queda: `progresso.md`, changelog, `lote.py --estado` e `lote.py <canvas> --conferir`; continue do primeiro bloco não publicado.
+- Correção de uma prancha já publicada: `lote.py <canvas> --conferir --copia <cópia anterior>` e `lote.py <canvas> <lote> --ids <prancha>`; patch com o caminho do registro, sem listar o canvas.
 
 ## Publicação no tipo Design
 
 1. `Artifact action=quickstart intent=design design_systems=false` devolve o `type_url`.
 2. Publish com `type_url`, `title` = "<Nome> · <descrição curta>", `auto_open: "after_first_write"`, sem arquivos. Leia as instruções do tipo: elas mandam no formato do `canvas.json`.
 3. Publish com `url`, `root` = `<WS>/forja/<slug>` (a **pasta-mãe** de `project/`) e `files` = `{"project/canvas.json": "project/canvas.json", "project/Main.dc.html": "project/Main.dc.html", …}`.
-4. `Artifact action=list scope=files url=<url>`: tudo sob `project/`, nada solto na raiz (se houver, remova com `null`).
+4. `Artifact action=list scope=files url=<url>`: tudo sob `project/`, nada solto na raiz (se houver, remova com `null`). Num canvas grande, ou quando o tipo pede para não reler depois de publicar, a contagem de arquivos que a publicação devolve e o `state/publicado.json` valem como conferência.
 5. Não verifique visualmente depois de publicar, a não ser que o usuário peça.
 
 ## Notas aprendidas

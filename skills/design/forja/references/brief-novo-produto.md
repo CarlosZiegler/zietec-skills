@@ -72,19 +72,25 @@ Codex: <ok · rota | faltou: alternativa escolhida>. Com o Codex ok, as figuras 
 
 `build/leis.py` com as leis (aprovadas: <lista> · propostas: <lista>), em `leis-do-produto.md`. Anexo "Leis do produto" no doc, nos 3 idiomas; a lei que vale num passo de flow aparece no sticky dele; `LEIS.md` gerado por `leis_check.py --md`.
 
-## Progresso (obrigatório)
+## Verdade única e coerência (obrigatório, antes da primeira tela)
 
-Publique cada bloco logo que ficar pronto, em lotes de até 15 arquivos, e grave `state/progresso.md` depois de cada um (artifacts, slugs, `base_version`, o que foi publicado, gates que passaram, o que falta). Se você for interrompido, quem retomar começa por esse arquivo.
+`build/cenarios.py` com `PESSOAS`, `FATOS` e `FLUXOS` (e `MATRIZ` e `SENSIVEIS` se há mais de um papel), em `coerencia.md`. As telas leem dali. A cada lote, `python3 scripts/coerencia_check.py --ws . --project <pastas> --json state/coerencia.json` com 0 FAIL.
+
+## Progresso, publicação e diário (obrigatório)
+
+- **Antes de começar**, escreva a seção desta etapa em `state/progresso.md` (o que entra, Feito, Falta, próximo passo exato). Atualize a cada passo.
+- Publique em lotes com `python3 scripts/lote.py <canvas> <lote>`; logo depois de cada publicação, `lote.py … --marcar <versão>` e uma linha com a hora no `CHANGELOG.md` do projeto. Detalhe em `retomada-e-publicacao.md`. Se você for interrompido, quem retomar começa por esses arquivos.
+- **O diário é seu também**: cada desvio do que a skill manda (script que deu falso achado, passo que não coube, ferramenta que faltou) vira uma linha numerada em `state/forja-log.md`, na hora, com o trecho do script quando for o caso. Continue a numeração que estiver lá.
 
 ## Portões (obrigatórios)
 
 - Renderize e **olhe** os 42 slides: matriz sem "?", 8 riscos visíveis, Gantt visual, próximo passo com data posterior a hoje, nenhum miolo vazio ou texto cortado.
 - Doc: todas as páginas com `main.scrollHeight ≤ 948` nos 3 idiomas.
 - Telas: `checklogic.js` passa em todas, links e seletor corretos, sem overflow; `shift_check.py` (saltos), `traducao_check.py` (nada de outro idioma, `--keep state/nao_traduzir.txt`) e `leis_check.py` com 0 FAIL. Informe quantas pranchas, trechos e leis cada um mediu.
-- Passes de qualidade feitos, nesta ordem: simplificar, gridlines, pior caso, anti-slop (`build/slop_check.py` até zerar os FAIL + as 6 perguntas de `references/anti-slop.md` em `build/anti_slop.md`), auto-revisão. Guarde o que mudou.
+- Passes de qualidade feitos, nesta ordem: simplificar, gridlines, pior caso, anti-slop (`scripts/slop_check.py` da skill, sem cópia em `build/`, até zerar os FAIL + as 6 perguntas de `references/anti-slop.md` em `build/anti_slop.md`), auto-revisão. Guarde o que mudou.
 - Contrato anti-slop no `design_brief.py` antes da primeira tela.
 - Lançamento: 6 screenshots 1290×2796 e o storyboard; `teaser.json` no formato do `ads-video`.
-- Handoff: `DESIGN.md`, `PRD.md`, `LEIS.md`, `CLAUDE.md` em `build/handoff/`. O avaliador às cegas (SKILL.md §9, passe 6) é do orquestrador: entregue os prints dos flows principais em `out/flows/` para ele.
+- Handoff: `DESIGN.md`, `PRD.md`, `LEIS.md`, `CLAUDE.md` em `build/handoff/`. O avaliador às cegas (SKILL.md §9, passe 6) é do orquestrador: deixe o material pronto com `prints.py <canvas>=<pasta> --fluxos build/cenarios.py --out out/avaliacao[-<canvas>]` (`avaliacao-as-cegas.md`).
 
 ## Publicação
 
