@@ -9,7 +9,7 @@ Esta é a cópia salva na conta. Ela só carrega a Forja de verdade, que mora no
 
 1. Clone o ramo da Forja numa pasta própria da sessão:
    ```sh
-   git clone -q --depth 1 --branch forja-v2 https://github.com/CarlosZiegler/zietec-skills /home/claude/zietec-skills
+   git clone -q --depth 1 --branch forja-v3 https://github.com/CarlosZiegler/zietec-skills /home/claude/zietec-skills
    ```
    Se a pasta já existir nesta sessão, use-a (`git -C /home/claude/zietec-skills pull -q`).
 2. Leia `/home/claude/zietec-skills/skills/design/forja/SKILL.md` **inteiro** e siga-o. A versão fica no topo dele; diga ao usuário qual versão está rodando, numa linha.
@@ -17,4 +17,4 @@ Esta é a cópia salva na conta. Ela só carrega a Forja de verdade, que mora no
 
 Se o clone falhar (sem rede, repositório privado sem acesso), diga isso ao usuário e peça uma de três coisas: acesso ao repositório, o zip da pasta `skills/design/forja`, ou o ok para seguir sem os scripts. Sem os scripts, os gates não rodam, e a entrega diz isso.
 
-Se o usuário pedir a Forja v1, use o ramo `forja-v1` no lugar de `forja-v2`.
+Se o usuário pedir a Forja v2, use o ramo `forja-v2` no lugar de `forja-v3`; se pedir a v1, o ramo `forja-v1`.

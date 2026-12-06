@@ -1,5 +1,12 @@
 # Forja: changelog
 
+### v3.0.0 (2026-12-06) — a linha v2.17.1 com nome e ramo novos
+Mesmo conteúdo da v2.17.1, sem regra, script ou teste diferente (57 testes, 0 falhando). O que muda é o endereço.
+
+- **Ramo `forja-v3`**: é o que o carregador da conta passa a clonar (`docs/forja/skill-da-conta/SKILL.md`). O ramo `forja-v2` fica onde estava (v2.15.2), para comparar ou voltar.
+- **Por que virar v3**: desde a v2.15 entraram fontes e legado antes do build, o portão de entrega, a verdade única, a coerência entre telas como gate, a avaliação às cegas com molde, a publicação em lotes com registro e a skill sem nome de cliente. É outra forma de trabalhar, não um ajuste.
+- **Para usar na conta**: o SKILL.md salvo na conta precisa apontar para `forja-v3` (uma linha).
+
 ### v2.17.1 (2026-12-06) — skill sem nome de cliente
 A skill precisa servir a qualquer produto. Os arquivos anteriores à v2.17 ainda citavam o projeto em que cada regra nasceu.
 

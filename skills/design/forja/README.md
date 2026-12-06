@@ -1,6 +1,6 @@
 # Forja (v2.17.0)
 
-> Versão atual: **v2.17.0** (2026-12-06). A v2 começou em 2026-11-22. A v1 continua congelada em [forja-v1](../forja-v1/) (commit `64941bb`), para comparar ou voltar. Histórico completo: [CHANGELOG](../../../docs/forja/CHANGELOG.md).
+> Versão atual: **v3.0.0** (2026-12-06), com o mesmo conteúdo da v2.17.1. A v2 começou em 2026-11-22 e segue no ramo `forja-v2`. A v1 continua congelada em [forja-v1](../forja-v1/) (commit `64941bb`), para comparar ou voltar. Histórico completo: [CHANGELOG](../../../docs/forja/CHANGELOG.md).
 
 **Da ideia ao pacote de produto, e de uma versão à próxima sem perder nada.** Uma ideia de app ou micro-SaaS entra (texto, link de um produto parecido, PDF ou print). Sai um pacote completo no Claude Design, pronto para mostrar a sócio, investidor ou cliente e para entregar ao Claude Code.
 
