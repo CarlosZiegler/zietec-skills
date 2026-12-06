@@ -1,6 +1,6 @@
-# Forja (v3.0.0)
+# Forja (v3.1.0)
 
-> Versão atual: **v3.0.0** (2026-12-06), com o mesmo conteúdo da v2.17.1. A v2 começou em 2026-11-22 e segue no ramo `forja-v2`. A v1 continua congelada em [forja-v1](../forja-v1/) (commit `64941bb`), para comparar ou voltar. Histórico completo: [CHANGELOG](../../../docs/forja/CHANGELOG.md).
+> Versão atual: **v3.1.0** (2026-12-06): bloco de gosto com gate, mesa das 5 opções, comparação 1:1 na paridade, filme do produto como opção e registro das origens de terceiros. A v3.0.0 tinha o mesmo conteúdo da v2.17.1. A v2 começou em 2026-11-22 e segue no ramo `forja-v2`. A v1 continua congelada em [forja-v1](../forja-v1/) (commit `64941bb`), para comparar ou voltar. Histórico completo: [CHANGELOG](../../../docs/forja/CHANGELOG.md).
 
 **Da ideia ao pacote de produto, e de uma versão à próxima sem perder nada.** Uma ideia de app ou micro-SaaS entra (texto, link de um produto parecido, PDF ou print). Sai um pacote completo no Claude Design, pronto para mostrar a sócio, investidor ou cliente e para entregar ao Claude Code.
 
@@ -15,7 +15,7 @@
 | **Fontes e legado (v2.16)** | Produto com história: toda fonte lida com prova, cada prancha antiga com destino, mapa de features como escopo, o que o usuário aprovou guardado e o que saiu de propósito registrado. |
 | **Verdade única e coerência (v2.17)** | Pessoas, fatos e fluxos de exemplo num arquivo só, antes das telas, e um gate que confere as telas contra ele: continuidade de fluxo, agregados que fecham, papel × dado. |
 | **Avaliação às cegas (v2.17)** | Quem não construiu percorre os fluxos pelos prints (os mesmos fluxos do gate), com pedido pronto, P0 a P3, dez heurísticas e uma ordem de correção. |
-| **5 opções de design (v2.15.3)** | 2 vibrantes, 2 elegantes e 1 da casa, a partir dos concorrentes (medidos com a `extract-taste`, se aprovada), com a tela-chave real e um seletor; o usuário escolhe ou mistura. |
+| **5 opções de design (v2.15.3; v3.1)** | 2 vibrantes, 2 elegantes e 1 da casa, a partir dos concorrentes (medidos com a `extract-taste`, se aprovada) e dos pacotes anteriores que o dono elogiou. Cada opção tem um **bloco de gosto** (Feels / Rules / Swaps / Avoid, com gate) e a tela-chave real. O seletor abre numa **mesa** com as 5 lado a lado; o usuário escolhe ou mistura. |
 | **Direções** | Brief de design e 3 direções de estrutura da tela-chave no estilo escolhido, com a escolhida marcada. |
 | **Design system** | Artifact do tipo Design System com tokens, componentes, matriz de estados e auditoria, instalado no canvas. |
 | **Telas** | 9 telas mobile (390) e 9 desktop (1440) com motion. Os papéis são fixos: onboarding ativo, upgrade no limite e assim por diante. |
@@ -23,12 +23,12 @@
 | **App completo e flows** | Todas as telas do v1 a partir do PRD e uma página por flow, passo a passo, com ramos e estados, como num arquivo de Figma. |
 | **Documentação** | A4 paginado em 6 seções: Vision Board, PRD, User Flows, User Stories, ARD e Cronograma. |
 | **Pitch** | 14 slides 1920×1080, com roteiro por público e portão obrigatório. |
-| **Lançamento** | Screenshots de App Store e roteiro do teaser em vídeo. |
+| **Lançamento** | Screenshots de App Store e roteiro do teaser em vídeo. O vídeo pronto é opcional e só a pedido: anúncio narrado (`ads-video`) ou filme do produto (`filming-software`). |
 | **Leis do produto (v2.15.3)** | Cada regra de negócio vira uma lei sobre todo o domínio, com autoridade no PRD, modelo independente e o defeito a pegar; o `LEIS.md` é a entrada do TanStack Oracles no agente de código. |
-| **Handoff** | `DESIGN.md`, `PRD.md`, `LEIS.md` e `CLAUDE.md` (com "Provar que funciona": Oracles, e2e e a sequência de polimento do Emil) para o Claude Code. |
+| **Handoff** | `DESIGN.md` (com o bloco de gosto), `PRD.md`, `LEIS.md` e `CLAUDE.md` (com "Provar que funciona": Oracles, e2e e a sequência de polimento do Emil; canvas de componentes do boilerplate como referência; `taste/<produto>/` opcional) para o Claude Code. |
 | **Protótipo navegável (v2.15.3)** | No fim e só se pedido: um HTML fiel às telas, com a lógica de cada prancha, links entre telas e a checagem da navegação. |
 | **Idiomas** | Tudo em **EN · PT · DE**, com seletor de idioma em cada tela, slide e página. |
-| **Ajustes e versões** | Ajuste edita o mesmo pacote, no mesmo link, sem versão nova e com paridade antes → depois (v2.15.3). Versão nova (V3, V4…) só a pedido explícito: inventário e paridade, artifacts organizados com índice, prints com id estável e deck gerado a partir deles. |
+| **Ajustes e versões** | Ajuste edita o mesmo pacote, no mesmo link, sem versão nova e com paridade antes → depois (v2.15.3). Versão nova (V3, V4…) só a pedido explícito: inventário e paridade com comparação 1:1 dos prints (v3.1), artifacts organizados com índice, prints com id estável e deck gerado a partir deles. |
 
 Cada produto tem **direção de arte própria**: estilo e cor escolhidos entre 5 opções, sem repetir produtos anteriores. A base visual padrão é minimal nativa com vidro. A Forja foi usada em mais de 30 produtos.
 
@@ -168,7 +168,7 @@ python3 scripts/deck_check.py deck --blobs deck/blobs_local.json --shots /tmp/de
 | **Doc e pitch** | 6 seções A4 e 14 slides | Iguais, mais ativação, canal, 10 primeiros pagantes, papéis, configurações em 3 níveis e página de IA |
 | **Depois do pitch** | — | **Lançamento** (loja e teaser) e **handoff** (`DESIGN.md`, `PRD.md`, `CLAUDE.md`) |
 | **Verificação** | Overflow, lógica, links, contraste | Isso e mais: simplificar, gridlines, pior caso, anti-slop, holes, idioma congelado, sobreposição, **barras e dobra, truncamento, paridade e deck** |
-| **Scripts** | 7 | 30 (v3.0.0), com 57 testes |
+| **Scripts** | 7 | 32 (v3.1.0), com 73 testes |
 | **Versões** | Atualizar no mesmo link | Isso e mais: **versão nova sem perder conteúdo** (paridade), artifacts organizados com índice, prints com id estável, deck a partir dos prints, diagramas medidos |
 | **Imagens** | Geradas no fluxo | Codex CLI do usuário, como assets `/_blob/`; pessoa real só em moldura |
 

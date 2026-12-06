@@ -2,7 +2,9 @@
 """Forja · preflight: o que esta máquina tem para rodar a Forja, antes de começar (SKILL.md §0.0).
 
 Checa o que dá para checar por script, na máquina onde o build roda: Python e Playwright, um Chromium que abre,
-Node, git, Pillow, a rede para Google Fonts e GitHub, e o Codex CLI local. Grava state/preflight.json com o
+Node, git, Pillow, a rede para Google Fonts e GitHub, o Codex CLI local, o que a `extract-taste` e o filme do
+produto precisam (Node 18+ com Chromium; ffmpeg com libx264) e, como aviso, se as origens de terceiros andaram
+desde a última conferência (`terceiros_check.py`; --sem-terceiros pula). Grava state/preflight.json com o
 resultado, o que cada falta afeta e a alternativa. O que só o agente vê (ferramenta de artifacts e seus tipos,
 Chrome do usuário com o Mobbin logado, MCP do Appllama, computador ligado com o Codex, subagentes) ele acrescenta
 no mesmo arquivo com --agente (ver SKILL.md §0.0).
@@ -13,7 +15,7 @@ Sai com código 1 se faltar algo ESSENCIAL (sem isso o pacote não sai); o resto
 """
 import argparse, importlib.util, json, os, shutil, subprocess, sys, urllib.request
 
-ESSENCIAL, OPCIONAL = "essencial", "opcional"
+ESSENCIAL, OPCIONAL, AVISO = "essencial", "opcional", "aviso"   # aviso: informa quem mantém a skill; nunca vira pergunta ao usuário
 
 
 def sh(cmd, t=20):
@@ -51,9 +53,24 @@ def chromium():
     return False, last
 
 
+def terceiros():
+    """Um `git ls-remote` por origem do references/terceiros.json. Devolve (tudo em dia?, resumo de uma linha)."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import terceiros_check as T
+        reg = json.load(open(T.REGISTRO, encoding="utf-8"))
+        res = T.confere(reg, argparse.Namespace(timeout=10, fundo=False))
+        c = T.resumo(res)
+        quem = ", ".join(o["id"] for o, r in res if r["estado"] == "andou")
+        return not c.get("andou"), T.linha_resumo(res, True) + ((": " + quem) if quem else "")
+    except Exception as e:
+        return True, "não conferido: " + str(e)[:60]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="state/preflight.json")
+    ap.add_argument("--sem-terceiros", action="store_true", help="não confere as origens de terceiros (16 chamadas de rede, alguns segundos)")
     ap.add_argument("--agente", nargs="*", default=[], help="chave=ok|falta|pulado|alternativa:<qual> vindas do agente")
     a = ap.parse_args()
     itens = []
@@ -98,6 +115,22 @@ def main():
             else "hosts da OpenAI ou o npm não respondem daqui: ChatGPT no Chrome do usuário, ou prompts.json para ele rodar",
             "rota 2 disponível: instale e faça login no pré-voo" if pode else "rota 2 indisponível")
 
+    # medir concorrentes por URL (extract-taste, modo site): Node 18+ e um Chromium nesta máquina
+    okn, det = sh("node -p \"process.versions.node.split('.')[0]\"")
+    maior = int(det[0]) if okn and det and det[0].isdigit() else 0
+    tem_chrome = next((i["ok"] for i in itens if i["chave"] == "chromium"), False)
+    add("extract_taste_site", maior >= 18 and tem_chrome, OPCIONAL, "medir os concorrentes por URL com a extract-taste (4.2), se o usuário aprovar instalar a skill",
+        "prints lidos como imagem + CSS público pelo WebFetch, com os valores a olho marcados com ≈; ou rodar no computador do usuário",
+        f"node {maior or '?'}, chromium {'ok' if tem_chrome else 'falta'} · na nuvem o shell pode não alcançar os sites")
+    # filme do produto (filming-software) e teaser em vídeo: ffmpeg com libx264
+    okf, det = sh("ffmpeg -hide_banner -encoders 2>/dev/null | grep -c libx264")
+    add("ffmpeg_x264", okf and det and det[0].strip() not in ("", "0"), OPCIONAL, "filme do produto e teaser em vídeo (10), só se o usuário pedir o vídeo",
+        "fica o storyboard (L-07) e o teaser.json; o vídeo sai depois, numa máquina com ffmpeg", "libx264 ok" if okf else "ffmpeg sem libx264 ou não instalado")
+    if not a.sem_terceiros:
+        okt, det = terceiros()
+        add("terceiros", okt, AVISO, "regras destiladas de skills de fora podem estar atrás da origem",
+            "siga com o que está na skill; quem mantém a Forja roda `terceiros_check.py --fundo`, relê e marca", det)
+
     agente = {}
     for kv in a.agente:
         if "=" in kv:
@@ -114,8 +147,8 @@ def main():
 
     print("preflight · máquina do build")
     for i in itens:
-        mark = "ok  " if i["ok"] else ("FALTA" if i["nivel"] == ESSENCIAL else "falta")
-        print(f"{mark:5} {i['chave']:12} {i['detalhe'][:50]:50} " + ("" if i["ok"] else f"→ afeta: {i['afeta']}; alternativa: {i['alternativa']}"))
+        mark = "ok  " if i["ok"] else ("FALTA" if i["nivel"] == ESSENCIAL else "aviso" if i["nivel"] == AVISO else "falta")
+        print(f"{mark:5} {i['chave']:18} {i['detalhe'][:70]:70} " + ("" if i["ok"] else f"→ afeta: {i['afeta']}; alternativa: {i['alternativa']}"))
     if prev:
         print("do agente: " + ", ".join(f"{k}={v}" for k, v in prev.items()))
     falta = [i["chave"] for i in itens if not i["ok"] and i["nivel"] == ESSENCIAL]

@@ -2,6 +2,7 @@
 """Forja · testes dos gates. Gera o produto de teste (tests/fixture.py), roda cada script e confere duas coisas:
 cada defeito plantado aparece, e as pranchas boas (Main, M-Lista, M-Detalhe, Selo) não recebem FAIL.
 Os testes da v2.17 usam os mini-produtos de tests/fixture_v217.py (fontes, coerência, lotes e os consertos dos gates).
+Os da v3.1 usam os de tests/fixture_v31.py (bloco de gosto, mesa do seletor, comparação 1:1, registro de terceiros).
 
 Uso: python3 tests/rodar.py [pasta de trabalho]   (padrão /tmp/forja-testes; sai com código 1 se algum teste falhar)
 Rode depois de mexer em qualquer script. Leva ~2 min (o shift_check abre o Chromium para cada controle).
@@ -47,10 +48,13 @@ shutil.rmtree(W, ignore_errors=True)
 subprocess.run([sys.executable, os.path.join(HERE, "fixture.py"), W], check=True, capture_output=True)
 v217 = subprocess.run([sys.executable, os.path.join(HERE, "fixture_v217.py"), W], check=True, capture_output=True, text=True).stdout
 TEM_FONTE = "caso bom: sim" in v217
+subprocess.run([sys.executable, os.path.join(HERE, "fixture_v31.py"), W], check=True, capture_output=True)
 P, B = "project", "build"
 boas = "|".join(re.escape(x) for x in BOAS)
 
-teste("preflight", f"python3 {S}/preflight.py --out state/preflight.json --agente mobbin=falta", 0, [r"essenciais ok", r"mobbin=falta"])
+teste("preflight", f"python3 {S}/preflight.py --out state/preflight.json --agente mobbin=falta", 0,
+      [r"essenciais ok", r"mobbin=falta", r"^(ok|falta)\s+extract_taste_site", r"^(ok|falta)\s+ffmpeg_x264", r"^(ok|aviso)\s+terceiros\s+(\d+ origens vigiadas|não conferido)"], [r"^falta\s+terceiros"])
+teste("preflight --sem-terceiros não confere as origens", f"python3 {S}/preflight.py --out state/pf2.json --sem-terceiros", 0, [r"essenciais ok"], [r"terceiros"])
 teste("protótipo: link quebrado e erro de runtime", f"python3 {S}/prototipo.py {P} --out out/prototipo.html --title Teste --check --clicks --json state/prototipo.json", 1,
       [r"FAIL link-quebrado\s+M-Ruim\.dc\.html → M-Inexistente\.dc\.html", r"FAIL erro-de-runtime\s+M-Ruim\.dc\.html: .*falha de propósito",
        r"INFO \d+ tela\(s\) que a entrada não alcança: .*M-Orfa", r"^2 FAIL"], [rf"FAIL \S+\s+({boas})"])
@@ -127,7 +131,7 @@ teste("fontes_check --superficie: a feature de outra superfície fica pendente",
       [r"pendentes fora de app: 0 pranchas antigas e 1 features"], [r"feature-sem-tela"])
 E = f"python3 {S}/entrega_check.py --ws entrega --project entrega/project"
 teste("entrega_check --fase inicio: o que pertence à primeira etapa", f"python3 {S}/entrega_check.py --ws entrega --fase inicio", 1,
-      [r"fase inicio", r"FAIL passo-sem-registro\s+referencias-visuais", r"FAIL passo-sem-registro\s+verdade-unica", r"FAIL passo-sem-registro\s+progresso"],
+      [r"fase inicio", r"FAIL passo-sem-registro\s+referencias-visuais", r"FAIL passo-sem-registro\s+gosto: falta build/gosto\.md", r"FAIL passo-sem-registro\s+verdade-unica", r"FAIL passo-sem-registro\s+progresso"],
       [r"simplificar", r"gridlines", r"sem-avaliacao", r"passo-sem-registro\s+(preflight|diario|leis):"])
 teste("entrega_check --secoes sem valor usa a lista padrão", f"{E} --secoes", 1, [r"FAIL landing-incompleta\s+Main\.dc\.html: sem a seção como-funciona, diferencial, faq, cta-final"], [r"expected one argument"])
 teste("entrega_check --secoes com lista e vazio", f"{E} --secoes hero,planos; {E} --secoes ''", 1, [r"itens medidos"], [r"landing-incompleta"])
@@ -168,6 +172,39 @@ teste("lote: o segundo lote leva o resto e o canvas inteiro", f"{L} l2 --n 10 > 
 teste("lote: correção de uma prancha sobe só ela, sem o canvas.json", f"cp -r lote/app/project lote/copia && sed -i 's/Tela 3/Tela 3 corrigida/' lote/app/project/L-3.dc.html && {L} --conferir --copia lote/copia; {L} fix --ids L-3 && {L} fix --marcar 3333-cccc && {L} --conferir && python3 {S}/lote.py --ws lote --estado", 0,
       [r"mudou desde a publicação \(1\): L-3\.dc\.html", r"contra a cópia lote/copia: 1 arquivo\(s\) diferente\(s\): L-3\.dc\.html", r'^\[\{"as": "project/L-3\.dc\.html", "path": "[^"]+"\}\]$',
        r"marcado · app · lote fix · versão 3333-cccc · 1 arquivos", r"app: versão 3333-cccc · 6 pranchas no ar · último lote fix"])
+
+# ---------- v3.1: bloco de gosto, mesa do seletor, comparação 1:1 e registro de terceiros
+G = f"python3 {S}/gosto_check.py"
+teste("gosto_check: 5 blocos bons passam", f"{G} gosto/bom.md --min 5 --json state/gosto.json && python3 -c \"import json; d=json.load(open('state/gosto.json')); print('json', d['blocos'], d['fail'])\"", 0,
+      [r"5 bloco\(s\): 1 · Coral e tinta", r"^0 FAIL, 0 WARN · itens medidos: 35$", r"^json 5 0$"])
+teste("gosto_check: um defeito de cada tipo", f"{G} gosto/ruim.md --min 5", 1,
+      [r"FAIL blocos-faltando\s+gosto/ruim\.md: 3 bloco", r"FAIL regras-contagem\s+1 · Vaga: 2 regra", r"FAIL regra-sem-numero\s+1 · Vaga: “Títulos pesados",
+       r"FAIL regra-com-coordenada\s+1 · Vaga: “Botão em x = 752", r"FAIL avoid-vazio\s+1 · Vaga", r"FAIL swaps-ausente\s+2 · Cópia:", r"FAIL opcoes-iguais\s+3 · Cópia de novo: mesmas regras de “2 · Cópia”", r"^7 FAIL"],
+      [r"FAIL \S+\s+3 · Cópia de novo: (?!mesmas)"])
+teste("gosto_check: bloco dentro de uma string do opcoes.py, com o nome do campo", f"{G} gosto/opcoes.py", 0, [r"1 bloco\(s\): Coral e tinta", r"^0 FAIL"])
+teste("gosto_check: DESIGN.md sem bloco é falha, não 0 FAIL", f"{G} gosto/sem-bloco.md --min 1", 1, [r"FAIL blocos-faltando", r"itens medidos: 0"])
+M = " ".join(f"mesa/{i}.html:Opção-{i}" for i in range(1, 6))
+teste("seletor: abre na mesa e os marcadores dentro de uma variante não quebram a página", f"python3 {S}/seletor.py out/mesa.html {M} --recomendada 3 && python3 {HERE}/prova_mesa.py out/mesa.html", 0,
+      [r"5 variantes · abre em: mesa", r"^abre em: mesa · peças: 5$", r"^sobreposições: 0 · tudo na janela: True$", r"^altura cresce até o conteúdo: True$", r"^tecla 2: sozinha · 2 · Opção-2",
+       r"^Esc: mesa$", r"^duplo clique na 4: sozinha · 4 · Opção-4", r"^zoom com Ctrl \+ rolagem: True$", r"^arrastar move: 200$", r"^0 enquadra: True$", r"^clique no nome fica na mesa: mesa$", r"^erros de console: 0"])
+teste("seletor --abrir sozinha e variante única", f"python3 {S}/seletor.py out/s2.html mesa/1.html:Um mesa/2.html:Dois --abrir sozinha; python3 {S}/seletor.py out/s1.html mesa/1.html:Um", 0,
+      [r"2 variantes · abre em: sozinha", r"1 variantes · abre em: sozinha"])
+PC = f"python3 {S}/parity_check.py --old par31/v1/project --new par31/v2/project"
+teste("parity_check sem --comparadas continua como era", f"{PC} --map par31/state/sem.json", 0, [r"mantida: 4", r"problemas: 0"], [r"comparadas"])
+teste("parity_check --comparadas: prancha mantida sem comparação", f"{PC} --map par31/state/sem.json --comparadas", 1, [r"FAIL sem-comparacao: v1/A", r"comparadas 1:1: 0 de 4", r"problemas: 4"])
+teste("parity_check --comparadas: perda sem dono", f"{PC} --map par31/state/ruim.json --comparadas", 1, [r"FAIL comparacao-sem-dono: v1/C com comparada='perda'", r"comparadas 1:1: 2 de 4 · fora da amostra: 1", r"problemas: 1"])
+teste("parity_check --comparadas: tudo com dono passa", f"{PC} --map par31/state/bom.json --comparadas", 0, [r"comparadas 1:1: 3 de 4 · fora da amostra: 1", r"problemas: 0"])
+TC = f"python3 {S}/terceiros_check.py --registro terceiros/reg.json"
+teste("terceiros_check: quem andou, quem não responde e quem não é vigiado", f"{TC} --estrito", 1,
+      [r"^andou\s+fora\s+local/fora\s+[0-9a-f]{7} → [0-9a-f]{7}", r"^sem-resposta\s+some", r"^em-dia\s+emdia", r"3 origens vigiadas · 1 em dia · 1 pedem releitura · 1 sem resposta · rode com --fundo"], [r"mudo"])
+teste("terceiros_check --fundo: commit fora dos caminhos não pede releitura", f"{TC} --fundo --estrito", 0, [r"^andou-fora\s+fora\s+local/fora\s+1 commit\(s\), nenhum nos caminhos vigiados", r"0 pedem releitura · 1 andaram fora dos caminhos"])
+teste("terceiros_check --fundo: commit no caminho vigiado pede releitura e diz onde a Forja usa", f"sh terceiros/dentro.sh && {TC} --fundo --estrito", 1,
+      [r"^andou-nos-caminhos\s+fora\s+local/fora\s+1 commit\(s\) em skills/x \(de 2 no total\)", r"x: regra nova", r"usada em: a\.md", r"2 pedem releitura"])
+teste("terceiros_check --marcar grava o commit conferido", f"{TC} --marcar fora && {TC} && {TC} --tabela", 0,
+      [r"^marcado · fora · [0-9a-f]{7} → [0-9a-f]{7} · conferido em \d{4}-\d\d-\d\d", r"^em-dia\s+fora", r"\| \[local/fora\]\(.*\) \| MIT \| destilada \|"])
+teste("terceiros_check: o registro da skill é JSON válido, sem id repetido e com commit de 40 dígitos",
+      f"python3 -c \"import json,re; d=json.load(open('{S}/../references/terceiros.json')); o=d['origens']; ids=[x['id'] for x in o]; print('origens', len(o), 'ids únicos', len(set(ids))==len(ids), 'commits', all(re.fullmatch('[0-9a-f]{{40}}', x['commit']) for x in o), 'campos', all(all(k in x for k in ('repo','licenca','uso','caminhos','o_que','onde','revisado')) for x in o))\"", 0,
+      [r"^origens 17 ids únicos True commits True campos True$"])
 
 print(f"\n{feitos[0]} testes, {feitos[1]} falhando")
 print("TUDO OK" if ok_all else "HÁ TESTES FALHANDO")

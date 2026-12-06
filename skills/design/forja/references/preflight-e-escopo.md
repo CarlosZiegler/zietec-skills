@@ -33,6 +33,9 @@ E o que só o agente vê, olhando as próprias ferramentas (sem perguntar nada a
 | `computador` | ferramentas `mcp__remote-devices__*` e um `device_bash` que responde (`uname -s`) | imagens com o Codex do usuário, guardar o build numa pasta dele | rota da nuvem do `imagens-codex.md` |
 | `codex` | `device_bash`: `which codex && codex login status`; ou `codex_local` do script. **Sem login = falta** | imagens geradas (4.6), que são o padrão das figuras grandes | login agora (seção 1b); ChatGPT no Chrome do usuário (`imagens-codex.md` §2); outro gerador com OK dele; ou SVG refinado + `prompts.json` |
 | `repo_skill` | `git ls-remote` do repositório da skill (o script checa) | referências e scripts atualizados | a cópia local da skill |
+| `extract_taste` | a skill `extract-taste` (ibelick/skills) está na lista de skills; o script diz em `extract_taste_site` se a máquina tem Node 18+ e Chromium para o modo site | medir os concorrentes com número (4.2) | pedir o ok para instalar (`npx skills add ibelick/skills --skill extract-taste`); sem ela, prints lidos como imagem e CSS público, com `≈` |
+| `ffmpeg_x264` (o script checa) | `ffmpeg -encoders` lista `libx264` | o filme do produto e o teaser em vídeo, **só se o usuário pedir o vídeo** | storyboard `L-07` + `teaser.json`; o vídeo sai depois |
+| `terceiros` (aviso; o script checa) | um `git ls-remote` por origem de `references/terceiros.json` | nada no pacote: diz a quem mantém a skill que uma origem andou | seguir com o que está na skill |
 
 ### 1b. Login no começo, nunca no fim
 
@@ -48,6 +51,8 @@ python3 <forja>/scripts/preflight.py --out <WS>/state/preflight.json --agente ar
 ```
 
 Valores: `ok` (logado e respondendo), `sem-login`, `falta`, `pulado` (o usuário pediu para pular) ou `alternativa:<qual>`. O `imagens_check.py` trata só `ok` como Codex disponível.
+
+**`aviso` nunca vira pergunta.** A linha `terceiros` informa quem mantém a skill (as origens de fora andaram desde a última conferência). Quem usa a Forja num produto não pode fazer nada com isso e não é perguntado: no máximo uma linha no overview, se a pessoa mantém a skill. `--sem-terceiros` pula a checagem. `extract_taste` e `ffmpeg_x264` só entram na pergunta única quando mudam o resultado: a primeira quando há concorrente com site para medir, a segunda quando o usuário já pediu o vídeo.
 
 Não abra nem baixe nada que o usuário não pediu para checar uma ferramenta. Abrir a busca do Mobbin numa aba nova é leitura e basta. Não tente logar por ele nem digitar senha.
 
