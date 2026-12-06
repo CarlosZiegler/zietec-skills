@@ -99,3 +99,33 @@ Concepts for how latency, throughput, queues, and bottlenecks behave under real 
 **Verify.** Expire hot keys under concurrent load and inspect origin QPS, latency, duplicated computation, and stale behavior.
 
 **Adjacent.** Thundering herd, hot key, backoff and jitter, load shedding.
+
+### Debounce / throttle
+
+**Meaning.** Two rate-shaping techniques for bursts of events: debounce waits for a quiet period before acting, while throttle acts at a bounded rate during continuous activity.
+
+**Use.** Search input, resize and scroll handlers, autosave, validation, analytics, drag updates, and high-frequency UI events.
+
+**Ask.** Should the system react only after activity settles, or continuously but at a controlled rate?
+
+**Moves.** Debounce expensive completion-triggered work, throttle continuous progress or layout updates, choose leading versus trailing edges deliberately, and cancel stale work.
+
+**Verify.** Generate realistic event bursts and verify request counts, input freshness, responsiveness, and final-state correctness.
+
+**Adjacent.** Autosave, validation timing, input buffering, tail latency.
+
+
+### Cold start
+
+**Meaning.** The extra cost incurred when a system, process, runtime, cache, or connection must initialize before it can serve useful work. Cold starts are especially visible in serverless, mobile, desktop, and fresh-browser paths.
+
+**Use.** Application launch, serverless functions, preview deployments, cache-empty paths, mobile startup, and first-time user experience.
+
+**Ask.** Which first-use path pays initialization cost, how often do users hit it, and what useful work can happen during initialization?
+
+**Moves.** Measure startup separately, trim blocking dependencies, warm critical paths, cache carefully, parallelize initialization, and render useful shell or content early.
+
+**Verify.** Measure first-run and warm-run distributions on real environments; inspect time to first input, first useful content, and first completed task.
+
+**Adjacent.** Perceived latency, response time limits, tail latency, skeleton screen.
+

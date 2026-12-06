@@ -1,6 +1,6 @@
 # UX — Accessibility and inclusion
 
-Concepts for making interaction available across bodies, senses, devices, attention, and context.
+Concepts for making interaction available across bodies, senses, devices, attention, and context. Accessibility here includes remapping, subtitles, color-blind modes through color independence, and motion comfort through reduced motion rather than treating inclusion as a separate feature layer.
 
 ### Accessible name
 
@@ -99,3 +99,59 @@ Concepts for making interaction available across bodies, senses, devices, attent
 **Verify.** Test 200% and 400% zoom, text-only zoom, narrow widths, long translations, and browser font-size settings.
 
 **Adjacent.** Content hierarchy, progressive disclosure, cognitive accessibility.
+
+### Focus states / controller navigation
+
+**Meaning.** The current interaction target is always visible and reachable through keyboard, gamepad, switch control, or other non-pointer input.
+
+**Use.** Menus, dialogs, complex widgets, game HUDs, TV interfaces, forms, and any input mode without direct pointing.
+
+**Ask.** Can users tell where focus is, predict where it moves next, and escape every region without using a pointer?
+
+**Moves.** Maintain a visible focus ring or highlight, implement logical directional navigation, manage focus on dialogs and removals, avoid traps, and support controller-friendly spatial movement.
+
+**Verify.** Navigate complete flows using only keyboard and only controller; inspect focus after modal close, deletion, loading, errors, and route changes.
+
+**Adjacent.** Focus visibility, keyboard operability, input remapping, hit target size.
+
+### Readable text at distance (legibility)
+
+**Meaning.** Text remains legible at the actual viewing distance, size, contrast, and motion conditions rather than only on a designer's close-up monitor.
+
+**Use.** Game HUDs, television interfaces, subtitles, dashboards, presentations, signage, accessibility, and small-screen adaptation.
+
+**Ask.** Can users read essential text from the intended couch, desk, handheld, or motion context without leaning in or stopping play?
+
+**Moves.** Increase size and weight for distance, use high-contrast backing, limit line length, avoid thin strokes, separate critical text from decoration, and scale with resolution rather than pixels alone.
+
+**Verify.** Test at physical distance on target displays, under glare and motion, with minimum font sizes and users who have low vision.
+
+**Adjacent.** Color independence, zoom and reflow, safe area / overscan, subtitles and captions.
+
+### Input remapping
+
+**Meaning.** Users can reassign controls to match their bodies, devices, preferences, and muscle memory rather than being forced into one fixed mapping.
+
+**Use.** Games, creative tools, accessibility, keyboard shortcuts, controllers, assistive devices, and applications with frequent repeated actions.
+
+**Ask.** Can a user move important actions away from painful, unreachable, or conflicting inputs without losing critical functionality?
+
+**Moves.** Allow remapping across devices, show conflicts clearly, provide reset and profiles, preserve discoverability of current bindings, and avoid hard-coding hidden input assumptions.
+
+**Verify.** Test complete workflows after remapping, including tutorials, prompts, chorded inputs, simultaneous inputs, device switching, and profile persistence.
+
+**Adjacent.** Keyboard operability, focus states and controller navigation, input dead zones / response curves, poka-yoke.
+
+### Subtitles and captions
+
+**Meaning.** Spoken dialogue and important audio information are represented as timed text; captions also carry non-speech sound meaning.
+
+**Use.** Games, video, voice interfaces, tutorials, livestreams, noisy environments, hearing accessibility, and language comprehension.
+
+**Ask.** Can a user understand essential dialogue, speaker identity, timing, and meaningful sound cues without hearing the audio?
+
+**Moves.** Provide accurate synchronized captions, distinguish speakers, include relevant sound effects, control size/contrast/background, and avoid covering critical visuals.
+
+**Verify.** Test with sound off, long lines, overlapping speakers, fast dialogue, small screens, bright scenes, and user-configured caption sizes.
+
+**Adjacent.** Readable text at distance, color independence, localization, safe area / overscan.

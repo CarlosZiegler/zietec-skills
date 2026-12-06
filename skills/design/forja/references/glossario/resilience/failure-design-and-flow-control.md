@@ -113,3 +113,18 @@ Concepts for systems that keep useful behavior alive under partial failure, depe
 **Verify.** Load test beyond capacity; confirm the system degrades predictably rather than collapsing uniformly.
 
 **Adjacent.** Backpressure, graceful degradation, circuit breaker, saturation.
+
+### Idempotency
+
+**Meaning.** Repeating the same operation produces the same final effect as performing it once. Idempotency makes retries safe when the client cannot tell whether the first attempt succeeded.
+
+**Use.** Payments, mutations, webhooks, imports, job submission, retries, offline queues, and double-click-prone UI actions.
+
+**Ask.** If the user clicks twice, the network retries, or a worker restarts after a timeout, can the operation duplicate effects?
+
+**Moves.** Use idempotency keys, unique operation identifiers, safe upserts, deduplication, and server-side replay protection; expose retry-safe behavior in the UI.
+
+**Verify.** Replay identical requests, interrupt requests mid-flight, and run concurrent submissions; verify exactly-once user-visible effects.
+
+**Adjacent.** Retry with backoff and jitter, race condition, eventual consistency, optimistic UI.
+

@@ -18,7 +18,7 @@ Concepts for networked software, uncertain timing, and user trust while work is 
 
 ### Skeleton screen
 
-**Meaning.** A placeholder shaped like the content that is loading, used to preserve structure and make progress visible.
+**Meaning.** Skeleton screens / placeholders are shaped like the content that is loading, preserving structure and making progress visible.
 
 **Use.** Feeds, cards, profiles, dashboards, tables, article pages, and first-load experiences.
 
@@ -127,3 +127,87 @@ Concepts for networked software, uncertain timing, and user trust while work is 
 **Verify.** Measure time to first useful interaction and inspect request/render order on realistic networks.
 
 **Adjacent.** Perceived latency, skeleton screen, progressive enhancement, bottleneck.
+
+### Prefetch on intent
+
+**Meaning.** Loading likely next data or code when the user signals intent—such as hovering, focusing, scrolling near, or selecting—before the final click or navigation.
+
+**Use.** Navigation, search results, menus, media, pagination, and multi-step flows where the next action is highly predictable.
+
+**Ask.** Which intent signals are reliable enough to justify speculative work, and what should happen when the prediction is wrong?
+
+**Moves.** Prefetch on hover, focus, visibility, or selection; cap speculative work; cancel stale requests; respect data-saver and reduced-resource contexts.
+
+**Verify.** Compare click-to-content latency before and after prefetching, and monitor wasted bytes, server load, cache hit rate, and mispredictions.
+
+**Adjacent.** Perceived latency, loading priority, stale-while-revalidate, optimistic UI.
+
+### Animate the result, not the wait
+
+**Meaning.** Motion should explain what changed when work completes rather than decorate the waiting period. A meaningful transition preserves continuity; a busy spinner only fills time.
+
+**Use.** Loaded content, mutations, list insertions, completion states, navigation, and asynchronous updates.
+
+**Ask.** When the result arrives, can the user see what appeared, changed, moved, or disappeared?
+
+**Moves.** Use short entrance, exit, and layout transitions for the resulting state; avoid celebratory or looping animation that delays access to the result.
+
+**Verify.** Inspect interaction recordings: the first useful result should arrive as early as possible, and motion should clarify rather than extend the wait.
+
+**Adjacent.** Perceived latency, skeleton screen, spatial continuity, interruptibility.
+
+### Complete state coverage
+
+**Meaning.** Every important interface state is designed, not only the happy path: empty, loading, partial, error, offline, permission-denied, success, and edge-case content.
+
+**Use.** New screens, asynchronous data, form flows, dashboards, integrations, search, and any feature with variable data or permissions.
+
+**Ask.** What does the user see when there is no data, partial data, slow data, stale data, denied access, or a failed mutation?
+
+**Moves.** Enumerate states before implementation, design transitions between them, write copy for each state, and make recovery actions visible.
+
+**Verify.** Exercise the matrix in tests or storybook-style fixtures; verify that no state renders as a blank, broken, or misleading screen.
+
+**Adjacent.** Empty state, graceful degradation, error prevention and recovery, optimistic UI.
+
+### Empty state
+
+**Meaning.** The designed experience shown when a valid screen has nothing to display yet. A good empty state explains what the space is for and how to make it useful.
+
+**Use.** New accounts, cleared filters, blank lists, zero search results, unused features, and first-run experiences.
+
+**Ask.** Does “nothing” mean the user has not started, there is no matching data, permission is missing, or loading has not finished?
+
+**Moves.** State the situation plainly, show one useful next action, offer examples or templates when helpful, and avoid fake success or dead-end copy.
+
+**Verify.** Create zero-data, no-result, and permission-limited fixtures; verify that each empty state is distinguishable and actionable.
+
+**Adjacent.** Complete state coverage, microcopy, onboarding, sensible defaults.
+
+### Instant feedback
+
+**Meaning.** The interface acknowledges input immediately, even when the real work finishes later. The first response confirms that the action was received; it does not falsely claim completion.
+
+**Use.** Button presses, toggles, drag start, form submission, capture controls, and any interaction where silence would feel like a missed input.
+
+**Ask.** What changes within the first frame or first perceptible instant after input, before network or computation results are known?
+
+**Moves.** Use pressed states, optimistic affordances, haptics, sound, or immediate visual transitions; clearly separate acknowledgement from final success or failure.
+
+**Verify.** Measure input-to-first-visible-response on target devices and compare it with time-to-final-result; test slow and failed operations.
+
+**Adjacent.** Perceived latency, optimistic UI, response time limits, hitstop.
+
+### Loading masking (corridors, elevators, fades)
+
+**Meaning.** Waiting is hidden inside an action the user already expects to take time, such as moving through a corridor, riding an elevator, or crossing a fade transition.
+
+**Use.** World streaming, large asset loads, level transitions, multiplayer matchmaking, media startup, and heavyweight application navigation.
+
+**Ask.** Can necessary loading happen behind motion or narration that preserves momentum instead of interrupting it with a visible wait?
+
+**Moves.** Prefetch behind constrained spaces, gate progress with natural animation or dialogue, use fades to hide asset swaps, and always provide a fallback when loading exceeds the mask.
+
+**Verify.** Measure exposed waiting under realistic disk/network conditions and test low-end paths where the mask is shorter than the load.
+
+**Adjacent.** Prefetch on intent, perceived latency, skeleton screen, animate the result, not the wait.

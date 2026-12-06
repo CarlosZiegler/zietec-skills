@@ -85,3 +85,33 @@ Concepts for whether people can find, understand, and move toward what they need
 **Verify.** Test refresh, back/forward, sharing, logged-out access, deleted objects, and permission differences.
 
 **Adjacent.** Wayfinding, state restoration, orientation cue, graceful degradation.
+
+### Keyboard-first interface
+
+**Meaning.** An interface designed so primary work can be done efficiently from the keyboard rather than treating keyboard access as a secondary accessibility patch.
+
+**Use.** Power-user tools, command-driven workflows, dense tables, editors, admin systems, and any product where speed matters.
+
+**Ask.** Can a user discover, navigate, act, and recover without reaching for a pointer or memorizing hidden conventions?
+
+**Moves.** Provide visible focus, predictable tab order, shortcuts for repeated actions, command search, contextual shortcut help, and non-modal escape paths.
+
+**Verify.** Complete core tasks keyboard-only and measure time, errors, and discovery; include users who rely on keyboards as well as power users.
+
+**Adjacent.** Keyboard operability, command palette, recognition over recall, low floor high ceiling.
+
+
+### Command palette
+
+**Meaning.** A searchable command surface that lets users invoke actions, navigate, and inspect context without hunting through menus. It compresses a large capability set behind a lightweight entry point.
+
+**Use.** Complex applications, editors, dashboards, admin tools, and products with many infrequently used actions.
+
+**Ask.** Can users find the action they mean even when they do not know where it lives or exactly what it is called?
+
+**Moves.** Index commands, entities, and navigation targets; rank by context and recency; support aliases, keyboard navigation, previews, and clear destructive-action labeling.
+
+**Verify.** Measure command discovery and time-to-action for new and experienced users; test misspellings, synonyms, empty results, and dangerous commands.
+
+**Adjacent.** Keyboard-first interface, recognition over recall, progressive disclosure, escape hatch.
+

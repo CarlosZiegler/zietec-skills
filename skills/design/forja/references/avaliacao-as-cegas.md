@@ -123,6 +123,10 @@ Caminho mais longo que o previsto, desvio ou desistência é achado, mesmo que a
 
 Nota 2 ou menos em qualquer uma vira item da correção, mesmo sem um P0.
 
+**O próximo ponto de cada nota** (rubrica de crítica do Impeccable, relida em 06/12/2026). Para cada heurística abaixo de 4, quem avalia diz quais achados, se corrigidos, levam a nota ao ponto seguinte, com os P0 e P1 primeiro: `H4: 2 → 3 com A-07, A-12`. Nota sem esse caminho é opinião; com ele, a correção sabe por onde começar e a rodada seguinte sabe o que conferir.
+
+**Um achado por defeito, sem teto e sem pacote.** Dez telas com o mesmo erro de valor são dez achados com a mesma família, não um achado "vários valores errados": a rodada seguinte confere cada um. O agrupamento por família acontece na correção (§6, passo 2), não no relatório.
+
 ## 6. A regra de correção (nesta ordem)
 
 1. **Na verdade única primeiro.** Achado de valor, data, prazo, contagem, regra ou de quem vê o quê é corrigido em `build/cenarios.py` (ou `privacidade.py`), com o `assert` que o prende. Corrigir a tela deixa a próxima tela errar igual.
@@ -131,5 +135,7 @@ Nota 2 ou menos em qualquer uma vira item da correção, mesmo sem um P0.
 4. **Outros canvases.** Regra nova que pega um canvas já publicado: corrija lá também (`lote.py <canvas> <lote> --ids …`) ou registre como pendência com o motivo. Uma incoerência corrigida num canvas e viva em outro é a mesma incoerência.
 5. **Refaça os prints** (`prints.py --fluxos … --antes`) e olhe os fluxos corrigidos em tamanho de leitura.
 6. **Registre achado por achado** em `state/avaliacao.md`: id, **corrigido** (o que mudou e onde), **em parte** (o que falta e por quê) ou **em aberto** (o que precisa: fonte, decisão do cliente, outra etapa). No fim da seção, o placar por gravidade e "o que as regras novas pegaram" (quantos FAIL, em quais canvases). O `entrega_check.py` cobra o arquivo quando existe um `AVALIACAO.md`.
+
+7. **Rodada seguinte: avaliação nova primeiro, conferência depois.** Quem avalia de novo **não recebe** o relatório anterior nem o `state/avaliacao.md`: percorre os fluxos como da primeira vez e dá as notas. Só com o relatório novo entregue é que se abre o anterior e se confere achado por achado: **resolvido**, **continua** ou **não conferido** (a tela não foi vista nesta rodada). Essa lista "desde a última rodada" vai no fim do `state/avaliacao.md` e **nunca** muda as notas nem os achados da avaliação nova. Achado antigo que continua e a avaliação nova não viu entra como achado dela, com a mesma gravidade.
 
 P0 e P1 fecham antes da entrega. O que fica em aberto vai dito na mensagem de entrega, com o motivo, sem arredondar.

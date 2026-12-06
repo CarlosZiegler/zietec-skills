@@ -116,7 +116,7 @@ Concepts for how users experience speed, effort, meaning, and control.
 
 ### Signifier
 
-**Meaning.** The explicit cue that communicates where an action is possible. An affordance may exist, but users need a perceptible sign to discover it.
+**Meaning.** The explicit cue that communicates where an action is possible. Signifiers make affordances discoverable; an affordance may exist, but users need a perceptible sign to discover it.
 
 **Use.** Icon-only controls, hidden gestures, truncation, expandable sections, drag-and-drop, and nested menus.
 
@@ -141,3 +141,33 @@ Concepts for how users experience speed, effort, meaning, and control.
 **Verify.** Trace every state transition and confirm there is a visible, accurate representation for pending, success, failure, cancellation, and retry.
 
 **Adjacent.** Feedback, perceived latency, optimistic UI, error recovery.
+
+### Response time limits
+
+**Meaning.** User perception changes at distinct latency thresholds: an action can feel instant, continuous, delayed, or broken depending on how long feedback takes.
+
+**Use.** Performance budgets, input feedback, navigation, mutations, startup, and any interaction where small timing differences change user behavior.
+
+**Ask.** Which operations cross perceptual thresholds, and what feedback is visible before and after each threshold?
+
+**Moves.** Set explicit targets for input acknowledgment, first useful content, and completed work; render immediate acknowledgment, then progressive results; prioritize interaction latency over cosmetic throughput.
+
+**Verify.** Measure event-to-feedback and event-to-completion at p50, p95, and p99 on real devices and networks; compare the timings with the intended thresholds.
+
+**Adjacent.** Perceived latency, Doherty threshold, tail latency, visibility of system status.
+
+
+### Doherty threshold
+
+**Meaning.** A classic rule of thumb that user engagement rises when a system responds in roughly 400 milliseconds or less. It is a useful target for tight task loops, not a universal law.
+
+**Use.** Short repeated interactions such as editing, querying, navigating, command execution, and collaborative work.
+
+**Ask.** Does the system stay inside the fast conversational loop for the operations users repeat most often?
+
+**Moves.** Optimize the common path first, remove blocking round-trips, cache or prefetch likely data, and give immediate local feedback when completion cannot be instant.
+
+**Verify.** Measure the repeated task loop end to end; check whether the median and tail remain near the chosen sub-second target.
+
+**Adjacent.** Response time limits, perceived latency, prefetch on intent, optimistic UI.
+

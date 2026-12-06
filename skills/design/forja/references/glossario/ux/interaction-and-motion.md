@@ -183,3 +183,78 @@ Concepts for making software feel direct, physical, responsive, and understandab
 **Verify.** Inspect the final 200–400 ms of motion; it should communicate arrival without delaying the next action.
 
 **Adjacent.** Spring dynamics, rubber-banding, hitstop, velocity handoff.
+
+### Frequency-gated motion
+
+**Meaning.** The more often an event happens, the less motion it should use. Frequent interactions need restraint so animation does not become noise or delay.
+
+**Use.** Hover feedback, repeated list updates, notifications, keystroke-level interactions, dashboards, and dense tools.
+
+**Ask.** Will this animation run dozens or hundreds of times in a session, and does it still help at that frequency?
+
+**Moves.** Reserve expressive motion for rare or meaningful transitions; shorten repeated motion; replace continuous decoration with subtle state changes; provide reduced-motion alternatives.
+
+**Verify.** Exercise realistic high-frequency usage and inspect whether motion adds delay, distraction, or visual fatigue.
+
+**Adjacent.** Reduced motion, interruptibility, animate the result not the wait, juice.
+
+
+### Ease-out versus ease-in
+
+**Meaning.** Ease-out starts quickly and settles gently, making entrances feel responsive; ease-in starts slowly and accelerates, often making departures or destructive exits feel natural but entrances feel sluggish.
+
+**Use.** Motion timing for entrances, exits, menus, sheets, tooltips, drag release, and transition choreography.
+
+**Ask.** Is the object entering the user’s attention or leaving it, and does the curve match that direction?
+
+**Moves.** Prefer fast-start ease-out for user-triggered entrances, ease-in for departures, and combined curves only when the motion represents a continuous physical path.
+
+**Verify.** Compare interaction recordings frame by frame; users should perceive immediate response without abrupt stops or lingering finishes.
+
+**Adjacent.** Interruptibility, velocity handoff, anticipation, follow-through.
+
+
+### Interruptible animation
+
+**Meaning.** Animation that can be redirected mid-flight without snapping, queuing awkwardly, or ignoring newer input. The current velocity and position become the starting point for the next motion.
+
+**Use.** Sheets, drawers, drag interactions, scrolling, menus, transitions, and interfaces where input can arrive faster than animation completes.
+
+**Ask.** If the user reverses or changes the action halfway through, does the interface respond immediately from the current visual state?
+
+**Moves.** Avoid rigid fire-and-forget timelines for interactive elements; preserve position and velocity; cancel obsolete animations; make state transitions reversible.
+
+**Verify.** Automate rapid repeated input and inspect for jumps, stuck states, delayed reversals, or outdated final positions.
+
+**Adjacent.** Interruptibility, velocity handoff, spatial continuity, rubber-banding.
+
+
+### Spatial continuity
+
+**Meaning.** The visual sense that an object is the same thing as it moves, resizes, opens, or changes state. Continuity helps users track cause and effect instead of re-finding the object.
+
+**Use.** Expand/collapse behavior, shared-element transitions, zooming, navigation, drag-and-drop, cards, modals, and list reordering.
+
+**Ask.** Can the user follow where the object came from and where it went without reading or searching again?
+
+**Moves.** Transform geometry instead of cross-fading when possible, choose a meaningful transform origin, preserve stable identity, and align motion direction with spatial relationships.
+
+**Verify.** Record transitions and ask whether object identity remains obvious; test reduced-motion alternatives for the same spatial information.
+
+**Adjacent.** Spatial consistency, transform origin, stable identity, animate the result not the wait.
+
+
+### Juice
+
+**Meaning.** Small sensory details—motion, sound, haptics, particles, or impact timing—that make an interaction feel alive. Juice should reinforce causality, not decorate confusion.
+
+**Use.** Games, creative tools, tactile controls, success moments, destructive confirmations, and high-frequency direct manipulation.
+
+**Ask.** Does the extra feedback clarify impact and causality, or is it noise layered over weak interaction design?
+
+**Moves.** Add juice sparingly around meaningful events, tune intensity by frequency and importance, preserve performance, and provide reduced-motion or reduced-sensory paths.
+
+**Verify.** Watch users for delight versus annoyance, measure frame cost, and verify that the interaction remains understandable with effects removed.
+
+**Adjacent.** Hitstop, impact frame, frequency-gated motion, peak-end rule.
+

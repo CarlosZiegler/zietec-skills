@@ -46,7 +46,7 @@ Concepts for systems where multiple actors, tasks, or processes can interleave.
 
 ### Race condition
 
-**Meaning.** Behavior depends on the timing or interleaving of concurrent operations, producing results not guaranteed by program logic.
+**Meaning.** Race conditions occur when behavior depends on the timing or interleaving of concurrent operations, producing results not guaranteed by program logic.
 
 **Use.** Async UI, caches, auth, form submission, background jobs, shared mutable state, and distributed writes.
 
@@ -99,3 +99,17 @@ Concepts for systems where multiple actors, tasks, or processes can interleave.
 **Verify.** Measure tail latency while low-priority work holds shared resources under load.
 
 **Adjacent.** Starvation freedom, tail latency, deadlock freedom, fairness.
+
+### Livelock
+
+**Meaning.** System participants remain active and responsive but repeatedly react to one another without making useful progress.
+
+**Use.** AI coordination, networking retries, job systems, lock-free algorithms, physics correction loops, and multi-agent movement.
+
+**Ask.** Is work being done while the overall state keeps cycling or yielding, rather than moving toward completion?
+
+**Moves.** Introduce stable priority, backoff, jitter, ordering, or one-sided yielding; measure progress rather than only activity.
+
+**Verify.** Stress repeated contention and inspect progress counters, retries, state cycles, and completion latency.
+
+**Adjacent.** Deadlock freedom, starvation freedom, liveness, race condition.

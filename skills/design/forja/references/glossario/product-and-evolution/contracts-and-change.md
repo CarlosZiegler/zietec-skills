@@ -127,3 +127,17 @@ Concepts for evolving software without breaking users, integrators, data, or tru
 **Verify.** Search consumers, test warning behavior, measure remaining use, and rehearse removal behind a flag or staged rollout.
 
 **Adjacent.** API contract, backward compatibility, Hyrum's law, expansion and contraction migration.
+
+### Kill switch
+
+**Meaning.** A remote or operational control can disable a feature, integration, or behavior quickly without deploying new code.
+
+**Use.** Risky launches, third-party dependencies, experimental features, abuse response, performance incidents, legal compliance, and irreversible operations.
+
+**Ask.** If this feature causes harm in production, how quickly can it be turned off, by whom, and what do users experience afterward?
+
+**Moves.** Build server-controlled flags, separate enablement from deployment, define safe fallback behavior, restrict and audit activation, and test the off path before launch.
+
+**Verify.** Exercise the kill switch in staging and incident drills; measure time to disable, propagation delay, cached behavior, and user-facing degradation.
+
+**Adjacent.** Feature flag, progressive rollout, graceful degradation, rollback.

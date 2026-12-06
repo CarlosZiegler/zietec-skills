@@ -113,3 +113,33 @@ Concepts for replicas, coordination, and what users or services may observe over
 **Verify.** Pause the old leader, failover, resume it, and confirm downstream resources reject its stale writes.
 
 **Adjacent.** Split brain, consensus, linearizability, idempotency.
+
+### Last-write-wins
+
+**Meaning.** A conflict-resolution rule where the write with the latest timestamp or version ordering replaces earlier values. It is simple but can silently discard meaningful concurrent edits.
+
+**Use.** Replicated state, offline sync, collaborative editing, settings, cached data, and distributed systems that must choose a deterministic winner.
+
+**Ask.** When two writes conflict, is discarding the older value acceptable for every field and user expectation?
+
+**Moves.** Use it only where overwriting is semantically safe; prefer field-level merging, CRDTs, operational transform, explicit conflicts, or version checks when edits matter.
+
+**Verify.** Simulate concurrent edits with clock skew and offline delay; inspect which user intent survives and whether data loss is visible.
+
+**Adjacent.** Eventual consistency, read-your-writes, race condition, reconciliation.
+
+
+### Local-first
+
+**Meaning.** Software that treats the user’s local device as a primary place to read, write, and retain data, synchronizing with peers or servers when connectivity allows.
+
+**Use.** Offline-capable editors, personal data, field work, collaborative tools, unreliable networks, and products where ownership or continuity matters.
+
+**Ask.** Can users keep working, retain their data, and understand synchronization state when the network or service is unavailable?
+
+**Moves.** Store data locally, sync opportunistically, make conflict behavior explicit, design for migration and export, and avoid hiding divergence behind a cloud spinner.
+
+**Verify.** Disconnect the network, restart the app, use multiple devices, and test long offline periods; verify preservation, merge behavior, and user-visible sync state.
+
+**Adjacent.** No lost work, eventual consistency, autosave, last-write-wins.
+

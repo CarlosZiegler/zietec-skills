@@ -127,3 +127,78 @@ Concepts for designing around real human timing, mistakes, uncertainty, and reco
 **Verify.** Test misclick distance, keyboard flow, screen-reader labeling, bulk selection, mobile ergonomics, and recovery after completion.
 
 **Adjacent.** Confirmation, undo, error prevention, fail-safe.
+
+### Undo over confirm
+
+**Meaning.** Prefer reversible action followed by undo over interrupting every action with a confirmation dialog. Undo preserves flow while still protecting users from mistakes.
+
+**Use.** Deletes, moves, archive actions, bulk edits, preference changes, and other operations that can be reversed safely.
+
+**Ask.** Is the action reversible enough that confirmation is friction, or is it irreversible enough that interruption is justified?
+
+**Moves.** Perform low-risk actions immediately, offer time-bound undo, make scope clear, reserve confirmations for irreversible or high-impact operations.
+
+**Verify.** Count accidental losses, confirmation fatigue, and successful undo recovery; test whether users understand exactly what will be undone.
+
+**Adjacent.** Undo, confirmation, destructive action protection, error prevention and recovery.
+
+
+### Poka-yoke
+
+**Meaning.** A mistake-proofing technique that designs the system so incorrect use is impossible, difficult, or immediately obvious before damage occurs.
+
+**Use.** Forms, connectors, setup flows, destructive operations, data import, configuration, and repeated manual tasks.
+
+**Ask.** Which recurring user mistakes can be prevented by shape, constraints, sequencing, defaults, or validation rather than instructions?
+
+**Moves.** Constrain invalid choices, separate lookalike actions, use type and format validation, require intentional sequencing, and design safe defaults.
+
+**Verify.** Review error logs and usability sessions for prevented mistakes; verify that legitimate edge-case use remains possible.
+
+**Adjacent.** Error prevention and recovery, constrained input, forgiving format, sensible defaults.
+
+
+### Error prevention and recovery
+
+**Meaning.** Good error design first reduces the chance of failure, then makes failure understandable and recoverable when it still happens.
+
+**Use.** Forms, imports, payments, integrations, destructive actions, network operations, and setup flows.
+
+**Ask.** What is the user trying to accomplish, what can fail, and what is the fastest safe path back to progress?
+
+**Moves.** Prevent invalid input where possible, preserve work, explain the cause and next step in plain language, offer retry or repair, and avoid blaming the user.
+
+**Verify.** Test the top failure modes end to end; measure recovery completion, repeated errors, abandoned flows, and lost work.
+
+**Adjacent.** Poka-yoke, validation timing, no lost work, graceful degradation.
+
+
+### Autosave
+
+**Meaning.** Persisting work continuously or at meaningful checkpoints without requiring an explicit save action. Autosave reduces dependence on user memory and protects against interruptions.
+
+**Use.** Editors, forms, drafts, settings, annotations, and any workflow where losing input is costly.
+
+**Ask.** What work disappears if the browser crashes, the network drops, the user navigates away, or another device changes the same state?
+
+**Moves.** Save incremental changes, communicate save status, debounce writes, resolve conflicts safely, and retain local drafts when the server is unavailable.
+
+**Verify.** Kill the network, reload, crash the client, and edit concurrently; verify that user-visible work and save state survive accurately.
+
+**Adjacent.** No lost work, local-first, debounce / throttle, reconciliation.
+
+
+### No lost work
+
+**Meaning.** The product invariant that user effort is not silently destroyed by crashes, navigation, validation errors, expired sessions, network failure, or conflicting edits.
+
+**Use.** Long forms, editors, uploads, checkout, messaging, multi-device work, and offline or unreliable-network usage.
+
+**Ask.** At every failure point, what evidence of user effort survives, where is it stored, and how does the user recover it?
+
+**Moves.** Persist drafts locally and remotely, warn only when loss is truly unavoidable, restore state after interruption, preserve invalid input, and expose conflict resolution.
+
+**Verify.** Run interruption and failure drills; count bytes, entries, files, and minutes of work lost rather than treating loss as a binary event.
+
+**Adjacent.** Autosave, undo over confirm, error prevention and recovery, local-first.
+
