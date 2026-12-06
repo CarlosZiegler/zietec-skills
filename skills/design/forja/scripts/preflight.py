@@ -87,7 +87,7 @@ def main():
             "Codex no computador do usuário (device_bash), `npm i -g @openai/codex` + login aqui, ChatGPT no Chrome dele, ou SVG refinado + prompts.json",
             "não instalado")
         # a ponte não alcançar o Mac NÃO é "Codex inacessível": se os hosts da OpenAI respondem daqui, a rota 2
-        # (instalar nesta máquina + login por código) funciona e vem ANTES do ChatGPT no Chrome (Salles Platform:
+        # (instalar nesta máquina + login por código) funciona e vem ANTES do ChatGPT no Chrome (caso real:
         # a rota foi pulada e 24 imagens saíram à mão pelo Chrome)
         ok_a, _ = net("https://auth.openai.com")
         ok_n, det = sh("npm view @openai/codex version", 25)

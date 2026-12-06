@@ -340,7 +340,7 @@ def main():
             finds.append(('INFO', 'rotulos-diferentes', '(todos)', f'{href}: ' + ' | '.join(sorted(lbls))[:120]))
 
     # o mesmo gradiente em mais da metade das pranchas vem do kit: um aviso só, para resolver na origem
-    # (Salles Platform: 417 de 422 pranchas com o mesmo WARN, que deixou de informar)
+    # (caso real: 417 de 422 pranchas com o mesmo WARN, que deixou de informar)
     if grad and len(grad) > max(3, len(files) // 2):
         add('WARN', 'gradiente-no-kit', os.path.basename(grad[0][0]),
             f'gradiente de lavagem em {len(grad)} de {len(files)} pranchas: vem do CSS comum; tire na origem ou escreva o motivo de marca uma vez no design_brief')

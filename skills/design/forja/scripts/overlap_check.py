@@ -79,7 +79,7 @@ JS = r"""(maxOut) => {
     if (under) out.push('absoluto-com-lista: ' + desc(e) + ' (' + cs.position + ', ' + lst.tagName.toLowerCase() + ') cobre "' + under.t + '"');
   }
   // moldura de mockup (celular ou tela dentro do slide) cobrindo texto de fora dela: o conteúdo de dentro é decorativo,
-  // a moldura não pode tapar título, parágrafo nem rodapé (Salles Platform, pitch 04 e 05: celular sobre o rodapé)
+  // a moldura não pode tapar título, parágrafo nem rodapé (caso real: num pitch, o celular ficava sobre o rodapé)
   const MOCK = '.phwrap,.phone,.phbox,.stg,.mock,[data-mock]';
   for (const e of root.querySelectorAll(MOCK)) { if (out.length >= maxOut) break;
     if (e.parentElement && e.parentElement.closest(MOCK)) continue;   // só a moldura mais externa

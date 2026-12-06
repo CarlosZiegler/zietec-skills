@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Forja · deck_check: revisão de um deck do tipo Slides antes de publicar (nascido no deck do Salles V4).
+# Forja · deck_check: revisão de um deck do tipo Slides antes de publicar (nascido no deck de um produto real).
 # Para cada slide da ordem do deck.json acusa:
 #   fora da área     elemento além da área segura (96 px da borda de baixo e da direita, em 1920×1080)
 #   cover corta      imagem com object-fit: cover cuja proporção (caixa de conteúdo, sem borda) difere > 3 % da imagem:

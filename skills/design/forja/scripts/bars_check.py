@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Forja · bars_check: barra fixa e corte na dobra (gate nascido no Salles V4.1, 323 achados → 0).
+# Forja · bars_check: barra fixa e corte na dobra (gate nascido num produto real, 323 achados → 0).
 # Mede cada prancha no tamanho do print padrão (rolagem no topo) e acusa:
 #   sobrepõe barra     texto ou imagem do conteúdo cruzando tab bar, dock, composer, CTA fixo, elemento fixed/sticky ou home indicator
 #   cortado embaixo    elemento de conteúdo cortado pela borda de baixo do que se vê (fim da <main> rolável ou da prancha)

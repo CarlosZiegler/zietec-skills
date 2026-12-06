@@ -30,7 +30,7 @@
 | **Idiomas** | Tudo em **EN · PT · DE**, com seletor de idioma em cada tela, slide e página. |
 | **Ajustes e versões** | Ajuste edita o mesmo pacote, no mesmo link, sem versão nova e com paridade antes → depois (v2.15.3). Versão nova (V3, V4…) só a pedido explícito: inventário e paridade, artifacts organizados com índice, prints com id estável e deck gerado a partir deles. |
 
-Cada produto tem **direção de arte própria**: estilo e cor escolhidos entre 5 opções, sem repetir produtos anteriores. A base visual padrão é minimal nativa com vidro. A Forja foi usada em mais de 30 produtos, entre eles Zugang (o piloto), Klarbeleg, Lernlupe, Teilo, Corner, Lumbo, Mossy e Salles Club.
+Cada produto tem **direção de arte própria**: estilo e cor escolhidos entre 5 opções, sem repetir produtos anteriores. A base visual padrão é minimal nativa com vidro. A Forja foi usada em mais de 30 produtos.
 
 ## Como ela roda
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Forja · parity_check: nenhuma versão nova perde conteúdo da anterior (regra nascida no Salles V4: "não quero a cada
+# Forja · parity_check: nenhuma versão nova perde conteúdo da anterior (regra nascida num produto real: "não quero a cada
 # versão perder conteúdos"). Cada prancha das versões antigas precisa de um destino declarado na nova.
 #
 # 1ª rodada (sem --map ou com mapa inexistente): monta o inventário das pastas antigas e grava um rascunho do mapa,

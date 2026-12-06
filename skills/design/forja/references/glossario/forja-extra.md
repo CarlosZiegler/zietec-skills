@@ -24,7 +24,7 @@ Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O
 
 ### Response time limits
 
-**Meaning.** Nielsen's three limits: 0.1 s feels instant, 1 s keeps the train of thought, 10 s is the most attention you get without progress feedback.
+**Meaning.** Three limits: 0.1 s feels instant, 1 s keeps the train of thought, 10 s is the most attention you get without progress feedback.
 
 **Ask.** For each async action, which bucket is it in (0.1 s, 1 s, 10 s) and does its indicator match?
 

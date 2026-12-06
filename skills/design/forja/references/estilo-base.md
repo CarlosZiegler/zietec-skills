@@ -166,7 +166,7 @@ Antes das direções (§4.5 da skill), estude telas reais do mesmo tipo:
 ## 9. O que varia de produto para produto
 
 **9.0 Cinco opções de design, escolhidas pelo usuário** (v2.15.3; antes eram 4 paletas numa mini tela). O produto ganha estilo e cor próprios a partir de 5 opções completas: 2 vibrantes, 2 elegantes e 1 da casa (esta base com a primária do produto). O passo a passo está em `opcoes-de-design.md`. O que vale aqui:
-- `docs/forja/paletas-usadas.md`: nenhum produto novo repete a primária de outro (preto já é do Salles Squad);
+- `docs/forja/paletas-usadas.md`: nenhum produto novo repete a primária de outro;
 - a escolhida vai para o `design_brief.py`, o `tokens.json` e uma linha nova de `paletas-usadas.md`;
 - nas opções fora da casa, fundo, fontes, raios e superfície podem sair desta base (fundo colorido, escuro de verdade, serifa editorial, contorno no lugar de sombra), mas este arquivo continua valendo como **piso**: legibilidade (§2), vidro só no cromo e nunca em conteúdo (§3), detalhes (§5 e 5b), fluxo de entrada (§6), motion (§7) e o checklist (§10).
 

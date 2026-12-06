@@ -2,11 +2,11 @@
 
 Detalhe da seção 0.0 do `SKILL.md` (passo 0). Vale em **todo** pacote; pesa mais quando o produto já tem história.
 
-Nasceu no Salles Platform (2026-12-05). O produto tinha 40 artifacts em cinco gerações (Salles Squad v1 e v2, Salles Club V3, V4 e V5, CRM), 2 conversas, 6 PDFs, 10 áudios e um site. O build partiu de um resumo. Ficaram sem ler 5 áudios, 4 PDFs e o site novo; features que tinham canvas inteiro (loja, embaixadora, cursos, app do dono) viraram uma prancha ou sumiram. Todos os gates por prancha davam 0 FAIL. O dono resumiu: "sempre que cria uma nova versão algo se perde, uma tela boa, uma foto legal, um flow".
+Nasceu num produto real (2026-12-05), que tinha 40 artifacts em cinco gerações (duas com um nome, três com outro, e um CRM), 2 conversas, 6 PDFs, 10 áudios e um site. O build partiu de um resumo. Ficaram sem ler 5 áudios, 4 PDFs e o site novo; features que tinham canvas inteiro (loja, embaixadora, cursos, app do dono) viraram uma prancha ou sumiram. Todos os gates por prancha davam 0 FAIL. O dono resumiu: "sempre que cria uma nova versão algo se perde, uma tela boa, uma foto legal, um flow".
 
 ## 1. Produto novo ou produto com história
 
-Antes de qualquer coisa, procure o cliente e o produto **por todos os nomes** (o Salles teve quatro) em três lugares: artifacts (`list` com o nome), conversas anteriores e memória. Achou qualquer artifact, build ou conversa: é **produto com história**, mesmo que o pedido diga "refazer", "criar o novo X" ou traga um nome novo. Nome novo não zera o passado.
+Antes de qualquer coisa, procure o cliente e o produto **por todos os nomes** (o caso de origem teve quatro) em três lugares: artifacts (`list` com o nome), conversas anteriores e memória. Achou qualquer artifact, build ou conversa: é **produto com história**, mesmo que o pedido diga "refazer", "criar o novo X" ou traga um nome novo. Nome novo não zera o passado.
 
 Produto com história liga três obrigações, que não dependem de o usuário dizer "versão":
 
@@ -27,14 +27,14 @@ Uma linha por fonte. Fonte é tudo de onde sai requisito, decisão, preço, text
 | `memoria` | arquivos de memória do produto | lidos |
 
 ```json
-{"produto": "Salles Platform", "nomes": ["Salles Squad", "Salles Club", "Salles Club CRM"],
+{"produto": "Acme Platform", "nomes": ["Acme Squad", "Acme Club", "Acme Club CRM"],
  "confirmado_pelo_usuario": "2026-12-05",
  "fontes": [
   {"id": "f07", "tipo": "arquivo", "titulo": "Manual técnico do app (16 págs)", "caminho": "/mnt/user-data/uploads/d15da3de-…pdf",
    "sha": "ab12…", "status": "lida", "prova": "contexto/fontes/manual-tecnico.txt", "itens": 18},
-  {"id": "f21", "tipo": "artifact", "titulo": "Salles Club · V5 · App da aluna", "slug": "b8e20d49-…", "tipo_artifact": "Design",
+  {"id": "f21", "tipo": "artifact", "titulo": "Acme Club · V5 · App da cliente", "slug": "b8e20d49-…", "tipo_artifact": "Design",
    "status": "lida", "prova": "state/legado/b8e20d49-….json", "itens": 96},
-  {"id": "f30", "tipo": "site", "titulo": "luizsalles.com.br/loja", "status": "lida", "prova": "contexto/fontes/site.md",
+  {"id": "f30", "tipo": "site", "titulo": "acme.example/loja", "status": "lida", "prova": "contexto/fontes/site.md",
    "buscado_em": "2026-12-05", "itens": 9},
   {"id": "f02", "tipo": "arquivo", "titulo": "Projeto Transversal (cópia)", "status": "duplicata", "de": "f01"}
  ]}
@@ -43,7 +43,7 @@ Uma linha por fonte. Fonte é tudo de onde sai requisito, decisão, preço, text
 Regras:
 
 - **`lida` tem prova.** O campo `prova` aponta para o arquivo de extração (não para o original) e `itens` diz quantos requisitos, telas, regras ou preços saíram dali. Fonte sem extração não foi lida.
-- **Resumo não substitui a fonte.** Um arquivo de contexto consolidado é uma fonte a mais (`resumo_de: [ids]`), nunca o lugar das originais. O Salles Platform foi construído sobre um `CONTEXTO.md` de 9 KB.
+- **Resumo não substitui a fonte.** Um arquivo de contexto consolidado é uma fonte a mais (`resumo_de: [ids]`), nunca o lugar das originais. O caso de origem foi construído sobre um `CONTEXTO.md` de 9 KB.
 - **`nao_lida` é falha.** Ou lê, ou marca `fora` com a frase do usuário em `decisao`.
 - **Arquivo repetido** (mesmo hash) entra como `duplicata` apontando para o primeiro.
 - **Mostre a lista e espere.** Com história, mande ao usuário a lista agrupada (arquivos, conversas, artifacts por geração, site) com o status de cada item e o que ainda não foi lido, e **pare**. O build começa quando ele confirmar; grave a data em `confirmado_pelo_usuario`. Sem ninguém para responder, o build não começa: prepare tudo e deixe a pergunta.
@@ -85,7 +85,7 @@ Toda feature pedida em qualquer fonte ou já desenhada em qualquer geração:
 
 ## 5. Guardados: o que o usuário elogiou não some (`state/guardados.json`)
 
-Quando o usuário elogia ou aprova algo específico ("gostei do design", "essa tela ficou boa", "essa foto"), registre **na hora**: `{"id": "g03", "arquivo": "build/imagens/luiz.webp", "sha": "…", "frase": "ele é imagem do produto", "data": "2026-12-05"}`. Um guardado só sai ou muda com `substituido_por` e `ok_do_usuario`. Rodada nova começa lendo os guardados.
+Quando o usuário elogia ou aprova algo específico ("gostei do design", "essa tela ficou boa", "essa foto"), registre **na hora**: `{"id": "g03", "arquivo": "build/imagens/fundador.webp", "sha": "…", "frase": "ele é imagem do produto", "data": "2026-12-05"}`. Um guardado só sai ou muda com `substituido_por` e `ok_do_usuario`. Rodada nova começa lendo os guardados.
 
 ### 5b. Ficou de fora: o que saiu de propósito continua registrado (`state/ficou-de-fora.json`)
 

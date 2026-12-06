@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Forja · fontes_check: nada entra no build sem ter sido lido, e nada do que já existia some (v2.16).
 
-Nasceu no Salles Platform (2026-12-05). O produto tinha 40 artifacts, 2 conversas, 6 PDFs, 10 áudios e um site, e o
+Nasceu num produto real (2026-12-05), que tinha 40 artifacts, 2 conversas, 6 PDFs, 10 áudios e um site, e o
 build partiu de um resumo: 5 áudios e 4 PDFs não foram lidos, o site não foi revisitado, e features que tinham canvas
 inteiro (loja, embaixadora, cursos, app do dono) viraram uma prancha ou sumiram. O dono disse: "sempre que cria uma
 nova versão algo se perde, uma tela boa, uma foto legal, um flow".

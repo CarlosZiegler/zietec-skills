@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Forja · trunc_check: texto cortado (gate nascido no Salles V4, 27 achados → 0: reticências na lista "Depois", chips e
+# Forja · trunc_check: texto cortado (gate nascido num produto real, 27 achados → 0: reticências na lista "Depois", chips e
 # carrosséis cortados, código Pix, rótulos Antes/Depois sob o divisor, pílula "Semana 2 de 4" colada no topo).
 # Acusa, em elementos com overflow hidden/clip, text-overflow: ellipsis ou line-clamp:
 #   largura            texto mais largo que a caixa

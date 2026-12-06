@@ -55,7 +55,7 @@ def gerar(item: dict, estilo: str, evitar: str, outdir: pathlib.Path, timeout: i
         "Do not try to save, move or rename the file. When the image is generated, reply only with the word done."
     )
     # v2.16.2: pedir "Save the final image as <id>.png" fazia o Codex chamar outra ferramenta para copiar o arquivo e
-    # ficar esperando aprovação até o timeout (Salles, 05/12: 420 s por imagem). A imagem fica em
+    # ficar esperando aprovação até o timeout (caso real: 420 s por imagem). A imagem fica em
     # ~/.codex/generated_images e é recolhida abaixo.
     inicio = time.time() - 1
     cmd = ["codex", "exec", "--skip-git-repo-check", "-s", "workspace-write", "-C", str(outdir)]

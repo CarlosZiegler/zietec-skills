@@ -4,7 +4,7 @@ Vale para ajustes de ideia, pivôs, features novas, correções, novos links e r
 
 ## 0b. Ajuste não cria versão nova (v2.15.3)
 
-Pedido do usuário: "ajustes não criam versão nova do produto". No Salles, cada rodada de mudança virou uma versão (5 versões em 10 dias, 21 canvases, 4 design systems) e telas se perderam no caminho. Agora:
+Pedido do usuário: "ajustes não criam versão nova do produto". Num produto real, cada rodada de mudança virou uma versão (5 versões em 10 dias, 21 canvases, 4 design systems) e telas se perderam no caminho. Agora:
 
 - **Todo pedido de mudança edita o que existe**: ajuste, correção, feature nova, pivô, nova referência, troca de cor. Mesmos artifacts, mesmo link, `publish_files` em modo patch. O histórico de versões do próprio artifact guarda o antes.
 - **Nada de "V2", "V3", "v1.1" no título** nem em artifacts novos por causa de um ajuste. Feature nova entra como página "<Feature> (aprovar)" no mesmo canvas (`flows.md` §5) e depois vira parte das páginas normais.

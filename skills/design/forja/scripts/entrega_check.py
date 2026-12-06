@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Forja · entrega_check: o portão do workflow. Os outros gates medem as pranchas; este mede se os passos aconteceram (v2.16).
 
-Nasceu na revisão do Salles Platform (2026-12-05): todos os gates por prancha davam 0 FAIL e mesmo assim faltavam a
+Nasceu na revisão de um produto real (2026-12-05): todos os gates por prancha davam 0 FAIL e mesmo assim faltavam a
 análise visual de concorrentes, a passada de simplificar, o alinhamento fechado, o handoff enviado e metade da landing.
 Um passo que só existe no texto da skill é pulado sob pressão; aqui cada passo deixa um arquivo, e a falta do arquivo
 é falha.
