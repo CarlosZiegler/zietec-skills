@@ -1,4 +1,4 @@
-# Forja (v2.17.0)
+# Forja (v3.0.0)
 
 > Versão atual: **v3.0.0** (2026-12-06), com o mesmo conteúdo da v2.17.1. A v2 começou em 2026-11-22 e segue no ramo `forja-v2`. A v1 continua congelada em [forja-v1](../forja-v1/) (commit `64941bb`), para comparar ou voltar. Histórico completo: [CHANGELOG](../../../docs/forja/CHANGELOG.md).
 
@@ -168,7 +168,7 @@ python3 scripts/deck_check.py deck --blobs deck/blobs_local.json --shots /tmp/de
 | **Doc e pitch** | 6 seções A4 e 14 slides | Iguais, mais ativação, canal, 10 primeiros pagantes, papéis, configurações em 3 níveis e página de IA |
 | **Depois do pitch** | — | **Lançamento** (loja e teaser) e **handoff** (`DESIGN.md`, `PRD.md`, `CLAUDE.md`) |
 | **Verificação** | Overflow, lógica, links, contraste | Isso e mais: simplificar, gridlines, pior caso, anti-slop, holes, idioma congelado, sobreposição, **barras e dobra, truncamento, paridade e deck** |
-| **Scripts** | 7 | 30 (v2.17.0), com 57 testes |
+| **Scripts** | 7 | 30 (v3.0.0), com 57 testes |
 | **Versões** | Atualizar no mesmo link | Isso e mais: **versão nova sem perder conteúdo** (paridade), artifacts organizados com índice, prints com id estável, deck a partir dos prints, diagramas medidos |
 | **Imagens** | Geradas no fluxo | Codex CLI do usuário, como assets `/_blob/`; pessoa real só em moldura |
 
