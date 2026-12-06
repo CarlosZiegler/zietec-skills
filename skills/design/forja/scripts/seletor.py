@@ -4,10 +4,14 @@
 - Mesa (v3.1): todas as variantes lado a lado numa mesa com zoom e pan, cada uma com o nome em cima. Serve para
   comparar e para misturar ("paleta da 2 com a fonte da 4"): clicar no nome copia o nome; duplo clique ou Enter
   numa variante abre ela sozinha.
+- Por peça (v3.2): quando as variantes marcam as peças com data-peca (references/pecas-das-opcoes.md), a mesa ganha uma
+  segunda pílula, em cima, com "Tudo" e uma peça por botão (Tela-chave, Botões, Campos…). Escolher uma peça recorta
+  cada variante naquela peça e põe as N lado a lado: compara-se o mesmo componente nas 5 opções, que é como se escolhe.
 - Sozinha: uma variante por vez, em tamanho real e com o motion, como antes.
 
 Uma pílula de vidro escura no rodapé troca entre as vistas e entre as variantes. Teclas: M mesa, 1–9 abre a
-variante, R repete a entrada, Esc volta para a mesa; na mesa, 0 enquadra tudo, + e − dão zoom, as setas movem.
+variante, R repete a entrada, Esc volta para a mesa; na mesa, 0 enquadra tudo, + e − dão zoom, as setas movem,
+[ e ] trocam de peça.
 Zoom com ⌘/Ctrl + rolagem ou pinça; rolagem simples ou arrastar movem a mesa.
 
 Cada variante é um HTML completo e autocontido (a tela-chave em tamanho real, com motion). A troca é instantânea,
@@ -18,7 +22,7 @@ vem do arquivo. Nenhum código de lá foi copiado.
 Uso: python3 scripts/seletor.py out/opcoes.html opcoes/1-vivo.html:"Vivo · coral e tinta" opcoes/2-editorial.html:"Editorial" …
      [--titulo "Empore · 5 opções de design"] [--recomendada 2]
      [--abrir mesa|sozinha]   vista inicial (padrão: mesa com 2 ou mais variantes)
-     [--largura 1280] [--altura 860]   tamanho de cada variante na mesa; a altura cresce até o conteúdo
+     [--largura 1280] [--altura 860]   tamanho de cada variante na mesa; largura e altura crescem até o conteúdo
      [--colunas N]            colunas da mesa (padrão: até 3 numa linha; 4 em 2×2; 5 ou mais em 3 colunas)
 """
 import argparse, html, json, os
@@ -39,8 +43,16 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden}
 .peca .nome:focus-visible,.peca .abre:focus-visible{outline:2px solid #1c1c1a;outline-offset:2px}
 .peca .nome .rec{opacity:.7}
 .peca .nome .ok{color:#0a6b3d}
-.peca iframe{border:0;display:block;width:100%;height:100%;background:#fff;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.peca .janela{position:absolute;inset:0;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.08);background:#fff}
+.peca iframe{border:0;display:block;position:absolute;background:#fff}
 .peca .abre{position:absolute;inset:0;background:transparent;border:0;padding:0;border-radius:4px;cursor:inherit}
+.peca .falta{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;color:#77776f;background:#e6e6e2;font-size:var(--rot,13px)}
+#pecas{position:fixed;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:2px;align-items:center;padding:5px;border-radius:999px;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 6px 20px rgba(0,0,0,.08);
+  font:13px/1 ui-sans-serif,system-ui,-apple-system,sans-serif;color:#1c1c1a;z-index:9;max-width:calc(100vw - 24px);overflow-x:auto}
+#pecas button{font:inherit;color:#55554f;background:transparent;border:0;border-radius:999px;padding:7px 11px;cursor:pointer;white-space:nowrap;min-height:30px}
+#pecas button[aria-pressed="true"]{background:#1c1c1a;color:#fff}
+#pecas button:focus-visible{outline:2px solid #1c1c1a;outline-offset:1px}
 #pill{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:6px;border-radius:999px;
   background:rgba(10,10,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:13px/1 ui-sans-serif,system-ui,-apple-system,sans-serif;color:#fff;z-index:9;max-width:calc(100vw - 24px);overflow-x:auto}
 #pill button{font:inherit;color:inherit;background:transparent;border:0;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap;min-height:34px}
@@ -52,6 +64,7 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden}
 </style></head><body>
 <iframe id="f" title="Variante"></iframe>
 <main id="mesa" aria-label="Mesa: todas as variantes lado a lado" hidden><div id="palco"></div></main>
+<nav id="pecas" aria-label="Peças" hidden></nav>
 <nav id="pill" aria-label="Variantes"></nav>
 <script>
 var V = __V__, REC = __R__, CFG = __C__, cur = 0, vista = '';
@@ -59,6 +72,7 @@ var pill = document.getElementById('pill'), f = document.getElementById('f');
 var mesa = document.getElementById('mesa'), palco = document.getElementById('palco');
 var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); };
 var cam = {x: 0, y: 0, z: 1}, pecas = [], montada = false;
+var navPecas = document.getElementById('pecas'), LISTA = [], pecaAtual = null, alvo = null;
 var ZMIN = 0.05, ZMAX = 3, FOLGA = 96, ROTULO = 44;
 
 // ---------- pílula
@@ -77,24 +91,69 @@ function marca() {
 }
 
 // ---------- sozinha
-function show(i) { cur = i; vista = 'sozinha'; mesa.hidden = true; f.hidden = false; f.srcdoc = V[i].h; marca(); }
+function show(i, peca) { cur = i; vista = 'sozinha'; alvo = peca || null; mesa.hidden = true; navPecas.hidden = true; f.hidden = false; f.srcdoc = V[i].h; marca(); }
 
 // ---------- mesa
 function aplica() { palco.style.transform = 'translate(' + cam.x + 'px,' + cam.y + 'px) scale(' + cam.z + ')'; palco.style.setProperty('--rot', Math.min(40, Math.max(13, 13 / cam.z)) + 'px'); }
 function colunas() { var n = V.length; return CFG.colunas || (n <= 3 ? n : n === 4 ? 2 : 3); }
+function mede(p) {
+  // o que desta variante aparece: tudo, ou só a peça escolhida (recorte, sem mexer no layout dela)
+  p.falta = false;
+  if (!pecaAtual) { p.vw = p.w; p.vh = p.h; p.ox = 0; p.oy = 0; return; }
+  var el = null;
+  try { el = p.fr.contentDocument.querySelector('[data-peca="' + pecaAtual + '"]'); } catch (err) {}
+  if (!el) { p.falta = true; p.vw = 320; p.vh = 120; p.ox = 0; p.oy = 0; return; }
+  var r = el.getBoundingClientRect(), w = p.fr.contentWindow, m = 6;
+  p.ox = Math.max(0, r.left + w.scrollX - m); p.oy = Math.max(0, r.top + w.scrollY - m);
+  p.vw = Math.ceil(r.width + 2 * m); p.vh = Math.ceil(r.height + 2 * m);
+}
 function arruma() {
-  var c = colunas(), y = ROTULO, i = 0;
+  pecas.forEach(mede);
+  var larg = Math.max.apply(null, pecas.map(function (p) { return p.vw; }));
+  var c = pecaAtual && larg <= 760 ? pecas.length : colunas(), y = ROTULO, i = 0;
   while (i < pecas.length) {
-    var linha = pecas.slice(i, i + c), alt = 0;
-    linha.forEach(function (p, k) { p.x = k * (CFG.largura + FOLGA); p.y = y; alt = Math.max(alt, p.h); });
+    var linha = pecas.slice(i, i + c), alt = 0, x = 0;
+    linha.forEach(function (p) { p.x = x; p.y = y; x += (pecaAtual ? p.vw : larg) + FOLGA; alt = Math.max(alt, p.vh); });
     y += alt + FOLGA + ROTULO; i += c;
   }
-  pecas.forEach(function (p) { p.el.style.left = p.x + 'px'; p.el.style.top = p.y + 'px'; p.el.style.width = CFG.largura + 'px'; p.el.style.height = p.h + 'px'; });
+  pecas.forEach(function (p) {
+    p.el.style.left = p.x + 'px'; p.el.style.top = p.y + 'px'; p.el.style.width = p.vw + 'px'; p.el.style.height = p.vh + 'px';
+    p.fr.style.width = p.w + 'px'; p.fr.style.height = p.h + 'px'; p.fr.style.left = -p.ox + 'px'; p.fr.style.top = -p.oy + 'px';
+    p.aviso.hidden = !p.falta; p.fr.style.visibility = p.falta ? 'hidden' : '';
+  });
 }
 function limites() {
   var w = 0, h = 0;
-  pecas.forEach(function (p) { w = Math.max(w, p.x + CFG.largura); h = Math.max(h, p.y + p.h); });
+  pecas.forEach(function (p) { w = Math.max(w, p.x + p.vw); h = Math.max(h, p.y + p.vh); });
   return {w: w, h: h};
+}
+function rotuloDe(d) { var n = d.nome || d.id; return n.split(' · ')[0]; }
+function listaPecas() {
+  // união das peças das variantes, na ordem em que aparecem primeiro
+  var vistos = {}, novas = [];
+  pecas.forEach(function (p) {
+    try { Array.prototype.forEach.call(p.fr.contentDocument.querySelectorAll('[data-peca]'), function (e) {
+      var id = e.getAttribute('data-peca'); if (!vistos[id]) { vistos[id] = 1; novas.push({id: id, nome: e.getAttribute('data-peca-nome') || ''}); }
+    }); } catch (err) {}
+  });
+  LISTA = novas; navPecas.innerHTML = '';
+  if (!LISTA.length) { navPecas.hidden = true; return; }
+  var bt = function (txt, id, tit) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = txt; if (tit) b.title = tit;
+    b.setAttribute('aria-pressed', pecaAtual === id); b.onclick = function () { escolhe(id); }; navPecas.appendChild(b);
+  };
+  bt('Tudo', null, 'A opção inteira');
+  LISTA.forEach(function (d) { bt(rotuloDe(d), d.id, d.nome); });
+  navPecas.hidden = vista !== 'mesa';
+}
+function escolhe(id) {
+  pecaAtual = id; mexeu = false; arruma(); enquadra();
+  Array.prototype.forEach.call(navPecas.children, function (b, k) { b.setAttribute('aria-pressed', k === 0 ? id === null : LISTA[k - 1].id === id); });
+}
+function vizinha(d) {
+  if (!LISTA.length) return;
+  var ids = [null].concat(LISTA.map(function (x) { return x.id; })), k = ids.indexOf(pecaAtual);
+  escolhe(ids[(k + d + ids.length) % ids.length]);
 }
 function enquadra() {
   var b = limites(), mw = mesa.clientWidth, mh = mesa.clientHeight - 72, m = 40;
@@ -118,19 +177,25 @@ function monta() {
       var feito = function () { nome.innerHTML = rot + ' <span class="ok">copiado</span>'; setTimeout(function () { nome.innerHTML = rot; }, 1200); };
       try { navigator.clipboard.writeText((i + 1) + ' · ' + v.n).then(feito, function () {}); } catch (err) {}
     };
+    var jan = document.createElement('div'); jan.className = 'janela';
     var fr = document.createElement('iframe'); fr.title = v.n; fr.setAttribute('tabindex', '-1');
     var abre = document.createElement('button'); abre.type = 'button'; abre.className = 'abre';
     abre.setAttribute('aria-label', 'Abrir ' + (i + 1) + ' · ' + v.n + ' sozinha');
-    abre.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); show(i); } };
-    var p = {el: el, fr: fr, x: 0, y: 0, h: CFG.altura};
+    abre.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); show(i, pecaAtual); } };
+    var aviso = document.createElement('div'); aviso.className = 'falta'; aviso.textContent = 'Esta opção não tem esta peça'; aviso.hidden = true;
+    var p = {el: el, fr: fr, aviso: aviso, x: 0, y: 0, w: CFG.largura, h: CFG.altura, vw: CFG.largura, vh: CFG.altura, ox: 0, oy: 0};
+    fr.style.width = p.w + 'px'; fr.style.height = p.h + 'px';
     fr.addEventListener('load', function () {
       try {
         var d = fr.contentDocument, h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);
-        h = Math.max(CFG.altura, Math.min(4000, h));
-        if (Math.abs(h - p.h) > 1) { p.h = h; arruma(); if (!mexeu) enquadra(); }
+        var w = Math.max(d.documentElement.scrollWidth, d.body ? d.body.scrollWidth : 0);
+        p.h = Math.max(CFG.altura, Math.min(6000, h)); p.w = Math.max(CFG.largura, Math.min(2400, w));
+        fr.style.height = p.h + 'px'; fr.style.width = p.w + 'px';
+        listaPecas(); arruma(); if (!mexeu) enquadra();
       } catch (err) {}
     });
-    el.appendChild(nome); el.appendChild(fr); el.appendChild(abre); palco.appendChild(el); pecas.push(p);
+    jan.appendChild(fr); jan.appendChild(aviso); jan.appendChild(abre);
+    el.appendChild(nome); el.appendChild(jan); palco.appendChild(el); pecas.push(p);
     fr.srcdoc = v.h;
   });
   arruma();
@@ -138,7 +203,7 @@ function monta() {
 var mexeu = false;
 function abrirMesa() {
   if (V.length < 2) return show(0);
-  vista = 'mesa'; f.hidden = true; f.srcdoc = ''; mesa.hidden = false;
+  vista = 'mesa'; f.hidden = true; f.srcdoc = ''; mesa.hidden = false; navPecas.hidden = !LISTA.length;
   if (!montada) monta();
   if (!mexeu) enquadra();
   marca();
@@ -175,7 +240,7 @@ mesa.addEventListener('pointermove', function (e) {
 mesa.addEventListener('dblclick', function (e) {
   // com a captura do ponteiro o duplo clique chega na mesa, não no botão da peça: acha a peça pela posição
   var sx = (e.clientX - cam.x) / cam.z, sy = (e.clientY - cam.y) / cam.z;
-  for (var i = 0; i < pecas.length; i++) { var p = pecas[i]; if (sx >= p.x && sx <= p.x + CFG.largura && sy >= p.y && sy <= p.y + p.h) return show(i); }
+  for (var i = 0; i < pecas.length; i++) { var p = pecas[i]; if (sx >= p.x && sx <= p.x + p.vw && sy >= p.y && sy <= p.y + p.vh) return show(i, pecaAtual); }
 });
 function solta(e) { delete dedos[e.pointerId]; pinca = 0; if (!nDedos()) mesa.classList.remove('pan'); }
 mesa.addEventListener('pointerup', solta); mesa.addEventListener('pointercancel', solta); mesa.addEventListener('lostpointercapture', solta);
@@ -197,6 +262,8 @@ function tecla(e) {
   if (k === '0') { mexeu = false; enquadra(); }
   else if (k === '+' || k === '=') { mexeu = true; zoomEm(cx, cy, 1.2); }
   else if (k === '-' || k === '_') { mexeu = true; zoomEm(cx, cy, 1 / 1.2); }
+  else if (k === ']') vizinha(1);
+  else if (k === '[') vizinha(-1);
   else if (k === 'ArrowLeft') { mexeu = true; cam.x += passo; aplica(); }
   else if (k === 'ArrowRight') { mexeu = true; cam.x -= passo; aplica(); }
   else if (k === 'ArrowUp') { mexeu = true; cam.y += passo; aplica(); }
@@ -205,9 +272,14 @@ function tecla(e) {
   if (k.indexOf('Arrow') === 0) e.preventDefault();
 }
 document.addEventListener('keydown', tecla);
-f.addEventListener('load', function () { try { f.contentDocument.addEventListener('keydown', function (e) { tecla(e); }); } catch (e) {} });
+f.addEventListener('load', function () {
+  try {
+    f.contentDocument.addEventListener('keydown', function (e) { tecla(e); });
+    if (alvo) { var e = f.contentDocument.querySelector('[data-peca="' + alvo + '"]'); if (e) e.scrollIntoView({block: 'center'}); }
+  } catch (e) {}
+});
 
-window.__seletor = {cam: cam, pecas: pecas, vista: function () { return vista; }};
+window.__seletor = {cam: cam, pecas: pecas, vista: function () { return vista; }, peca: function () { return pecaAtual; }, lista: function () { return LISTA; }, escolhe: escolhe};
 if (CFG.abrir === 'mesa' && V.length > 1) abrirMesa(); else show(0);
 </script></body></html>"""
 

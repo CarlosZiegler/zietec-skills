@@ -24,6 +24,7 @@ uma vez por workspace, mesmo com vários canvases.
 
 O que confere:
   passos       referencias_visuais.py (>= 3 concorrentes de fora), build/gosto.md (bloco de gosto das opções, v3.1),
+               state/pecas.json (as opções em peças reais, v3.2),
                simplificar (contagens antes e depois), gridlines
                (0 desvios ou cada um com porquê), anti_slop.md, avaliação às cegas, leis aprovadas, lentes,
                cenarios.py, state/coerencia.json (saída do coerencia_check.py, com 0 FAIL), state/progresso.md
@@ -93,6 +94,7 @@ def main():
         ("progresso", ("state/progresso.md",), "o que está feito e o que falta, por etapa: é por onde a retomada começa", True),
         ("referencias-visuais", ("build/referencias_visuais.py",), "análise visual dos concorrentes (opcoes-de-design.md §1)", True),
         ("design-brief", ("build/design_brief.py",), "brief de design com as decisões", True),
+        ("pecas", ("state/pecas.json",), "as 5 opções em peças reais, conferidas com o pecas_check.py --json (references/pecas-das-opcoes.md); produto começado antes da v3.2: dispense com state/pecas.json {\"dispensado\": \"motivo\"}", True),
         ("gosto", ("build/gosto.md",), "bloco de gosto (Feels / Rules / Swaps / Avoid) das opções de design, conferido com o gosto_check.py; produto começado antes da v3.1: o bloco da opção escolhida", True),
         ("leis", ("build/leis.py",), "leis do produto", True),
         ("lentes", ("build/lentes.md",), "lentes das features (right-word)", True),
@@ -118,6 +120,15 @@ def main():
     lz = rd(os.path.join(ws, "build/leis.py")) or ""
     if lz and re.search(r'status\s*=\s*"proposta"', lz):
         W("leis-propostas", f"{len(re.findall(r'status\s*=\s*\"proposta\"', lz))} leis ainda como proposta: liste na entrega")
+    pj = first(ws, "state/pecas.json")
+    if pj:
+        c = json.load(open(pj, encoding="utf-8"))
+        if c.get("dispensado"):
+            W("pecas-dispensadas", f"state/pecas.json dispensa as peças das opções: {str(c['dispensado'])[:80]}")
+        elif c.get("fail", 1) > 0:
+            F("pecas-abertas", f"state/pecas.json com {c.get('fail', '?')} FAIL: corrija as opções e rode o pecas_check.py --json de novo")
+        elif not c.get("medidos"):
+            F("pecas-vazias", "state/pecas.json não mediu nada (0 FAIL sem medir não vale)")
     if a.historico:
         for n, oque in (("state/fontes.json", "inventário de fontes"), ("state/paridade.json", "destino de cada prancha antiga"),
                         ("state/features.json", "mapa de features")):

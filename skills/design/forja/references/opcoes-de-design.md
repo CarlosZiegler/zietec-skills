@@ -107,15 +107,16 @@ O gate falha com regra sem número, regra de mais de uma linha, coordenada no lu
 
 ## 4. Construir e mostrar
 
-- **Mesma tela, mesmos dados**: a tela-chave (a que mais vende o produto: primeiro valor ou visão geral), em tamanho real, com motion. Com escopo web, ao lado vai a mesma tela em 1440 reduzida. Embaixo, uma faixa com os chips da paleta (com os contrastes medidos), a amostra das fontes e a escala de raios.
+- **Uma folha de peças por opção, não uma tela só** (v3.2; `pecas-das-opcoes.md`): a tela-chave (a que mais vende o produto: primeiro valor ou visão geral), em tamanho real e com motion, e ao lado os componentes reais do produto naquele estilo, com os estados lado a lado: paleta com a fatia de cada cor, fontes e escala de tipo, botões, campos, seleção, lista, cartão do número-herói, navegação e o momento assinatura (mais sheet, feedback e aplicação; com escopo web, a mesma tela em 1440). Mesmas peças, mesma ordem e mesmos dados nas 5. O molde é `scripts/opcoes_molde.py` e o gate, `scripts/pecas_check.py`.
 - Um HTML autocontido por opção (`build/opcoes/<n>-<nome>.html`), juntos com o seletor:
   ```sh
   python3 <forja>/scripts/seletor.py out/opcoes.html build/opcoes/1-coral.html:"Coral e tinta · vibrante" … --titulo "<Produto> · 5 opções" --recomendada 3
   ```
 - **O arquivo abre na mesa** (v3.1): as 5 lado a lado, cada uma com o nome em cima, com zoom (⌘/Ctrl + rolagem ou pinça) e pan (arrastar ou rolar). É onde se compara e se mistura: clicar no nome copia "2 · Dois tons" para colar na resposta. Duplo clique numa opção, ou a tecla do número, abre ela **sozinha**, em tamanho real e com o motion; `Esc` ou `M` volta para a mesa, `0` enquadra tudo. A mesa é para comparar; **a escolha se confirma olhando a opção sozinha**, porque reduzida ninguém julga tipo nem motion.
   - `--largura` e `--altura` dão o tamanho de cada opção na mesa (padrão 1280 × 860; a altura cresce até o conteúdo). Só mobile: `--largura 520`.
+  - **Por peça** (v3.2): a pílula de cima tem "Tudo" e um botão por peça. Escolher "Botões" recorta cada opção nos botões dela e põe as cinco lado a lado; `[` e `]` trocam de peça. Convide a pessoa a olhar por peça antes de responder, e aceite a mistura por peça ("os botões da 2 com a tipografia da 4").
   - `--abrir sozinha` volta ao comportamento antigo (uma por vez). As 3 direções de estrutura (4.5) usam o mesmo seletor.
-- Rode `slop_check.py` e `contrast.py` nas 5 antes de mostrar, e o `gosto_check.py` no `build/gosto.md`.
+- Rode `slop_check.py` e `contrast.py` nas 5 antes de mostrar, o `gosto_check.py` no `build/gosto.md` e o `pecas_check.py build/opcoes/*.html --json state/pecas.json`.
 - **Parada** (usuário presente): envie `out/opcoes.html` com SendUserFile (`display: render`) e pergunte com AskUserQuestion. A recomendada vai primeiro, com o porquê em 1 linha. Ele pode misturar ("paleta da 2 com a fonte da 4"): aplique a mistura numa sexta tela e confirme antes de seguir.
 - **Rejeitou as 5**: pergunte o que incomodou, reescreva a tabela com o motivo e diverja de novo. Não ajuste as mesmas.
 - **Ninguém para responder** ou lote: siga a recomendada e diga isso na entrega.
