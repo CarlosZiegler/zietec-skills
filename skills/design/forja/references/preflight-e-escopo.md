@@ -25,7 +25,7 @@ E o que só o agente vê, olhando as próprias ferramentas (sem perguntar nada a
 
 | Chave | Como checar | Se faltar, afeta | Alternativa |
 |---|---|---|---|
-| `artifact_design` (essencial) | `list_types` mostra os tipos **Design** e **Design System** | todo o pacote | parar e dizer: sem ele a Forja não publica (no máximo arquivos HTML locais, se o usuário aceitar) |
+| `artifact_design` | `list_types` mostra os tipos **Design** e **Design System** | onde o pacote aparece | **modo fora do Claude** (`fora-do-claude.md`): o pacote sai como site estático (`scripts/site.py`), dito na pergunta única; grave `artifact_design=alternativa:site` e `agente=<codex|antigravity|…>` |
 | `subagentes` | a ferramenta Agent está na lista | construção em paralelo e o avaliador às cegas | construir no fio principal, em lotes; o avaliador vira "feito por quem construiu" e isso vai na entrega |
 | `chrome` | ferramentas `mcp__claude-in-chrome__*` carregadas ou adiadas | Mobbin (pesquisa de flows e de telas) | o navegador do app (`Claude_Browser`), se o usuário estiver logado no Mobbin nele |
 | `mobbin` | abrir `https://mobbin.com/search/apps/ios?content_type=flows` numa aba nova e ler a página: aparece a busca de flows, não a tela de login nem o paywall | estrutura dos flows (`flows.md` §1b) e as referências das 5 opções | Appllama (MCP), telas públicas dos concorrentes (sites, App Store, vídeos de review), ou os padrões do `estilo-base.md` §6 |

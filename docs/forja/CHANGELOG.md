@@ -1,5 +1,31 @@
 # Forja: changelog
 
+### v3.2.0 (2026-12-06) — opções em peças reais, guia e modo de explicação, a Forja fora do Claude
+Pedidos do Carlos em 06/12, logo depois da v3.1: "quando mostrar os elementos devemos montar elementos reais ricos em detalhes para a pessoa escolher, assim como o vídeo" (o da `extract-taste`), "mostrando componentes fica melhor de escolher", "preciso de um modo de explicação dos steps e o que a skill faz, algo detalhado", "na explicação da skill lista as skills de terceiros e como é usada, monta um diagrama de fases com nossa skill de diagramas", "pode ver como Codex e Gemini Neon fazem os artifacts e ajustar a skill para ser usada lá, ou instruir o agente", e sobre o canvas de componentes: "a parte do repositório não precisa agora, apenas carrega no handoff a skill, o link e como usar". 83 testes, 0 falhando (10 novos).
+
+As opções em peças reais (`references/pecas-das-opcoes.md`):
+- **Uma folha de peças por opção, não uma tela só.** Conjunto padrão: tela-chave, paleta com a fatia de cada cor, fontes e escala de tipo, botões, campos, seleção, lista, cartão do número-herói, navegação e momento assinatura (obrigatórias), mais sheet, feedback e aplicação; com web no escopo, a tela em 1440. Cada peça leva `data-peca` e um nome "Tipo · o que mostra"; os estados ficam lado a lado com `data-estado`. Mesmas peças, mesma ordem e mesmos dados nas 5. Vem do canvas da `extract-taste` (peças nomeadas, estados lado a lado, assinatura, aplicação), das regras de acabamento do Stageshow e do catálogo de gestos do bencho.dev; nada foi copiado.
+- **Molde** (`scripts/opcoes_molde.py`): o conteúdo das peças escrito uma vez, as 5 opções como tokens por papel mais o CSS de estrutura de cada uma. Rodado direto, gera as 5 opções de um produto fictício (Vaso), que servem de régua de acabamento e de produto de teste.
+- **Gate** (`scripts/pecas_check.py`): peça obrigatória faltando, conjuntos diferentes entre opções, peça sem nome ou vazia, estados de menos, controle que não é controle, texto genérico ("Button", "Label"), imagem de reserva, animação sem `prefers-reduced-motion`; avisa quando a mesma peça tem textos diferentes entre opções. O `entrega_check.py` cobra o `state/pecas.json` na primeira etapa (produto começado antes: `{"dispensado": "motivo"}`).
+- **Comparar por peça no `seletor.py`**: a mesa ganhou uma pílula em cima, com "Tudo" e um botão por peça. Escolher "Botões" recorta cada opção nos botões dela e põe as cinco lado a lado; `[` e `]` trocam de peça; duplo clique abre a opção sozinha já rolada até a peça. A largura de cada opção na mesa agora cresce até o conteúdo. Por quê: uma tela só esconde quase tudo o que diferencia um estilo de outro.
+
+Guia e modo de explicação:
+- **`GUIA.md` e `guia.html`**, gerados por `scripts/guia.py` a partir de `references/guia.json` e do `terceiros.json`: o que entra e o que sai, as sete etapas (o que cada uma faz, por que existe, o que pede de você, o que sai, o que prova, o que usa de fora), o ciclo de prova, como pedir, a tabela das skills de terceiros com licença e uso, e a primeira frase de cada script. `guia.py --check` falha quando o guia gravado está atrás dos dados.
+- **Dois diagramas no método da `diagram-design`** (cathrynlavery/diagram-design, MIT): as sete etapas no tipo Steps, com a etapa 3 como a única focal, e o ciclo de prova no tipo Loop, com os registros do build no centro. Papéis de cor próprios (papel frio, tinta verde-escura, um azul-cobalto), grade de 4 px, ícones Tabler; os dois passam no `self_check.py` e no `verify_geometry.py` da skill. No guia, os mesmos papéis são variáveis CSS, para o tema escuro.
+- **No `SKILL.md`**: "Forja, explica" mostra o guia e o caminho do pedido, sem construir; "Forja, modo explicado" abre cada etapa com três linhas (o que vou fazer, por quê, o que sai) e fecha com o que os gates mediram.
+
+Fora do Claude (`references/fora-do-claude.md`, `scripts/site.py`):
+- **O pacote como site estático**: `site.py` monta `site/` com um índice, um visualizador por canvas (feito pelo `prototipo.py`: todas as pranchas com a lógica delas, lateral por página, busca), a mesa das opções, o handoff e o guia, e grava `state/site.json`. `--check` repassa a checagem de navegação.
+- **O que troca em cada passo** no Codex, no Antigravity (onde roda o Gemini 4 Neon), no Gemini CLI e em outros: onde instalar, pergunta em texto no lugar da pergunta com opções, o subagente do próprio agente para a avaliação às cegas, imagens pelo gerador do agente, `/_blob/<md5>` para imagens sem upload, e como dar um link (Sites no Codex; hospedagem estática em qualquer um), sempre com o ok do usuário.
+- `artifact_design` deixou de ser essencial no pré-voo: sem os tipos Design, a Forja segue no modo site e diz isso na pergunta única.
+- Handoff: `AGENTS.md` com o mesmo conteúdo do `CLAUDE.md` (e `GEMINI.md` para o Gemini CLI).
+- **Não foi provado dentro do Codex nem do Antigravity**: o que depende das ferramentas deles foi escrito a partir da documentação pública de dezembro de 2026. A primeira rodada em cada um corrige este arquivo pelo diário.
+
+Handoff:
+- **Canvas de componentes**: saiu a referência ao boilerplate. A seção do `CLAUDE.md` leva o link da skill `component-canvas`, como instalar e os quatro passos de uso.
+
+Registro de terceiros: entrou `cathrynlavery/diagram-design` (commit `d493a68`); `ibelick/skills` e Stageshow ganharam os arquivos novos em "onde". 18 origens.
+
 ### v3.1.0 (2026-12-06) — bloco de gosto, mesa das opções, comparação 1:1, filme do produto, registro de terceiros
 Pedido do Carlos em 06/12, depois de ver a `extract-taste` do ibelick: "vi que essa skill ajuda demais", "quero poder ter o filming-software como opção", "o component-canvas vai para o meu boilerplate como referência no handoff", "o create-canvas não podemos adotar para dar melhor visualização nas opções?" e "temos que verificar na Forja e atualizar as skills de terceiros usadas". A v2.15.3 já citava a `extract-taste` para medir concorrentes; esta versão leva o método dela para dentro do fluxo. 73 testes, 0 falhando (16 novos).
 

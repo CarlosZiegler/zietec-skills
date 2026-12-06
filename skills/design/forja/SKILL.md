@@ -5,11 +5,11 @@ description: "Transforma uma ideia de app ou micro-SaaS num pacote completo no C
 
 # Forja v2: da ideia ao pacote de produto
 
-> **Versão 3.1.0** (2026-12-06; a v3.0.0 tinha o mesmo conteúdo da v2.17.1; a v2 começou em 2026-11-22 e segue no ramo `forja-v2`). A v1 está congelada em `skills/design/forja-v1` (commit `64941bb`). Se o usuário disser "usa a Forja v1" ou não gostar do resultado, use a `forja-v1`. O que mudou está em `docs/forja/CHANGELOG.md` do repositório.
+> **Versão 3.2.0** (2026-12-06; a v3.0.0 tinha o mesmo conteúdo da v2.17.1; a v2 começou em 2026-11-22 e segue no ramo `forja-v2`). A v1 está congelada em `skills/design/forja-v1` (commit `64941bb`). Se o usuário disser "usa a Forja v1" ou não gostar do resultado, use a `forja-v1`. O que mudou está em `docs/forja/CHANGELOG.md` do repositório.
 >
 > Se os arquivos de apoio (`references/`, `scripts/`) não estiverem nesta pasta, por exemplo numa skill salva só com o SKILL.md, clone https://github.com/CarlosZiegler/zietec-skills e use `skills/design/forja/`.
 
-Uma ideia entra. Antes de tudo, a Forja confere as ferramentas e tira as dúvidas de escopo numa pergunta só (seção 0.0). Sai **um canvas do Claude Design por ideia**, com estas partes:
+Uma ideia entra. Antes de tudo, a Forja confere as ferramentas e tira as dúvidas de escopo numa pergunta só (seção 0.0). Sai **um canvas do Claude Design por ideia** (fora do Claude, as mesmas pranchas saem como um site estático: `references/fora-do-claude.md`), com estas partes:
 
 1. **Direções**: brief de design, **5 opções de design** (estilo e cor: 2 vibrantes, 2 elegantes, 1 da casa) e 3 direções de estrutura da tela-chave, com as escolhidas marcadas.
 1b. **Design system** (craft-system): fundamentos por papel, regras de interação, componentes com matriz de estados e índice, publicado como artifact do tipo Design System, instalado no canvas e com páginas próprias (`references/design-system.md`).
@@ -21,7 +21,7 @@ Uma ideia entra. Antes de tudo, a Forja confere as ferramentas e tira as dúvida
 6. **Documentação de Produto**: A4 paginado, cabeçalho e rodapé em toda página, 6 seções.
 7. **Lançamento**: screenshots de App Store e roteiro do teaser em vídeo.
 
-Fora do canvas, saem também os **arquivos de handoff** para o Claude Code: `DESIGN.md`, `PRD.md`, `LEIS.md` (as leis do produto, para provar com o TanStack Oracles) e `CLAUDE.md` (seção 10).
+Fora do canvas, saem também os **arquivos de handoff** para o agente de código: `DESIGN.md`, `PRD.md`, `LEIS.md` (as leis do produto, para provar com o TanStack Oracles) e `CLAUDE.md`, com a cópia `AGENTS.md` para agentes que não são o Claude Code (seção 10).
 
 **No fim, só se o usuário pedir**: o **protótipo navegável**, um HTML fiel às telas para percorrer o app e checar a navegação (seção 12). É o último passo porque ainda pode haver ajustes, e montá-lo leva tempo.
 
@@ -50,12 +50,15 @@ Arquivos de apoio (leia quando a etapa pedir):
 
 | Arquivo | Quando ler |
 |---|---|
+| `GUIA.md`, `guia.html`, `references/guia.json`, `scripts/guia.py` | Quando o usuário pede para explicar a skill ou o modo explicado: o guia das sete etapas, com o que cada uma faz, pede, entrega e prova, as skills de terceiros e os scripts |
+| `references/fora-do-claude.md`, `scripts/site.py` | Quando o agente não tem os tipos Design e Design System (Codex, Antigravity com o Gemini, Gemini CLI…): como instalar, o que troca em cada passo, o pacote como site estático e como dar um link |
 | `references/preflight-e-escopo.md` | **Sempre, antes de tudo**: checar ferramentas (Mobbin, Codex, Chrome, subagentes…) e tirar as dúvidas de escopo (mobile + web, só web, só mobile) numa pergunta só |
 | `references/fluxo-de-trabalho.md` | Sempre: como a Forja roda na prática (overview, delegação, lotes, progresso e retomada, portões, entrega) |
 | `references/coerencia.md` | **Antes de qualquer canvas de telas** e a cada lote: a verdade única (`build/cenarios.py`: pessoas, fatos, fluxos, matriz papel × dado), o que cada prancha declara e o gate `coerencia_check.py`; as três famílias de erro que os gates por prancha não veem |
 | `references/avaliacao-as-cegas.md` | Antes da entrega de cada canvas: o pedido pronto para quem avalia (telas; doc e pitch com perguntas sem gabarito), P0 a P3, as dez heurísticas e a regra de correção |
 | `references/retomada-e-publicacao.md` | Antes de publicar o primeiro lote e sempre que a sessão voltar de uma queda: os quatro registros, `lote.py`, como retomar e como corrigir uma prancha já publicada |
 | `references/opcoes-de-design.md` | Depois da pesquisa e antes de qualquer tela: concorrentes, as 5 opções de design, piso de refinamento, seletor e escolha |
+| `references/pecas-das-opcoes.md` | Ao construir as 5 opções: o conjunto padrão de peças reais (tela-chave, paleta, tipo, botões, campos, seleção, lista, cartão, navegação, assinatura…), o que torna a peça real, o molde, a comparação por peça e o gate `pecas_check.py` |
 | `references/leis-do-produto.md` | Depois do PRD: as leis que provam que cada feature funciona, aprovação, anexo do doc e `LEIS.md` para o TanStack Oracles |
 | ui-craft (`skills/design/ui-craft`): `references/regras.md`, `scripts/tokens.py`, `scripts/auditar.py` | Na direção de arte (tokens a partir da marca, com contraste checado) e na verificação (§9): as regras visuais com número e a auditoria com o id da regra |
 | right-word (`skills/product/right-word`): `scripts/lentes.py`, `references/lentes.md` | Depois do PRD e a cada ajuste de feature: as lentes de cada épico (decisão padrão + Verify) para flows, estados, ADRs e critérios; sem rodada de perguntas |
@@ -78,6 +81,17 @@ Arquivos de apoio (leia quando a etapa pedir):
 | `references/terceiros.json` e `scripts/terceiros_check.py` | **Só para quem mantém a skill**: o registro das origens de fora (commit conferido, licença, o que entrou, onde) e a checagem que diz qual andou. Num produto, aparece como uma linha de aviso no pré-voo e não pede nada ao usuário |
 | `scripts/` | Ferramentas reutilizáveis do motor (pré-voo, fontes, preview, overflow, lógica, links/idioma, contraste, i18n, seletor de variantes com mesa, runtime das pranchas, protótipo, lotes de publicação, registro de terceiros) e os gates (holes, idioma, tradução, sobreposição, barras e dobra, truncamento, saltos de layout, coerência entre telas, paridade com comparação 1:1, bloco de gosto, leis, prints, deck). Rode sempre os da skill; cópia em `build/` envelhece |
 | `tests/` | `python3 tests/rodar.py`: produto de teste com defeitos plantados; rode depois de mexer em qualquer script |
+
+---
+
+## Explicar a skill (modo de explicação)
+
+O guia da skill é gerado, não escrito à mão: `GUIA.md` (para ler aqui) e `guia.html` (para abrir no navegador, com o diagrama das sete etapas e o do ciclo de prova), nesta pasta. Os dados estão em `references/guia.json` e `references/terceiros.json`; depois de mudar a skill, rode `python3 scripts/guia.py`.
+
+- **"Forja, explica"**, "como funciona?", "o que essa skill faz?", "quais skills de fora ela usa?": **não construa nada**. Leia o `GUIA.md`, envie o `guia.html` (SendUserFile, `display: render`; fora do Claude, diga o caminho do arquivo) e responda em poucas linhas, no idioma de quem perguntou: as sete etapas em uma linha cada, onde a pessoa vai decidir (a etapa 3 e as perguntas do começo e do fim) e, se ela já mandou uma ideia, **o caminho deste pedido**: o que o pré-voo achou, o que vai ser perguntado e o que sai. Pergunta sobre uma etapa só: responda com o bloco dela (o que faz, por que existe, o que pede, o que sai, o que prova).
+- **"Forja, modo explicado"** (ou "vai me explicando"): rode normalmente e abra **cada etapa** com três linhas curtas, mandadas ao usuário (SendUserMessage): **o que vou fazer**, **por quê** e **o que sai** (com o nome do arquivo ou da página). Ao fechar a etapa, uma linha com o que os gates mediram ("coerência: 214 pranchas, 9 fluxos, 0 FAIL"). Nada de narrar comando por comando: três linhas na entrada, uma na saída. Grave `--agente modo=explicado` no pré-voo, para valer a sessão inteira e depois de uma retomada.
+- Sem um desses pedidos, o comportamento é o de sempre: uma frase no começo, a pergunta única, as paradas da etapa 3 e a mensagem de entrega.
+- A entrega, em qualquer modo, pode apontar para o guia: "o que cada etapa fez está no guia.html".
 
 ---
 
@@ -347,7 +361,7 @@ Detalhe em `references/opcoes-de-design.md`. Antes de qualquer tela:
 1. **Concorrentes primeiro**: a linguagem visual de 3 a 5 concorrentes (Mobbin se estiver ok, sites, App Store) em `build/referencias_visuais.py`, com "o que a categoria repete" e "onde há espaço". Nos que mais pesam, **valores medidos** (paleta com fatias, fontes, escala de tipo, raios, ease) com a `extract-taste`, se o usuário aprovar rodá-la; sem ela, os prints e o CSS lidos a olho, com `≈`. Cada referência medida fecha num **bloco de gosto** (Feels / Rules / Swaps / Avoid: 3 a 6 regras de uma linha, cada uma com número). **Os pacotes anteriores que o dono elogiou também se medem**, pelo código deles (`brand.py`, tokens): é daí que parte a opção da casa.
 2. **A tabela das 5** em `build/opcoes.py`: nome descritivo, família, clima, posição frente aos concorrentes, paleta por papel, fontes, forma, superfície, densidade, motion, custo. São **2 vibrantes** (cor saturada como identidade, em blocos e no número-herói, nunca em gradiente de lavagem), **2 elegantes** (contenção, neutros profundos, acento discreto, serifa editorial) e **1 da casa** (a base com a primária do produto). Cada par difere em 3 ou mais eixos; a primária não repete pacotes anteriores (`docs/forja/paletas-usadas.md`). **Cada opção tem o seu bloco de gosto** em `build/gosto.md`, escrito antes de desenhar e conferido com `python3 scripts/gosto_check.py build/gosto.md --min 5`: é o contrato que a tela-chave obedece e o que impede a opção de derivar para a base da casa.
 3. **Piso de refinamento** nas 5: contraste medido, legibilidade, contrato anti-slop e os detalhes do `estilo-base.md` §5.
-4. **A tela-chave nas 5**, mesmos dados, tamanho real, com motion (e a versão 1440 ao lado se o escopo tem web), juntas com `scripts/seletor.py` em `out/opcoes.html`. O arquivo abre na **mesa**, com as 5 lado a lado (zoom, pan, clique no nome para copiar); duplo clique ou a tecla do número abre a opção sozinha, em tamanho real e com o motion, que é onde a escolha se confirma. Envie (SendUserFile, `display: render`) e pergunte (AskUserQuestion, a recomendada primeiro). Mistura vale ("paleta da 2 com a fonte da 4").
+4. **Uma folha de peças reais por opção** (`references/pecas-das-opcoes.md`): a tela-chave em tamanho real e com motion e, ao lado, os componentes do produto naquele estilo, ricos em detalhe e com os estados lado a lado (paleta com fatias, fontes e escala, botões, campos, seleção, lista, cartão do número-herói, navegação, momento assinatura; com web no escopo, a tela em 1440). Mesmas peças e mesmos dados nas 5, a partir do molde `scripts/opcoes_molde.py`, conferidas com `scripts/pecas_check.py`. Juntas com `scripts/seletor.py` em `out/opcoes.html`. O arquivo abre na **mesa**, com as 5 lado a lado (zoom, pan, clique no nome para copiar) e uma pílula para **comparar por peça** (os botões das 5, os campos das 5…), que é como a pessoa escolhe; duplo clique ou a tecla do número abre a opção sozinha, em tamanho real e com o motion, que é onde a escolha se confirma. Envie (SendUserFile, `display: render`) e pergunte (AskUserQuestion, a recomendada primeiro). Mistura vale ("paleta da 2 com a fonte da 4").
 5. A escolhida vira `brand.py` e o Design System, e o bloco de gosto dela vai para o `design_brief.py` e para o `DESIGN.md`; registre em Decisões e em `paletas-usadas.md`.
 
 Sem ninguém para responder: siga a recomendada e diga na entrega.
@@ -695,7 +709,7 @@ Depois dos portões. Detalhes, tamanhos e modelos dos arquivos em `references/la
 - `PRD.md`: o PRD e as user stories do doc, em markdown, no idioma-base.
 - `LEIS.md`: as leis do produto, geradas por `scripts/leis_check.py --md` a partir do `build/leis.py`, com status (proposta ou aprovada), autoridade, domínio, observação, modelo, defeito a pegar e prova (oracle, e2e, só no app real). É a entrada do `oracles-design` do TanStack Oracles (`references/leis-do-produto.md`).
 - `LENTES.md`: o `build/lentes.md`, as lentes de cada épico com decisão e Verify. No repo do produto, é o registro que os agentes atualizam quando uma feature muda (`lentes.py --antes`).
-- `CLAUDE.md`: stack (web ou Expo), comandos, regras de qualidade, como verificar o próprio trabalho de ponta a ponta, a seção **Provar que funciona** (leis com o Oracles, e2e dos flows, a sequência de polimento do Emil: `break-ui` → `fix-layout-shift` → `mobile-native` → `review-animations` → `emil-design-eng`, e `learn-taste` no fim de cada sessão) e as skills recomendadas para a implementação. Inclui a seção **Canvas de componentes** (o canvas do boilerplate do dono como referência; cada componente está pronto quando mostra ali todos os estados da matriz do `DESIGN.md`), a linha do `taste/<produto>/` quando o repositório tiver esse canvas, o bloco **Lentes (right-word)**, e a instrução de instalar a skill no repo com `python3 <zietec-skills>/skills/product/right-word/scripts/instalar.py <repo>` (copia para `.claude/skills/right-word`).
+- `CLAUDE.md`: stack (web ou Expo), comandos, regras de qualidade, como verificar o próprio trabalho de ponta a ponta, a seção **Provar que funciona** (leis com o Oracles, e2e dos flows, a sequência de polimento do Emil: `break-ui` → `fix-layout-shift` → `mobile-native` → `review-animations` → `emil-design-eng`, e `learn-taste` no fim de cada sessão) e as skills recomendadas para a implementação. Inclui a seção **Canvas de componentes** (o link da skill `component-canvas`, como instalar e como usar; cada componente está pronto quando mostra ali todos os estados da matriz do `DESIGN.md`), a linha do `taste/<produto>/` quando o repositório tiver esse canvas, o bloco **Lentes (right-word)**, e a instrução de instalar a skill no repo com `python3 <zietec-skills>/skills/product/right-word/scripts/instalar.py <repo>` (copia para `.claude/skills/right-word`).
 
 ---
 

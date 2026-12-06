@@ -86,6 +86,24 @@ w("par31/state/ruim.json", json.dumps(linhas, ensure_ascii=False, indent=1))
 linhas[2]["comparada"] = "perda corrigida: a foto do hero voltou"
 w("par31/state/bom.json", json.dumps(linhas, ensure_ascii=False, indent=1))
 
+# opções em peças: duas opções com um defeito de cada tipo (v3.2)
+S = lambda pid, nome, corpo: f'<section data-peca="{pid}" data-peca-nome="{nome}">{corpo}</section>'
+OKP = lambda pid, nome: S(pid, nome, "<div><b>Jiboia</b><small>Sala, a cada 7 dias</small><span>250 ml</span></div>")
+RUIM = "".join([
+    OKP("tela", "Tela-chave · Hoje, com as regas do dia"),
+    S("paleta", "paleta", "<div><i></i><i></i><span>#157A43 ação primária</span></div>"),
+    S("tipo", "Fontes e escala · do número ao apoio", "<b>Aa</b>"),
+    S("acoes", "Botões · regar e adiar", '<div><button data-estado="repouso">Button</button><button>Regar agora</button><span>Adiar para amanhã</span></div>'),
+    S("campos", "Campos · nome e quantidade", '<div data-estado="vazio"><span>Nome da planta</span></div><div data-estado="foco"><span>Jiboia da sala</span></div><div data-estado="erro"><span>Informe ao menos 20 ml</span></div>'),
+    S("selecao", "Seleção · período e cômodo", '<div><button data-estado="selecionado">Hoje</button><button data-estado="repouso">Semana</button><span>Mês</span></div>'),
+    S("lista", "Lista · planta a regar e regada", '<div data-estado="repouso"><b>Jiboia</b><small>Sala</small></div><div data-estado="concluido"><b>Costela-de-adão</b><small>Regada</small></div>'),
+    S("cartao", "Cartão de dado · regas de hoje", '<div><b>3</b><small>regas de hoje</small><img src="https://placehold.co/80x80"></div>'),
+    S("navegacao", "Navegação · topo e barra de abas", '<nav><a href="#hoje">Hoje</a><a href="#plantas">Plantas</a><a href="#ajustes">Ajustes</a></nav>'),
+])
+w("pecas/ruim/1-a.html", "<!doctype html><html><head><style>.x{animation:gira 1s infinite}@keyframes gira{to{opacity:1}}</style></head><body>" + RUIM + "</body></html>")
+w("pecas/ruim/2-b.html", "<!doctype html><html><head><style>.x{color:red}</style></head><body>" + RUIM.replace(S("navegacao", "Navegação · topo e barra de abas", '<nav><a href="#hoje">Hoje</a><a href="#plantas">Plantas</a><a href="#ajustes">Ajustes</a></nav>'), "")
+  .replace("<b>Costela-de-adão</b><small>Regada</small>", "<b>Samambaia</b><small>Regada ontem</small>") + S("assinatura", "Momento assinatura · o anel fecha", "<div><b>3</b><small>de 3 regas</small><span>feitas</span></div>") + "</body></html>")
+
 T = os.path.join(W, "terceiros"); O = os.path.join(T, "orig")
 os.makedirs(O, exist_ok=True)
 g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "-c", "commit.gpgsign=false"] + list(a), cwd=O, check=True, capture_output=True, text=True).stdout.strip()

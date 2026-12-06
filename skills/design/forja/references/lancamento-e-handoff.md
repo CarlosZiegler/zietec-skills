@@ -51,6 +51,8 @@ Para o filme:
 
 Gere em `build/handoff/` (`DESIGN.md`, `PRD.md`, `LEIS.md`, `LENTES.md`, `CLAUDE.md`) e envie com SendUserFile. Não vão para o canvas.
 
+**Outros agentes de código** (v3.2): o `CLAUDE.md` é lido pelo Claude Code. Se quem vai implementar é o Codex, o Antigravity ou outro, grave o mesmo conteúdo também como `AGENTS.md` (e `GEMINI.md` para o Gemini CLI), trocando só os caminhos de skills (`.claude/skills/` por `.agents/skills/`). Sem saber qual agente será usado, envie os dois: `CLAUDE.md` e `AGENTS.md`.
+
 Antes de enviar, o bloco de gosto do `DESIGN.md` passa no gate: `python3 <forja>/scripts/gosto_check.py build/handoff/DESIGN.md --min 1`.
 
 ### `LENTES.md`
@@ -133,10 +135,15 @@ Antes de mexer em UI, leia DESIGN.md, a começar pelo bloco Gosto. Antes de mexe
 - "0 falhas" só vale com a contagem do que foi medido (testes que rodaram, telas, leis): zero testes rodados não é aprovação.
 
 ## Canvas de componentes
-- O boilerplate do dono é a referência: <repositório do boilerplate e a rota do canvas> [confirmar no setup]. Lá o canvas mostra os componentes reais com as variantes e os estados lado a lado, com zoom e pan.
-- Neste repositório, mantenha o mesmo canvas para os componentes do produto: a rota vem do boilerplate; se o repositório não nasceu dele, crie com a skill `component-canvas` (ibelick/skills, MIT; `npx skills add ibelick/skills --skill component-canvas`), com o ok do dono.
-- O canvas **envolve** os componentes e nunca muda o código deles. Mostra só as variantes que existem na API pública, compara uma propriedade por vez (mesmo texto, mesmo dado, mesmo tema) e usa dados de teste, sem chamada real.
-- Componente novo ou alterado está pronto quando o canvas mostra todos os estados da matriz do DESIGN.md (repouso, hover, pressionado, foco, desabilitado, carregando, selecionado) e eles batem com o Design System do pacote. Diferença entre o canvas e o Design System é defeito do código, não do design, até o dono decidir o contrário.
+- Skill: `component-canvas` (ibelick/skills, MIT) · https://github.com/ibelick/skills/blob/main/skills/component-canvas/SKILL.md
+- Instalar, com o ok do dono: `npx skills add ibelick/skills --skill component-canvas`
+- Pedir: "use a component-canvas para montar o canvas dos componentes de <pasta dos componentes>". Ela cria uma rota (ou página) só para isso, com os componentes reais lado a lado, zoom e pan.
+- Como usar aqui:
+  1. Comece por um grupo e um componente, confirme que a rota abre, e só então acrescente os outros.
+  2. Mostre só as variantes que existem na API pública do componente; compare uma propriedade por vez (mesmo texto, mesmo dado, mesmo tema).
+  3. Dados de teste, sem chamada real; o canvas envolve os componentes e nunca muda o código deles.
+  4. Componente novo ou alterado está pronto quando o canvas mostra todos os estados da matriz do DESIGN.md (repouso, hover, pressionado, foco, desabilitado, carregando, selecionado) e eles batem com o Design System do pacote.
+- Diferença entre o canvas e o Design System é defeito do código, não do design, até o dono decidir o contrário.
 
 ## Lentes (right-word)
 - A skill está em `.claude/skills/right-word` (instalada com `instalar.py`). O registro por feature é o `LENTES.md`.

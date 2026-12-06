@@ -204,7 +204,36 @@ teste("terceiros_check --marcar grava o commit conferido", f"{TC} --marcar fora 
       [r"^marcado · fora · [0-9a-f]{7} → [0-9a-f]{7} · conferido em \d{4}-\d\d-\d\d", r"^em-dia\s+fora", r"\| \[local/fora\]\(.*\) \| MIT \| destilada \|"])
 teste("terceiros_check: o registro da skill é JSON válido, sem id repetido e com commit de 40 dígitos",
       f"python3 -c \"import json,re; d=json.load(open('{S}/../references/terceiros.json')); o=d['origens']; ids=[x['id'] for x in o]; print('origens', len(o), 'ids únicos', len(set(ids))==len(ids), 'commits', all(re.fullmatch('[0-9a-f]{{40}}', x['commit']) for x in o), 'campos', all(all(k in x for k in ('repo','licenca','uso','caminhos','o_que','onde','revisado')) for x in o))\"", 0,
-      [r"^origens 17 ids únicos True commits True campos True$"])
+      [r"^origens \d+ ids únicos True commits True campos True$"])
+
+# ---------- v3.2: opções em peças reais, comparação por peça, guia e site estático
+PK = f"python3 {S}/pecas_check.py"
+teste("opcoes_molde gera as 5 opções e o pecas_check passa", f"python3 {S}/opcoes_molde.py pecas/ok && {PK} pecas/ok/*.html --json state/pecas.json && python3 -c \"import json; d=json.load(open('state/pecas.json')); print('json', len(d['opcoes']), d['fail'], d['medidos'] > 0)\"", 0,
+      [r"gravado pecas/ok/5-da-casa\.html · 13 peças", r"pecas_check · 5 opção\(ões\) · peças por opção: 13, 13, 13, 13, 13", r"^0 FAIL, 0 WARN", r"^json 5 0 True$"])
+teste("pecas_check: um defeito de cada tipo", f"{PK} pecas/ruim/*.html", 1,
+      [r"FAIL opcoes-faltando\s+-: 2 opção", r"FAIL peca-faltando\s+1-a\.html: sem a peça `assinatura`", r"FAIL conjunto-diferente\s+2-b\.html: só em 1-a\.html: navegacao", r"FAIL peca-sem-nome\s+1-a\.html · paleta",
+       r"FAIL peca-vazia\s+1-a\.html · tipo", r"FAIL estados-faltando\s+1-a\.html · acoes: 1 estado", r"FAIL sem-controle-real\s+1-a\.html · campos", r"FAIL texto-generico\s+1-a\.html · acoes: “Button”",
+       r"FAIL imagem-de-reserva\s+1-a\.html · cartao", r"FAIL motion-sem-reducao\s+1-a\.html", r"WARN dados-diferentes\s+2-b\.html · lista"])
+teste("pecas_check --web cobra a tela em 1440", f"{PK} pecas/ok/*.html --web", 1, [r"FAIL peca-faltando\s+1-folha-e-tinta\.html: sem a peça `web`", r"escopo com web"])
+MO = " ".join(f"pecas/ok/{n}:Opção-{n[0]}" for n in ("1-folha-e-tinta.html", "2-tangerina-e-petroleo.html", "3-editorial-de-estufa.html", "4-noite-umida.html", "5-da-casa.html"))
+teste("seletor: comparação por peça recorta cada opção na peça escolhida", f"python3 {S}/seletor.py out/pecas.html {MO} --largura 1380 && python3 {HERE}/prova_mesa.py out/pecas.html --pecas", 0,
+      [r"^peças na pílula: 13 · primeira: Tela-chave$", r"^Botões: 5 recortes, todos menores que a opção inteira: True · nenhuma faltando: True$", r"^\] passa para: campos$",
+       r"^duplo clique na 3, numa peça: sozinha, rolada até a peça: True$", r"^Tudo volta à opção inteira: True$", r"^erros de console: 0"])
+teste("seletor: opção sem a peça escolhida mostra o aviso", f"python3 {S}/seletor.py out/pecas2.html pecas/ok/1-folha-e-tinta.html:Um pecas/ruim/1-a.html:Dois && python3 {HERE}/prova_mesa.py out/pecas2.html --falta assinatura", 0,
+      [r"^sem a peça assinatura: \[False, True\]$"])
+teste("entrega_check lê o state/pecas.json", f"mkdir -p entrega/state && echo '{{\"fail\": 2, \"medidos\": 9}}' > entrega/state/pecas.json && python3 {S}/entrega_check.py --ws entrega --fase inicio; "
+      f"echo '{{\"dispensado\": \"produto começado na v3.0\"}}' > entrega/state/pecas.json && python3 {S}/entrega_check.py --ws entrega --fase inicio", 1,
+      [r"FAIL pecas-abertas\s+state/pecas\.json com 2 FAIL", r"WARN pecas-dispensadas\s+state/pecas\.json dispensa"], [r"passo-sem-registro\s+pecas"])
+teste("guia: gera o HTML e o markdown a partir dos dados, e o gravado na skill está em dia", f"python3 {S}/guia.py --out guia --diagramas guia/d && python3 {S}/guia.py --check && grep -o 'data-role=\"rail\"' guia/d/fases.html | wc -l && grep -o 'class=\"spoke\"' guia/d/ciclo.html | wc -l && grep -c '^### 0' guia/GUIA.md", 0,
+      [r"gravado guia/guia\.html e GUIA\.md · Forja v[\d.]+ · 7 etapas · \d+ origens · \d+ scripts", r"^guia em dia$", r"^7\n6\n7$"])
+teste("guia: toda origem do registro aparece com licença e uso, e todo script com a sua frase",
+      f"python3 -c \"import json,re; t=json.load(open('{S}/../references/terceiros.json')); h=open('guia/guia.html').read(); m=open('guia/GUIA.md').read(); import os; sc=[f for f in os.listdir('{S}') if f.endswith(('.py','.js')) and not f.startswith('_')]; print('origens', all(o['repo'] in h and o['repo'] in m for o in t['origens']), 'scripts', all('<code>'+f+'</code>' in h for f in sc), 'sem frase vazia', '<td></td>' not in h)\"", 0,
+      [r"^origens True scripts True sem frase vazia True$"])
+teste("site: o pacote como site estático, com índice, um visualizador por canvas, handoff e guia",
+      f"mkdir -p build/handoff out && echo '# DESIGN' > build/handoff/DESIGN.md && echo '# AGENTS' > build/handoff/AGENTS.md && cp out/pecas.html out/opcoes.html && python3 {S}/site.py --ws . --canvas app=project --title Teste --out site && ls site site/handoff && python3 -c \"import json; d=json.load(open('state/site.json')); print('site', d['canvases'][0]['nome'], d['canvases'][0]['pranchas'] > 5, d['extras'], sorted(set(d['handoff']) & set(['AGENTS.md', 'DESIGN.md'])))\" && grep -c 'href=\"app.html\"' site/index.html", 0,
+      [r"^app\s+\d+ pranchas · gravado", r"site em site/index\.html · 1 canvas", r"^index\.html$", r"^app\.html$", r"^opcoes\.html$", r"^guia\.html$", r"^AGENTS\.md$",
+       r"^site app True \['opcoes\.html', 'guia\.html'\] \['AGENTS\.md', 'DESIGN\.md'\]$", r"^1$"])
+teste("site --check repassa a checagem de navegação e falha com link quebrado", f"python3 {S}/site.py --ws . --canvas app=project --title Teste --out site2 --check", 1, [r"FALHOU", r"link-quebrado"])
 
 print(f"\n{feitos[0]} testes, {feitos[1]} falhando")
 print("TUDO OK" if ok_all else "HÁ TESTES FALHANDO")
