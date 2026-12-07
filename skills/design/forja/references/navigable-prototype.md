@@ -1,45 +1,45 @@
-# Protótipo navegável fiel às telas (Forja v2.15.3, último passo)
+# Navigable prototype faithful to the screens (last step)
 
-Detalhe da seção 12 do `SKILL.md`. É um HTML só, publicado como artifact próprio, em que as telas do pacote rodam com a lógica delas e os links levam de uma tela à outra. Serve para o usuário (e quem ele mostrar) **percorrer o app** e para a Forja **checar a navegação** inteira de uma vez.
+Detail of section 12 of `SKILL.md`. It is a single HTML, published as its own artifact, in which the screens of the package run with their logic and the links lead from one screen to the next. It lets the user (and whoever they show it to) **walk through the app** and lets Forja **check the navigation** as a whole in one go.
 
-## 1. Quando
+## 1. When
 
-- **Só no fim**, depois da entrega e **só se o usuário pedir**. Logo depois da entrega, pergunte com AskUserQuestion: **Depois dos ajustes (recomendado)** · **Agora** · **Não precisa**. O motivo cabe em uma linha: "ainda pode haver ajustes, e montar e checar o protótipo leva tempo".
-- Se ele escolher "depois dos ajustes", não pergunte de novo a cada rodada; espere ele pedir ("monta o protótipo").
-- Um ajuste depois do protótipo pronto: refaça o protótipo no fim da rodada, no **mesmo** artifact (mesmo link).
+- **Only at the end**, after delivery and **only if the user asks**. Right after delivery, ask with AskUserQuestion: **After the adjustments (recommended)** · **Now** · **Not needed**. The reason fits in one line: "there may still be adjustments, and building and checking the prototype takes time".
+- If they choose "after the adjustments", do not ask again at every round; wait for them to ask ("build the prototype").
+- An adjustment after the prototype is ready: redo the prototype at the end of the round, in the **same** artifact (same link).
 
-## 2. Montar
+## 2. Building
 
-As fontes são as pranchas que já estão em `project/` (o protótipo não redesenha nada):
+The sources are the artboards already in `project/` (the prototype redraws nothing):
 
 ```sh
-python3 <forja>/scripts/prototype.py <superfície>/project [<outra>/project …] --out out/prototype.html \
-        --title "<Produto> · protótipo navegável" --fonts build/fonts --blobs build/blob_files.json \
-        [--lang <idioma-base>] [--only "^(Main|M-|D-|F\d)"] --check --clicks --json state/prototype_check.json
+python3 <forja>/scripts/prototype.py <surface>/project [<other>/project …] --out out/prototype.html \
+        --title "<Product> · navigable prototype" --fonts build/fonts --blobs build/blob_files.json \
+        [--lang <base language>] [--only "^(Main|M-|D-|F\d)"] --check --clicks --json state/prototype_check.json
 ```
 
-- `--blobs`: mapa `{"<id do blob>": "build/images/<arquivo>"}` (o inverso do `img_blobs.json`); sem ele as imagens aparecem vazias.
-- Um idioma por protótipo (`--lang`), normalmente o idioma-base. Os outros só se o usuário pedir: o seletor EN · PT · DE leva para pranchas de outro idioma, que só existem num protótipo sem `--lang`.
-- Acima de 16 MB não publica: separe por superfície (app, painel) ou por idioma.
-- O que entra: as telas-amostra, o app completo e as páginas de flow. Pitch, doc, Direções e Estados ficam de fora (`--only`), a não ser que o usuário peça.
+- `--blobs`: map `{"<blob id>": "build/images/<file>"}` (the inverse of `img_blobs.json`); without it the images show up empty.
+- One language per prototype (`--lang`), usually the base language. The others only if the user asks: the EN · PT · DE switcher leads to artboards of another language, which only exist in a prototype without `--lang`.
+- Above 16 MB it does not publish: split by surface (app, panel) or by language.
+- What goes in: the sample screens, the full app and the flow pages. Pitch, doc, Directions and States stay out (`--only`), unless the user asks.
 
-O que funciona: toques, sheets, filtros, toggles, campos (o runtime `forja_runtime.js` roda `renderVals()`, `setState`, `sc-for`, `sc-if`, `<dc-import>` e os eventos). Links `href="X.dc.html"` navegam; voltar, avançar, endereço `#/<tela>`, busca e "leva para / vem de" ficam na lateral. Estado não atravessa telas (como no canvas: cada prancha tem o seu).
+What works: taps, sheets, filters, toggles, fields (the runtime `forja_runtime.js` runs `renderVals()`, `setState`, `sc-for`, `sc-if`, `<dc-import>` and the events). Links `href="X.dc.html"` navigate; back, forward, the address `#/<screen>`, search and "leads to / comes from" are in the side panel. State does not cross screens (as on the canvas: each artboard has its own).
 
-## 3. Checar (portão)
+## 3. Checking (gate)
 
-`--check --clicks` abre cada tela no Chromium, toca em cada controle com handler e falha com:
-- **link-quebrado**: link para prancha que não existe;
-- **erro-de-runtime**: lógica que lança erro ao abrir ou ao tocar.
+`--check --clicks` opens each screen in Chromium, taps each control that has a handler and fails with:
+- **broken-link**: a link to an artboard that does not exist;
+- **runtime-error**: logic that throws an error on open or on tap.
 
-E lista, para olhar:
-- **telas que a entrada não alcança**: tela sem caminho a partir de `Main` (às vezes é certo: página de flow, tela de estado; às vezes é tela órfã);
-- **telas sem saída**: fim de flow ou beco sem saída;
-- quantos controles cada tela tem: 0 controles numa tela que devia ser interativa é achado.
+And it lists, for you to look at:
+- **screens the entry does not reach**: a screen with no path from `Main` (sometimes that is right: a flow page, a state screen; sometimes it is an orphan screen);
+- **screens with no exit**: end of a flow or a dead end;
+- how many controls each screen has: 0 controls on a screen that should be interactive is a finding.
 
-Pronto = 0 FAIL, inalcançáveis e sem saída explicados um a um. Depois abra o protótipo e percorra o fluxo de ativação e os flows principais (Playwright: `window.__forja.go('<tela>')` navega; `window.__forja.errors` lista erros).
+Done = 0 FAIL, unreachable screens and screens with no exit explained one by one. Then open the prototype and walk through the activation flow and the main flows (Playwright: `window.__forja.go('<screen>')` navigates; `window.__forja.errors` lists errors).
 
-## 4. Publicar e entregar
+## 4. Publishing and delivering
 
-- Artifact **próprio**, feito à mão (não é do tipo Design): `publish_files` com o `out/prototype.html` como `index.html`, título "<Produto> · protótipo navegável". Republicar sempre no mesmo slug.
-- No canvas do produto, um sticky na página Mobile com o link do protótipo.
-- Na entrega: o link, as contagens (telas, links, controles tocados), os inalcançáveis explicados e o que o protótipo não faz (backend, pagamento real, push, estado entre telas).
+- Its **own** artifact, hand-built (it is not of the Design type): `publish_files` with `out/prototype.html` as `index.html`, title "<Product> · navigable prototype". Always republish at the same slug.
+- On the product canvas, a sticky on the Mobile page with the link of the prototype.
+- At delivery: the link, the counts (screens, links, controls tapped), the unreachable ones explained and what the prototype does not do (backend, real payment, push, state across screens).

@@ -1,73 +1,73 @@
-# Retomada depois de queda e publicação em lotes (v2.17)
+# Resuming after a crash and publishing in batches (since v2.17)
 
-Um build de pacote leva horas e a sessão cai: o servidor reinicia, a conta bate no limite, o contexto enche. Não dá para evitar; dá para fazer a queda custar minutos. Com o estado em disco, retoma-se sem refazer nada; depois de muito tempo sem escrever uma linha, nem quem coordena sabe dizer o que já está no ar. A regra é uma só: **o disco diz, a qualquer momento, o que está feito, o que está publicado e o que falta**, sem depender da memória da conversa.
+A package build takes hours and the session crashes: the server restarts, the account hits its limit, the context fills up. That cannot be avoided; what can be done is make the crash cost minutes. With the state on disk, you resume without redoing anything; after a long time without writing a line, not even the coordinator can say what is already live. There is one rule: **the disk says, at any moment, what is done, what is published and what is missing**, without depending on the memory of the conversation.
 
-## 1. Os quatro registros
+## 1. The four records
 
-| Registro | Quando escrever | O que tem |
+| Record | When to write | What it holds |
 |---|---|---|
-| `state/progress.md` | **antes** de começar cada etapa, e ao fechar cada passo dela | uma seção por etapa: o que entra, **Feito** (em disco), **Falta**, o próximo passo exato, como retomar |
-| changelog do projeto (`CHANGELOG.md` na raiz do workspace) | logo depois de cada publicação e a cada passo que levou mais de alguns minutos | uma linha com a hora: o que foi feito, canvas, versão publicada, gates que passaram |
-| `state/published.json` | pelo `batch.py --mark`, na mesma hora em que a publicação volta | por canvas: versão no ar e o sha de cada arquivo; por lote: canvas, lote, versão, hora, arquivos, sha |
-| `state/forja-log.md` | quando um passo desvia do esperado | o diário do processo (seção 0.0 do `SKILL.md`) |
+| `state/progress.md` | **before** starting each stage, and when closing each step of it | one section per stage: what goes in, **Done** (on disk), **Missing**, the exact next step, how to resume |
+| project changelog (`CHANGELOG.md` at the root of the workspace) | right after each publish and at each step that took more than a few minutes | one line with the time: what was done, canvas, published version, gates that passed |
+| `state/published.json` | by `batch.py --mark`, at the very moment the publish returns | per canvas: version live and the sha of each file; per batch: canvas, batch, version, time, files, sha |
+| `state/forja-log.md` | when a step deviates from what was expected | the process log (section 0.0 of `SKILL.md`) |
 
-A seção da etapa no `progress.md` nasce **vazia de "Feito"**. É ela que diz a quem retoma que a etapa começou e o que ela pretendia:
+The section of the stage in `progress.md` is born **with "Done" empty**. It is what tells whoever resumes that the stage started and what it intended:
 
 ```markdown
-## Etapa 3 · Painel (canvas novo) · começou 12/03 14:02
-Entra: 30 telas do plano, 2 idiomas nas telas-chave, 4 fluxos.
-### Feito (em disco)
-- [x] kit e imagens (build/panel_kit.py, build/images/)
-- [x] lote 1: fila e ficha · publicado v<versão devolvida>
-### Falta
-- [ ] lotes 2 a 4 (relatórios, ajustes, estados)
-- [ ] gates completos e coerência com os outros canvases
-### Próximo passo exato
-python3 scripts/batch.py painel l2 --n 15
-### Como retomar
-Ler esta seção e `python3 scripts/batch.py --status`. Nada do lote 1 precisa ser refeito.
+## Stage 3 · Panel (new canvas) · started 03/12 14:02
+Goes in: 30 screens of the plan, 2 languages on the key screens, 4 flows.
+### Done (on disk)
+- [x] kit and images (build/panel_kit.py, build/images/)
+- [x] batch 1: queue and record · published v<version returned>
+### Missing
+- [ ] batches 2 to 4 (reports, settings, states)
+- [ ] full gates and coherence with the other canvases
+### Exact next step
+python3 scripts/batch.py panel l2 --n 15
+### How to resume
+Read this section and `python3 scripts/batch.py --status`. Nothing of batch 1 needs to be redone.
 ```
 
-## 2. Publicar em lotes com o `batch.py`
+## 2. Publishing in batches with `batch.py`
 
 ```sh
-python3 scripts/batch.py app l1 --n 15              # monta: imprime a lista `files` e grava tmp/pub/app-l1/
-#   … publique com a ferramenta de artifacts, em patch, com a base_version que o lote diz …
-python3 scripts/batch.py app l1 --mark <versão>   # grava state/published.json e diz a linha do changelog
+python3 scripts/batch.py app l1 --n 15              # assembles: prints the `files` list and writes tmp/pub/app-l1/
+#   … publish with the artifacts tool, as a patch, with the base_version the batch says …
+python3 scripts/batch.py app l1 --mark <version>   # writes state/published.json and says the changelog line
 ```
 
-- **Lotes pequenos.** 15 pranchas por lote é o padrão; até cerca de 45 quando a ferramenta aceita. A lista de arquivos é digitada na chamada: lote grande erra no meio e não se sabe o que subiu.
-- **O `canvas.json` nunca aponta para prancha que ainda não subiu.** O `canvas.json` que o build gera lista o canvas inteiro; publicá-lo com o primeiro lote deixa dezenas de pranchas quebradas no ar. O script grava um `canvas.json` do lote só com as pranchas já publicadas mais as do lote, com as notas e as páginas delas.
-- **Marque na hora.** `--mark` roda antes de montar o próximo lote, não depois dos três. Uma queda entre a publicação e o registro é a única que obriga a conferir o artifact.
-- **Lotes de construção sobem só o que é novo** (`--new-only`). Cada lote novo muda os links das pranchas antigas; republicar tudo a cada lote passa de cem arquivos por chamada. As já publicadas que mudaram sobem juntas, num lote só, no fim da etapa.
-- **Comandos longos, separados.** Um comando de dez minutos que junta quatro gates perde tudo se cair no nono. Um gate por comando, saída em arquivo (`> tmp/<gate>.log`), e a linha no changelog quando termina.
-- **Nome do lote** diz o que ele é (`l3`, `fix-ficha`, `regra-prazo`). `--reason` guarda o porquê de uma correção.
+- **Small batches.** 15 artboards per batch is the default; up to about 45 when the tool accepts it. The list of files is typed in the call: a large batch fails midway and nobody knows what went up.
+- **`canvas.json` never points to an artboard that has not been uploaded yet.** The `canvas.json` the build generates lists the whole canvas; publishing it with the first batch leaves dozens of broken artboards live. The script writes a `canvas.json` for the batch with only the artboards already published plus those of the batch, with their notes and pages.
+- **Mark right away.** `--mark` runs before assembling the next batch, not after all three. A crash between the publish and the record is the only one that forces you to check the artifact.
+- **Build batches upload only what is new** (`--new-only`). Each new batch changes the links of the old artboards; republishing everything at each batch goes past a hundred files per call. The already published ones that changed go up together, in a single batch, at the end of the stage.
+- **Long commands, separate.** A ten-minute command that joins four gates loses everything if it crashes on the ninth minute. One gate per command, output to a file (`> tmp/<gate>.log`), and the line in the changelog when it ends.
+- **Batch name** says what it is (`l3`, `fix-record`, `deadline-rule`). `--reason` keeps the reason for a fix.
 
-## 3. Retomar
+## 3. Resuming
 
-Nesta ordem, sem pressa de reconstruir:
+In this order, in no hurry to rebuild:
 
-1. `state/progress.md`, a seção da etapa em curso; depois as últimas linhas do changelog do projeto.
-2. `python3 scripts/batch.py --status`: por canvas, a versão no ar, quantas pranchas, e o que há no disco que não subiu.
-3. `python3 scripts/batch.py <canvas> --verify`: o disco é igual ao publicado? O que mudou?
-4. Só se o registro e o disco discordarem (queda entre publicar e marcar): leia a versão do artifact (`get_artifact`, que devolve só a versão e o título) e compare com a do `published.json`. **Não liste os arquivos do canvas** para isso.
-5. Logs dos gates que estavam rodando (`tmp/*.log`): o que terminou vale; o que não terminou roda de novo, sozinho.
-6. Escreva uma linha de retomada no changelog ("retomada às 9:20 pelo progress.md; nada refeito") e siga do "Próximo passo exato".
+1. `state/progress.md`, the section of the current stage; then the last lines of the project changelog.
+2. `python3 scripts/batch.py --status`: per canvas, the version live, how many artboards, and what is on disk that did not go up.
+3. `python3 scripts/batch.py <canvas> --verify`: does the disk match what was published? What changed?
+4. Only if the record and the disk disagree (crash between publishing and marking): read the version of the artifact (`get_artifact`, which returns only the version and the title) and compare it with the one in `published.json`. **Do not list the files of the canvas** for this.
+5. Logs of the gates that were running (`tmp/*.log`): what finished counts; what did not finish runs again, on its own.
+6. Write a resume line in the changelog ("resumed at 9:20 from progress.md; nothing redone") and go on from the "Exact next step".
 
-Nunca recomece do zero com arquivos no disco, e nunca conclua "nada foi publicado" porque a conversa não lembra: o `published.json` responde.
+Never start over from zero with files on disk, and never conclude "nothing was published" because the conversation does not remember: `published.json` answers.
 
-## 4. Corrigir uma prancha num canvas já publicado
+## 4. Fixing an artboard on a canvas already published
 
-1. Copie `project/` antes (`cp -r app/project tmp/antes-app`).
-2. Corrija na fonte (verdade única, kit, gerador) e **reconstrua só a prancha** (o build aceita uma lista de pranchas).
-3. `python3 scripts/batch.py app --verify --copy tmp/antes-app`: a diferença tem de ser a prancha que você mexeu, e só ela (é a resposta de um `diff -rq`). Se apareceram outras, o build não é estável: ids gerados com `hash()` mudam a cada execução (use `zlib.crc32`), e uma peça compartilhada mudou mais telas do que parecia.
-4. `python3 scripts/batch.py app fix-<o quê> --ids M-Checkout --reason "…"`: o lote traz a prancha com o caminho do registro (`project/M-Checkout.dc.html`); o `canvas.json` só entra se mudou.
-5. Publique em patch, com a `base_version` do registro, e `--mark`.
+1. Copy `project/` first (`cp -r app/project tmp/before-app`).
+2. Fix it at the source (single source of truth, kit, generator) and **rebuild only the artboard** (the build accepts a list of artboards).
+3. `python3 scripts/batch.py app --verify --copy tmp/before-app`: the difference has to be the artboard you touched, and only it (it is the answer of a `diff -rq`). If others showed up, the build is not stable: ids generated with `hash()` change at every run (use `zlib.crc32`), and a shared piece changed more screens than it seemed.
+4. `python3 scripts/batch.py app fix-<what> --ids M-Checkout --reason "…"`: the batch brings the artboard with the path from the record (`project/M-Checkout.dc.html`); `canvas.json` only goes in if it changed.
+5. Publish as a patch, with the `base_version` from the record, and `--mark`.
 
-Não se chama `list_files` num canvas grande para trocar um arquivo: a lista inteira entra no contexto e o caminho é sempre `project/<arquivo>`. Variantes da mesma tela (tema escuro, outro idioma) são pranchas à parte: a correção de uma não corrige as outras, e o `--verify` de todo canvas ao fim de cada etapa mostra a que ficou para trás.
+You do not call `list_files` on a large canvas to swap one file: the whole list enters the context and the path is always `project/<file>`. Variants of the same screen (dark theme, another language) are separate artboards: fixing one does not fix the others, and the `--verify` of every canvas at the end of each stage shows the one that was left behind.
 
-## 5. Fim de cada etapa
+## 5. End of each stage
 
-- `batch.py <canvas> --verify` em **todos** os canvases, não só no da etapa (uma regra de coerência nova costuma mexer em canvas já publicado).
-- Seção da etapa fechada no `progress.md`: versões no ar, gates com as contagens, o que ficou em aberto e para quem.
-- O que saiu do pacote de propósito (seção cortada, tela adiada) em `state/left-out.json`, com o motivo e a origem; o que o usuário aprovou continua em `state/keepers.json`.
+- `batch.py <canvas> --verify` on **all** the canvases, not only the one of the stage (a new coherence rule usually touches a canvas already published).
+- The section of the stage closed in `progress.md`: versions live, gates with the counts, what was left open and for whom.
+- What left the package on purpose (section cut, screen postponed) in `state/left-out.json`, with the reason and the origin; what the user approved stays in `state/keepers.json`.

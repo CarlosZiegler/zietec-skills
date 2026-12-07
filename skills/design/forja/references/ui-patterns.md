@@ -1,66 +1,66 @@
-# Padrões de UI reutilizáveis (destilados de bibliotecas de referência)
+# Reusable UI patterns (distilled from reference libraries)
 
-Componentes e padrões que valem para qualquer produto da Forja, dentro da base do `base-style.md`. Cada um diz **quando usar**, **anatomia** e **regras**. Antes de inventar um componente, procure aqui; antes de desenhar um flow, faça a pesquisa do `flows.md` §1b.
+Components and patterns that hold for any Forja product, within the base of `base-style.md`. Each one says **when to use it**, **anatomy** and **rules**. Before inventing a component, look here; before drawing a flow, do the research of `flows.md` §1b.
 
-Fontes (padrões, nunca código nem visual copiado): bencho.dev, uiarc.dev, boardui.com, pro.beui.dev, kobra.systems, affectui.com, libraries.dev, ui.watermelon.sh (nov/2026). Para a estrutura de flows, Mobbin e Appllama.
+Sources (patterns, never copied code or visuals): bencho.dev, uiarc.dev, boardui.com, pro.beui.dev, kobra.systems, affectui.com, libraries.dev, ui.watermelon.sh (Nov 2026). For the structure of flows, Mobbin and Appllama.
 
-## 1. Entrada de número
+## 1. Number input
 
-**Régua de seleção** (bencho): faixa horizontal de traços com o valor grande acima; arrastar com o polegar, encaixe a cada passo com háptico.
-- Use para: número que a pessoa ajusta perto do valor anterior (carga, repetições, peso corporal, minutos, porções, quantidade).
-- Anatomia: `valor` (número-herói, tabular) · `unidade` · `régua` (traços a cada passo, traço maior a cada 5/10) · `marcador` central fixo · `anterior` (traço com ponto do último valor).
-- Regras: passo do domínio (2,5 kg, 1 rep); toque no número abre o teclado numérico (acessibilidade e valor longe); `±` de 44 px nas pontas; nunca a única forma de entrada.
+**Selection ruler** (bencho): horizontal strip of ticks with the large value above; drag with the thumb, snap at each step with haptics.
+- Use for: a number the person adjusts close to the previous value (load, reps, body weight, minutes, servings, quantity).
+- Anatomy: `value` (hero number, tabular) · `unit` · `ruler` (ticks at each step, larger tick every 5/10) · fixed central `marker` · `previous` (tick with a dot for the last value).
+- Rules: step of the domain (2.5 kg, 1 rep); tapping the number opens the numeric keyboard (accessibility and far-away values); 44 px `±` at the ends; never the only way of input.
 
-**Stepper** para inteiros pequenos (1–10) e **campo numérico** para valores com muitas casas.
+**Stepper** for small integers (1–10) and a **numeric field** for values with many digits.
 
-## 2. Gráficos (no estilo da base: tinta, um acento, cinzas)
+## 2. Charts (in the style of the base: ink, one accent, grays)
 
-- **Linha de base pessoal** (uiarc): a série de hoje contra a média da própria pessoa, com faixa sombreada do "normal" e o rótulo "8% acima do seu normal". Use em progresso de qualquer produto (gasto, sono, carga, tempo de foco). Melhor que comparar com outros.
-- **Heatmap de atividade** (boardui): grade de dias com intensidade em 4–5 tons da tinta; seletor Semanal · Mensal · Anual em segmento; número-resumo acima ("22 dias ativos"). O dia de hoje no acento.
-- **Anel com parciais** (boardui, Pumpy): número no centro + 2–3 parciais em legenda com barra fina (ex.: sono 49/50, energia 29/30; proteína/carbo/gordura). Ticks radiais quando o valor é "consumo contra meta".
-- **Barras por período** com segmento Dia/Semana e a última barra em tinta cheia; as anteriores em cinza.
-- **Barra empilhada única** (bencho "context"): composição de um total (volume por músculo, gasto por categoria) com chips de legenda embaixo.
-- Regras: um gráfico conta uma coisa; título é a conclusão ("+17,5 kg desde o protocolo 1"), não o nome da métrica; eixos mínimos; números tabulares; cor só para o destaque; o detalhe vem ao tocar (tooltip ou folha), não tudo na tela.
+- **Personal baseline** (uiarc): today's series against the person's own average, with a shaded band for "normal" and the label "8% above your normal". Use it for progress in any product (spending, sleep, load, focus time). Better than comparing with others.
+- **Activity heatmap** (boardui): grid of days with intensity in 4–5 tones of the ink; Weekly · Monthly · Yearly selector in a segment; summary number above ("22 active days"). Today in the accent.
+- **Ring with partials** (boardui, Pumpy): number in the center + 2–3 partials in a legend with a thin bar (e.g. sleep 49/50, energy 29/30; protein/carbs/fat). Radial ticks when the value is "consumption against a target".
+- **Bars per period** with a Day/Week segment and the last bar in full ink; the earlier ones in gray.
+- **Single stacked bar** (bencho "context"): composition of a total (volume per muscle, spending per category) with legend chips below.
+- Rules: a chart tells one thing; the title is the conclusion ("+17.5 kg since protocol 1"), not the name of the metric; minimal axes; tabular numbers; color only for the highlight; the detail comes on tap (tooltip or sheet), not everything on the screen.
 
-## 3. Filas e quadros (painéis de equipe)
+## 3. Queues and boards (team panels)
 
-**Quadro "precisa de você · em andamento · feito"** (affectui): três colunas ou três seções; cada cartão com quem, o quê, há quanto tempo e a próxima ação. "Precisa de você" sempre primeiro e com contagem. Use em qualquer painel de operação (atendimento, revisão, aprovação). Ação em lote no topo; item aberto em painel lateral, não em página nova.
+**"Needs you · in progress · done" board** (affectui): three columns or three sections; each card with who, what, how long ago and the next action. "Needs you" always first and with a count. Use it in any operations panel (support, review, approval). Batch action at the top; an open item in a side panel, not on a new page.
 
-**Nota enfileirada**: a pessoa deixa uma instrução enquanto algo ainda roda (processamento, revisão), e ela aparece como pendente.
+**Queued note**: the person leaves an instruction while something is still running (processing, review), and it shows up as pending.
 
-## 4. Estados de espera e de IA
+## 4. Waiting and AI states
 
-Estados de espera das bibliotecas de IA (libraries.dev, kobra): **orbe/anel "pensando"** discreto em vez de spinner quando há IA ou processamento longo, **texto que aparece em streaming**, **passos de raciocínio** recolhíveis e **loader que vira o resultado** (a imagem nasce do esboço). Na base: uma cor só (tinta ou acento), sem neon nem degradê arco-íris, e sempre com texto do que está acontecendo ("Lendo o exame · 3 de 5 marcadores").
+Waiting states from the AI libraries (libraries.dev, kobra): a discreet **"thinking" orb/ring** instead of a spinner when there is AI or long processing, **text that appears in streaming**, collapsible **reasoning steps** and a **loader that becomes the result** (the image is born from the sketch). In the base: a single color (ink or accent), no neon or rainbow gradient, and always with text of what is happening ("Reading the exam · 3 of 5 markers").
 
-## 5. Microinterações por gesto
+## 5. Micro-interactions by gesture
 
-Use o catálogo do bencho como checklist do que cada componente faz ao toque: **press** (escala .97), **drag** (segue o dedo, solta com mola), **slide** (régua, seletor), **swipe** (ação de linha com desfazer), **type** (validação inline), **select** (seleção inset), **loading** (skeleton no formato do conteúdo). Som desligado por padrão.
+Use bencho's catalog as a checklist of what each component does on touch: **press** (scale .97), **drag** (follows the finger, releases with a spring), **slide** (ruler, selector), **swipe** (row action with undo), **type** (inline validation), **select** (inset selection), **loading** (skeleton in the shape of the content). Sound off by default.
 
-## 6. Documentação de componente (kobra)
+## 6. Component documentation (kobra)
 
-Cada componente do design system (`design-system.md`) tem:
-- **Anatomia**: as partes nomeadas e o `data-slot` de cada uma (`otp.root`, `otp.group`, `otp.slot`, `otp.separator`), para o código estilizar por parte;
-- **Props/estados** em tabela;
-- um **`prompt.md`** curto para o agente de código ("use quando…, nunca…, combine com…").
-OTP: 6 dígitos em grupos de 3–3 com separador; colar preenche tudo.
+Each component of the design system (`design-system.md`) has:
+- **Anatomy**: the named parts and the `data-slot` of each one (`otp.root`, `otp.group`, `otp.slot`, `otp.separator`), for the code to style by part;
+- **Props/states** in a table;
+- a short **`prompt.md`** for the coding agent ("use when…, never…, combine with…").
+OTP: 6 digits in groups of 3–3 with a separator; pasting fills everything.
 
-## 7. Cobertura de telas (beUI Pro)
+## 7. Screen coverage (beUI Pro)
 
-Catálogo por categoria (entrada, núcleo, comunicação, pagamento, perfil e configurações, **estados**) usado como checklist no inventário: `flows.md` §1.
+Catalog by category (entry, core, communication, payment, profile and settings, **states**) used as a checklist in the inventory: `flows.md` §1.
 
-## 8. O que não trazer
+## 8. What not to bring
 
-Brilho neon e "border beam" como enfeite fixo, gooey, globos e galáxias decorativos, avatares 3D de mascote, landing de template genérico (watermelon) e degradê de fundo: tudo isso fere o `anti-slop.md`. Entram só se o produto pedir e o usuário aprovar.
+Neon glow and "border beam" as a fixed ornament, gooey, decorative globes and galaxies, 3D mascot avatars, generic template landing (watermelon) and background gradient: all of that goes against `anti-slop.md`. They only come in if the product asks for it and the user approves.
 
-## 9. Papéis e configurações (produto que atende equipes)
+## 9. Roles and settings (a product that serves teams)
 
-- **Papéis são conjuntos de permissão, não pessoas**: Dono, Profissional A, Profissional B, Suporte, personalizado. Uma pessoa pode ter vários papéis. Quando a profissão é regulada, o registro (CREF, CRN, CRM…) é da pessoa e é ele que libera editar o que a lei reserva.
-- **Configurações em 3 níveis**, explicados na própria tela: o **plano** da plataforma libera o recurso; a **equipe** liga, desliga e define valores dentro disso; o **usuário final** ajusta só o que é dele. Recurso fora do plano aparece bloqueado com uma linha de explicação, sem paywall agressivo.
-- Todo limiar que vira alerta (dor, prazo, risco) tem valor padrão documentado e é ajustável pela equipe.
-- Pergunte cedo: o produto é de um cliente ou de muitos? Se puder ser de muitos, desenhe multi-tenant e white-label desde a v1, com o cliente atual como primeiro tenant.
+- **Roles are sets of permissions, not people**: Owner, Professional A, Professional B, Support, custom. A person can have several roles. When the profession is regulated, the registration (CREF, CRN, CRM…) belongs to the person and it is what unlocks editing what the law reserves.
+- **Settings in 3 levels**, explained on the screen itself: the **plan** of the platform unlocks the feature; the **team** turns it on, off and sets values within that; the **end user** adjusts only what is theirs. A feature outside the plan shows up locked with one line of explanation, with no aggressive paywall.
+- Every threshold that becomes an alert (pain, deadline, risk) has a documented default value and is adjustable by the team.
+- Ask early: is the product for one client or for many? If it can be for many, design multi-tenant and white-label from v1, with the current client as the first tenant.
 
-## 10. Features de IA (página própria, uma linha por feature)
+## 10. AI features (their own page, one row per feature)
 
-Padrão do Doro: as features de IA ficam numa página só delas, uma linha por feature, cada linha com as telas do fluxo e um sticky com **o que faz · onde roda (aparelho ou nuvem UE) · guarda/limite · quem aprova · em qual nível liga/desliga**.
-Regras: a IA nunca prescreve (dose, treino, dieta, diagnóstico); todo valor estimado vem marcado ("estimado por IA") e é editável; sugestões só valem depois da aprovação humana; estatística é código, a IA só redige; consentimento para dados de saúde; dá para desligar.
-Conjunto que costuma valer em app de acompanhamento: registro por foto e por voz, resumo do mês em cartões, preparação para a consulta (pauta antes, resumo para o profissional, combinados viram tarefas depois), rascunho de resposta para a equipe, insights com evidência mínima, leitura de documentos (exames, etiquetas).
+Doro's pattern: the AI features sit on a page of their own, one row per feature, each row with the screens of the flow and a sticky with **what it does · where it runs (device or EU cloud) · guard/limit · who approves · at which level it turns on/off**.
+Rules: the AI never prescribes (dose, workout, diet, diagnosis); every estimated value is marked ("estimated by AI") and is editable; suggestions only count after human approval; statistics are code, the AI only writes the text; consent for health data; it can be turned off.
+A set that usually holds in a tracking app: logging by photo and by voice, summary of the month in cards, preparation for the appointment (agenda before, summary for the professional, agreements become tasks after), draft reply for the team, insights with minimum evidence, reading of documents (exams, labels).

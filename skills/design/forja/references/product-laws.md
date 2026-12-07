@@ -1,73 +1,75 @@
-# Leis do produto: o que prova que uma feature funciona (Forja v2.15.3)
+# Product laws: what proves a feature works (since Forja v2.15.3)
 
-A Forja já sabe as regras de negócio: estão no PRD (regras, requisitos, user stories) e nas decisões do usuário. O que faltava era entregar essas regras num formato que o agente de código consiga **provar**, não só ler. Este arquivo diz como escrever as leis, onde elas aparecem no pacote e como o Claude Code as usa com o [TanStack Oracles](https://github.com/TanStack/oracles) (`@tanstack/oracles`).
+Forja already knows the business rules: they are in the PRD (rules, requirements, user stories) and in the user's decisions. What was missing was delivering those rules in a format the coding agent can **prove**, not just read. This file says how to write the laws, where they show up in the package and how Claude Code uses them with [TanStack Oracles](https://github.com/TanStack/oracles) (`@tanstack/oracles`).
 
-## 1. Por que leis e não só critérios de aceite
+## 1. Why laws and not only acceptance criteria
 
-O Oracles define um oracle assim: uma **lei** aprovada pelo dono; o agente gera sequências de operações onde a lei importa; um **modelo independente** julga o que a produção fez; e defeitos plantados de propósito (mutantes) testam se o teste percebe a falha. Três regras dele mudam o que a Forja entrega:
+Oracles defines an oracle like this: a **law** approved by the owner; the agent generates sequences of operations where the law matters; an **independent model** judges what production did; and defects planted on purpose (mutants) test whether the test notices the failure. Three of its rules change what Forja delivers:
 
-- **A lei vem antes do código** e é aprovada por quem decide o produto. Lei aprovada não se pergunta de novo.
-- **O que a produção faz é evidência, nunca autoridade.** Se o código e a lei discordam, vale a lei até o dono decidir. Ajustar o modelo para bater com o código é "model hacking".
-- **Lei não é lista de exemplos.** A revisão do Oracles chama de atalho a lei escrita como casos ("law as examples"). Um critério Dado / Quando / Então é um exemplo: continua no PRD como teste de aceite, mas não substitui a lei.
+- **The law comes before the code** and is approved by whoever decides the product. An approved law is not asked about again.
+- **What production does is evidence, never authority.** If the code and the law disagree, the law holds until the owner decides. Adjusting the model to match the code is "model hacking".
+- **A law is not a list of examples.** The Oracles review calls a law written as cases a shortcut ("law as examples"). A Given / When / Then criterion is an example: it stays in the PRD as an acceptance test, but it does not replace the law.
 
-| | Critério de aceite (US) | Lei |
+| | Acceptance criterion (US) | Law |
 |---|---|---|
-| Forma | Dado um pedido pago, quando toco em Baixar, então o PDF é salvo | O comprovante baixado de qualquer pedido pago tem sempre o mesmo total e itens que o pedido no momento do pagamento |
-| Cobre | um caminho | todo o domínio (qualquer pedido, qualquer sequência, offline, duas abas) |
-| Prova com | e2e | oracle (gerador de históricos + modelo + mutantes); e2e onde só o app real prova |
+| Form | Given a paid order, when I tap Download, then the PDF is saved | The receipt downloaded for any paid order always has the same total and items as the order at the moment of payment |
+| Covers | one path | the whole domain (any order, any sequence, offline, two tabs) |
+| Proven with | e2e | oracle (history generator + model + mutants); e2e where only the real app proves it |
 
-## 2. Escrever as leis (`build/laws.py`)
+## 2. Writing the laws (`build/laws.py`)
 
-Depois do PRD (seção 2 do `SKILL.md`), antes das telas. Formato no cabeçalho de `scripts/laws_check.py`. Cada lei:
+After the PRD (section 2 of `SKILL.md`), before the screens. Format in the header of `scripts/laws_check.py`. Each law:
 
-| Campo | O que vai | Exemplo (Empore) |
+| Field | What goes in | Example (Empore) |
 |---|---|---|
-| `lei` | **uma** frase sobre todo o domínio, com quantificador (todo, nunca, sempre, qualquer, cada, nenhum) | "Uma pessoa nunca fica escalada em dois serviços que se sobrepõem no tempo." |
-| `autoridade` | os ids do PRD que decidem (RN, RF, US, RNF, ADR) | `["RN-05", "RF-11"]` |
-| `dominio` | para quais entradas e sequências vale | "qualquer sequência de criar, trocar, aceitar e recusar escalas, inclusive em duas abas e offline" |
-| `observacao` | o que se olha e onde (tela com número estável, endpoint, evento) | "lista Dienste (tela 4.1) e `GET /dienste?person=`" |
-| `checkpoint` | quando a lei vale | "depois de cada operação confirmada pelo servidor" |
-| `modelo` | o modelo independente sugerido, mais simples que a produção | "mapa pessoa → intervalos; sobreposição por comparação direta" |
-| `historias` | as sequências que alcançam os estados que importam | "trocar a pessoa depois de aceitar; dois coordenadores escalando ao mesmo tempo" |
-| `quebra` | o defeito plausível que a lei tem que pegar (vira mutante) | "checar só o mesmo dia e não a sobreposição; ignorar escala recusada que volta" |
-| `prova` | `oracle`, `e2e`, `so-app-real` (push, pagamento real, permissão do sistema, desempenho em aparelho) ou `manual` | `oracle` |
-| `termos` | 1–3 termos do glossário que nomeiam a garantia (`craft-glossary.md`, incl. `glossary/forja-extra.md`) | `["Idempotency", "Linearizability"]` |
-| `status` | `proposta` até o usuário aprovar; `aprovada` depois | |
-| `aberto` | perguntas que mudam a lei | "escala de 5 min de sobreposição conta?" |
+| `law` | **one** sentence about the whole domain, with a quantifier (every, never, always, any, each, no) | "A person is never scheduled for two services that overlap in time." |
+| `authority` | the ids of the PRD that decide (BR, FR, US, NFR, ADR) | `["RN-05", "RF-11"]` |
+| `domain` | for which inputs and sequences it holds | "any sequence of creating, swapping, accepting and declining schedules, including in two tabs and offline" |
+| `observation` | what is looked at and where (screen with a stable number, endpoint, event) | "Dienste list (screen 4.1) and `GET /dienste?person=`" |
+| `checkpoint` | when the law holds | "after each operation confirmed by the server" |
+| `model` | the suggested independent model, simpler than production | "map person → intervals; overlap by direct comparison" |
+| `stories` | the sequences that reach the states that matter | "swap the person after accepting; two coordinators scheduling at the same time" |
+| `defect` | the plausible defect the law has to catch (it becomes a mutant) | "checking only the same day and not the overlap; ignoring a declined schedule that comes back" |
+| `proof` | `oracle`, `e2e`, `real-app-only` (push, real payment, system permission, performance on a device) or `manual` | `oracle` |
+| `terms` | 1–3 glossary terms that name the guarantee (`craft-glossary.md`, incl. `glossary/forja-extra.md`) | `["Idempotency", "Linearizability"]` |
+| `status` | `proposed` until the user approves; `approved` after | |
+| `open` | questions that change the law | "does a 5-minute overlap count?" |
 
-**De onde tirar as leis** (nessa ordem):
-1. Cada **regra de negócio** do PRD (as 12): vira lei ou entra em `SEM_LEI` com o motivo ("texto jurídico, sem comportamento observável"). O gate falha em regra sem destino.
-2. **Dinheiro, contagem e soma** que aparecem numa tela (totais, saldo, recibo, limite do plano).
-3. **Permissão e privacidade**: quem vê o quê, exclusão de dados (DSGVO/LGPD), papel.
-4. **Concorrência e ordem**: duas pessoas, duas abas, offline e sincronização, desfazer.
-5. **Limites e estados**: trial que expira, plano no limite, convite vencido.
+The ids keep the prefix the PRD uses in its base language (RN/RF/RNF in a Portuguese PRD, BR/FR/NFR in an English one); `laws_check.py` only needs them to match `state/ids.json`.
 
-Um v1 típico tem de 8 a 15 leis. Menos de 6 é sinal de que as regras ficaram de fora.
+**Where to take the laws from** (in this order):
+1. Each **business rule** of the PRD (the 12): it becomes a law or goes into `NO_LAW` with the reason ("legal text, with no observable behavior"). The gate fails on a rule with no destination.
+2. **Money, counts and sums** that show up on a screen (totals, balance, receipt, plan limit).
+3. **Permission and privacy**: who sees what, deletion of data (GDPR/LGPD), role.
+4. **Concurrency and order**: two people, two tabs, offline and sync, undo.
+5. **Limits and states**: trial that expires, plan at the limit, expired invitation.
 
-## 3. Aprovar
+A typical v1 has 8 to 15 laws. Fewer than 6 is a sign that the rules were left out.
 
-As leis vão no overview das telas-chave ou junto do PRD, numa lista curta (id, frase, prova). O usuário aprova, corta ou corrige. Só então `status="aprovada"`. Sem resposta, ficam `proposta` e a entrega diz isso. O `LAWS.md` deixa claro que lei proposta precisa do ok antes de virar oracle.
+## 3. Approving
 
-Mudança de lei depois (o usuário mudou a regra) segue o Oracles: mostre a lei antiga e a nova, com o porquê, e só então reescreva.
+The laws go in the overview of the key screens or along with the PRD, in a short list (id, sentence, proof). The user approves, cuts or corrects. Only then `status="approved"`. With no answer, they stay `proposed` and the delivery says so. `LAWS.md` makes it clear that a proposed law needs the ok before it becomes an oracle.
 
-## 4. Onde as leis aparecem no pacote
+A change of law later (the user changed the rule) follows Oracles: show the old law and the new one, with the reason, and only then rewrite.
 
-- **Doc**: um anexo "Leis do produto" depois do PRD (id, lei, autoridade, prova), nos 3 idiomas, com o glossário dos termos usados.
-- **Flows**: o sticky do passo onde a lei é observada cita o id ("L-03 vale aqui: o total muda junto").
-- **Handoff**: `LAWS.md`, gerado por script, no idioma-base:
+## 4. Where the laws show up in the package
+
+- **Doc**: an appendix "Product laws" after the PRD (id, law, authority, proof), in the 3 languages, with the glossary of the terms used.
+- **Flows**: the sticky of the step where the law is observed cites the id ("L-03 holds here: the total changes along with it").
+- **Handoff**: `LAWS.md`, generated by script, in the base language:
   ```sh
-  python3 <forja>/scripts/laws_check.py build/laws.py --ids state/ids.json --md build/handoff/LAWS.md --lang <base> --product "<Nome>"
+  python3 <forja>/scripts/laws_check.py build/laws.py --ids state/ids.json --md build/handoff/LAWS.md --lang <base> --product "<Name>"
   ```
-  `state/ids.json` é a lista dos ids do PRD (gere a partir dos `content_*.py`). O gate roda com 0 FAIL antes da entrega.
-- **`CLAUDE.md`**: a seção "Provar que funciona" (`launch-and-handoff.md` §2) manda o agente de código usar o Oracles a partir do `LAWS.md`.
+  `state/ids.json` is the list of the ids of the PRD (generate it from the `content_*.py`). The gate runs with 0 FAIL before delivery.
+- **`CLAUDE.md`**: the section "Proving it works" (`launch-and-handoff.md` §2) tells the coding agent to use Oracles from `LAWS.md`.
 
-## 5. O que a Forja NÃO faz
+## 5. What Forja does NOT do
 
-- Não roda o Oracles nem escreve o código do oracle: o pacote não tem código de produção. Quem roda é o Claude Code, no repositório do produto, com a skill `oracles-design` (ou `oracles-explore` para achar leis no código que já existe).
-- Não inventa regra para ter lei: lei sem autoridade no PRD ou numa decisão do usuário é proposta e vai como pergunta.
-- Não troca o e2e: o fluxo de ativação e os flows principais continuam com teste ponta a ponta. Lei `so-app-real` vira tarefa de verificação no aparelho.
+- It does not run Oracles or write the code of the oracle: the package has no production code. Claude Code runs it, in the product repository, with the `oracles-design` skill (or `oracles-explore` to find laws in code that already exists).
+- It does not invent a rule to have a law: a law with no authority in the PRD or in a decision of the user is proposed and goes as a question.
+- It does not replace e2e: the activation flow and the main flows keep their end-to-end tests. A `real-app-only` law becomes a verification task on the device.
 
-## 6. Cuidados com o Oracles
+## 6. Cautions with Oracles
 
-- É recente e ainda pequeno (dezembro de 2026), e a integração mais forte é com JavaScript e TypeScript. Para Expo/React Native, as leis de domínio (backend, regras, sincronização) rodam no Node; o resto fica em e2e.
-- A skill do Oracles instala `@tanstack/oracles@latest` no projeto do produto e escreve instruções de agente. Isso acontece no repositório do produto, com o usuário sabendo, nunca dentro da sessão da Forja.
+- It is recent and still small (December 2026), and the strongest integration is with JavaScript and TypeScript. For Expo/React Native, the domain laws (backend, rules, sync) run in Node; the rest stays in e2e.
+- The Oracles skill installs `@tanstack/oracles@latest` in the product's project and writes agent instructions. That happens in the product repository, with the user knowing, never inside the Forja session.

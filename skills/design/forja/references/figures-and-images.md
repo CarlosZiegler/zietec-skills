@@ -1,57 +1,57 @@
-# Figuras e imagens: Codex por padrão, nada com cara de clipart (Forja v2.15.3)
+# Figures and images: Codex by default, nothing that looks like clipart (since Forja v2.15.3)
 
-Pedido do Carlos (04/12): "sempre que puder, usar o Codex para criar imagens; imagens, canvas e figuras devem ter ótima qualidade e ser bem modernas". O gatilho foi o Heimo, feito com a v2.15.2. O pacote saiu com **0 imagens** enviadas, e todas as figuras foram desenhadas em CSS:
-- a casa da landing e da boas-vindas: telhado triangular, chaminé, janela de cor chapada e porta em arco;
-- o prédio das unidades: os mesmos traços, com contorno grosso;
-- a capa do pitch: só texto e um celular.
-As telas tinham bom acabamento; as figuras pareciam desenho infantil e puxaram o pacote para baixo.
+Carlos's request (Dec 4): "whenever possible, use Codex to create images; images, canvases and figures should be of great quality and very modern". The trigger was Heimo, made with v2.15.2. The package came out with **0 images** uploaded, and every figure was drawn in CSS:
+- the house of the landing and of the welcome: triangular roof, chimney, flat-colored window and arched door;
+- the building of the units: the same strokes, with a thick outline;
+- the pitch cover: only text and a phone.
+The screens had a good finish; the figures looked like a children's drawing and dragged the package down.
 
-## 1. A regra
+## 1. The rule
 
-1. **Codex por padrão.** Se o pré-voo deu `codex=ok` (ou o usuário deu acesso), **toda figura grande é imagem gerada**: pessoas, lugares, produto em uso, o objeto central do produto (prédio, carro, corpo, peça), as ilustrações de boas-vindas e estado vazio, a capa do pitch e os fundos da loja. CSS e SVG ficam para interface, ícones, gráficos e dados.
-2. **Sem Codex** (faltou e o usuário mandou seguir): a figura vira **SVG refinado** pelo padrão da seção 3, ou um espaço reservado bonito com o prompt pronto. **Nunca** o desenho simplório.
-3. **Dado em cima de imagem = figura híbrida** (seção 2): a imagem do Codex é o fundo, e os estados (unidade alugada, chamado aberto, atraso) são HTML por cima, em pontos medidos. A imagem não leva texto nem status.
+1. **Codex by default.** If the preflight gave `codex=ok` (or the user gave access), **every large figure is a generated image**: people, places, the product in use, the central object of the product (building, car, body, part), the welcome and empty-state illustrations, the pitch cover and the store backgrounds. CSS and SVG are for interface, icons, charts and data.
+2. **Without Codex** (it was missing and the user said to go on): the figure becomes **refined SVG** by the standard of section 3, or a good-looking reserved space with the prompt ready. **Never** the simplistic drawing.
+3. **Data on top of an image = hybrid figure** (section 2): the Codex image is the background, and the states (unit rented, ticket open, late) are HTML on top, at measured points. The image carries no text or status.
 
-## 2. Figura híbrida (o caso do prédio das unidades)
+## 2. Hybrid figure (the case of the building of the units)
 
-- **Imagem**: o Codex gera o objeto no estilo da opção de design escolhida. Por exemplo: "render isométrico de um prédio residencial de Berlim, Altbau de 4 andares, fachada clara com detalhes de tijolo, luz de fim de tarde, fundo transparente, sem texto"; ou um corte/elevação arquitetônica em traço fino, se a opção for editorial.
-- **Pontos**: em `build/images/points.json`, para cada id de unidade, `{x, y}` em % da imagem (centro da janela ou da porta). Meça olhando a imagem gerada (crop com zoom) e confira no print.
-- **Camada HTML**: um contêiner com `position: relative` e `aspect-ratio` igual ao da imagem; cada ponto vira um `<button>` (pílula pequena com o número e o status, forma + cor, alvo ≥ 44 px) com `left/top` em %. Ao tocar, abre o sheet da unidade. A legenda fica fora da imagem, numa grade.
-- **Estados**: os mesmos chips do design system; nada de pintar a imagem por estado.
-- **Fallback**: sem imagem, a mesma camada sobre um SVG refinado (seção 3).
+- **Image**: Codex generates the object in the style of the chosen design option. For example: "isometric render of a residential building in Berlin, 4-story Altbau, light facade with brick details, late-afternoon light, transparent background, no text"; or an architectural section/elevation in a fine line, if the option is editorial.
+- **Points**: in `build/images/points.json`, for each unit id, `{x, y}` in % of the image (center of the window or of the door). Measure by looking at the generated image (crop with zoom) and check on the screenshot.
+- **HTML layer**: a container with `position: relative` and an `aspect-ratio` equal to that of the image; each point becomes a `<button>` (small pill with the number and the status, shape + color, target ≥ 44 px) with `left/top` in %. On tap, it opens the sheet of the unit. The legend sits outside the image, in a grid.
+- **States**: the same chips of the design system; no painting the image per state.
+- **Fallback**: without an image, the same layer over a refined SVG (section 3).
 
-## 3. Padrão mínimo de qualidade para qualquer figura (imagem, SVG, CSS ou canvas)
+## 3. Minimum quality standard for any figure (image, SVG, CSS or canvas)
 
-| Critério | Passa | Não passa |
+| Criterion | Passes | Does not pass |
 |---|---|---|
-| Linguagem | render, foto editorial, isométrico, elevação arquitetônica, ilustração com estilo nomeado no `prompts.json` | clipart: casa de triângulo com chaminé, boneco de bolinha, nuvem de três círculos, sol com raios |
-| Proporção | proporções do objeto real (andares, janelas, porta, varandas na escala) | formas genéricas fora de escala |
-| Traço | 1–1,5 px, ou sem traço com volumes por tom | contorno grosso e escuro em formas simples |
-| Volume e luz | sombra suave, luz de uma direção, 2–3 tons por superfície | cores chapadas sem profundidade |
-| Detalhe | o suficiente para reconhecer o lugar (Altbau ≠ casa de subúrbio) | genérico, serve para qualquer produto |
-| Cor | paleta da opção escolhida, acento só onde há significado | cor de marca jogada em janelas e portas |
-| Texto | nenhum texto dentro da imagem; rótulos em HTML | números e letras pintados na figura |
+| Language | render, editorial photo, isometric, architectural elevation, illustration with a style named in `prompts.json` | clipart: triangle house with a chimney, stick figure with a ball head, three-circle cloud, sun with rays |
+| Proportion | proportions of the real object (floors, windows, door, balconies to scale) | generic shapes out of scale |
+| Stroke | 1–1.5 px, or no stroke with volumes by tone | thick dark outline on simple shapes |
+| Volume and light | soft shadow, light from one direction, 2–3 tones per surface | flat colors with no depth |
+| Detail | enough to recognize the place (Altbau ≠ suburban house) | generic, fits any product |
+| Color | palette of the chosen option, accent only where there is meaning | brand color thrown on windows and doors |
+| Text | no text inside the image; labels in HTML | numbers and letters painted on the figure |
 
-O teste em uma frase, na auto-revisão e no avaliador às cegas: **"isto parece um app premium de 2026 ou um desenho de livro infantil?"** Se é desenho infantil, refaça. Ilustração lúdica só quando a opção escolhida é lúdica, e com estilo nomeado.
+The test in one sentence, in the self-review and with the blind evaluator: **"does this look like a premium 2026 app or a drawing from a children's book?"** If it is a children's drawing, redo it. A playful illustration only when the chosen option is playful, and with a named style.
 
-Três regras de uso, para qualquer imagem:
+Three rules of use, for any image:
 
-- **Abra toda imagem antes de usar, mesmo as que já estão no kit.** O nome do arquivo não diz o que ela mostra; uma foto usada pelo nome, desfocada atrás de um aviso, pode ser imprópria ali.
-- **Imagem gerada não leva legenda que afirme autenticidade.** "Foto real de cliente", "sem edição", "resultado em 60 dias" ao lado de uma imagem gerada é uma afirmação falsa. A tela diz como o material real entra ("fotos publicadas com autorização por escrito") e a nota da prancha diz que a imagem é ilustrativa. Par de antes e depois gerado tem de diferir de verdade (roupa, luz, dia), ou parece a mesma foto duas vezes.
-- **Mapa e globo**: imagem gerada não garante o ponto no lugar certo. O caminho é dado geográfico aberto projetado no build para um `<path>` SVG, com os pontos na latitude e longitude reais; a escolha da fonte do dado é do projeto, com o ok do usuário.
+- **Open every image before using it, even the ones already in the kit.** The file name does not say what it shows; a photo used by its name, blurred behind a notice, may be inappropriate there.
+- **A generated image carries no caption that claims authenticity.** "Real customer photo", "unedited", "result in 60 days" next to a generated image is a false claim. The screen says how the real material comes in ("photos published with written authorization") and the note of the artboard says the image is illustrative. A generated before-and-after pair has to really differ (clothes, light, day), or it looks like the same photo twice.
+- **Map and globe**: a generated image does not guarantee the point in the right place. The way is open geographic data projected in the build to an SVG `<path>`, with the points at the real latitude and longitude; the choice of the data source belongs to the project, with the user's ok.
 
-## 4. Onde o pacote precisa de imagem (mínimo com Codex ok)
+## 4. Where the package needs an image (minimum with Codex ok)
 
-| Superfície | Imagem |
+| Surface | Image |
 |---|---|
-| Landing (Main, D-Landing) | hero: o produto no contexto real (pessoa usando, o lugar, o objeto) |
-| Boas-vindas e onboarding | 1 ilustração ou foto por passo que mostra o valor |
-| Estado vazio (um componente só) | 1 ilustração no estilo da opção |
-| Objeto central do produto (prédio, carro, corpo…) | figura híbrida (seção 2) |
-| Pitch | capa (Pitch-01) e o slide de público; tese, se couber |
-| Lançamento | fundo das 6 screenshots e a capa do teaser |
+| Landing (Main, D-Landing) | hero: the product in its real context (person using it, the place, the object) |
+| Welcome and onboarding | 1 illustration or photo per step that shows the value |
+| Empty state (a single component) | 1 illustration in the style of the option |
+| Central object of the product (building, car, body…) | hybrid figure (section 2) |
+| Pitch | cover (Pitch-01) and the audience slide; thesis, if it fits |
+| Launch | background of the 6 screenshots and the teaser cover |
 
-De 10 a 16 imagens por pacote. Todas vão como assets (`/_blob/<id>`), com `alt` nos 3 idiomas e `width`/`height` fixos. Os mesmos arquivos servem os 3 idiomas.
+From 10 to 16 images per package. All of them go as assets (`/_blob/<id>`), with `alt` in the 3 languages and fixed `width`/`height`. The same files serve the 3 languages.
 
 ## 5. Gate
 
@@ -59,4 +59,4 @@ De 10 a 16 imagens por pacote. Todas vão como assets (`/_blob/<id>`), com `alt`
 python3 <forja>/scripts/images_check.py project --preflight state/preflight.json
 ```
 
-FAIL quando o Codex estava ok e uma superfície da tabela acima saiu sem `<img src="/_blob/…">` (ou com caminho local). WARN quando o Codex faltou: a entrega lista as figuras que ficaram em SVG ou como espaço reservado, com o comando para gerar depois. O gate não julga beleza: o teste da seção 3 é humano e entra na auto-revisão e no avaliador às cegas.
+FAIL when Codex was ok and a surface of the table above came out without `<img src="/_blob/…">` (or with a local path). WARN when Codex was missing: the delivery lists the figures that stayed in SVG or as reserved space, with the command to generate them later. The gate does not judge beauty: the test of section 3 is human and goes into the self-review and the blind evaluator.
