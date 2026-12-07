@@ -235,6 +235,53 @@ test("site: the package as a static site, with index, one viewer per canvas, han
       r"^site app True \['options\.html', 'guide\.html'\] \['AGENTS\.md', 'DESIGN\.md'\]$", r"^1$"])
 test("site --check repeats the navigation check and fails on a broken link", f"python3 {S}/site.py --ws . --canvas app=project --title Test --out site2 --check", 1, [r"FAILED", r"broken-link"])
 
+# ---------- v4.1: fast mode and timing
+def fast_ws(name, screens=3, records=("preflight.json", "forja-log.md", "progress.md", "timing.json"), mode="fast"):
+    """A minimal fast workspace: the mode, the records fast mode asks for and a few screens telling one story."""
+    ws = os.path.join(W, name)
+    shutil.rmtree(ws, ignore_errors=True)
+    for d in ("state", "build", "project"):
+        os.makedirs(os.path.join(ws, d))
+    wr = lambda rel, txt: open(os.path.join(ws, rel), "w", encoding="utf-8").write(txt)
+    wr("state/mode.json", '{"mode": "%s"}' % mode)
+    for r in records:
+        wr("state/" + r, "{}" if r.endswith(".json") else "# record\n")
+    wr("build/visual_references.py", 'REFS = ["https://a.example", "https://b.example", "https://c.example"]\n')
+    wr("build/design_brief.py", "DECISIONS = {}\n")
+    wr("build/lenses.md", "# Lenses: checkout\n")
+    wr("project/Main.dc.html", '<x-dc><div data-index-page data-one-language>Index</div></x-dc>')
+    for i in range(screens):
+        wr(f"project/M-S{i:02d}.dc.html", '<x-dc><div data-scenario="ana" data-one-language><h1>Orders</h1><button>Create order</button></div></x-dc>')
+    return ws
+
+fast_ws("fast-open", records=("preflight.json", "forja-log.md", "progress.md"))
+test("fast mode --phase start: asks for timing and not for what fast mode does not run", f"rm fast-open/build/lenses.md; python3 {S}/delivery_check.py --ws fast-open --phase start", 1,
+     [r"phase start · fast mode", r"FAIL step-without-record\s+timing: state/timing\.json is missing", r"FAIL step-without-record\s+lenses"],
+     [r"step-without-record\s+(pieces|taste|laws|single-source|preflight|visual-references)"])
+fast_ws("fast-ok")
+FD = '{"mode_stated": true, "time_stated": true, "promote_offer": true, "sources_listed": true, "saved_at": "repo"}'
+test("fast mode: a complete fast package passes the three phases without evaluation, laws or handoff",
+     f"python3 {S}/delivery_check.py --ws fast-ok --phase start && python3 {S}/delivery_check.py --ws fast-ok --project fast-ok/project && "
+     f"echo '{FD}' > fast-ok/state/delivery.json && python3 {S}/delivery_check.py --ws fast-ok --project fast-ok/project --phase final", 0,
+     [r"phase final · fast mode · \d+ items measured · 4 artboards", r"^0 FAIL"], [r"no-evaluation", r"handoff-missing", r"step-without-record"])
+test("fast mode --phase final: the delivery has to say it is fast, the time and the offer to complete",
+     f"echo '{{\"sources_listed\": true, \"saved_at\": \"repo\", \"handoff_sent\": true}}' > fast-ok/state/delivery.json && python3 {S}/delivery_check.py --ws fast-ok --project fast-ok/project --phase final", 1,
+     [r"FAIL delivery-incomplete\s+mode_stated", r"FAIL delivery-incomplete\s+time_stated", r"FAIL delivery-incomplete\s+promote_offer"], [r"handoff_sent", r"prototype_question"])
+fast_ws("fast-big", screens=21)
+test("fast mode: a package past 20 screens is told to promote", f"python3 {S}/delivery_check.py --ws fast-big --project fast-big/project", 0,
+     [r"WARN fast-over-size\s+21 screens in a fast package"])
+test("promoting to full (state/mode.json) brings the full list back; --mode wins over the file",
+     f"echo '{{\"mode\": \"full\", \"promoted_from\": \"fast\"}}' > fast-big/state/mode.json && python3 {S}/delivery_check.py --ws fast-big --project fast-big/project; "
+     f"python3 {S}/delivery_check.py --ws fast-big --project fast-big/project --mode fast | head -1", None,
+     [r"· full mode ·", r"FAIL step-without-record\s+taste", r"FAIL step-without-record\s+single-source", r"FAIL no-evaluation", r"phase pre · fast mode ·"])
+TM = f"python3 {S}/timing.py --ws timing"
+test("timing: a report with nothing recorded is a failure", f"mkdir -p timing/state && echo '{{\"mode\": \"fast\"}}' > timing/state/mode.json && rm -f timing/state/timing.json && {TM} report", 1, [r"nothing recorded"])
+test("timing: work and waiting for the user are counted apart, per stage",
+     f"{TM} --at 2026-12-07T10:00:00Z start prepare && {TM} --at 2026-12-07T10:04:00Z start research && {TM} --at 2026-12-07T10:12:00Z start directions && "
+     f"{TM} --at 2026-12-07T10:20:00Z wait 'choice of direction' && {TM} --at 2026-12-07T10:31:00Z start screens && {TM} --at 2026-12-07T10:50:00Z end && {TM} report --md", 0,
+     [r"choice of direction \(wait\) closed after 11 min · screens \(work\) started", r"fast mode · 4 stages · work 39 min · waiting for the user 11 min · total 50 min$",
+      r"^\| directions \| 8 min \| 11 min \|$", r"^\| screens \| 19 min \| — \|$"], [r"still running"])
+
 print(f"\n{done[0]} tests, {done[1]} failing")
 print("ALL OK" if ok_all else "THERE ARE FAILING TESTS")
 sys.exit(0 if ok_all else 1)

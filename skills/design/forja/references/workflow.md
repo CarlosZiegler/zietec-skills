@@ -2,6 +2,8 @@
 
 This is the way Forja was used on more than 30 products, with the stages added since v2. `SKILL.md` says **what** comes out; this file says **how** the session goes.
 
+This file describes **full mode**. Fast mode (the first pass of an idea, since v4.1) has its own, shorter path in `references/fast-mode.md` §3. In both, each stage opens with `python3 scripts/timing.py --ws . start <stage>` and a wait for the user with `timing.py wait <what>`.
+
 ```
 Idea → Preflight (tools + scope, one question) → Product (verdict) → Name
      → Research + check by another agent + Mobbin (orchestrator) → Overview

@@ -82,6 +82,8 @@
   ["Forja, explain", "shows this guide and the path your request will follow, without building anything"],
   ["Forja, explained mode", "runs normally, and each stage starts with three lines: what it will do, why and what comes out"],
   ["an idea, a link or a PDF", "new package, starting at the Prepare stage"],
+  ["Forja, fast", "the first pass of an idea: about 15 screens in one language, 2 or 3 basic flows, 3 directions, a short doc and a 6-slide pitch; one question at most"],
+  ["Forja, complete this", "promotes a fast package to the full one, in the same workspace and at the same link, reusing what exists"],
   ["adjust, change, add", "edits the same package, at the same link, with no new version and without losing a screen"],
   ["I want V3", "a real new version, with inventory and parity; Forja confirms once before starting"],
   ["build it directly", "skips the stop at the 3 directions; the 5 options are not skipped while you are present"],

@@ -1,15 +1,19 @@
 ---
 name: forja
-description: "Turns an app or micro-SaaS idea into a complete package in Claude Design: product verdict, name, research, 5 design options, directions, the whole app (mobile and web) with motion, every state and flow, printable product documentation, pitch, product laws, launch material, handoff for code and, at the end and only if asked, a navigable HTML prototype, in EN · PT · DE and with its own art direction for each product. Use when the user sends an app idea (text, the link of a similar product, a PDF or a screenshot) to become a package, or asks to adjust, pivot or add features to a Forja package already published (an adjustment edits the same package, with no new version), or explicitly asks for a new version (V3, V4…) without losing screens. The user may write in any language."
+description: "Turns an app or micro-SaaS idea into a complete package in Claude Design: product verdict, name, research, 5 design options, directions, the whole app (mobile and web) with motion, every state and flow, printable product documentation, pitch, product laws, launch material, handoff for code and, at the end and only if asked, a navigable HTML prototype, in EN · PT · DE and with its own art direction for each product. Use when the user sends an app idea (text, the link of a similar product, a PDF or a screenshot) to become a package, or asks to adjust, pivot or add features to a Forja package already published (an adjustment edits the same package, with no new version), or explicitly asks for a new version (V3, V4…) without losing screens. It also has a fast mode (\"Forja, fast\", \"quick version\") for the first pass of an idea: about 15 screens in one language, a few basic flows, a short doc and a 6-slide pitch, which can be completed later at the same link. The user may write in any language."
 ---
 
 # Forja: from the idea to the product package
 
-> **Version 4.0.0** (2026-12-07; v4 is v3.2.0 with everything in English: docs, scripts, flags, file names, JSON keys and data attributes. The Portuguese v3 stays on the `forja-v3` branch, and v2 on `forja-v2`). v1 is frozen in `skills/design/forja-v1` (commit `64941bb`). If the user says "use Forja v1" or does not like the result, use `forja-v1`. What changed is in `docs/forja/CHANGELOG.md` in the repository; what was renamed from v3 to v4 is in `docs/forja/MIGRATION-v3-to-v4.md`.
+> **Version 4.1.0** (2026-12-07; v4.1 adds **fast mode**, the first pass of an idea, and the timing of each stage. v4 is v3.2.0 with everything in English: docs, scripts, flags, file names, JSON keys and data attributes. The Portuguese v3 stays on the `forja-v3` branch, and v2 on `forja-v2`). v1 is frozen in `skills/design/forja-v1` (commit `64941bb`). If the user says "use Forja v1" or does not like the result, use `forja-v1`. What changed is in `docs/forja/CHANGELOG.md` in the repository; what was renamed from v3 to v4 is in `docs/forja/MIGRATION-v3-to-v4.md`.
 >
 > If the support files (`references/`, `scripts/`) are not in this folder, for example in a skill saved with only the SKILL.md, clone https://github.com/CarlosZiegler/zietec-skills and use `skills/design/forja/`.
 
 **Language.** Everything in this skill is written in English: docs, scripts, messages, file names and data. The user may talk to you in any language: answer in theirs. The package is produced in the languages the user chooses (section 8); English is only the language of the skill, not of the product.
+
+**Two modes.** **Full** is everything in this file. **Fast** ("Forja, fast", "quick version", "just a first version", or chosen in the single question) is the first pass of an idea: one language, about 15 screens, 2 or 3 basic flows, lenses, 3 directions, a doc of 1 or 2 pages, a 6-slide pitch, the script gates and at most one question besides the choice of direction; Mobbin and Codex only if they are already logged in. In fast mode, read `references/fast-mode.md` **first and follow it**: it says which sections of this file apply, what is left out and how the same workspace is promoted to full later ("Forja, complete this") without redoing anything. Record the mode in `state/mode.json`. A product with a history, an adjustment and a new version are never fast.
+
+**Timing.** In both modes, `python3 scripts/timing.py --ws . start <stage>` opens each stage and `wait <what>` marks the time spent waiting for the user; the delivery states the time per stage (`report --md`). It is the data that answers "why did it take so long?".
 
 An idea goes in. Before anything else, Forja checks the tools and clears the scope doubts in a single question (section 0.0). **One Claude Design canvas per idea** comes out (outside Claude, the same artboards come out as a static site: `references/outside-claude.md`), with these parts:
 
@@ -55,6 +59,7 @@ Support files (read them when the stage asks):
 | `GUIDE.md`, `guide.html`, `references/guide.json`, `scripts/guide.py` | When the user asks to explain the skill or for the explained mode: the guide to the seven stages, with what each one does, asks, delivers and proves, the third-party skills and the scripts |
 | `references/outside-claude.md`, `scripts/site.py` | When the agent does not have the Design and Design System types (Codex, Antigravity with Gemini, Gemini CLI…): how to install, what changes in each step, the package as a static site and how to give a link |
 | `references/preflight-and-scope.md` | **Always, before anything else**: check the tools (Mobbin, Codex, Chrome, subagents…) and clear the scope doubts (mobile + web, web only, mobile only) in a single question |
+| `references/fast-mode.md` | **In fast mode, first**: what comes out, how it runs, its gates, what it leaves out and how to promote the package to full |
 | `references/workflow.md` | Always: how Forja runs in practice (overview, delegation, batches, progress and resuming, gates, delivery) |
 | `references/coherence.md` | **Before any canvas of screens** and at every batch: the single source of truth (`build/scenarios.py`: people, facts, flows, role × data matrix), what each artboard declares and the gate `coherence_check.py`; the three families of error the per-artboard gates do not see |
 | `references/blind-evaluation.md` | Before the delivery of each canvas: the ready-made request for the evaluator (screens; doc and pitch with questions without an answer key), P0 to P3, the ten heuristics and the fixing rule |
@@ -109,11 +114,12 @@ Detail in `references/preflight-and-scope.md` and `references/sources-and-legacy
 1. **Check what exists and whether it is logged in**: `python3 scripts/preflight.py --out <WS>/state/preflight.json` for the build machine, and the tools themselves for the rest: Design and Design System types, subagents, Chrome responding, **Mobbin logged in** (open `https://mobbin.com/discover/apps/ios/latest` in a new tab and read the header: an account menu means logged in, "Log in" means not), Appllama MCP, **Codex logged in** (`codex login status`). Installed without a login = missing. Record with `--agent key=ok|no-login|missing`. The script also says whether the machine can run `extract-taste` in site mode (`extract_taste_site`) and the video (`ffmpeg_x264`), and brings one **warning** line about the third-party sources (`third_party`), which does not become a question.
 1b. **Login at the start, never at the end**: what is logged out gets solved now, with the user present. Codex in the cloud runs `codex login --device-auth` in the preflight, and the link and the code (valid for 15 min) go along with the question. Say it plainly in the question: this is a login step, not an error. **The bridge not reaching the user's Mac is not "Codex unreachable"**: if `preflight.py` says `codex_cloud: route 2 available`, install and log in here before thinking of ChatGPT in Chrome (in a real product the route was skipped and 24 images were made by hand). The login process must **stay alive** until the user types the code: run it truly in the background (not `nohup … &` inside a command that ends) and check `codex login status` before the first image. Switching routes is the user's choice, recorded with `--agent codex_choice=…`. The images are generated right after the design option is chosen (in Heimo the login was requested at the end and the figures stayed in CSS).
 2. **Ask only once**, in a single AskUserQuestion, what the request did not answer:
+   - **mode**, when the request did not say: fast (about 15 screens in one language, `references/fast-mode.md`) or full; recommend fast for a brand-new idea with no client, meeting or history, and full otherwise;
    - **surfaces**: full app mobile + web (default), web only, or mobile app only;
    - extra roles;
    - **each missing tool**: "give access now", "use something else (which)" or "skip".
    The user may not have Mobbin or Codex (Forja is used by other people): what is missing becomes their choice, never a silent cut.
-3. With nobody to answer: full app mobile + web and the alternative for each missing tool, stated at the top of the overview.
+3. With nobody to answer: full mode (unless the request said fast), full app mobile + web and the alternative for each missing tool, stated at the top of the overview.
 4. Record the answers (`preflight.json`, Decisions in `design_brief.py`) and do not ask again in the session.
 
 "The whole app" is the default: the package covers every v1 screen and flow on the chosen surfaces, not only the 9 sample screens.
@@ -650,7 +656,7 @@ Render and **look at** the 42 slides (14 × 3 languages), not just a sample. Onl
 
 ## 9. Local verification before publishing
 
-The tools are in `scripts/` (see the header of each one): `preflight.py`, `sources_check.py`, `delivery_check.py`, `fetch_fonts.py`, `preview.py`, `verify_pages.py`, `checklogic.js`, `check_links.py`, `contrast.py`, `i18n.py`, `i18n_check.py`, `translation_check.py`, `holes_check.py`, `overlap_check.py`, `bars_check.py`, `trunc_check.py`, `shift_check.py`, `images_check.py`, `coherence_check.py`, `parity_check.py`, `laws_check.py`, `screenshots.py`, `batch.py`, `deck_check.py`, `picker.py`, `forja_runtime.js` and `prototype.py` (the per-artboard gates use the base `_common.py`; `shift_check` and `prototype` run the artboards with their logic through `forja_runtime.js`). After touching any script, run `python3 tests/run.py`.
+The tools are in `scripts/` (see the header of each one): `preflight.py`, `sources_check.py`, `delivery_check.py`, `fetch_fonts.py`, `preview.py`, `verify_pages.py`, `checklogic.js`, `check_links.py`, `contrast.py`, `i18n.py`, `i18n_check.py`, `translation_check.py`, `holes_check.py`, `overlap_check.py`, `bars_check.py`, `trunc_check.py`, `shift_check.py`, `images_check.py`, `coherence_check.py`, `parity_check.py`, `laws_check.py`, `screenshots.py`, `batch.py`, `timing.py`, `deck_check.py`, `picker.py`, `forja_runtime.js` and `prototype.py` (the per-artboard gates use the base `_common.py`; `shift_check` and `prototype` run the artboards with their logic through `forja_runtime.js`). After touching any script, run `python3 tests/run.py`.
 
 **Fonts in the layout gates**: `bars_check`, `trunc_check`, `overlap_check`, `shift_check` and `screenshots` measure with the product's fonts (`--fonts build/fonts` or `FORJA_FONTS`; relative or absolute path). If the folder does not exist, a file is missing or a declared font does not load in the browser, the gate **stops with the message** (`FONTS` lines, code 2): a measurement made with the fallback font changes width, line breaks and height, and does not count. The line `fonts   …: loaded on the N artboards that use them` is part of the result.
 
@@ -717,7 +723,11 @@ After the gates. Details, sizes and templates of the files in `references/launch
 
 ## 11. Delivery
 
+In fast mode the delivery is the one of `references/fast-mode.md` §7 (it says what was left out, the time and the offer to complete).
+
 A short answer, in the user's language:
+
+- the time per stage, from `python3 scripts/timing.py --ws . report --md` (work, waiting for the user and total);
 
 - the product verdict in 1 line (and the adjustment, if there was one);
 - the chosen name and the 2 alternatives;

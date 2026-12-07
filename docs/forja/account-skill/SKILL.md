@@ -1,6 +1,6 @@
 ---
 name: forja
-description: "Turns an app or micro-SaaS idea into a complete package in Claude Design: product verdict, name, research, 5 design options, directions, the whole app (mobile and web) with motion, every state and flow, printable product documentation, pitch, product laws, launch material, handoff for code and, at the end and only if asked, a navigable HTML prototype, in EN · PT · DE and with its own art direction for each product. Use when the user sends an app idea (text, the link of a similar product, a PDF or a screenshot) to become a package, or asks to adjust, pivot or add features to a Forja package already published (an adjustment edits the same package, with no new version), or explicitly asks for a new version (V3, V4…) without losing screens. The user may write in any language."
+description: "Turns an app or micro-SaaS idea into a complete package in Claude Design: product verdict, name, research, 5 design options, directions, the whole app (mobile and web) with motion, every state and flow, printable product documentation, pitch, product laws, launch material, handoff for code and, at the end and only if asked, a navigable HTML prototype, in EN · PT · DE and with its own art direction for each product. Use when the user sends an app idea (text, the link of a similar product, a PDF or a screenshot) to become a package, or asks to adjust, pivot or add features to a Forja package already published (an adjustment edits the same package, with no new version), or explicitly asks for a new version (V3, V4…) without losing screens. It also has a fast mode (\"Forja, fast\", \"quick version\") for the first pass of an idea: about 15 screens in one language, a few basic flows, a short doc and a 6-slide pitch, which can be completed later at the same link. The user may write in any language."
 ---
 
 # Forja (loader)
@@ -13,6 +13,7 @@ This is the copy saved in the account. It only loads the real Forja, which lives
    ```
    If the folder already exists in this session, use it (`git -C /home/claude/zietec-skills pull -q`).
 2. Read `/home/claude/zietec-skills/skills/design/forja/SKILL.md` **in full** and follow it. The version is at the top of it; tell the user which version is running, in one line.
+   In **fast mode** (the user said "Forja, fast", "quick version" or the like), read the top of `SKILL.md` and then `references/fast-mode.md`, and only the sections that file lists: reading everything is part of what makes a full run slow.
 3. Start with section 0.0 (tools and scope) of that file.
 
 The skill is written in English. Talk to the user in their language, and produce the package in the languages they choose.

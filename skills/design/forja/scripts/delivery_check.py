@@ -14,6 +14,14 @@ Usage (from the build folder, the one with build/, state/ and project/):
   … --render                                                                 # also measures an almost empty doc page and a half-empty slide
   … --history                                                                # product with previous versions: requires sources, parity and features
   … --sections hero,plans,faq                                                # sections required on the landing; no value = the default list; "" = none
+  … --mode fast                                                              # fast package (v4.1); without the flag it is read from state/mode.json
+
+Modes (v4.1, references/fast-mode.md). `full` is everything below. `fast` is the first pass of an idea: one language,
+about 15 screens, a few basic flows, 3 directions, a short doc and a 6-slide pitch. In fast mode the gate requires
+only what that package has (preflight, log, progress, timing, 3 competitors, design brief, lenses), skips the records
+of the steps fast mode does not run (5 options, taste, laws, single source of truth, simplify, gridlines, anti-slop,
+coherence, blind evaluation, handoff) and warns when the package grows past the size of a fast one. Promoting the
+package to full (state/mode.json) brings all of them back.
 
 Phases. `start` checks what belongs to the first stage and holds for the whole product: preflight, log, progress,
 visual references, design brief, laws, lenses and the single source of truth (build/scenarios.py with people and flows).
@@ -42,6 +50,15 @@ Exits with code 1 if there is a FAIL.
 import argparse, glob, json, os, re, sys
 
 SECTIONS = ["hero", "proof", "how-it-works", "differentiator", "plans", "faq", "final-cta"]
+FAST_STEPS = {"preflight", "log", "progress", "timing", "visual-references", "design-brief", "lenses"}
+FAST_MAX_SCREENS, FAST_MAX_ARTBOARDS = 20, 60
+FINAL_FAST = {
+    "mode_stated": "the message says this is a fast package and lists what it left out (the list is in references/fast-mode.md §5)",
+    "time_stated": "the total time and the time per stage (timing.py report) are in the message",
+    "promote_offer": "the offer to complete the package (same workspace, same link) was made",
+    "sources_listed": "the Sources list with links is in the message",
+    "saved_at": "the build was saved outside the session (repository or the user's folder): say where",
+}
 FINAL = {
     "handoff_sent": "the handoff files reached the user (sent, or copied to their folder with the copy confirmed), not just generated",
     "product_list": "the list of all the Forja products, with links, is in the message",
@@ -88,8 +105,18 @@ def main():
                     help="sections required on the landing, comma-separated; no value = the default list (%(const)s); \"\" = none")
     ap.add_argument("--max-height", type=int, default=8000, help="maximum height of an artboard in px (the Design type accepts up to 8000)")
     ap.add_argument("--fonts", default=os.environ.get("FORJA_FONTS", ""), help="folder with local.css (default: <ws>/build/fonts)")
+    ap.add_argument("--mode", choices=["fast", "full"], default=None, help="default: the mode in <ws>/state/mode.json; without that file, full")
     a = ap.parse_args()
     ws = a.ws
+    mode = a.mode
+    if not mode:
+        try:
+            mode = json.load(open(os.path.join(ws, "state/mode.json"), encoding="utf-8")).get("mode", "full")
+        except (OSError, ValueError):
+            mode = "full"
+    if mode not in ("fast", "full"):
+        sys.exit(f"delivery_check: state/mode.json says mode “{mode}”; it has to be fast or full")
+    fast = mode == "fast"
     fails, warns, measured = [], [], 0
     F = lambda i, m: fails.append((i, m))
     W = lambda i, m: warns.append((i, m))
@@ -102,6 +129,7 @@ def main():
         ("preflight", ("state/preflight.json",), "preflight recorded", True),
         ("log", ("state/forja-log.md", "FORJA-LOG.md"), "process log: deviations, cost, cause and fix", True),
         ("progress", ("state/progress.md",), "what is done and what is left, per stage: it is where a resume starts", True),
+        ("timing", ("state/timing.json",), "how long each stage took, written by timing.py (start it at the first minute)", True),
         ("visual-references", ("build/visual_references.py",), "visual analysis of the competitors (design-options.md §1)", True),
         ("design-brief", ("build/design_brief.py",), "design brief with the decisions", True),
         ("pieces", ("state/pieces.json",), "the 5 options as real pieces, checked with pieces_check.py --json (references/option-pieces.md); product started before v3.2: waive it with state/pieces.json {\"waived\": \"reason\"}", True),
@@ -116,6 +144,12 @@ def main():
     ]
     for sid, cands, what, first_stage in steps:
         if a.phase == "start" and not first_stage:
+            continue
+        if fast and sid not in FAST_STEPS:
+            continue
+        if sid == "timing" and not fast:   # full mode: products started before v4.1 have no timing; it is a warning at the end
+            if a.phase == "final" and not first(ws, *cands):
+                W("no-timing", "state/timing.json does not exist: timing.py records how long each stage took (the delivery states the time)")
             continue
         measured += 1
         if not first(ws, *cands):
@@ -146,7 +180,7 @@ def main():
             if not first(ws, n):
                 F("history-without-record", f"{n}: {what} (run sources_check.py)")
     if a.phase == "start":
-        report(f"delivery_check · phase start · {measured} items measured (what holds for the whole product, before the screens)", fails, warns)
+        report(f"delivery_check · phase start · {mode} mode · {measured} items measured (what holds for the whole product, before the screens)", fails, warns)
     sp = rd(first(ws, *per_canvas("state/simplify.md", "build/simplify.md")) or "") or ""
     if sp and not (re.search(r"before", sp, re.I) and re.search(r"after", sp, re.I) and re.search(r"\d", sp)):
         F("simplify-without-count", "simplify: the counts before and after are missing (elements, primary actions, colors, sizes)")
@@ -170,8 +204,10 @@ def main():
     material = [d for d in folders if first(ws, d + "/README.md")]
     reports = [d for d in folders if first(ws, d + "/EVALUATION.md")]
     record = first(ws, "state/evaluation.md")
-    measured += 1
-    if not material and not record:
+    measured += 0 if fast else 1
+    if fast:
+        pass   # fast mode has no blind evaluation: the delivery says so (mode_stated)
+    elif not material and not record:
         F("no-evaluation", f"blind evaluator: {folders[0]}/README.md is missing (screenshots.py --flows generates the material; template in references/blind-evaluation.md) or state/evaluation.md saying who evaluated")
     elif material and not reports and not record:
         W("evaluation-not-done", f"{', '.join(material)}: material ready and no report (EVALUATION.md): the evaluation has not happened yet; say so at delivery")
@@ -233,6 +269,12 @@ def main():
         elif BACKSTAGE.search(vis):
             F("draft-on-screen", f"{n}: backstage sentence on the screen (“{BACKSTAGE.search(vis).group(0)[:50]}”): whoever uses the product does not read a message from the builder; the notice goes in the note of the artboard, off the screen (an internal page of the package, such as decisions or a flow with notes, carries data-internal on the root)")
     measured += nscreens
+    if fast:   # a fast package that keeps growing is a full one without its gates
+        nsc = sum(1 for n in files if re.match(r"[MD]-", n) and not re.match(r"[MD]-Landing", n))
+        if nsc > FAST_MAX_SCREENS:
+            W("fast-over-size", f"{nsc} screens in a fast package (it is about 15, at most {FAST_MAX_SCREENS}): promote it to full (references/fast-mode.md §6) before adding more")
+        if len(files) > FAST_MAX_ARTBOARDS:
+            W("fast-over-size", f"{len(files)} artboards in a fast package (at most {FAST_MAX_ARTBOARDS}): promote it to full before adding more")
     # app sample: a single story
     by_lang = {}
     for n in sorted(files):
@@ -319,17 +361,17 @@ def main():
         dp = os.path.join(ws, "state/delivery.json")
         if os.path.exists(dp):
             dj = json.load(open(dp))
-        for k, what in FINAL.items():
+        for k, what in (FINAL_FAST if fast else FINAL).items():
             measured += 1
             if not dj.get(k):
                 F("delivery-incomplete", f"{k}: {what}")
-        for hf in ("DESIGN.md", "PRD.md", "CLAUDE.md"):
+        for hf in () if fast else ("DESIGN.md", "PRD.md", "CLAUDE.md"):
             if not first(ws, f"build/handoff/{hf}"):
                 F("handoff-missing", f"build/handoff/{hf}")
         if not first(ws, "state/published.json"):
             W("no-published", "state/published.json does not exist: batch.py --mark records canvas, batch, version and sha of each file (it is what says what is live without listing the canvas)")
 
-    report(f"delivery_check · phase {a.phase} · {measured} items measured · {len(files)} artboards", fails, warns)
+    report(f"delivery_check · phase {a.phase} · {mode} mode · {measured} items measured · {len(files)} artboards", fails, warns)
 
 
 if __name__ == "__main__":

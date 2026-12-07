@@ -4,7 +4,23 @@
 
 **From the idea to the product package, and from one version to the next without losing anything.** An app or micro-SaaS idea goes in (text, the link of a similar product, a PDF or a screenshot). A complete package comes out in Claude Design, ready to show to a partner, investor or client and to hand to Claude Code.
 
-## What it delivers
+## Two modes
+
+| | Fast (since v4.1) | Full |
+|---|---|---|
+| For | the first pass of an idea: see it, decide, show it | a product that goes to a client or to code |
+| Languages | 1 | EN · PT · DE |
+| Screens | about 15 key screens | the whole app, mobile and web |
+| Flows | 2 or 3 basic ones, with lenses | every flow, with branches and states |
+| Design | 3 directions | 5 options as pieces, then 3 directions |
+| Doc and pitch | 1 or 2 pages and 6 slides | ~30 pages and 14 slides per language |
+| Mobbin and Codex images | only if already logged in | asked for in the preflight |
+| Verification | the script gates | 21 gates, 6 passes and a blind evaluation |
+| Questions | 1 at most, plus the choice of direction | the single question, options, directions, laws |
+
+Say "Forja, fast" (or pick it in the first question). "Forja, complete this" promotes the same workspace to the full package, at the same link, reusing what exists. The details are in `references/fast-mode.md`. Fast mode has not been timed on a real product yet: `scripts/timing.py` records each stage from v4.1 on, and the delivery states the time.
+
+## What it delivers (full mode)
 
 | Part | What it is |
 |---|---|
@@ -65,6 +81,7 @@ forja/
 │   ├── coherence.md                 # the single source of truth (scenarios.py), what each artboard declares and the coherence gate
 │   ├── blind-evaluation.md          # ready-made requests (screens; doc and pitch), P0 to P3, ten heuristics, fixing rule
 │   ├── resuming-and-publishing.md   # the four records, batch.py, resuming after a crash, fixing a published artboard
+│   ├── fast-mode.md                 # fast mode: what comes out, how it runs, gates, what it leaves out, promoting to full
 │   ├── workflow.md                  # how the session goes: idea → overview → subagent → gates → delivery
 │   ├── new-product-brief.md         # prompt template for the subagent that builds a product
 │   ├── updating-a-product.md        # adjustment, pivot, links/references, language retrofit (same link)
@@ -82,7 +99,7 @@ forja/
 │   ├── outside-claude.md            # Codex, Antigravity, Gemini CLI, Claude Code: install, tool swaps, package as a site
 │   ├── guide.json / third-party.json  # data of the guide and registry of the outside sources
 ├── scripts/                         # see the table below
-└── tests/                           # fixtures (test products with planted defects) and run.py (83 tests)
+└── tests/                           # fixtures (test products with planted defects) and run.py (90 tests)
 ```
 
 ## Scripts
@@ -96,6 +113,7 @@ The gates exit with code 1 when there is a failure, and with code 2 and `FONTS` 
 | `delivery_check.py` | Workflow gate: each step left its file; complete landing, sample with a single story, doc and pitch filled, artboard above 8,000 px, backstage sentence on the screen; `--phase start` and `--phase final`. |
 | `coherence_check.py` | Coherence gate across screens against `build/scenarios.py`: flow continuity, value and date outside the person's facts, installment × total, percent × base, weekday, counters and sums, indiscreet notice, role × data; it loads the product rules from `build/gates/coherence_rules.py`. |
 | `batch.py` | Publishing in batches: it assembles each batch with a `canvas.json` that only points to what has already gone up, writes `state/published.json` (version and sha per file), and checks the disk against what was published and against the previous copy. |
+| `timing.py` | How long each stage took and how long the run waited for the user: `start <stage>`, `wait <what>`, `end`, `report --md`; writes `state/timing.json`. The delivery states the time. |
 | `fetch_fonts.py` | Downloads the fonts from Google Fonts as woff2 and generates a `local.css`, to measure and shoot without network. |
 | `preview.py` | Minimal renderer of `.dc.html`: it fills holes (escaped, as in the runtime), `sc-for` and `sc-if`, and measures in Playwright, with the fonts checked on each artboard. |
 | `verify_pages.py` | Overflow of the fixed-size pages (A4 doc and pitch), with screenshots. |
@@ -190,7 +208,7 @@ mkdir -p ~/.claude/skills && ln -s ~/zietec-skills/skills/design/forja ~/.claude
 | **Doc and pitch** | 6 A4 sections and 14 slides | The same, plus activation, channel, first 10 paying customers, roles, settings in 3 levels and AI page |
 | **After the pitch** | — | **Launch** (store and teaser) and **handoff** (`DESIGN.md`, `PRD.md`, `LAWS.md`, `CLAUDE.md`) |
 | **Verification** | Overflow, logic, links, contrast | That and more: simplify, gridlines, worst case, anti-slop, holes, frozen language, overlap, bars and fold, truncation, shifts, coherence, parity, deck, blind evaluation |
-| **Scripts** | 7 | 35, with 83 tests |
+| **Scripts** | 7 | 36, with 90 tests |
 | **Versions** | Update at the same link | That and more: **new version without losing content** (parity), organized artifacts with an index, screenshots with a stable id, deck from the screenshots, measured diagrams |
 | **Images** | Generated in the flow | The user's Codex CLI, as `/_blob/` assets; a real person only in a frame |
 
