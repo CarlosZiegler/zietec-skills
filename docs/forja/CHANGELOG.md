@@ -1,5 +1,17 @@
 # Forja: changelog
 
+> From v4.0.0 on, this file is written in English. The entries below v4.0.0 are the history of the Portuguese versions: they were translated, but the file names, flags and keys they mention are the ones of their time (in Portuguese). The table of what each one is called now is in [MIGRATION-v3-to-v4.md](MIGRATION-v3-to-v4.md).
+
+### v4.0.0 (2026-12-07) — everything in English
+Carlos's request on Dec 7: "I want READMEs etc. all in English. Main language is English. Here I can talk in Portuguese, but docs and scripts all have to be in English; the artifacts can be created in Portuguese" and, about how deep to go, "build a v4 then, so there is no compatibility problem: everything in English".
+
+- **Docs**: `SKILL.md`, `README.md`, the 27 references, the guide (`GUIDE.md`, `guide.html`, generated from `references/guide.json`) and the docs in `docs/forja/` are in English, in American spelling. The skill says at the top that the user can write in any language and that the package comes out in the languages they choose.
+- **Scripts and tests**: every message, comment, identifier, gate rule id and JSON key is in English; so are the fixtures. 83 tests, all passing, with the assertions rewritten against the new output.
+- **Names**: scripts, references, flags, data attributes and workspace paths were renamed (for example `entrega_check.py` → `delivery_check.py`, `--fase inicio` → `--phase start`, `data-peca` → `data-piece`, `state/publicado.json` → `state/published.json`, `build/cenarios.py` → `build/scenarios.py`). The full tables are in `MIGRATION-v3-to-v4.md`.
+- **Branch**: v4 lives on `forja-v4`. `forja-v3` stays as it was, in Portuguese; a v3 workspace does not open as is in v4 (the migration doc says what to rename).
+- **Partner skills**: `produto` → `product`, `nome` → `naming`, `simplificar-design` → `simplify-design`; `ui-craft` and `right-word` with scripts, flags and references in English.
+- **Fixes that came along**: the Mobbin address for the logged-in check and for the flow research (`https://mobbin.com/discover/apps/ios/latest`; the old search address returns 404); the preflight says plainly that the Codex device-code step is a login, not an error; `picker.py` accepts `B` (board) besides `M`; `outside-claude.md` lists Claude Code among the agents.
+
 ### v3.2.0 (2026-12-06) — opções em peças reais, guia e modo de explicação, a Forja fora do Claude
 Pedidos do Carlos em 06/12, logo depois da v3.1: "quando mostrar os elementos devemos montar elementos reais ricos em detalhes para a pessoa escolher, assim como o vídeo" (o da `extract-taste`), "mostrando componentes fica melhor de escolher", "preciso de um modo de explicação dos steps e o que a skill faz, algo detalhado", "na explicação da skill lista as skills de terceiros e como é usada, monta um diagrama de fases com nossa skill de diagramas", "pode ver como Codex e Gemini Neon fazem os artifacts e ajustar a skill para ser usada lá, ou instruir o agente", e sobre o canvas de componentes: "a parte do repositório não precisa agora, apenas carrega no handoff a skill, o link e como usar". 83 testes, 0 falhando (10 novos).
 
