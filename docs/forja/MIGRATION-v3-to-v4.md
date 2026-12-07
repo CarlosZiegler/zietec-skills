@@ -7,7 +7,7 @@ Forja v4.0.0 (2026-12-07) is v3.2.0 with **everything in English**: documentatio
 - **A v3 workspace does not open as is in v4.** The state files and the build files have new names and new keys (tables below). To continue a v3 product with v4, rename the files, the keys and the data attributes of the artboards by these tables, then run the gates: they say what is still missing.
 - **Published packages are not affected**: what is on the canvas keeps working. The data attributes only matter when the artboards go through the v4 gates again.
 
-The partner skills were renamed too: `produto` → `product`, `nome` → `naming`, `simplificar-design` → `simplify-design`; in `ui-craft` and `right-word` the scripts, flags and references are in English (their own READMEs list the changes).
+The partner skills were renamed too: `produto` → `product`, `nome` → `naming`, `simplificar-design` → `simplify-design`; in `ui-craft` and `right-word` the scripts, flags and references are in English (their own READMEs list the changes). The full tables for those two are in the "Renamed in v4" section of [`ui-craft/README.md`](../../skills/design/ui-craft/README.md) and [`right-word/README.md`](../../skills/product/right-word/README.md).
 
 ## 1. Files of the skill
 
