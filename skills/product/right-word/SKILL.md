@@ -1,169 +1,171 @@
 ---
 name: right-word
-description: "Lentes de engenharia e produto aplicadas sozinhas: lê uma feature, um fluxo ou uma decisão, reconhece o que ela envolve (pagamento, offline, lista, exclusão, colaboração, integração…) e aplica as decisões certas (idempotency, optimistic UI, undo over confirm, local-first, blast radius…) com o teste que prova cada uma, sem interrogar o usuário. Também audita UI e performance com evidência e troca pedidos vagos pelo termo certo. Junta as palavras do @poteto, do @chenchengpro, as duas séries de cards do @vineerpasam (código e UI) e o software-craft-glossary. Use ao planejar ou mudar uma feature, escrever ADR, critério de aceite, nota de flow ou prompt, revisar uma tela ou PR, e quando o pedido for “deixa mais rápido”, “mais bonito” ou “não deixa quebrar”."
+description: "Engineering and product lenses applied on their own: it reads a feature, a flow or a decision, recognizes what it involves (payment, offline, list, deletion, collaboration, integration…) and applies the right decisions (idempotency, optimistic UI, undo over confirm, local-first, blast radius…) with the test that proves each one, without interrogating the user. It also audits UI and performance with evidence and swaps vague requests for the right term. It gathers the words of @poteto, of @chenchengpro, the two card series of @vineerpasam (code and UI) and the software-craft-glossary. Use it when planning or changing a feature, writing an ADR, an acceptance criterion, a flow note or a prompt, reviewing a screen or a PR, and when the request is “make it faster”, “make it prettier” or “do not let it break”. The user may write in any language."
 ---
 
 # right-word
 
-Você só consegue pedir o que consegue nomear. Aqui cada nome é também uma **lente**: uma pergunta, uma decisão e uma prova. O pagamento pede idempotency, a busca pede debounce, excluir pede undo over confirm e o app de campo pede local-first. A skill reconhece isso sozinha, decide pelo padrão e registra.
+You can only ask for what you can name. Here each name is also a **lens**: a question, a decision and a proof. Payment asks for idempotency, search asks for debounce, deleting asks for undo over confirm and the field app asks for local-first. The skill recognizes that on its own, decides by the default and records it.
 
-O que tem dentro:
+What is inside:
 
-- 69 termos, cada um com significado, **Ask** (a pergunta de diagnóstico), onde você já viu, pedido vago → afiado e **Verify**;
-- 22 traços de feature, cada um ligado às lentes que pede, com a decisão padrão;
-- o software-craft-glossary inteiro (MIT, 113 termos) para aprofundar.
+- 69 terms, each with its meaning, **Ask** (the diagnostic question), where you have met it, vague request → sharp request and **Verify**;
+- 22 feature traits, each linked to the lenses it asks for, with the default decision;
+- the whole software-craft-glossary (MIT, 113 terms) to go deeper.
 
-## Princípio: decida, não interrogue
+**Language.** The skill, its scripts and its outputs are in English. The user may write in any language: the trait detection reads English, Portuguese and German, and `search.py` accepts a request in any of the three. Write the result (note, ADR, criteria) in the language of the document it goes into, and keep the term itself in English.
 
-- **Não faça rodada de perguntas.** Detecte os traços, aplique a decisão padrão de cada lente e escreva o que decidiu, com o porquê e o Verify.
-- **Pergunte só quando três coisas valem juntas:** a decisão é cara de desfazer, há duas opções razoáveis e o padrão pode estar errado para este produto. Mesmo assim, siga com o padrão e marque como **Em aberto**. O `lentes.py` já faz isso (ex.: conflito de edição offline fica LWW por campo até o dono dizer outra coisa).
-- **Uma lente que não se aplica fica de fora, com o motivo.** Ex.: “sem optimistic UI em dinheiro: estado pendente explícito”.
+## Principle: decide, do not interrogate
 
-## Arquivos
+- **Do not run a round of questions.** Detect the traits, apply the default decision of each lens and write what you decided, with the reason and the Verify.
+- **Ask only when three things hold together:** the decision is expensive to undo, there are two reasonable options and the default may be wrong for this product. Even then, go on with the default and mark it as **Open**. `lenses.py` already does that (e.g.: an offline edit conflict stays LWW per field until the owner says otherwise).
+- **A lens that does not apply is left out, with the reason.** E.g.: “no optimistic UI on money: explicit pending state”.
 
-| Arquivo | Quando ler |
+## Files
+
+| File | When to read it |
 |---|---|
-| `scripts/lentes.py` | toda feature, fluxo ou decisão: devolve as lentes com a decisão e o Verify |
-| `references/lentes.md` | para ver o mapa traço → lentes ou ajustar uma decisão padrão |
-| `references/termos/README.md` | índice dos 69 termos por grupo; depois só o `<grupo>.md` que importa |
-| `scripts/auditar.py` | UI no ar ou build local: mede e nomeia o que achou |
-| `scripts/buscar.py "<pedido>"` | achar o termo a partir das palavras de um pedido vago |
-| `references/glossario/README.md` | quando o termo pede mais fundo (Use · Ask · Moves) ou não está nos 69 |
-| `references/fontes.md` | ao citar, ensinar ou montar material para outras pessoas |
-| `scripts/instalar.py <repo>` | levar a skill para o repo de um produto |
-| `scripts/termos.py` | fonte única: termos, Ask, traços e decisões; mude aqui e rode `scripts/gerar.py --forja` |
+| `scripts/lenses.py` | every feature, flow or decision: it returns the lenses with the decision and the Verify |
+| `references/lenses.md` | to see the trait → lenses map or adjust a default decision |
+| `references/terms/README.md` | index of the 69 terms by group; then only the `<group>.md` that matters |
+| `scripts/audit.py` | a live UI or a local build: it measures and names what it found |
+| `scripts/search.py "<request>"` | find the term from the words of a vague request |
+| `references/glossary/README.md` | when the term asks for more depth (Use · Ask · Moves) or is not among the 69 |
+| `references/sources.md` | when quoting, teaching or building material for other people |
+| `scripts/install.py <repo>` | take the skill into the repo of a product |
+| `scripts/terms.py` | single source: terms, Ask, traits and decisions; change it here and run `scripts/generate.py --forja` |
 
-Nunca carregue o glossário inteiro. Leia o índice, depois um ou dois arquivos.
+Never load the whole glossary. Read the index, then one or two files.
 
-## Modo 1: lentes de uma feature (planejar)
+## Mode 1: lenses of a feature (planning)
 
-Use ao idealizar, especificar ou quebrar em tarefas qualquer feature: PRD, história, ticket, nota de flow.
+Use it when ideating, specifying or breaking any feature into tasks: PRD, story, ticket, flow note.
 
-1. Rode `python3 scripts/lentes.py -a <arquivo>` ou `python3 scripts/lentes.py "<descrição>"`.
-2. Leia os traços detectados. Se um traço óbvio não apareceu, force com `--tracos id`. Se apareceu um que não vale, tire com `--sem id` e diga por quê.
-3. Aplique as lentes **Sempre** (job to be done, Kano, pit of success, escape hatch) e as de cada traço. Ajuste cada decisão padrão ao produto, sem perder o número e o Verify.
-4. Escreva o resultado onde ele será lido. O `--formato` escolhe a saída:
+1. Run `python3 scripts/lenses.py -a <file>` or `python3 scripts/lenses.py "<description>"`.
+2. Read the detected traits. If an obvious trait did not show up, force it with `--traits id`. If one showed up that does not hold, remove it with `--without id` and say why.
+3. Apply the **Always** lenses (job to be done, Kano, pit of success, escape hatch) and the ones of each trait. Adjust each default decision to the product, without losing the number and the Verify.
+4. Write the result where it will be read. `--format` picks the output:
 
-   | Destino | `--formato` |
+   | Destination | `--format` |
    |---|---|
-   | Nota de desenvolvimento de um flow | `nota` |
-   | Critério de aceite | `criterios` |
-   | Plano completo | `plano` |
-   | Decisão de arquitetura | `adr` |
+   | Development note of a flow | `note` |
+   | Acceptance criteria | `criteria` |
+   | Full plan | `plan` |
+   | Architecture decision | `adr` |
 
-5. Os estados que as lentes pedem entram na lista de estados da tela: Offline, Sincronizando, Pendente, Desfazer, Vazio de primeiro uso.
+5. The states the lenses ask for go into the list of states of the screen: Offline, Syncing, Pending, Undo, First-use empty.
 
-## Modo 2: arquitetura e ADR
+## Mode 2: architecture and ADR
 
-Use ao escolher stack, modelo de dados, fila, sincronização, provedor ou integração.
+Use it when choosing a stack, a data model, a queue, sync, a provider or an integration.
 
-- Rode `lentes.py --formato adr --adr <nº> --titulo "<decisão>"` sobre o texto do problema. O ADR sai com contexto (traços), decisão (as lentes), consequências e verificação. Complete o custo (−) de cada decisão.
-- As lentes de sistema decidem a arquitetura:
-  - **idempotency** em toda escrita que pode repetir;
-  - **linearizability** onde dois não podem vencer;
-  - **local-first** + **last-write-wins** por campo em app de campo;
-  - **backoff with jitter** em toda chamada externa;
-  - **liveness** em fila e job;
-  - **seam** e **deep module** em provedor;
-  - **single source of truth** em regra e preço.
-- Uma lei do produto que vira invariante ganha **property-based test**. Uma saída aprovada ganha **golden test**.
+- Run `lenses.py --format adr --adr <no.> --title "<decision>"` on the text of the problem. The ADR comes out with context (traits), decision (the lenses), consequences and verification. Fill in the cost (−) of each decision.
+- The system lenses decide the architecture:
+  - **idempotency** on every write that can repeat;
+  - **linearizability** where two cannot both win;
+  - **local-first** + **last-write-wins** per field in a field app;
+  - **backoff with jitter** on every external call;
+  - **liveness** on a queue and a job;
+  - **seam** and **deep module** on a provider;
+  - **single source of truth** on a rule and a price.
+- A product law that becomes an invariant gets a **property-based test**. An approved output gets a **golden test**.
 
-## Modo 3: mudar um fluxo ou uma decisão
+## Mode 3: changing a flow or a decision
 
-Use num repo que já existe, quando uma feature muda ou uma decisão é revista.
+Use it in a repo that already exists, when a feature changes or a decision is reviewed.
 
-1. Rode `lentes.py -a <nova versão> --antes <versão anterior>`.
-2. **APLICAR**: lentes que entram, cada uma com decisão e Verify.
-3. **REVISAR**: lentes que saem. Não remova teste nem garantia sem confirmar que a feature não precisa mais deles.
-4. Atualize o ADR (data, decisão, porquê), o `LENTES.md` e a nota do flow.
-5. Rode os Verify das lentes que continuam. Uma invariante que quebrou é regressão, não mudança de decisão.
+1. Run `lenses.py -a <new version> --before <previous version>`.
+2. **APPLY**: lenses that come in, each with a decision and a Verify.
+3. **REVIEW**: lenses that leave. Do not remove a test or a guarantee without confirming that the feature no longer needs them.
+4. Update the ADR (date, decision, reason), `LENSES.md` and the flow note.
+5. Run the Verify of the lenses that stay. An invariant that broke is a regression, not a change of decision.
 
-## Modo 4: auditar UI e performance
+## Mode 4: auditing UI and performance
 
-Use com a UI no ar (URL, localhost ou build em arquivo).
+Use it with the UI live (URL, localhost or a build in a file).
 
-- Rode `python3 scripts/auditar.py <url> [--mobile] [--busca "<seletor>"]`. Ele mede:
-  - CLS e quem pulou;
-  - LCP e tarefas longas;
-  - pedidos repetidos;
-  - pedidos por digitação na busca;
-  - rótulos genéricos;
-  - números sem tabular-nums;
-  - imagens sem medida;
-  - alvos de toque pequenos no celular.
-- Cada achado sai com termo, evidência, pedido de correção afiado e Verify. Sai com código 1 se houver FAIL.
-- A auditoria nunca é vacuamente verde. Se não achou controles nem números, ela falha.
-- Depois, revise à mão o que script não mede (Modo 5), usando as lentes **Sempre, em toda revisão** de `references/lentes.md`.
+- Run `python3 scripts/audit.py <url> [--mobile] [--search "<selector>"]`. It measures:
+  - CLS and what jumped;
+  - LCP and long tasks;
+  - repeated requests;
+  - requests per keystroke in the search;
+  - generic labels;
+  - numbers without tabular-nums;
+  - images without dimensions;
+  - small touch targets on mobile.
+- Each finding comes with a term, evidence, a sharp fix request and a Verify. It exits with code 1 if there is a FAIL.
+- The audit is never vacuously green. If it found neither controls nor numbers, it fails.
+- Then review by hand what a script does not measure (Mode 5), using the **Always, in every review** lenses of `references/lenses.md`.
 
-## Modo 5: revisar (tela, PR, spec)
+## Mode 5: reviewing (screen, PR, spec)
 
-Escreva cada achado como **termo + evidência + ação**. Exemplo: “Information scent fraco: ‘Soluções’ não promete reembolso; renomear para ‘Devoluções e reembolsos’.”
+Write each finding as **term + evidence + action**. Example: “Weak information scent: ‘Solutions’ does not promise a refund; rename it to ‘Returns and refunds’.”
 
-Use o **Ask** do termo como pergunta de revisão. O termo serve para ser buscado e aprendido, não para deixar a crítica mais dura.
+Use the **Ask** of the term as the review question. The term is there to be searched and learned, not to make the criticism harsher.
 
-## Modo 6: afiar um pedido
+## Mode 6: sharpening a request
 
-Use quando alguém escreve um prompt, tarefa ou ticket vago.
+Use it when someone writes a vague prompt, task or ticket.
 
-1. **Ache o verbo vago:** “mais rápido”, “mais bonito”, “não quebrar”, “consistente”, “cuidado com”.
-2. **Busque de 1 a 3 termos** com `buscar.py`. Se nenhum encaixar, não force.
-3. **Separe os vizinhos:**
-   - perceived latency não é latência real;
-   - debounce não é throttle;
-   - liveness não é safety;
-   - undo não é confirmação.
-4. **Reescreva** no molde e mostre o antes e o depois, uma linha cada:
+1. **Find the vague verb:** “faster”, “prettier”, “not break”, “consistent”, “be careful with”.
+2. **Search for 1 to 3 terms** with `search.py`. If none fits, do not force it.
+3. **Separate the neighbors:**
+   - perceived latency is not real latency;
+   - debounce is not throttle;
+   - liveness is not safety;
+   - undo is not confirmation.
+4. **Rewrite** in the mold and show the before and the after, one line each:
 
    ```
-   <termo>: <comportamento com número ou regra>; <o que acontece na falha>.
-   Verify: <teste que um agente consegue rodar ou observar>.
+   <term>: <behavior with a number or a rule>; <what happens on failure>.
+   Verify: <a test an agent can run or observe>.
    ```
 
 > **Dumb.** Make sure we don't charge twice.
 > **Smart.** Make the charge endpoint idempotent: the client sends an Idempotency-Key per checkout; the server stores the first result for 24 h and returns it for any repeat.
 > **Verify.** Fire the same request three times concurrently: one charge exists and all three responses are identical.
 
-## Modo 7: ensinar
+## Mode 7: teaching
 
-Para cards, slides ou onboarding de time, cada termo vira um card com quatro partes:
+For cards, slides or team onboarding, each term becomes a card with four parts:
 
-- o nome;
-- uma linha de explicação;
+- the name;
+- one line of explanation;
 - **You've met it**;
-- o par dumb → smart.
+- the dumb → smart pair.
 
-Cite a fonte de cada termo (`references/fontes.md`). Não copie o texto dos posts.
+Cite the source of each term (`references/sources.md`). Do not copy the text of the posts.
 
-## No repo do produto
+## In the product repo
 
-Rode `python3 scripts/instalar.py <repo>`. Ele faz três coisas:
+Run `python3 scripts/install.py <repo>`. It does three things:
 
-- copia a skill para `.claude/skills/right-word`;
-- coloca no `CLAUDE.md` um bloco curto dizendo quando usar as lentes;
-- cria o `LENTES.md`, o registro por feature.
+- copies the skill to `.claude/skills/right-word`;
+- puts in `CLAUDE.md` a short block saying when to use the lenses;
+- creates `LENSES.md`, the record per feature.
 
-Rodar de novo atualiza a cópia e o bloco sem duplicar. A partir daí, todo agente que mexer numa feature passa pelo Modo 1 ou pelo Modo 3.
+Running it again updates the copy and the block without duplicating. From then on, every agent that touches a feature goes through Mode 1 or Mode 3.
 
-## Regras
+## Rules
 
-- **Lentes pelo traço, não pela lista.** Só as que a feature pede, mais as do bloco Sempre. Passar as 69 em tudo é ruído.
-- **De 1 a 3 termos por pedido** no Modo 6. Dez termos num prompt fazem o agente perder o foco.
-- **Todo termo vem com Verify.** Sem verificação, o termo é só enfeite.
-- **O jargão não vai para a tela.** Ele fica no prompt, na spec, na nota de flow, no ADR e no código. O usuário lê “Desfazer”, não “undo over confirm”.
-- **Use números.** Escreva “Debounce 250 ms”, não “debounce razoável”, e “Ease-out 200 ms”, não “animação suave”.
-- **Não invente termo.** Se o conceito não está aqui nem no glossário, descreva o comportamento em palavras simples.
+- **Lenses by the trait, not by the list.** Only the ones the feature asks for, plus the ones of the Always block. Running all 69 on everything is noise.
+- **1 to 3 terms per request** in Mode 6. Ten terms in a prompt make the agent lose focus.
+- **Every term comes with a Verify.** Without verification, the term is only decoration.
+- **The jargon does not go on the screen.** It stays in the prompt, the spec, the flow note, the ADR and the code. The user reads “Undo”, not “undo over confirm”.
+- **Use numbers.** Write “Debounce 250 ms”, not “a reasonable debounce”, and “Ease-out 200 ms”, not “a smooth animation”.
+- **Do not invent a term.** If the concept is neither here nor in the glossary, describe the behavior in plain words.
 
-## Junto com a ui-craft
+## Together with ui-craft
 
-O traço “layout” puxa as lentes visuais (hierarchy, whitespace, 8-point grid, type scale, tokens). As medidas e a auditoria visual estão na skill ui-craft (`skills/design/ui-craft`): `tokens.py` gera os tokens com contraste checado e `auditar.py` aponta a regra quebrada. O `auditar.py` daqui mede comportamento e performance (CLS, LCP, debounce, pedidos repetidos). Rode os dois.
+The “layout” trait pulls the visual lenses (hierarchy, whitespace, 8-point grid, type scale, tokens). The measures and the visual audit are in the ui-craft skill (`skills/design/ui-craft`): `tokens.py` generates the tokens with checked contrast and its `audit.py` points to the broken rule. The `audit.py` here measures behavior and performance (CLS, LCP, debounce, repeated requests). Run both.
 
-## Junto com a Forja
+## Together with Forja
 
-A Forja usa a right-word em quatro pontos:
+Forja uses right-word at four points:
 
-- **Glossário:** `references/glossario/forja-extra.md` (54 termos, gerado com `gerar.py --forja`).
-- **Plano:** o passo de lentes depois do PRD gera o `build/lentes.md`.
-- **Pranchas:** as notas de flow e os ADRs do ARD usam as decisões das lentes.
-- **Handoff:** o `LENTES.md` vai no pacote e a skill é instalada no repo do produto.
+- **Glossary:** `references/glossary/forja-extra.md` (54 terms, generated with `generate.py --forja`).
+- **Plan:** the lenses step after the PRD generates `build/lenses.md`.
+- **Artboards:** the flow notes and the ADRs of the ARD use the decisions of the lenses.
+- **Handoff:** `LENSES.md` goes in the package and the skill is installed in the product repo.
 
-O `leis_check` da Forja aceita os termos nas leis do produto.
+Forja's `laws_check` accepts the terms in the product laws.

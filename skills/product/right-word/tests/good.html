@@ -1,10 +1,10 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Fixture boa</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Good fixture</title>
 <style>body{font:16px sans-serif;margin:24px}h1{font-size:32px;margin:0 0 24px}p{margin:0 0 16px}.preco{font-size:24px;font-variant-numeric:tabular-nums}button{min-height:44px;min-width:44px;padding:8px 16px;margin:0 8px 0 0}input{padding:8px;margin:0 0 16px}</style></head>
 <body>
-<h1>Pedidos</h1>
-<input id="q" type="search" placeholder="Buscar">
-<p class="preco">R$ 1.234,50</p>
-<button>Criar pedido</button><button>Exportar pedidos</button>
+<h1>Orders</h1>
+<input id="q" type="search" placeholder="Search">
+<p class="preco">$ 1,234.50</p>
+<button>Create order</button><button>Export orders</button>
 <img width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
 <script>
 let t;document.getElementById('q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>fetch('/api/busca?q='+encodeURIComponent(e.target.value)),250)});

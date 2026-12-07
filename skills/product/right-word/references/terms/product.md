@@ -1,16 +1,16 @@
-# Julgamento de produto
+# Product judgment
 
-O que fazer primeiro e o que não fazer.
+What to do first and what not to do.
 
 ### Time to value
 
-*Quanto tempo até a pessoa ganhar algo de verdade.*
+*How long until the person really gains something.*
 
 **Meaning.** Time from first open to the first moment the product delivers its promise; shorter predicts retention better than more features.
 
 **Ask.** How long from first open to the first real result, and what stands in the way?
 
-**You've met it.** Um app de fotos que já mostra suas fotos organizadas antes de pedir cadastro.
+**You've met it.** A photos app that already shows your photos organized before asking for sign-up.
 
 **Dumb prompt.** “Improve onboarding.”
 
@@ -24,13 +24,13 @@ O que fazer primeiro e o que não fazer.
 
 ### Pit of success
 
-*O caminho fácil é o certo.*
+*The easy path is the right one.*
 
 **Meaning.** Design so the easiest, default path is the correct one and doing the wrong thing takes effort.
 
 **Ask.** If the user only follows defaults, do they end in a correct and safe state?
 
-**You've met it.** Um framework em que o código mais curto já é seguro contra injeção.
+**You've met it.** A framework in which the shortest code is already safe against injection.
 
 **Dumb prompt.** “Users keep misconfiguring it.”
 
@@ -44,13 +44,13 @@ O que fazer primeiro e o que não fazer.
 
 ### Sensible defaults
 
-*Já vem configurado do jeito que a maioria quer.*
+*It already comes configured the way most people want.*
 
 **Meaning.** Preselect the choice most users would make so most never touch the setting.
 
 **Ask.** Which choice would most users make, and is it already selected?
 
-**You've met it.** O fuso horário que já vem certo porque o app leu do aparelho.
+**You've met it.** The time zone that is already right because the app read it from the device.
 
 **Dumb prompt.** “Add more settings.”
 
@@ -64,13 +64,13 @@ O que fazer primeiro e o que não fazer.
 
 ### Escape hatch
 
-*Sempre existe uma saída para quem precisa de mais.*
+*There is always a way out for whoever needs more.*
 
 **Meaning.** A deliberate way out of the abstraction for advanced cases (raw export, custom CSS, API), so the simple path doesn't trap anyone.
 
 **Ask.** What does a power user do when the simple path is not enough?
 
-**You've met it.** O editor visual que deixa abrir o HTML quando o bloco não basta.
+**You've met it.** The visual editor that lets you open the HTML when the block is not enough.
 
 **Dumb prompt.** “Some users need custom stuff.”
 
@@ -84,13 +84,13 @@ O que fazer primeiro e o que não fazer.
 
 ### Low floor, high ceiling
 
-*Fácil de começar, sem limite para crescer.*
+*Easy to start, with no limit to grow.*
 
 **Meaning.** Easy for a beginner to start (low floor) while letting experts go far (high ceiling), without separate products.
 
 **Ask.** Can a beginner start with zero setup while experts still go far?
 
-**You've met it.** Uma planilha: soma em segundos, modelo financeiro em semanas.
+**You've met it.** A spreadsheet: a sum in seconds, a financial model in weeks.
 
 **Dumb prompt.** “Make it simple but powerful.”
 
@@ -104,13 +104,13 @@ O que fazer primeiro e o que não fazer.
 
 ### Paper cuts
 
-*Pequenos incômodos que somados afastam.*
+*Small annoyances that, added up, drive people away.*
 
 **Meaning.** Small, individually minor annoyances that together make a product feel careless.
 
 **Ask.** Which small frictions appear in the core flows every day?
 
-**You've met it.** O campo que perde o foco, o atalho que não funciona, o texto cortado: nenhum é grave, todos juntos cansam.
+**You've met it.** The field that loses focus, the shortcut that does not work, the clipped text: none is serious, all together are tiring.
 
 **Dumb prompt.** “Polish the app.”
 
@@ -124,13 +124,13 @@ O que fazer primeiro e o que não fazer.
 
 ### Friction log
 
-*Diário de uso honesto, passo a passo.*
+*An honest usage diary, step by step.*
 
 **Meaning.** A step-by-step written account of using the product as a real user, noting every moment of confusion or delight, with severity.
 
 **Ask.** Has someone used this end to end as a real user and written down each stumble?
 
-**You've met it.** O engenheiro que tenta integrar a própria API do zero e anota cada tropeço.
+**You've met it.** The engineer who tries to integrate their own API from zero and notes each stumble.
 
 **Dumb prompt.** “Review the onboarding.”
 
@@ -144,13 +144,13 @@ O que fazer primeiro e o que não fazer.
 
 ### Kano model
 
-*Básico, desempenho e encanto pesam diferente.*
+*Basic, performance and delight weigh differently.*
 
 **Meaning.** Features fall into must-haves (absence angers, presence is invisible), performance (more is better) and delighters (unexpected joy) that decay into must-haves.
 
 **Ask.** Is this a must-have, a performance axis or a delighter?
 
-**You've met it.** Ninguém elogia o hotel por ter água quente; todos reclamam quando falta.
+**You've met it.** Nobody praises the hotel for having hot water; everyone complains when it is missing.
 
 **Dumb prompt.** “Prioritize the backlog.”
 
@@ -164,13 +164,13 @@ O que fazer primeiro e o que não fazer.
 
 ### Peak-end rule
 
-*Lembramos do pico e do fim, não da média.*
+*We remember the peak and the end, not the average.*
 
 **Meaning.** People judge an experience mostly by its most intense moment and its ending, not by its average.
 
 **Ask.** What is the best moment of this flow and how does it end?
 
-**You've met it.** Uma viagem cansativa que termina num jantar ótimo vira lembrança boa.
+**You've met it.** A tiring trip that ends with a great dinner becomes a good memory.
 
 **Dumb prompt.** “Make the experience better.”
 
@@ -184,13 +184,13 @@ O que fazer primeiro e o que não fazer.
 
 ### Cold start
 
-*O produto vazio no dia 1 não mostra seu valor.*
+*The empty product on day 1 does not show its value.*
 
 **Meaning.** The problem of a product that needs data, content or network effects to be useful, facing a new user who has none.
 
 **Ask.** Is the product useful for someone with no data, content or contacts yet?
 
-**You've met it.** Um app social sem amigos ou um painel de métricas sem dados.
+**You've met it.** A social app with no friends or a metrics dashboard with no data.
 
 **Dumb prompt.** “New users don't get it.”
 
@@ -204,13 +204,13 @@ O que fazer primeiro e o que não fazer.
 
 ### Job to be done
 
-*A pessoa “contrata” o produto para um progresso, não por uma função.*
+*The person "hires" the product for progress, not for a function.*
 
 **Meaning.** The progress a person is trying to make in a situation; they hire a product for that job, and it competes with every other way of getting it done.
 
 **Ask.** What progress is the person trying to make, and what else could they hire instead?
 
-**You've met it.** Quem compra uma furadeira quer o quadro na parede, não o furo.
+**You've met it.** Whoever buys a drill wants the picture on the wall, not the hole.
 
 **Dumb prompt.** “Add more features for small businesses.”
 
@@ -224,13 +224,13 @@ O que fazer primeiro e o que não fazer.
 
 ### Dogfooding
 
-*Usar o próprio produto de verdade, todo dia.*
+*Really using your own product, every day.*
 
 **Meaning.** The team uses its own product for real work, so it feels the paper cuts before customers do.
 
 **Ask.** Does the team use this for real work before customers do?
 
-**You've met it.** A equipe de um app de notas que escreve as próprias atas nele.
+**You've met it.** The team of a notes app that writes its own meeting minutes in it.
 
 **Dumb prompt.** “Make sure the app is good before launch.”
 

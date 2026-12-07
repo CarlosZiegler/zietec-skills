@@ -1,16 +1,16 @@
-# Resposta e latência
+# Response and latency
 
-O sistema responde antes de você duvidar.
+The system answers before you doubt.
 
 ### Perceived latency
 
-*Quanto a espera parece durar, não quanto dura.*
+*How long the wait feels, not how long it lasts.*
 
 **Meaning.** The wait the user feels, shaped by feedback, motion and what they can do meanwhile, as opposed to the wait the clock measures.
 
 **Ask.** What does the user see in the first 100 ms after acting, and can they do anything while waiting?
 
-**You've met it.** A busca que mostra resultados parciais enquanto você digita parece instantânea, mesmo quando a completa leva um segundo.
+**You've met it.** The search that shows partial results while you type feels instant, even when the full one takes a second.
 
 **Dumb prompt.** “Make the search faster.”
 
@@ -20,17 +20,17 @@ O sistema responde antes de você duvidar.
 
 **Adjacent.** Real latency, optimistic UI, skeleton screen.
 
-**Source.** @poteto. Deeper: `glossario/ux/perception-and-cognition.md`.
+**Source.** @poteto. Deeper: `glossary/ux/perception-and-cognition.md`.
 
 ### Optimistic UI
 
-*Mostra o resultado antes do servidor confirmar.*
+*Shows the result before the server confirms.*
 
 **Meaning.** The interface applies the expected result immediately and reconciles with the server later, rolling back on failure.
 
 **Ask.** Is the success rate high and the action reversible, so we can show the result before the server confirms?
 
-**You've met it.** O coração do like enche no mesmo frame do toque, mesmo sem rede.
+**You've met it.** The heart of the like fills in the same frame as the tap, even with no network.
 
 **Dumb prompt.** “Make liking feel snappy.”
 
@@ -40,17 +40,17 @@ O sistema responde antes de você duvidar.
 
 **Adjacent.** Rollback, reconciliation, pending state.
 
-**Source.** @poteto. Deeper: `glossario/ux/async-states-and-feedback.md`.
+**Source.** @poteto. Deeper: `glossary/ux/async-states-and-feedback.md`.
 
 ### Doherty threshold
 
-*Abaixo de ~400 ms a conversa com a máquina não quebra.*
+*Below ~400 ms the conversation with the machine does not break.*
 
 **Meaning.** Below about 400 ms between action and response, people stay in flow; above it attention drifts and errors rise.
 
 **Ask.** Which interactions take longer than 400 ms to show a meaningful change?
 
-**You've met it.** Trocar de aba num app nativo não “pensa”; num app lento cada toque vira uma pausa.
+**You've met it.** Switching tabs in a native app does not "think"; in a slow app every tap becomes a pause.
 
 **Dumb prompt.** “The app feels sluggish.”
 
@@ -64,13 +64,13 @@ O sistema responde antes de você duvidar.
 
 ### Response time limits
 
-*0,1 s parece instantâneo, 1 s mantém o fluxo, 10 s perde a atenção.*
+*0.1 s feels instant, 1 s keeps the flow, 10 s loses the attention.*
 
 **Meaning.** Nielsen's three limits: 0.1 s feels instant, 1 s keeps the train of thought, 10 s is the most attention you get without progress feedback.
 
 **Ask.** For each async action, which bucket is it in (0.1 s, 1 s, 10 s) and does its indicator match?
 
-**You've met it.** Um upload que mostra porcentagem aguenta um minuto; um botão mudo perde você em três segundos.
+**You've met it.** An upload that shows a percentage holds you for a minute; a mute button loses you in three seconds.
 
 **Dumb prompt.** “Add a loader.”
 
@@ -84,13 +84,13 @@ O sistema responde antes de você duvidar.
 
 ### Prefetch on intent
 
-*Começa a carregar quando a pessoa sinaliza que vai clicar.*
+*Starts loading when the person signals they are going to click.*
 
 **Meaning.** Start loading the next view on a signal of intent (hover, press start, focus, scroll near) so the click lands on data that is already there.
 
 **Ask.** Which next view is predictable enough to start loading on hover or press?
 
-**You've met it.** Links que abrem na hora porque o site começou a buscar quando o cursor parou em cima.
+**You've met it.** Links that open at once because the site started fetching when the cursor stopped over them.
 
 **Dumb prompt.** “Make page transitions faster.”
 
@@ -104,13 +104,13 @@ O sistema responde antes de você duvidar.
 
 ### Debounce vs throttle
 
-*Debounce espera parar; throttle limita o ritmo.*
+*Debounce waits for the pause; throttle limits the pace.*
 
 **Meaning.** Debounce runs once after input stops for N ms; throttle runs at most once per N ms while input continues.
 
 **Ask.** Does this input fire work on every event, and should it wait for a pause or cap the rate?
 
-**You've met it.** A busca que só consulta quando você para de digitar (debounce) versus o mapa que atualiza a cada 100 ms enquanto arrasta (throttle).
+**You've met it.** The search that only queries when you stop typing (debounce) versus the map that updates every 100 ms while you drag (throttle).
 
 **Dumb prompt.** “Don't spam the API on every keystroke.”
 
@@ -124,13 +124,13 @@ O sistema responde antes de você duvidar.
 
 ### Animate the result, not the wait
 
-*Anime o que mudou, não o carregamento.*
+*Animate what changed, not the loading.*
 
 **Meaning.** Spend motion on the state change the user caused, not on decorating a delay; a spinner that dances makes waiting feel longer.
 
 **Ask.** Is any motion decorating a delay instead of showing a state change?
 
-**You've met it.** O item que desliza para o lugar novo depois de ordenado, em vez de um loader girando por cima da lista.
+**You've met it.** The item that slides to its new place after sorting, instead of a loader spinning on top of the list.
 
 **Dumb prompt.** “Add a nice loading animation.”
 
@@ -144,13 +144,13 @@ O sistema responde antes de você duvidar.
 
 ### Autosave
 
-*Salva sozinho; o botão Salvar some.*
+*It saves by itself; the Save button disappears.*
 
 **Meaning.** Persist edits continuously in the background and show a quiet status, so there is no unsaved state to lose.
 
 **Ask.** Can the user lose work by closing, crashing or losing the network before pressing Save?
 
-**You've met it.** Docs que dizem “Salvo” discretamente no topo; você nunca procura o botão.
+**You've met it.** Docs that quietly say "Saved" at the top; you never look for the button.
 
 **Dumb prompt.** “Don't let users lose their work.”
 
@@ -164,13 +164,13 @@ O sistema responde antes de você duvidar.
 
 ### Idempotency
 
-*Fazer duas vezes dá o mesmo resultado que fazer uma.*
+*Doing it twice gives the same result as doing it once.*
 
 **Meaning.** An operation is idempotent when repeating it has the same effect as doing it once, so retries and double clicks are safe.
 
 **Ask.** What happens if this request arrives twice: double click, retry, webhook redelivery?
 
-**You've met it.** Apertar o botão do elevador cinco vezes não chama cinco elevadores.
+**You've met it.** Pressing the elevator button five times does not call five elevators.
 
 **Dumb prompt.** “Make sure we don't charge twice.”
 

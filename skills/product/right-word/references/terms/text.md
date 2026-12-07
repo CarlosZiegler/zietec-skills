@@ -1,16 +1,16 @@
-# Texto da interface
+# Interface text
 
-Cada palavra faz um trabalho.
+Each word does a job.
 
 ### Microcopy
 
-*Os textos pequenos que decidem se a pessoa entende.*
+*The small texts that decide whether the person understands.*
 
 **Meaning.** The short text on buttons, labels, errors and empty states; it carries the action and the reassurance at the moment of decision.
 
 **Ask.** At this decision point, does the text say the outcome and remove the main fear?
 
-**You've met it.** “Você pode cancelar a qualquer momento” embaixo do botão de assinar.
+**You've met it.** "You can cancel at any time" below the subscribe button.
 
 **Dumb prompt.** “Improve the copy.”
 
@@ -24,13 +24,13 @@ Cada palavra faz um trabalho.
 
 ### Verb-first labels
 
-*Botão começa com o verbo do que vai acontecer.*
+*The button starts with the verb of what will happen.*
 
 **Meaning.** Action labels start with the verb and name the object ('Send invoice'), never 'OK', 'Submit' or 'Yes'.
 
 **Ask.** Does every button name the action and its object?
 
-**You've met it.** Um diálogo com “Excluir projeto” e “Cancelar” não precisa ser lido duas vezes.
+**You've met it.** A dialog with "Delete project" and "Cancel" does not need to be read twice.
 
 **Dumb prompt.** “Fix the dialog buttons.”
 
@@ -44,13 +44,13 @@ Cada palavra faz um trabalho.
 
 ### One verb per action
 
-*Uma ação, um verbo, em todo lugar.*
+*One action, one verb, everywhere.*
 
 **Meaning.** Each action has exactly one verb across the product; 'Remove', 'Delete' and 'Discard' are not synonyms.
 
 **Ask.** Is the same action called by different verbs anywhere?
 
-**You've met it.** Se “Arquivar” some num lugar e vira “Ocultar” em outro, a pessoa acha que são coisas diferentes.
+**You've met it.** If "Archive" disappears in one place and becomes "Hide" in another, the person thinks they are different things.
 
 **Dumb prompt.** “Make the wording consistent.”
 

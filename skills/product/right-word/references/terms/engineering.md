@@ -1,16 +1,16 @@
-# Engenharia (prompts)
+# Engineering (prompts)
 
-Os termos que trocam um prompt vago por um verificável.
+The terms that swap a vague prompt for a verifiable one.
 
 ### Invariant
 
-*O que tem que ser verdade sempre, em qualquer estado.*
+*What has to be true always, in any state.*
 
 **Meaning.** A condition that must hold before and after every operation (balance never negative, an order has exactly one owner).
 
 **Ask.** What must be true about this data before and after every operation?
 
-**You've met it.** Uma conta bancária que não pode ficar com saldo negativo, aconteça o que acontecer.
+**You've met it.** A bank account that cannot go negative, whatever happens.
 
 **Dumb prompt.** “Make sure the data stays valid.”
 
@@ -24,13 +24,13 @@ Os termos que trocam um prompt vago por um verificável.
 
 ### Tracer bullet
 
-*Uma fatia fina de ponta a ponta antes de engordar.*
+*A thin slice end to end before fattening it.*
 
 **Meaning.** A minimal end-to-end slice through every layer (UI, API, DB) that works for real, built first to get feedback, then expanded.
 
 **Ask.** What is the thinnest slice that crosses every layer and works for real?
 
-**You've met it.** Ligar a luz de um cômodo antes de instalar a casa toda.
+**You've met it.** Turning on the light of one room before wiring the whole house.
 
 **Dumb prompt.** “Build the export feature.”
 
@@ -44,13 +44,13 @@ Os termos que trocam um prompt vago por um verificável.
 
 ### Deep module
 
-*Interface pequena, muita coisa resolvida dentro.*
+*Small interface, a lot solved inside.*
 
 **Meaning.** A module whose simple interface hides substantial complexity (Ousterhout); shallow modules expose as much as they hide.
 
 **Ask.** Does the interface hide the complexity, or leak provider and implementation details to callers?
 
-**You've met it.** open(path): uma chamada esconde disco, cache, permissões e sistema de arquivos.
+**You've met it.** open(path): one call hides disk, cache, permissions and file system.
 
 **Dumb prompt.** “Refactor this into smaller functions.”
 
@@ -64,13 +64,13 @@ Os termos que trocam um prompt vago por um verificável.
 
 ### Seam
 
-*Um ponto onde dá para trocar o comportamento sem editar o código.*
+*A point where the behavior can be swapped without editing the code.*
 
 **Meaning.** A place where you can change behavior without editing in that place (Feathers), usually an injected dependency or interface, used to test and to swap.
 
 **Ask.** Where can behaviour be swapped for a test or another provider without editing the caller?
 
-**You've met it.** A tomada da parede: você troca o aparelho sem mexer na fiação.
+**You've met it.** The wall socket: you swap the appliance without touching the wiring.
 
 **Dumb prompt.** “Make this testable.”
 
@@ -84,13 +84,13 @@ Os termos que trocam um prompt vago por um verificável.
 
 ### Guard clause
 
-*Sai cedo quando a entrada é inválida.*
+*Exit early when the input is invalid.*
 
 **Meaning.** An early return at the top of a function that rejects invalid input, so the main path is flat and assumptions are explicit.
 
 **Ask.** Which invalid inputs are handled deep in nested logic instead of rejected at the top?
 
-**You've met it.** O porteiro que barra quem não tem convite antes da festa, em vez de procurar dentro.
+**You've met it.** The doorman who stops whoever has no invitation before the party, instead of searching inside.
 
 **Dumb prompt.** “Clean up this nested if mess.”
 
@@ -104,13 +104,13 @@ Os termos que trocam um prompt vago por um verificável.
 
 ### Blast radius
 
-*Até onde o estrago vai se der errado.*
+*How far the damage goes if it goes wrong.*
 
 **Meaning.** How much breaks, and for whom, if a change or failure goes wrong; design to keep it small.
 
 **Ask.** If this change is wrong, who is affected and how fast can it be undone?
 
-**You've met it.** Um disjuntor por cômodo: um curto apaga a cozinha, não a casa.
+**You've met it.** One breaker per room: a short circuit turns off the kitchen, not the house.
 
 **Dumb prompt.** “Be careful with this migration.”
 
@@ -124,13 +124,13 @@ Os termos que trocam um prompt vago por um verificável.
 
 ### Feature flag
 
-*Ligar e desligar uma função sem novo deploy.*
+*Turning a function on and off without a new deploy.*
 
 **Meaning.** A runtime switch that decouples deploying code from releasing a feature, for gradual rollout and instant rollback.
 
 **Ask.** Can this be released gradually and switched off without a deploy?
 
-**You've met it.** Um interruptor que acende a nova sala só para alguns convidados primeiro.
+**You've met it.** A switch that lights the new room only for some guests first.
 
 **Dumb prompt.** “Release the new checkout carefully.”
 
@@ -140,17 +140,17 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Blast radius, canary release.
 
-**Source.** @vineerpasam (dumb→smart cards). Deeper: `glossario/product-and-evolution/contracts-and-change.md`.
+**Source.** @vineerpasam (dumb→smart cards). Deeper: `glossary/product-and-evolution/contracts-and-change.md`.
 
 ### Backoff with jitter
 
-*Tentar de novo cada vez mais devagar, com um pouco de sorteio.*
+*Trying again more and more slowly, with a bit of randomness.*
 
 **Meaning.** Retry after exponentially growing delays with randomness added, so clients don't retry in sync and stampede the recovering service.
 
 **Ask.** When this call fails, will all clients retry at the same moment?
 
-**You've met it.** Depois de uma queda, se todo mundo liga ao mesmo tempo a linha cai de novo.
+**You've met it.** After an outage, if everybody calls at the same time the line drops again.
 
 **Dumb prompt.** “Retry if the request fails.”
 
@@ -160,17 +160,17 @@ Os termos que trocam um prompt vago por um verificável.
 
 **Adjacent.** Idempotency, circuit breaker.
 
-**Source.** @vineerpasam (dumb→smart cards). Deeper: `glossario/resilience/failure-design-and-flow-control.md`.
+**Source.** @vineerpasam (dumb→smart cards). Deeper: `glossary/resilience/failure-design-and-flow-control.md`.
 
 ### Golden test
 
-*Compara a saída com uma versão aprovada guardada.*
+*Compares the output with a stored approved version.*
 
 **Meaning.** A test that compares output to a reviewed, stored 'golden' file; any diff must be reviewed and re-approved.
 
 **Ask.** Which output is reviewed by a human and should not change silently?
 
-**You've met it.** A foto de referência do produto que a fábrica compara com cada peça.
+**You've met it.** The reference photo of the product that the factory compares with each piece.
 
 **Dumb prompt.** “Make sure the PDF doesn't break.”
 
@@ -184,13 +184,13 @@ Os termos que trocam um prompt vago por um verificável.
 
 ### Single source of truth
 
-*Cada fato vive em um lugar só.*
+*Each fact lives in a single place.*
 
 **Meaning.** Each piece of data or rule is defined in exactly one place and everything else reads from it.
 
 **Ask.** Where is this fact defined, and how many other places copy it?
 
-**You've met it.** Um calendário da família: se cada um tem o seu, alguém perde o dentista.
+**You've met it.** A family calendar: if each one has their own, someone misses the dentist.
 
 **Dumb prompt.** “Keep prices in sync between app and site.”
 
@@ -204,13 +204,13 @@ Os termos que trocam um prompt vago por um verificável.
 
 ### Property-based test
 
-*Testa uma regra contra milhares de entradas geradas.*
+*Tests a rule against thousands of generated inputs.*
 
 **Meaning.** Instead of example cases, state a property that must hold for all inputs and let a generator search for counterexamples.
 
 **Ask.** Which rule must hold for every input, not just three examples?
 
-**You've met it.** Em vez de testar 3 contas, garantir que dividir e somar a conta sempre dá o total.
+**You've met it.** Instead of testing 3 bills, guaranteeing that splitting and summing the bill always gives the total.
 
 **Dumb prompt.** “Add tests for the split-bill function.”
 

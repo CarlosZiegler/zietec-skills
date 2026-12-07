@@ -1,15 +1,16 @@
-"""Acha termos candidatos a partir das palavras de um pedido vago.
+"""Finds candidate terms from the words of a vague request.
 
-  python3 scripts/buscar.py "não deixa cobrar duas vezes"
-  python3 scripts/buscar.py "the dropdown feels slow" -n 5
+  python3 scripts/search.py "do not let it charge twice"
+  python3 scripts/search.py "the dropdown feels slow" -n 5
+  python3 scripts/search.py "não deixa cobrar duas vezes"     # Portuguese works too
 """
 import argparse, os, re, sys, unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from termos import TERMOS  # noqa: E402
+from terms import TERMS  # noqa: E402
 
-# sinônimos curtos PT→EN para pedidos escritos em português
-PONTE = {
+# short PT -> EN synonyms for requests written in Portuguese
+BRIDGE = {
     "rapido": "fast faster slow snappy sluggish latency", "lento": "slow sluggish latency",
     "duas": "twice double repeat", "cobrar": "charge payment", "pagamento": "payment charge",
     "salvar": "save saving lose work", "perder": "lose", "offline": "offline sync",
@@ -33,25 +34,25 @@ def tokens(s):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("pedido")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("request")
     ap.add_argument("-n", type=int, default=3)
     a = ap.parse_args()
-    q = tokens(a.pedido)
-    q += tokens(" ".join(PONTE.get(w, "") for w in q))
+    q = tokens(a.request)
+    q += tokens(" ".join(BRIDGE.get(w, "") for w in q))
     q = set(q)
     res = []
-    for t in TERMOS:
-        pesos = [(t["term"], 4), (t["dumb"], 3), (t["pt"], 2), (t["meaning"], 1), (t["met"], 1)]
-        score = sum(p for campo, p in pesos for w in set(tokens(campo)) if w in q)
+    for t in TERMS:
+        weights = [(t["term"], 4), (t["dumb"], 3), (t["gloss"], 2), (t["meaning"], 1), (t["met"], 1), (t["smart"], 1)]
+        score = sum(p for field, p in weights for w in set(tokens(field)) if w in q)
         if score:
             res.append((score, t))
     res.sort(key=lambda x: -x[0])
     if not res:
-        print("Nenhum termo. Leia references/termos/README.md ou descreva o comportamento sem jargão.")
+        print("No term. Read references/terms/README.md or describe the behavior without jargon.")
         return
     for score, t in res[: a.n]:
-        print(f"{t['term']}  [{t['g']}]  {t['pt']}")
+        print(f"{t['term']}  [{t['g']}]  {t['gloss']}")
         print(f"  dumb:  {t['dumb']}")
         print(f"  smart: {t['smart']}")
         print(f"  verify: {t['verify']}\n")

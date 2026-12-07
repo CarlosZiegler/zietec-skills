@@ -1,16 +1,16 @@
-# Consistência visual
+# Visual consistency
 
-Nada parece por acaso.
+Nothing looks accidental.
 
 ### Concentric radius
 
-*Raio de dentro = raio de fora − espaçamento.*
+*Inner radius = outer radius − spacing.*
 
 **Meaning.** Nested rounded corners look right only when inner radius equals outer radius minus the padding between them.
 
 **Ask.** Do nested rounded corners follow inner = outer − padding?
 
-**You've met it.** O ícone de app dentro do card da App Store: as curvas acompanham uma à outra.
+**You've met it.** The app icon inside the App Store card: the curves follow each other.
 
 **Dumb prompt.** “The card corners look weird.”
 
@@ -24,13 +24,13 @@ Nada parece por acaso.
 
 ### Tabular numerals
 
-*Números com largura fixa para não dançar.*
+*Numbers with a fixed width so they do not dance.*
 
 **Meaning.** Digits that all share one width (font-variant-numeric: tabular-nums), so changing numbers don't shift and columns align.
 
 **Ask.** Do changing or aligned numbers shift width as they update?
 
-**You've met it.** Um cronômetro em que os dígitos não pulam a cada segundo.
+**You've met it.** A stopwatch whose digits do not jump every second.
 
 **Dumb prompt.** “The price jitters when it updates.”
 
@@ -44,13 +44,13 @@ Nada parece por acaso.
 
 ### Design tokens
 
-*Decisões visuais com nome, usadas no lugar de valores soltos.*
+*Visual decisions with a name, used in place of loose values.*
 
 **Meaning.** Named design decisions (color.surface.raised, space.3, radius.card) used everywhere instead of raw values, so the system changes in one place.
 
 **Ask.** Are there raw colours, spacings or radii outside the token file?
 
-**You've met it.** Trocar o tema escuro de um app inteiro mudando um arquivo.
+**You've met it.** Switching the dark theme of a whole app by changing one file.
 
 **Dumb prompt.** “Make the styles consistent.”
 
@@ -64,13 +64,13 @@ Nada parece por acaso.
 
 ### Optical alignment
 
-*Alinhar pelo olho, não pela caixa.*
+*Align by the eye, not by the box.*
 
 **Meaning.** Adjusting position so shapes look aligned even when their bounding boxes are not (a play triangle nudged right, a round icon slightly larger).
 
 **Ask.** Does any icon or glyph look off-centre even though its box is centred?
 
-**You've met it.** O ▶ do player levemente deslocado para a direita parece centralizado.
+**You've met it.** The ▶ of the player slightly shifted to the right looks centered.
 
 **Dumb prompt.** “The icon looks off-center.”
 
@@ -84,13 +84,13 @@ Nada parece por acaso.
 
 ### Information density
 
-*Quanto cabe por tela sem cansar.*
+*How much fits per screen without tiring.*
 
 **Meaning.** How much useful information a surface shows per unit of space; tools want more, first-run wants less.
 
 **Ask.** Does this surface show the right amount for its user: an operator or a first-timer?
 
-**You've met it.** Um terminal de trading denso versus a tela de boas-vindas com uma frase.
+**You've met it.** A dense trading terminal versus the welcome screen with one sentence.
 
 **Dumb prompt.** “The dashboard feels empty / cluttered.”
 
@@ -104,13 +104,13 @@ Nada parece por acaso.
 
 ### Stable identity
 
-*Cada coisa tem a mesma cara em todo lugar.*
+*Each thing looks the same everywhere.*
 
 **Meaning.** An object keeps the same name, icon, color and position everywhere it appears, so people recognize it instead of re-reading it.
 
 **Ask.** Does this entity keep one name, icon, colour and place on every screen?
 
-**You've met it.** O projeto sempre com a mesma cor e emoji, na barra lateral, nas notificações e na busca.
+**You've met it.** The project always with the same color and emoji, in the sidebar, in the notifications and in the search.
 
 **Dumb prompt.** “Users get confused between screens.”
 
@@ -124,13 +124,13 @@ Nada parece por acaso.
 
 ### Visual hierarchy
 
-*O olho sabe o que ler primeiro.*
+*The eye knows what to read first.*
 
 **Meaning.** Order of attention created by size, weight, color and space, so the most important thing is seen first.
 
 **Ask.** What is seen first on this screen, and is it the most important thing?
 
-**You've met it.** Num recibo, o total é a primeira coisa que você vê.
+**You've met it.** On a receipt, the total is the first thing you see.
 
 **Dumb prompt.** “Make it pop.”
 
@@ -144,13 +144,13 @@ Nada parece por acaso.
 
 ### Whitespace
 
-*O espaço vazio é parte do design, não sobra.*
+*Empty space is part of the design, not a leftover.*
 
 **Meaning.** The empty space around and between elements; it groups, separates and gives the eye a place to rest, so content reads as calm and deliberate.
 
 **Ask.** Is any space filled just because it was empty, and do sections have room to breathe?
 
-**You've met it.** Sites de marcas premium parecem meio vazios de propósito.
+**You've met it.** Sites of premium brands look half empty on purpose.
 
 **Dumb prompt.** “Make it look modern.”
 
@@ -164,13 +164,13 @@ Nada parece por acaso.
 
 ### 8-point grid
 
-*Todo espaçamento é múltiplo de 8 (ou de 4 nos detalhes).*
+*Every spacing is a multiple of 8 (or of 4 in the details).*
 
 **Meaning.** Every margin, padding, gap and size is a multiple of 8 px (4 px for fine adjustments), so spacing decisions repeat and things line up.
 
 **Ask.** Are there spacing values that are not on the scale (13, 17, 22 px)?
 
-**You've met it.** A maioria dos apps bem acabados espaça tudo em degraus de 8.
+**You've met it.** Most well-finished apps space everything in steps of 8.
 
 **Dumb prompt.** “Fix the spacing.”
 
@@ -184,13 +184,13 @@ Nada parece por acaso.
 
 ### Type scale
 
-*Poucos tamanhos de fonte, com uma razão fixa entre eles.*
+*Few font sizes, with a fixed ratio between them.*
 
 **Meaning.** A fixed set of font sizes, each a set ratio (e.g. 1.25) above the last, used everywhere instead of inventing a size when one is needed.
 
 **Ask.** How many font sizes does this screen use, and do they come from one scale?
 
-**You've met it.** Boa documentação e bons blogs usam só um punhado de tamanhos.
+**You've met it.** Good documentation and good blogs use only a handful of sizes.
 
 **Dumb prompt.** “Make the text look better.”
 

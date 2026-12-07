@@ -1,16 +1,16 @@
-# Movimento e sensação
+# Motion and feel
 
-O movimento explica o que aconteceu.
+The movement explains what happened.
 
 ### Coyote time
 
-*Uma janela curta que aceita a ação logo depois do momento “certo”.*
+*A short window that accepts the action right after the "right" moment.*
 
 **Meaning.** A short grace window that still accepts an input just after the moment it technically stopped being valid.
 
 **Ask.** Is a gesture or input rejected when the user was a few milliseconds late?
 
-**You've met it.** Nos jogos de plataforma você ainda pula alguns frames depois de sair da borda.
+**You've met it.** In platform games you can still jump a few frames after leaving the edge.
 
 **Dumb prompt.** “Swipe to dismiss is too strict.”
 
@@ -20,17 +20,17 @@ O movimento explica o que aconteceu.
 
 **Adjacent.** Input buffering, hysteresis.
 
-**Source.** @poteto. Deeper: `glossario/ux/input-forgiveness-and-errors.md`.
+**Source.** @poteto. Deeper: `glossary/ux/input-forgiveness-and-errors.md`.
 
 ### Hitstop
 
-*Uma pausa de poucos frames que dá peso ao impacto.*
+*A pause of a few frames that gives weight to the impact.*
 
 **Meaning.** Freezing motion for a few frames at the moment of impact so the hit reads as heavy and certain.
 
 **Ask.** Does the key success moment feel weightless because nothing pauses on impact?
 
-**You've met it.** Nos jogos de luta a tela “trava” um instante quando o golpe conecta.
+**You've met it.** In fighting games the screen "freezes" for an instant when the hit connects.
 
 **Dumb prompt.** “Make the payment success feel more satisfying.”
 
@@ -40,17 +40,17 @@ O movimento explica o que aconteceu.
 
 **Adjacent.** Impact frame, follow-through.
 
-**Source.** @poteto. Deeper: `glossario/ux/interaction-and-motion.md`.
+**Source.** @poteto. Deeper: `glossary/ux/interaction-and-motion.md`.
 
 ### Impact frame
 
-*Um quadro exagerado no instante do impacto.*
+*An exaggerated frame at the instant of the impact.*
 
 **Meaning.** A single, exaggerated frame at the peak of an action that the eye registers more than it sees.
 
 **Ask.** Is there one frame that marks the instant of completion?
 
-**You've met it.** O quadro branco ou deformado no golpe de um anime, quase imperceptível e mesmo assim sentido.
+**You've met it.** The white or distorted frame on the hit in an anime, almost imperceptible and still felt.
 
 **Dumb prompt.** “The completion moment is flat.”
 
@@ -60,17 +60,17 @@ O movimento explica o que aconteceu.
 
 **Adjacent.** Hitstop, anticipation.
 
-**Source.** @poteto. Deeper: `glossario/ux/interaction-and-motion.md`.
+**Source.** @poteto. Deeper: `glossary/ux/interaction-and-motion.md`.
 
 ### Frequency-gated motion
 
-*Quanto mais frequente a ação, menos animação.*
+*The more frequent the action, the less animation.*
 
 **Meaning.** Motion budget is inversely proportional to how often an interaction happens: rare moments can celebrate, hundred-times-a-day actions should be instant.
 
 **Ask.** How many times a day is this used, and is its animation short enough for that?
 
-**You've met it.** O atalho de teclado que abre a paleta de comandos não anima; o onboarding pode.
+**You've met it.** The keyboard shortcut that opens the command palette does not animate; the onboarding can.
 
 **Dumb prompt.** “Add animations to the app.”
 
@@ -84,13 +84,13 @@ O movimento explica o que aconteceu.
 
 ### Ease-out vs ease-in
 
-*Entrada com ease-out; ease-in só para sair.*
+*Entrance with ease-out; ease-in only to leave.*
 
 **Meaning.** Ease-out starts fast and settles, so the UI responds immediately; ease-in starts slow and feels laggy, so keep it for exits.
 
 **Ask.** Do entering elements start fast, and do exits stay shorter?
 
-**You've met it.** O menu que aparece rápido e desacelera parece responsivo; o que acelera devagar parece travado.
+**You've met it.** The menu that appears fast and slows down feels responsive; the one that speeds up slowly feels stuck.
 
 **Dumb prompt.** “The dropdown feels slow.”
 
@@ -104,13 +104,13 @@ O movimento explica o que aconteceu.
 
 ### Transform-origin
 
-*A animação cresce a partir de quem a abriu.*
+*The animation grows from whatever opened it.*
 
 **Meaning.** Popovers and menus should scale from the point they are anchored to, so the motion says where they came from.
 
 **Ask.** Does each popover grow from the control that opened it?
 
-**You've met it.** Um menu que nasce do botão que você tocou, não do centro da tela.
+**You've met it.** A menu that is born from the button you tapped, not from the center of the screen.
 
 **Dumb prompt.** “The popover animation looks off.”
 
@@ -124,13 +124,13 @@ O movimento explica o que aconteceu.
 
 ### Interruptible animation
 
-*Dá para mudar de ideia no meio da animação.*
+*You can change your mind in the middle of the animation.*
 
 **Meaning.** An animation that can be redirected mid-flight from its current state instead of finishing or snapping.
 
 **Ask.** What happens if the user reverses the action mid-animation?
 
-**You've met it.** Fechar a gaveta enquanto ela ainda abre faz ela voltar do ponto onde está.
+**You've met it.** Closing the drawer while it is still opening makes it go back from where it is.
 
 **Dumb prompt.** “The sheet glitches when I tap fast.”
 
@@ -140,4 +140,4 @@ O movimento explica o que aconteceu.
 
 **Adjacent.** Velocity handoff, CSS transitions over keyframes.
 
-**Source.** @chenchengpro (57 words). Deeper: `glossario/ux/interaction-and-motion.md`.
+**Source.** @chenchengpro (57 words). Deeper: `glossary/ux/interaction-and-motion.md`.

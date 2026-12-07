@@ -1,16 +1,16 @@
-# Correção de sistema
+# System correctness
 
-O que precisa ser verdade sempre.
+What has to be true always.
 
 ### Liveness
 
-*Algo bom acaba acontecendo.*
+*Something good eventually happens.*
 
 **Meaning.** A guarantee that progress eventually happens (the request completes, the job finishes), as opposed to safety, which says something bad never happens.
 
 **Ask.** Does every job, request or wait reach a terminal state within a bound?
 
-**You've met it.** Uma fila que pode ser lenta, mas todo pedido sai um dia.
+**You've met it.** A queue that may be slow, but every order leaves one day.
 
 **Dumb prompt.** “Make sure jobs don't get stuck.”
 
@@ -20,17 +20,17 @@ O que precisa ser verdade sempre.
 
 **Adjacent.** Safety, deadlock freedom, starvation freedom.
 
-**Source.** @poteto. Deeper: `glossario/systems/concurrency-and-progress.md`.
+**Source.** @poteto. Deeper: `glossary/systems/concurrency-and-progress.md`.
 
 ### Deadlock freedom
 
-*Ninguém fica esperando alguém que espera de volta.*
+*Nobody keeps waiting for someone who is waiting back.*
 
 **Meaning.** No set of processes can end up each waiting on another forever.
 
 **Ask.** Can two processes end up waiting on each other forever?
 
-**You've met it.** Dois carros num cruzamento de quatro paradas, cada um esperando o outro ir.
+**You've met it.** Two cars at a four-way stop, each waiting for the other to go.
 
 **Dumb prompt.** “The app sometimes freezes.”
 
@@ -40,17 +40,17 @@ O que precisa ser verdade sempre.
 
 **Adjacent.** Liveness, timeout.
 
-**Source.** @poteto. Deeper: `glossario/systems/concurrency-and-progress.md`.
+**Source.** @poteto. Deeper: `glossary/systems/concurrency-and-progress.md`.
 
 ### Linearizability
 
-*Parece que só existe uma cópia, atualizada na hora.*
+*It looks as if there is only one copy, updated at once.*
 
 **Meaning.** Every operation appears to take effect at a single instant between its start and end, so all readers see one consistent order.
 
 **Ask.** Can two concurrent operations both succeed when only one should?
 
-**You've met it.** O saldo do banco: depois que o pagamento confirma, nenhuma tela mostra o saldo antigo.
+**You've met it.** The bank balance: after the payment confirms, no screen shows the old balance.
 
 **Dumb prompt.** “Make sure the stock count is right.”
 
@@ -60,17 +60,17 @@ O que precisa ser verdade sempre.
 
 **Adjacent.** Serializability, read-your-writes, race condition.
 
-**Source.** @poteto. Deeper: `glossario/systems/consistency-and-distribution.md`.
+**Source.** @poteto. Deeper: `glossary/systems/consistency-and-distribution.md`.
 
 ### Vacuously true
 
-*Verdade só porque não havia nada para checar.*
+*True only because there was nothing to check.*
 
 **Meaning.** A statement that holds because its condition never occurs, like a test that passes because the list was empty.
 
 **Ask.** Would this check pass if it examined nothing?
 
-**You've met it.** “Todos os meus unicórnios são azuis” é verdade se você não tem unicórnios.
+**You've met it.** "All my unicorns are blue" is true if you have no unicorns.
 
 **Dumb prompt.** “Make sure all tests pass.”
 
@@ -80,4 +80,4 @@ O que precisa ser verdade sempre.
 
 **Adjacent.** False negative, denominator blindness.
 
-**Source.** @poteto. Deeper: `glossario/logic-and-measurement/truth-evidence-and-metrics.md`.
+**Source.** @poteto. Deeper: `glossary/logic-and-measurement/truth-evidence-and-metrics.md`.

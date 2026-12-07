@@ -1,16 +1,16 @@
-# Tolerância a erro
+# Error tolerance
 
-Errar é barato e voltar é fácil.
+Making a mistake is cheap and going back is easy.
 
 ### Graceful degradation
 
-*Se uma parte falha, o resto continua.*
+*If one part fails, the rest keeps going.*
 
 **Meaning.** When a dependency fails, the product keeps its core working with reduced features instead of failing as a whole.
 
 **Ask.** If this dependency is down, what keeps working and what quietly disappears?
 
-**You've met it.** O site da loja abre e vende mesmo com o widget de recomendações fora do ar.
+**You've met it.** The store's site opens and sells even with the recommendations widget down.
 
 **Dumb prompt.** “Handle errors from the recommendations service.”
 
@@ -20,17 +20,17 @@ Errar é barato e voltar é fácil.
 
 **Adjacent.** Fault isolation, timeout, progressive enhancement.
 
-**Source.** @poteto. Deeper: `glossario/resilience/failure-design-and-flow-control.md`.
+**Source.** @poteto. Deeper: `glossary/resilience/failure-design-and-flow-control.md`.
 
 ### Poka-yoke
 
-*Desenhar para o erro ser impossível.*
+*Design so the error is impossible.*
 
 **Meaning.** Mistake-proofing: shape the input so the wrong action can't happen, instead of detecting it afterwards.
 
 **Ask.** Which wrong inputs could the UI make impossible instead of validating afterwards?
 
-**You've met it.** O cabo USB-C que entra dos dois lados; o pen drive antigo que só entra de um.
+**You've met it.** The USB-C cable that goes in both ways; the old flash drive that only goes in one.
 
 **Dumb prompt.** “Validate the date range.”
 
@@ -44,13 +44,13 @@ Errar é barato e voltar é fácil.
 
 ### Error prevention and recovery
 
-*Primeiro evitar; se acontecer, dizer como sair.*
+*First avoid it; if it happens, say how to get out.*
 
 **Meaning.** Prevent the errors you can, and for the rest say what happened, why, and the exact next step, keeping the user's input.
 
 **Ask.** When this fails, does the user keep their input and see the one action that fixes it?
 
-**You've met it.** O formulário que mantém tudo o que você digitou e aponta o único campo errado.
+**You've met it.** The form that keeps everything you typed and points to the single wrong field.
 
 **Dumb prompt.** “Show an error message.”
 
@@ -64,13 +64,13 @@ Errar é barato e voltar é fácil.
 
 ### Complete state coverage
 
-*Cada tela tem todos os seus estados desenhados.*
+*Each screen has all its states drawn.*
 
 **Meaning.** Every view is designed for loading, empty, partial, error, success, offline and permission-denied, not just the happy path.
 
 **Ask.** Which of loading, empty, partial, error, offline and no-permission is not designed yet?
 
-**You've met it.** O app que, sem internet, mostra o último dado e um aviso, em vez de uma tela branca.
+**You've met it.** The app that, with no internet, shows the last data and a notice, instead of a white screen.
 
 **Dumb prompt.** “Design the screen.”
 
@@ -84,13 +84,13 @@ Errar é barato e voltar é fácil.
 
 ### Undo over confirm
 
-*Deixe desfazer em vez de perguntar “tem certeza?”.*
+*Let people undo instead of asking "are you sure?".*
 
 **Meaning.** Let the action happen immediately and offer undo, instead of interrupting every action with a confirmation dialog.
 
 **Ask.** Is this action reversible, so it can happen now with Undo instead of a dialog?
 
-**You've met it.** Arquivar um e-mail e ver “Desfazer” por alguns segundos.
+**You've met it.** Archiving an email and seeing "Undo" for a few seconds.
 
 **Dumb prompt.** “Add a confirmation before deleting.”
 
@@ -104,13 +104,13 @@ Errar é barato e voltar é fácil.
 
 ### Last-write-wins
 
-*Em conflito, fica a última gravação, e alguém perde algo.*
+*In a conflict, the last write stays, and someone loses something.*
 
 **Meaning.** A conflict rule where the most recent write overwrites earlier ones; simple, but silently discards concurrent edits.
 
 **Ask.** If two people edit this at the same time, whose change survives and does anyone notice?
 
-**You've met it.** Duas pessoas editando a mesma planilha velha: uma salva por cima da outra.
+**You've met it.** Two people editing the same old spreadsheet: one saves over the other.
 
 **Dumb prompt.** “Handle two people editing the same item.”
 
@@ -124,13 +124,13 @@ Errar é barato e voltar é fácil.
 
 ### Local-first
 
-*O dado mora no aparelho; a nuvem sincroniza.*
+*The data lives on the device; the cloud syncs.*
 
 **Meaning.** The app reads and writes a local copy first and syncs in the background, so it works offline and feels instant.
 
 **Ask.** Does this need to work with no or bad network, and where does the truth live meanwhile?
 
-**You've met it.** Apps de notas que abrem e editam no avião e sincronizam ao pousar.
+**You've met it.** Notes apps that open and edit on the plane and sync on landing.
 
 **Dumb prompt.** “Make it work offline.”
 
