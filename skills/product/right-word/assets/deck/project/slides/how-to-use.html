@@ -1,0 +1,20 @@
+<section id="how-to-use" data-transition="fade">
+<p class="eyebrow">How to use it</p>
+<h2>Five steps, from vague to verifiable</h2>
+<div class="split">
+<div class="col" style="gap:16px">
+<div class="in" style="--i:0;display:flex;flex-direction:row;gap:24px;align-items:flex-start;border-top:1px solid #D9DED9;padding-top:16px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:700;width:48px">1</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:600">Find the vague verb</p><p class="small">“faster”, “prettier”, “do not break”</p></div></div>
+<div class="in" style="--i:1;display:flex;flex-direction:row;gap:24px;align-items:flex-start;border-top:1px solid #D9DED9;padding-top:16px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:700;width:48px">2</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:600">Search for 1 to 3 terms</p><p class="small">search.py takes English, Portuguese or German</p></div></div>
+<div class="in" style="--i:2;display:flex;flex-direction:row;gap:24px;align-items:flex-start;border-top:1px solid #D9DED9;padding-top:16px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:700;width:48px">3</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:600">Separate the neighbors</p><p class="small">debounce ≠ throttle, undo ≠ confirmation</p></div></div>
+<div class="in" style="--i:3;display:flex;flex-direction:row;gap:24px;align-items:flex-start;border-top:1px solid #D9DED9;padding-top:16px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:700;width:48px">4</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:600">Rewrite with a number</p><p class="small">250 ms, 6 s, p75, never “reasonable”</p></div></div>
+<div class="in" style="--i:4;display:flex;flex-direction:row;gap:24px;align-items:flex-start;border-top:1px solid #D9DED9;padding-top:16px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:700;width:48px">5</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:600">Close with the Verify</p><p class="small">a test the agent can run</p></div></div>
+</div>
+<div style="flex:1;background:#111412;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:20px">
+<p class="mono" style="color:#B9C4BD;font-size:24px">$ python3 scripts/search.py “do not let it charge twice”</p>
+<p class="mono" style="color:#B8F5D0;font-size:28px">Idempotency</p>
+<p class="mono" style="color:#FAFAF7;font-size:24px">smart: Make the charge endpoint idempotent: the client sends an Idempotency-Key per checkout; the server stores the first result for 24 h and returns it for any repeat.</p>
+<p class="mono" style="color:#B9C4BD;font-size:24px">verify: Fire the same request three times concurrently: one charge exists and all three responses are identical.</p>
+</div>
+</div>
+<aside>The skill has seven modes; this slide is the sharpening mode (Mode 6).</aside>
+</section>

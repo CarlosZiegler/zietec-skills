@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,11 +55,11 @@ html{scroll-padding-top:72px}pre,.scroll{overflow-x:auto}code{font-family:"JetBr
 </style>
 <header class="band hero">
  <div class="wrap">
-  <nav class="nav scroll" aria-label="Seções"><a href="#lentes">Lentes ao vivo</a><a href="#tracos">22 traços</a><a href="#faz">O que faz</a><a href="#anatomia">Anatomia</a><a href="#modos">Modos</a><a href="#onde">Onde entra</a><a href="#fontes">Fontes</a><a href="#termos">69 termos</a><a href="#glossario">Glossário</a><a href="#refs">Referências</a></nav>
-  <h1>right-word<span>A feature diz o que envolve. A skill aplica as decisões certas, cada uma com o teste que prova.</span></h1>
-  <p class="lead">Pagamento pede idempotency. Ação frequente pede optimistic UI. Excluir pede undo over confirm. App de campo pede local-first. Você só consegue pedir o que consegue nomear, e aqui cada nome é uma lente: pergunta, decisão e prova. Sem rodada de perguntas: a skill reconhece, decide pelo padrão e registra. Base: @poteto, @chenchengpro, @vineerpasam e o software-craft-glossary.</p>
+  <nav class="nav scroll" aria-label="Sections"><a href="#lenses">Live lenses</a><a href="#traits">22 traits</a><a href="#does">What it does</a><a href="#anatomy">Anatomy</a><a href="#modes">Modes</a><a href="#where">Where it fits</a><a href="#sources">Sources</a><a href="#terms">69 terms</a><a href="#glossary">Glossary</a><a href="#refs">References</a></nav>
+  <h1>right-word<span>The feature says what it involves. The skill applies the right decisions, each with the test that proves it.</span></h1>
+  <p class="lead">Payment asks for idempotency. A frequent action asks for optimistic UI. Deleting asks for undo over confirm. A field app asks for local-first. You can only ask for what you can name, and here each name is a lens: question, decision and proof. No round of questions: the skill recognizes, decides by the default and records. Base: @poteto, @chenchengpro, @vineerpasam and the software-craft-glossary.</p>
   <div class="stats" id="stats"></div>
-  <div class="tabs" role="tablist" aria-label="Exemplo por fonte" id="tabs"></div>
+  <div class="tabs" role="tablist" aria-label="Example per source" id="tabs"></div>
   <div class="rw fade" id="rw" aria-live="polite"></div>
   <p class="met" id="met"></p>
  </div>
@@ -79,24 +79,24 @@ html{scroll-padding-top:72px}pre,.scroll{overflow-x:auto}code{font-family:"JetBr
 .lr{border-top:1px solid var(--line);padding-top:10px;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 14px}
 .lr b{font:700 15px "Space Grotesk"}.lr p{font-size:15px}.lr .vf{grid-column:2;font-size:13px;color:var(--mut)}.lr .vf::before{content:"Verify · ";color:var(--acc);font-weight:600}
 .lr .tr{grid-column:1;font-size:12px;color:var(--mut)}
-.sempre{font-size:13px;color:var(--mut);margin-top:12px}
-.aberto{margin-top:12px;border-left:3px solid #e0a100;padding-left:10px;font-size:14px}
+.always{font-size:13px;color:var(--mut);margin-top:12px}
+.open{margin-top:12px;border-left:3px solid #e0a100;padding-left:10px;font-size:14px}
 .out pre{white-space:pre-wrap;font:13px/1.55 "JetBrains Mono",monospace;margin:0}
 @media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}.lr{grid-template-columns:minmax(0,1fr)}.lr .vf,.lr .tr{grid-column:1}}
 </style>
-<section class="band" id="lentes">
+<section class="band" id="lenses">
  <div class="wrap">
-  <h2>Lentes ao vivo: escreva uma feature</h2>
-  <p class="lead">É o mesmo algoritmo do <code>scripts/lentes.py</code>. Ele detecta os traços pelas palavras, aplica as lentes de cada traço com a decisão padrão e o Verify e junta as repetidas. Sem perguntas: só o que é irreversível e discutível sai em “Em aberto”, já com o padrão.</p>
+  <h2>Live lenses: write a feature</h2>
+  <p class="lead">It is the same algorithm as <code>scripts/lenses.py</code>. It detects the traits by the words (English, Portuguese or German), applies the lenses of each trait with the default decision and the Verify and merges the repeated ones. No questions: only what is irreversible and debatable comes out under “Open”, already with the default.</p>
   <div class="demo">
    <div>
-    <label for="feat" style="font-weight:600;font-size:15px">Feature, ticket ou nota de flow</label>
+    <label for="feat" style="font-weight:600;font-size:15px">Feature, ticket or flow note</label>
     <textarea id="feat" style="margin-top:8px"></textarea>
-    <div class="exs" id="exs" role="group" aria-label="Exemplos"></div>
+    <div class="exs" id="exs" role="group" aria-label="Examples"></div>
     <div class="trs" id="trs" aria-live="polite"></div>
    </div>
    <div class="out">
-    <div class="fmt" id="fmt" role="group" aria-label="Formato"></div>
+    <div class="fmt" id="fmt" role="group" aria-label="Format"></div>
     <div id="res" aria-live="polite"></div>
    </div>
   </div>
@@ -110,10 +110,10 @@ html{scroll-padding-top:72px}pre,.scroll{overflow-x:auto}code{font-family:"JetBr
 .tm ul{margin:0;padding-left:16px;font-size:14px}.tm li{margin:3px 0}.tm li b{font-weight:600}
 .tm .ab{font-size:12px;border-left:3px solid #e0a100;padding-left:8px;color:var(--mut)}
 </style>
-<section class="band" id="tracos">
+<section class="band" id="traits">
  <div class="wrap">
-  <h2>Os 22 traços e as lentes que cada um puxa</h2>
-  <p class="lead">Mais as lentes que valem sempre: em toda feature (job to be done, Kano, pit of success, escape hatch) e em toda revisão (paper cuts, friction log, let the layout explain, dogfooding, low floor high ceiling).</p>
+  <h2>The 22 traits and the lenses each one pulls</h2>
+  <p class="lead">Plus the lenses that always hold: in every feature (job to be done, Kano, pit of success, escape hatch) and in every review (paper cuts, friction log, let the layout explain, dogfooding, low floor high ceiling).</p>
   <div class="tmap" id="tmap"></div>
  </div>
 </section>
@@ -129,14 +129,14 @@ figure{margin:32px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10p
 .io .tag{font:600 12px Inter;color:var(--acc)}.io .mid .tag{color:#b8f5d0}
 @media(max-width:860px){.io{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="faz">
+<section class="band" id="does">
  <div class="wrap">
-  <h2>O que ela faz</h2>
-  <p class="lead">Entra um pedido do jeito que a gente fala. Sai o mesmo pedido com o nome técnico, uma regra com número, o que acontece na falha e um teste que um agente consegue rodar.</p>
+  <h2>What it does</h2>
+  <p class="lead">A request comes in the way people talk. The same request goes out with the technical name, a rule with a number, what happens on failure and a test an agent can run.</p>
   <div class="io">
-   <div class="c"><p class="tag">Entra</p><h3>O que você já escreve</h3><ul><li>Um épico do PRD ou uma história</li><li>A nota de um flow ou um ticket</li><li>Uma decisão de arquitetura a tomar</li><li>Uma mudança num fluxo que já existe</li><li>Uma URL para auditar, ou um pedido vago</li></ul></div>
-   <div class="c mid"><p class="tag">right-word</p><h3>Reconhece, decide, prova</h3><ol><li>Detecta os traços da feature (<code>lentes.py</code>)</li><li>Aplica as lentes com a decisão padrão</li><li>Deixa de fora o que não vale, com o motivo</li><li>Escreve onde vai ser lido: nota, ADR, critério</li><li>Fecha cada lente com o Verify</li></ol></div>
-   <div class="c"><p class="tag">Sai</p><h3>Decisões verificáveis</h3><ul><li>Notas de dev do flow, uma linha por lente</li><li>ADR com contexto, decisão e verificação</li><li>Critérios de aceite em checklist</li><li>O que entra e o que sai quando muda</li><li>Achados de UI e performance com evidência</li></ul></div>
+   <div class="c"><p class="tag">In</p><h3>What you already write</h3><ul><li>An epic of the PRD or a story</li><li>The note of a flow or a ticket</li><li>An architecture decision to make</li><li>A change to a flow that already exists</li><li>A URL to audit, or a vague request</li></ul></div>
+   <div class="c mid"><p class="tag">right-word</p><h3>Recognizes, decides, proves</h3><ol><li>Detects the traits of the feature (<code>lenses.py</code>)</li><li>Applies the lenses with the default decision</li><li>Leaves out what does not hold, with the reason</li><li>Writes where it will be read: note, ADR, criterion</li><li>Closes each lens with the Verify</li></ol></div>
+   <div class="c"><p class="tag">Out</p><h3>Verifiable decisions</h3><ul><li>Dev notes of the flow, one line per lens</li><li>ADR with context, decision and verification</li><li>Acceptance criteria as a checklist</li><li>What comes in and what leaves when it changes</li><li>UI and performance findings with evidence</li></ul></div>
   </div>
  </div>
 </section>
@@ -152,16 +152,16 @@ figure{margin:32px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10p
 .info .p{font:500 15px "JetBrains Mono";color:var(--acc)}.info dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;font-size:15px}.info dt{color:var(--mut)}.info dd{margin:0}
 @media(max-width:860px){.anat{grid-template-columns:minmax(0,1fr)}.info{position:static}}
 </style>
-<section class="band" id="anatomia">
+<section class="band" id="anatomy">
  <div class="wrap">
-  <h2>Anatomia: o que tem dentro</h2>
-  <p class="lead">Toque num arquivo para ver o que ele faz e quando o agente lê. Tudo sai de <code>termos.py</code>, a fonte única.</p>
+  <h2>Anatomy: what is inside</h2>
+  <p class="lead">Tap a file to see what it does and when the agent reads it. Everything comes from <code>terms.py</code>, the single source.</p>
   <div class="anat">
-   <div class="tree" id="tree" role="group" aria-label="Arquivos da skill"></div>
+   <div class="tree" id="tree" role="group" aria-label="Files of the skill"></div>
    <div class="info" id="info" aria-live="polite"></div>
   </div>
   <figure>
-   <svg class="dg" viewBox="0 0 1000 300" role="img" aria-label="As quatro fontes entram em termos.py, que gera as referências da skill, o glossário extra da Forja, esta página e o deck">
+   <svg class="dg" viewBox="0 0 1000 300" role="img" aria-label="The four sources go into terms.py, which generates the references of the skill, the extra glossary of Forja, this page and the deck">
     <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
     <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
      <g fill="none" stroke="currentColor" stroke-width="1.5">
@@ -175,19 +175,19 @@ figure{margin:32px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10p
       <path d="M480 150C545 150 545 185 608 185" marker-end="url(#a)"/><path d="M480 150C545 150 545 255 608 255" marker-end="url(#a)"/>
      </g>
      <rect x="330" y="110" width="150" height="80" rx="12" fill="#b8f5d0"/>
-     <text x="405" y="145" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="16" fill="#0b0b0b">termos.py</text>
-     <text x="405" y="166" text-anchor="middle" fill="#0b0b0b">69 termos</text>
-     <text x="26" y="50">@poteto · 12 palavras</text><text x="26" y="120">@chenchengpro · 43 novas</text>
-     <text x="26" y="190">@vineerpasam · 12 cards</text><text x="26" y="260">glossário · 113, ao lado</text>
-     <text x="626" y="50">references/termos/*.md · 9 grupos</text>
-     <text x="626" y="120">Forja · glossario/forja-extra.md · 54 termos</text>
-     <text x="626" y="190">assets/termos.json → esta página</text>
-     <text x="626" y="260">assets/deck → slides para compartilhar</text>
-     <text x="270" y="12" text-anchor="middle" font-size="12" opacity=".7">entra</text>
-     <text x="545" y="12" text-anchor="middle" font-size="12" opacity=".7">gerar.py --forja</text>
+     <text x="405" y="145" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="16" fill="#0b0b0b">terms.py</text>
+     <text x="405" y="166" text-anchor="middle" fill="#0b0b0b">69 terms</text>
+     <text x="26" y="50">@poteto · 12 words</text><text x="26" y="120">@chenchengpro · 43 new</text>
+     <text x="26" y="190">@vineerpasam · 12 cards</text><text x="26" y="260">glossary · 113, alongside</text>
+     <text x="626" y="50">references/terms/*.md · 9 groups</text>
+     <text x="626" y="120">Forja · glossary/forja-extra.md · 54 terms</text>
+     <text x="626" y="190">assets/terms.json → this page</text>
+     <text x="626" y="260">assets/deck → slides to share</text>
+     <text x="270" y="12" text-anchor="middle" font-size="12" opacity=".7">in</text>
+     <text x="545" y="12" text-anchor="middle" font-size="12" opacity=".7">generate.py --forja</text>
     </g>
    </svg>
-   <figcaption>Single source of truth: mude um termo em <code>termos.py</code>, rode <code>gerar.py --forja</code>, e a skill, a Forja, a página e o deck saem iguais. O glossário entra pontilhado porque fica copiado ao lado, sem mudanças.</figcaption>
+   <figcaption>Single source of truth: change a term in <code>terms.py</code>, run <code>generate.py --forja</code>, and the skill, Forja, the page and the deck come out the same. The glossary comes in dashed because it is copied alongside, unchanged.</figcaption>
   </figure>
  </div>
 </section>
@@ -202,18 +202,18 @@ figure{margin:32px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10p
 @media(max-width:1000px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="modos">
+<section class="band" id="modes">
  <div class="wrap">
-  <h2>Sete modos</h2>
-  <p class="lead">A skill escolhe o modo pelo que você está fazendo. Os três primeiros são o centro: planejar, decidir e mudar sem perder garantias.</p>
+  <h2>Seven modes</h2>
+  <p class="lead">The skill picks the mode by what you are doing. The first three are the center: planning, deciding and changing without losing guarantees.</p>
   <div class="modes">
-   <article class="md"><span class="n">1</span><h3>Lentes da feature</h3><p class="w">Planejar, especificar, quebrar em tarefas.</p><p>Detecta os traços, aplica as decisões e escreve plano, nota, critério ou ADR.</p><p class="ex">lentes.py -a epico.md --formato nota</p></article>
-   <article class="md"><span class="n">2</span><h3>Arquitetura e ADR</h3><p class="w">Stack, dados, fila, sync, provedor.</p><p>As lentes de sistema decidem: idempotency, linearizability, local-first, liveness, seam.</p><p class="ex">lentes.py "sync offline" --formato adr --adr 07</p></article>
-   <article class="md"><span class="n">3</span><h3>Mudar fluxo ou decisão</h3><p class="w">No repo, quando algo muda.</p><p>Compara antes e depois: APLICAR o que entra, REVISAR o que sai, atualizar ADR e LENTES.md.</p><p class="ex">lentes.py -a nova.md --antes antiga.md</p></article>
-   <article class="md"><span class="n">4</span><h3>Auditar UI e performance</h3><p class="w">Com a UI no ar ou em build.</p><p>Mede CLS, LCP, tarefas longas, pedidos repetidos, debounce, rótulos, números, tamanhos de fonte, grade de espaço e alvos de toque.</p><p class="ex">auditar.py http://localhost:3000 --mobile</p></article>
-   <article class="md"><span class="n">5</span><h3>Revisar</h3><p class="w">Tela, PR ou spec.</p><p>Cada achado: termo + evidência + ação, usando o Ask do termo como pergunta.</p><p class="ex">Information scent fraco: “Soluções” → “Devoluções e reembolsos”.</p></article>
-   <article class="md"><span class="n">6</span><h3>Afiar um pedido</h3><p class="w">Prompt ou ticket vago.</p><p>De 1 a 3 termos, com número, falha e Verify, antes e depois lado a lado.</p><p class="ex"><s>Retry if it fails.</s><br>Backoff with full jitter, cap 10 s, 5 tries.</p></article>
-   <article class="md"><span class="n">7</span><h3>Ensinar</h3><p class="w">Cards, slides, onboarding.</p><p>Nome, uma linha, “você já viu” e dumb → smart, com a fonte citada.</p><p class="ex">Coyote time · pular depois de sair da borda.</p></article>
+   <article class="md"><span class="n">1</span><h3>Lenses of the feature</h3><p class="w">Planning, specifying, breaking into tasks.</p><p>Detects the traits, applies the decisions and writes a plan, a note, criteria or an ADR.</p><p class="ex">lenses.py -a epic.md --format note</p></article>
+   <article class="md"><span class="n">2</span><h3>Architecture and ADR</h3><p class="w">Stack, data, queue, sync, provider.</p><p>The system lenses decide: idempotency, linearizability, local-first, liveness, seam.</p><p class="ex">lenses.py "offline sync" --format adr --adr 07</p></article>
+   <article class="md"><span class="n">3</span><h3>Changing a flow or a decision</h3><p class="w">In the repo, when something changes.</p><p>Compares before and after: APPLY what comes in, REVIEW what leaves, update the ADR and LENSES.md.</p><p class="ex">lenses.py -a new.md --before old.md</p></article>
+   <article class="md"><span class="n">4</span><h3>Auditing UI and performance</h3><p class="w">With the UI live or in a build.</p><p>Measures CLS, LCP, long tasks, repeated requests, debounce, labels, numbers, font sizes, the spacing grid and touch targets.</p><p class="ex">audit.py http://localhost:3000 --mobile</p></article>
+   <article class="md"><span class="n">5</span><h3>Reviewing</h3><p class="w">Screen, PR or spec.</p><p>Each finding: term + evidence + action, using the Ask of the term as the question.</p><p class="ex">Weak information scent: “Solutions” → “Returns and refunds”.</p></article>
+   <article class="md"><span class="n">6</span><h3>Sharpening a request</h3><p class="w">A vague prompt or ticket.</p><p>1 to 3 terms, with a number, the failure and a Verify, before and after side by side.</p><p class="ex"><s>Retry if it fails.</s><br>Backoff with full jitter, cap 10 s, 5 tries.</p></article>
+   <article class="md"><span class="n">7</span><h3>Teaching</h3><p class="w">Cards, slides, onboarding.</p><p>Name, one line, “you've met it” and dumb → smart, with the source cited.</p><p class="ex">Coyote time · jumping just after leaving the ledge.</p></article>
   </div>
  </div>
 </section>
@@ -225,15 +225,15 @@ figure{margin:32px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10p
 .ln pre{margin:0;background:#0b0b0b;color:#e8e8e6;border-radius:10px;padding:12px;font:13px/1.5 "JetBrains Mono",monospace}
 @media(max-width:900px){.lanes{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="onde">
+<section class="band" id="where">
  <div class="wrap">
-  <h2>Onde ela entra</h2>
-  <p class="lead">Ela só age onde estiver instalada. Fora da Forja, funciona sozinha em qualquer repo ou conversa.</p>
+  <h2>Where it fits</h2>
+  <p class="lead">It only acts where it is installed. Outside Forja, it works on its own in any repo or conversation.</p>
   <div class="lanes">
-   <article class="ln"><p class="k">Conta do Claude</p><h3>Skill instalada</h3><ul><li>Dispara quando você escreve um prompt, spec ou revisão</li><li>Também quando o pedido soa vago: “mais rápido”, “não quebrar”</li><li>Funciona no chat, nos artifacts e no Claude Code</li></ul></article>
-   <article class="ln"><p class="k">Repo do produto</p><h3>Para os agentes de código</h3><ul><li><code>instalar.py</code> copia para <code>.claude/skills/right-word</code></li><li>Bloco “Lentes” no <code>CLAUDE.md</code>, sem duplicar</li><li><code>LENTES.md</code>: registro por feature</li><li>Mudou fluxo ou decisão: <code>--antes</code>, ADR e Verify</li></ul><pre>python3 scripts/instalar.py \
-  ~/code/meu-produto</pre></article>
-   <article class="ln"><p class="k">Forja</p><h3>Pacote de produto</h3><ul><li>Depois do PRD: lentes de cada épico em <code>build/lentes.md</code></li><li>Notas de dev dos flows, estados e ADRs saem das lentes</li><li>Handoff com <code>LENTES.md</code> e a skill instalada no repo</li><li><code>glossario/forja-extra.md</code> com 54 termos</li></ul></article>
+   <article class="ln"><p class="k">Claude account</p><h3>Installed skill</h3><ul><li>Fires when you write a prompt, a spec or a review</li><li>Also when the request sounds vague: “faster”, “do not break”</li><li>Works in the chat, in artifacts and in Claude Code</li></ul></article>
+   <article class="ln"><p class="k">Product repo</p><h3>For the coding agents</h3><ul><li><code>install.py</code> copies to <code>.claude/skills/right-word</code></li><li>“Lenses” block in <code>CLAUDE.md</code>, without duplicating</li><li><code>LENSES.md</code>: record per feature</li><li>A flow or a decision changed: <code>--before</code>, ADR and Verify</li></ul><pre>python3 scripts/install.py \
+  ~/code/my-product</pre></article>
+   <article class="ln"><p class="k">Forja</p><h3>Product package</h3><ul><li>After the PRD: lenses of each epic in <code>build/lenses.md</code></li><li>Dev notes of the flows, states and ADRs come from the lenses</li><li>Handoff with <code>LENSES.md</code> and the skill installed in the repo</li><li><code>glossary/forja-extra.md</code> with 54 terms</li></ul></article>
   </div>
  </div>
 </section>
@@ -245,10 +245,10 @@ figure{margin:32px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10p
 .sc .ex{font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto;color:var(--ink)}.sc .ex b{display:block}
 @media(max-width:1000px){.src{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.src{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="fontes">
+<section class="band" id="sources">
  <div class="wrap">
-  <h2>As fontes</h2>
-  <p class="lead">O poteto dá a sensação, o @chenchengpro dá o produto, o @vineerpasam dá a engenharia e o layout, e o glossário dá a profundidade. O @noah_z_zhang divulgou o glossário como a skill que junta tudo.</p>
+  <h2>The sources</h2>
+  <p class="lead">@poteto gives the feel, @chenchengpro gives the product, @vineerpasam gives the engineering and the layout, and the glossary gives the depth. @noah_z_zhang published the glossary as the skill that gathers everything.</p>
   <div class="src" id="src"></div>
  </div>
 </section>
@@ -275,13 +275,13 @@ figure{margin:32px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10p
 .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}.tg span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mut)}
 .empty{padding:28px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:16px}
 </style>
-<section class="band" id="termos">
+<section class="band" id="terms">
  <div class="wrap">
-  <h2>Os 69 termos</h2>
-  <p class="lead">Nove grupos. Cada card tem a linha em português, o significado, onde você já viu, o pedido vago riscado, o pedido afiado, como provar, os vizinhos, onde a Forja usa e de onde veio.</p>
-  <div class="groups" id="groups" role="group" aria-label="Filtrar por grupo"></div>
-  <div class="tools"><input id="q" type="search" placeholder="Busque: cobrar duas vezes, lento, excluir, offline" aria-label="Buscar termo"></div>
-  <div class="tools" id="srcf" role="group" aria-label="Filtrar por fonte"></div>
+  <h2>The 69 terms</h2>
+  <p class="lead">Nine groups. Each card has the one-line gloss, the meaning, where you have met it, the vague request struck through, the sharp request, how to prove it, the neighbors, where Forja uses it and where it came from.</p>
+  <div class="groups" id="groups" role="group" aria-label="Filter by group"></div>
+  <div class="tools"><input id="q" type="search" placeholder="Search: charge twice, slow, delete, offline" aria-label="Search for a term"></div>
+  <div class="tools" id="srcf" role="group" aria-label="Filter by source"></div>
   <p class="cnt" id="cnt"></p>
   <div class="grid" id="grid"></div>
  </div>
@@ -293,11 +293,11 @@ figure{margin:32px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10p
 .gs .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:0 24px}
 .gr{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.gr b{display:block;font-size:15px}.gr span{color:var(--mut)}
 </style>
-<section class="band" id="glossario">
+<section class="band" id="glossary">
  <div class="wrap">
-  <h2>Por baixo: os 113 termos do glossário</h2>
-  <p class="lead">O software-craft-glossary (MIT) vem inteiro dentro da skill, em <code>references/glossario/</code>, com Meaning · Use · Ask · Moves · Verify · Adjacent. Aqui está o índice com o significado de cada um, no texto original.</p>
-  <div class="tools"><input id="gq" type="search" placeholder="Busque no glossário: retry, focus, cache" aria-label="Buscar no glossário"></div>
+  <h2>Underneath: the 113 terms of the glossary</h2>
+  <p class="lead">The software-craft-glossary (MIT) comes whole inside the skill, in <code>references/glossary/</code>, with Meaning · Use · Ask · Moves · Verify · Adjacent. Here is the index with the meaning of each one, in the original text.</p>
+  <div class="tools"><input id="gq" type="search" placeholder="Search the glossary: retry, focus, cache" aria-label="Search the glossary"></div>
   <p class="cnt" id="gcnt"></p>
   <div class="gl" id="gl"></div>
  </div>
@@ -311,13 +311,13 @@ figure{margin:32px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10p
 </style>
 <section class="band" style="background:var(--mint);color:#0b0b0b;border:0">
  <div class="wrap">
-  <h2>As regras</h2>
+  <h2>The rules</h2>
   <div class="rules">
-   <div><b>1 a 3 termos</b>Dez termos num prompt é ruído.</div>
-   <div><b>Sempre com Verify</b>Termo sem teste não prova nada.</div>
-   <div><b>Fora da tela</b>O usuário lê “Desfazer”, não “undo over confirm”.</div>
-   <div><b>Com números</b>“200 ms ease-out”, não “suave”.</div>
-   <div><b>Sem inventar</b>Sem termo? Descreva o comportamento.</div>
+   <div><b>1 to 3 terms</b>Ten terms in a prompt is noise.</div>
+   <div><b>Always with a Verify</b>A term without a test proves nothing.</div>
+   <div><b>Off the screen</b>The user reads “Undo”, not “undo over confirm”.</div>
+   <div><b>With numbers</b>“200 ms ease-out”, not “smooth”.</div>
+   <div><b>No inventing</b>No term? Describe the behavior.</div>
   </div>
  </div>
 </section>
@@ -331,37 +331,37 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px
 </style>
 <section class="band" id="refs">
  <div class="wrap">
-  <h2>Fontes e referências</h2>
-  <div class="refs"><div><h3 style="margin-bottom:8px">As fontes</h3><ul id="fl"></ul></div><div><h3 style="margin-bottom:8px">Por termo</h3><ul id="rl"></ul></div></div>
-  <p class="note">Dos 57 termos do @chenchengpro, 43 viraram entrada própria; os outros já estavam no glossário (mapa em <code>references/fontes.md</code>). As definições, os exemplos e os prompts dos 66 termos foram escritos para a skill, sem copiar os posts. O índice do glossário usa o texto original, sob licença MIT.</p>
+  <h2>Sources and references</h2>
+  <div class="refs"><div><h3 style="margin-bottom:8px">The sources</h3><ul id="fl"></ul></div><div><h3 style="margin-bottom:8px">Per term</h3><ul id="rl"></ul></div></div>
+  <p class="note">Of the 57 terms of @chenchengpro, 43 became an entry of their own; the others were already in the glossary (map in <code>references/sources.md</code>). The definitions, the examples and the prompts of the 69 terms were written for the skill, without copying the posts. The glossary index uses the original text, under the MIT license.</p>
  </div>
 </section>
-<footer>right-word · zietec-skills · skills/product/right-word · gerado de termos.py · as lentes desta página usam o mesmo algoritmo do lentes.py</footer>
+<footer>right-word · zietec-skills · skills/product/right-word · generated from terms.py · the lenses on this page use the same algorithm as lenses.py</footer>
 
 <script>
 {
 const D=__DATA__;
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const T=D.termos,G=D.glossario,byName=Object.fromEntries(T.map(t=>[t.term,t]));
-const SRC={poteto:'@poteto',"57":'@chenchengpro',cards:'@vineerpasam · código',ui:'@vineerpasam · UI'};
-const gname=id=>D.grupos.find(x=>x[0]===id)[1];
+const T=D.terms,G=D.glossary,byName=Object.fromEntries(T.map(t=>[t.term,t]));
+const SRC={poteto:'@poteto',"57":'@chenchengpro',cards:'@vineerpasam · code',ui:'@vineerpasam · UI'};
+const gname=id=>D.groups.find(x=>x[0]===id)[1];
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 
-document.getElementById('stats').innerHTML=[[D.gatilhos.length,'traços de feature'],[T.length,'lentes'],[7,'modos'],[G.length,'termos no glossário'],[5,'fontes']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+document.getElementById('stats').innerHTML=[[D.triggers.length,'feature traits'],[T.length,'lenses'],[7,'modes'],[G.length,'terms in the glossary'],[5,'sources']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
 
 const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#0b0b0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ex=[["poteto","@poteto · coyote time"],["57","@chenchengpro · undo over confirm"],["cards","@vineerpasam · idempotency"],["ui","@vineerpasam · whitespace"]];
 const tabs=document.getElementById('tabs');
 tabs.innerHTML=ex.map(([k,l],i)=>`<button class="tab" role="tab" aria-selected="${i?'false':'true'}" data-k="${k}">${e(l)}</button>`).join('');
 function show(k){
- const t=byName[D.destaques[k]];
+ const t=byName[D.highlights[k]];
  for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.k===k);
  const rw=document.getElementById('rw');rw.classList.remove('fade');void rw.offsetWidth;rw.classList.add('fade');
- rw.innerHTML=`<div class="st dumb"><small>Pedido vago</small><p class="q">${e(t.dumb)}</p></div><div class="ar">${arrow}</div>
- <div class="st term"><small>Termo</small><b>${e(t.term)}</b><span>${e(t.pt)}</span></div><div class="ar">${arrow}</div>
- <div class="st"><small>Pedido afiado</small><p class="q">${e(t.smart)}</p></div><div class="ar">${arrow}</div>
- <div class="st ver"><small>Como provar</small><p style="font-size:15px">${e(t.verify)}</p></div>`;
- document.getElementById('met').innerHTML=`<b>Você já viu:</b> ${e(t.met)}`;
+ rw.innerHTML=`<div class="st dumb"><small>Vague request</small><p class="q">${e(t.dumb)}</p></div><div class="ar">${arrow}</div>
+ <div class="st term"><small>Term</small><b>${e(t.term)}</b><span>${e(t.gloss)}</span></div><div class="ar">${arrow}</div>
+ <div class="st"><small>Sharp request</small><p class="q">${e(t.smart)}</p></div><div class="ar">${arrow}</div>
+ <div class="st ver"><small>How to prove it</small><p style="font-size:15px">${e(t.verify)}</p></div>`;
+ document.getElementById('met').innerHTML=`<b>You've met it:</b> ${e(t.met)}`;
 }
 tabs.addEventListener('click',ev=>{const b=ev.target.closest('.tab');if(b)show(b.dataset.k)});
 tabs.addEventListener('keydown',ev=>{if(!['ArrowLeft','ArrowRight'].includes(ev.key))return;const bs=[...tabs.children];let i=bs.indexOf(document.activeElement);if(i<0)return;i=(i+(ev.key==='ArrowRight'?1:bs.length-1))%bs.length;bs[i].focus();show(bs[i].dataset.k)});
@@ -369,33 +369,33 @@ show('poteto');
 
 const FILES=[
  ['right-word/','',null],
- ['├─ SKILL.md','','O manual da skill: quando disparar, os 4 modos, o molde smart e as 5 regras.|Sempre, quando a skill dispara.|Português, termos em inglês.'],
- ['├─ README.md','','Para humanos: o que é, de onde vem, como regenerar.|Ao instalar ou mexer.|—'],
+ ['├─ SKILL.md','','The manual of the skill: when to fire, the 7 modes, the smart mold and the rules.|Always, when the skill fires.|English; the user may write in any language.'],
+ ['├─ README.md','','For humans: what it is, where it comes from, how to regenerate.|When installing or changing it.|—'],
  ['├─ scripts/','',null],
- ['│  ├─ termos.py','',`A fonte única: ${T.length} termos com pt, meaning, ask, met, dumb, smart, verify, adj e forja; os ${D.gatilhos.length} traços com as decisões; fontes e o mapa da lista de 57.|Só para mudar ou acrescentar termos.|Rode gerar.py depois.`],
- ['│  ├─ gerar.py','','Gera as referências por grupo, fontes.md, termos.json (com o índice do glossário) e, com --forja, o forja-extra.md da Forja.|Depois de mudar termos.py.|python3 scripts/gerar.py --forja'],
- ['│  ├─ lentes.py','','Lê a feature, detecta os traços e aplica as lentes com decisão padrão e Verify. Formatos: plano, nota, adr, criterios, json; --antes compara versões.|Modos 1, 2 e 3: toda feature, ADR e mudança.|python3 scripts/lentes.py -a epico.md --formato nota'],
- ['│  ├─ auditar.py','','Abre a página com Playwright e mede CLS, LCP, tarefas longas, pedidos repetidos, debounce da busca, rótulos genéricos, tabular-nums, tamanhos de fonte (type scale), grade de espaço (8-point grid) e alvos de toque. Sai com 1 se houver FAIL.|Modo 4, com a UI no ar.|python3 scripts/auditar.py URL --mobile --busca "#q"'],
- ['│  ├─ instalar.py','','Copia a skill para .claude/skills/right-word de um repo e mantém o bloco Lentes no CLAUDE.md, mais o LENTES.md.|Uma vez por repo de produto; de novo para atualizar.|python3 scripts/instalar.py ~/code/produto'],
- ['│  └─ buscar.py','','Acha candidatos a partir das palavras do pedido, em português ou inglês, e imprime dumb, smart e verify.|Modo 1, passo 2.|python3 scripts/buscar.py "o app às vezes trava"'],
+ ['│  ├─ terms.py','',`The single source: ${T.length} terms with gloss, meaning, ask, met, dumb, smart, verify, adj and forja; the ${D.triggers.length} traits with the decisions; sources and the map of the list of 57.|Only to change or add terms.|Run generate.py afterwards.`],
+ ['│  ├─ generate.py','','Generates the references per group, lenses.md, sources.md, terms.json (with the glossary index) and, with --forja, the forja-extra.md of Forja.|After changing terms.py.|python3 scripts/generate.py --forja'],
+ ['│  ├─ lenses.py','','Reads the feature, detects the traits and applies the lenses with the default decision and the Verify. Formats: plan, note, adr, criteria, json; --before compares versions.|Modes 1, 2 and 3: every feature, ADR and change.|python3 scripts/lenses.py -a epic.md --format note'],
+ ['│  ├─ audit.py','','Opens the page with Playwright and measures CLS, LCP, long tasks, repeated requests, the debounce of the search, generic labels, tabular-nums, font sizes (type scale), the spacing grid (8-point grid) and touch targets. Exits with 1 if there is a FAIL.|Mode 4, with the UI live.|python3 scripts/audit.py URL --mobile --search "#q"'],
+ ['│  ├─ install.py','','Copies the skill to .claude/skills/right-word of a repo and keeps the Lenses block in CLAUDE.md, plus LENSES.md.|Once per product repo; again to update.|python3 scripts/install.py ~/code/product'],
+ ['│  └─ search.py','','Finds candidates from the words of the request, in English, Portuguese or German, and prints dumb, smart and verify.|Mode 6, step 2.|python3 scripts/search.py "the app sometimes freezes"'],
  ['├─ references/','',null],
- ['│  ├─ termos/README.md','','Índice: uma linha por grupo com os nomes dos termos.|Sempre primeiro, antes de abrir um grupo.|Gerado.'],
- ['│  ├─ termos/<grupo>.md','',`Um arquivo por grupo (${D.grupos.map(g=>g[0]).join(', ')}), cada termo com Meaning, You've met it, Dumb, Smart, Verify, Adjacent e Source.|Só o grupo que o pedido toca.|Gerado.`],
- ['│  ├─ lentes.md','',`O mapa traço → lentes: ${D.gatilhos.length} traços com as palavras que acionam e a decisão padrão, mais as lentes de sempre.|Para ver ou ajustar uma decisão padrão.|Gerado.`],
- ['│  ├─ fontes.md','','Os 4 posts com link e autor, o glossário, as referências por termo e onde estão os termos da lista de 57 que já existiam.|Ao citar, ensinar ou montar material.|Gerado.'],
- ['│  └─ glossario/','',`O software-craft-glossary inteiro (MIT): ${G.length} termos em 13 seções, com Use, Ask e Moves.|Quando o termo pede mais fundo ou não está nos 66.|Copiado sem mudanças.`],
+ ['│  ├─ terms/README.md','','Index: one line per group with the names of the terms.|Always first, before opening a group.|Generated.'],
+ ['│  ├─ terms/<group>.md','',`One file per group (${D.groups.map(g=>g[0]).join(', ')}), each term with Meaning, You've met it, Dumb, Smart, Verify, Adjacent and Source.|Only the group the request touches.|Generated.`],
+ ['│  ├─ lenses.md','',`The trait → lenses map: ${D.triggers.length} traits with the words that trigger them and the default decision, plus the Always lenses.|To see or adjust a default decision.|Generated.`],
+ ['│  ├─ sources.md','','The 4 posts with link and author, the glossary, the references per term and where the terms of the list of 57 that already existed are.|When quoting, teaching or building material.|Generated.'],
+ ['│  └─ glossary/','',`The whole software-craft-glossary (MIT): ${G.length} terms in 13 sections, with Use, Ask and Moves.|When the term asks for more depth or is not among the ${T.length}.|Copied unchanged.`],
  ['└─ assets/','',null],
- ['   ├─ termos.json','','Os termos, os grupos, as fontes e o índice do glossário, para a página e o deck.|Pela página.|Gerado.'],
- ['   ├─ pagina/modelo.html','','Esta página: o build troca o marcador de dados pelo termos.json.|Para republicar.|—'],
- ['   └─ deck/project/','','O deck no formato do Claude Slides.|Para compartilhar com o time.|Exporta em PDF.'],
- ['tests/rodar.py','','Testes: detecção de traços (sem falso positivo), formatos, mudança, instalação e a auditoria em duas páginas, uma boa e uma ruim.|Depois de mexer em termos ou scripts.|python3 tests/rodar.py'],
+ ['   ├─ terms.json','','The terms, the groups, the sources and the glossary index, for the page and the deck.|By the page.|Generated.'],
+ ['   ├─ page/template.html','','This page: the build replaces the data marker with terms.json.|To republish.|—'],
+ ['   └─ deck/project/','','The deck in the Claude Slides format.|To share with the team.|Exports to PDF.'],
+ ['tests/run.py','','Tests: trait detection (no false positive), formats, change, install and the audit on two pages, a good one and a bad one.|After touching terms or scripts.|python3 tests/run.py'],
 ];
 const tree=document.getElementById('tree'),info=document.getElementById('info');
 tree.innerHTML=FILES.map(([p,_,d],i)=>d?`<button data-i="${i}" aria-pressed="false">${e(p)}</button>`:`<span class="d" style="display:block;padding:0 8px;white-space:pre">${e(p)}</span>`).join('');
 function pick(i){
  for(const b of tree.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.i==i);
  const [p,,d]=FILES[i];const [what,when,note]=d.split('|');
- info.innerHTML=`<p class="p">${e(p.replace(/^[│├└─\s]+/,''))}</p><dl><dt>O que é</dt><dd>${e(what)}</dd><dt>Quando lê</dt><dd>${e(when)}</dd><dt>Nota</dt><dd><code>${e(note)}</code></dd></dl>`;
+ info.innerHTML=`<p class="p">${e(p.replace(/^[│├└─\s]+/,''))}</p><dl><dt>What it is</dt><dd>${e(what)}</dd><dt>When it is read</dt><dd>${e(when)}</dd><dt>Note</dt><dd><code>${e(note)}</code></dd></dl>`;
 }
 tree.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)pick(+b.dataset.i)});
 pick(1);
@@ -404,60 +404,60 @@ pick(1);
 const SUF="(?:s|es|a|o|as|os|e|ar|er|ir|ado|ada|ados|adas|ando|endo|ao|oes|acao|acoes|cao|coes|ia|ias|ing|ed|ion|ions|ive|ation|ations|or|ores)?";
 const nz=x=>' '+String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')+' ';
 const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const RX=D.gatilhos.map(g=>g.chaves.map(k=>[k,new RegExp('(?<![a-z0-9])'+esc(nz(k).trim())+SUF+'(?![a-z0-9])')]));
-function detect(txt){const t=nz(txt);return D.gatilhos.map((g,i)=>[g,RX[i].filter(([k,r])=>r.test(t)).map(([k])=>k)]).filter(([g,h])=>h.length)}
-function merge(ach){const seen={},out=[];for(const [g] of ach)for(const [term,dec] of g.lentes){if(seen[term]){seen[term].tr.push(g.nome);continue}seen[term]={term,dec,tr:[g.nome]};out.push(seen[term])}return out}
-const EXS=[['Landing feia','Redesign da landing: está feia, apertada e com fonte de todo tamanho.'],['Pagamento','Checkout com Pix e cartão; o cliente pode pedir reembolso pelo app.'],['App de campo','Equipe de campo registra a obra com fotos, sem internet, e sincroniza quando voltar a rede.'],['Lista de tarefas','Lista de tarefas com busca e filtro; marcar como concluída e excluir em massa.'],['Agenda','Aluno reserva horário com o personal; vagas limitadas por horário.'],['Integração','Importar clientes do Google via OAuth e receber webhooks de pagamento do Stripe.'],['Migração','Migrar o cálculo de comissão para o novo modelo de preços, com rollout gradual.']];
-let fmt='plano';
+const RX=D.triggers.map(g=>g.keys.map(k=>[k,new RegExp('(?<![a-z0-9])'+esc(nz(k).trim())+SUF+'(?![a-z0-9])')]));
+function detect(txt){const t=nz(txt);return D.triggers.map((g,i)=>[g,RX[i].filter(([k,r])=>r.test(t)).map(([k])=>k)]).filter(([g,h])=>h.length)}
+function merge(ach){const seen={},out=[];for(const [g] of ach)for(const [term,dec] of g.lenses){if(seen[term]){seen[term].tr.push(g.name);continue}seen[term]={term,dec,tr:[g.name]};out.push(seen[term])}return out}
+const EXS=[['Ugly landing','Redesign of the landing: it is ugly, cramped and has fonts of every size.'],['Payment','Checkout with card and Pix; the customer can ask for a refund in the app.'],['Field app','The field crew logs the work with photos, with no internet, and syncs when the network comes back.'],['Task list','Task list with search and filter; mark as done and delete in bulk.'],['Booking','The student books a slot with the trainer; limited spots per slot.'],['Integration','Import customers from Google via OAuth and receive payment webhooks from Stripe.'],['Migration','Migrate the commission calculation to the new pricing model, with a gradual rollout.']];
+let fmt='plan';
 const feat=document.getElementById('feat');feat.value=EXS[0][1];
 document.getElementById('exs').innerHTML=EXS.map(([l],i)=>`<button class="chip" data-i="${i}" aria-pressed="${i?'false':'true'}">${e(l)}</button>`).join('');
-document.getElementById('fmt').innerHTML=[['plano','Plano'],['nota','Nota de flow'],['criterios','Critérios'],['adr','ADR']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==='plano'}">${e(l)}</button>`).join('');
+document.getElementById('fmt').innerHTML=[['plan','Plan'],['note','Flow note'],['criteria','Criteria'],['adr','ADR']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==='plan'}">${e(l)}</button>`).join('');
 function runL(){
  const ach=detect(feat.value),ls=merge(ach);
- document.getElementById('trs').innerHTML=ach.length?ach.map(([g,h])=>`<span>${e(g.nome)} <small>· ${e(h.join(', '))}</small></span>`).join(''):'<span style="background:var(--card);color:var(--mut)">Nenhum traço: diga o que a feature faz (paga, lista, exclui, sincroniza…)</span>';
+ document.getElementById('trs').innerHTML=ach.length?ach.map(([g,h])=>`<span>${e(g.name)} <small>· ${e(h.join(', '))}</small></span>`).join(''):'<span style="background:var(--card);color:var(--mut)">No trait: say what the feature does (pays, lists, deletes, syncs…)</span>';
  const res=document.getElementById('res');
- if(!ls.length){res.innerHTML='<p class="empty">Sem traço, sem lente. As de sempre continuam: job to be done, Kano, pit of success, escape hatch.</p>';return}
- const ab=ach.filter(([g])=>g.aberto).map(([g])=>g.aberto);
- if(fmt==='plano'){
+ if(!ls.length){res.innerHTML='<p class="empty">No trait, no lens. The Always ones still hold: job to be done, Kano, pit of success, escape hatch.</p>';return}
+ const ab=ach.filter(([g])=>g.open).map(([g])=>g.open);
+ if(fmt==='plan'){
   res.innerHTML=`<div class="ls">${ls.map(l=>`<div class="lr"><b>${e(l.term)}</b><p>${e(l.dec)}</p><span class="tr">${e(l.tr.join(' · '))}</span><p class="vf">${e(byName[l.term].verify)}</p></div>`).join('')}</div>`+
-  (ab.length?`<p class="aberto"><b>Em aberto (padrão adotado):</b> ${ab.map(e).join(' ')}</p>`:'')+
-  `<p class="sempre">Sempre: ${D.sempre_feature.map(x=>e(x[0])).join(' · ')}</p>`;
- }else if(fmt==='nota'){
+  (ab.length?`<p class="open"><b>Open (default already chosen):</b> ${ab.map(e).join(' ')}</p>`:'')+
+  `<p class="always">Always: ${D.always_feature.map(x=>e(x[0])).join(' · ')}</p>`;
+ }else if(fmt==='note'){
   res.innerHTML=`<pre>${ls.map(l=>e(`${l.term}: ${l.dec} Verify: ${byName[l.term].verify}`)).join('\n\n')}</pre>`;
- }else if(fmt==='criterios'){
+ }else if(fmt==='criteria'){
   res.innerHTML=`<pre>${ls.map(l=>e(`- [ ] ${l.term}: ${byName[l.term].verify}`)).join('\n')}</pre>`;
  }else{
-  const tr=ach.map(([g])=>g.nome.toLowerCase()).join(', ');
-  res.innerHTML=`<pre>${e(`## ADR-XX: ${(()=>{const f=feat.value.split(/[.;]/)[0].trim();return f.length<=70?f:f.slice(0,70).replace(/\s+\S*$/,'')+'…'})()}\n\nContexto. A feature envolve: ${tr}.\n\nDecisão.\n${ls.map(l=>`- ${l.term}: ${l.dec}`).join('\n')}${ab.length?`\n\nEm aberto (padrão adotado).\n${ab.map(x=>'- '+x).join('\n')}`:''}\n\nConsequências.\n- (+) ${ls.map(l=>l.term).join(', ')} ficam garantidos por teste.\n- (−) [completar: custo de cada decisão]\n\nVerificação.\n${ls.map(l=>`- ${l.term}: ${byName[l.term].verify}`).join('\n')}`)}</pre>`;
+  const tr=ach.map(([g])=>g.name.toLowerCase()).join(', ');
+  res.innerHTML=`<pre>${e(`## ADR-XX: ${(()=>{const f=feat.value.split(/[.;]/)[0].trim();return f.length<=70?f:f.slice(0,70).replace(/\s+\S*$/,'')+'…'})()}\n\nContext. The feature involves: ${tr}.\n\nDecision.\n${ls.map(l=>`- ${l.term}: ${l.dec}`).join('\n')}${ab.length?`\n\nOpen (default already chosen).\n${ab.map(x=>'- '+x).join('\n')}`:''}\n\nConsequences.\n- (+) ${ls.map(l=>l.term).join(', ')} are guaranteed by a test.\n- (−) [fill in: the cost of each decision]\n\nVerification.\n${ls.map(l=>`- ${l.term}: ${byName[l.term].verify}`).join('\n')}`)}</pre>`;
  }
 }
 feat.addEventListener('input',()=>{for(const c of document.getElementById('exs').children)c.setAttribute('aria-pressed','false');runL()});
 document.getElementById('exs').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;feat.value=EXS[+b.dataset.i][1];for(const c of b.parentElement.children)c.setAttribute('aria-pressed',c===b);runL()});
 document.getElementById('fmt').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;fmt=b.dataset.f;for(const c of b.parentElement.children)c.setAttribute('aria-pressed',c===b);runL()});
 runL();
-document.getElementById('tmap').innerHTML=D.gatilhos.map(g=>`<article class="tm"><h3>${e(g.nome)}</h3><p class="k">${e(g.chaves.slice(0,7).join(' · '))}…</p><ul>${g.lentes.map(([t,d])=>`<li><b>${e(t)}</b>: ${e(d)}</li>`).join('')}</ul>${g.aberto?`<p class="ab">Em aberto: ${e(g.aberto)}</p>`:''}</article>`).join('');
+document.getElementById('tmap').innerHTML=D.triggers.map(g=>`<article class="tm"><h3>${e(g.name)}</h3><p class="k">${e(g.keys.slice(0,7).join(' · '))}…</p><ul>${g.lenses.map(([t,d])=>`<li><b>${e(t)}</b>: ${e(d)}</li>`).join('')}</ul>${g.open?`<p class="ab">Open: ${e(g.open)}</p>`:''}</article>`).join('');
 
 const cnt=k=>T.filter(t=>t.src.includes(k)).length;
-const cards=[['poteto',cnt('poteto'),'@poteto','“Learn new words”: palavras de jogo, animação e sistemas que mudam o que você consegue pedir.',D.destaques.poteto],
- ['57',cnt('57'),'@chenchengpro','“57 words”, em resposta ao poteto: produto, movimento, texto e julgamento, em 8 grupos.',D.destaques['57']],
- ['cards',cnt('cards')+cnt('ui'),'@vineerpasam','Duas séries de cards dumb → smart: código (“AI slop into production code”) e UI (“stop AI from building ugly UIs”).',D.destaques.cards],
- ['glossario',G.length,'software-craft-glossary','Profundidade por termo: Use, Ask, Moves, Verify. MIT, divulgado pelo @noah_z_zhang.',null]];
-document.getElementById('src').innerHTML=cards.map(([k,n,h,p,x])=>{const t=x&&byName[x];return `<article class="sc"><span class="n">${e(n)}</span><h3>${e(h)}</h3><p>${e(p)}</p><div class="ex">${t?`<b>${e(t.term)}</b>${e(t.pt)}`:'<b>Ex.: Linearizability</b>Parece que só existe uma cópia, atualizada na hora.'}</div></article>`}).join('');
+const cards=[['poteto',cnt('poteto'),'@poteto','“Learn new words”: words from games, animation and systems that change what you can ask for.',D.highlights.poteto],
+ ['57',cnt('57'),'@chenchengpro','“57 words”, in reply to poteto: product, motion, copy and judgment, in 8 groups.',D.highlights['57']],
+ ['cards',cnt('cards')+cnt('ui'),'@vineerpasam','Two series of dumb → smart cards: code (“AI slop into production code”) and UI (“stop AI from building ugly UIs”).',D.highlights.cards],
+ ['glossary',G.length,'software-craft-glossary','Depth per term: Use, Ask, Moves, Verify. MIT, published by @noah_z_zhang.',null]];
+document.getElementById('src').innerHTML=cards.map(([k,n,h,p,x])=>{const t=x&&byName[x];return `<article class="sc"><span class="n">${e(n)}</span><h3>${e(h)}</h3><p>${e(p)}</p><div class="ex">${t?`<b>${e(t.term)}</b>${e(t.gloss)}`:'<b>E.g.: Linearizability</b>It looks as if there is only one copy, updated at once.'}</div></article>`}).join('');
 
-let g='todos',sf='todas',q='';
+let g='all',sf='all',q='';
 const groups=document.getElementById('groups');
-groups.innerHTML=[['todos','Todos',D.grupos.length+' grupos',T.length]].concat(D.grupos.map(x=>[x[0],x[1],x[2],T.filter(t=>t.g===x[0]).length])).map(([k,l,s,n])=>`<button class="gb" aria-pressed="${k==='todos'}" data-g="${k}"><b>${e(l)} · ${n}</b><span>${e(s)}</span></button>`).join('');
+groups.innerHTML=[['all','All',D.groups.length+' groups',T.length]].concat(D.groups.map(x=>[x[0],x[1],x[2],T.filter(t=>t.g===x[0]).length])).map(([k,l,s,n])=>`<button class="gb" aria-pressed="${k==='all'}" data-g="${k}"><b>${e(l)} · ${n}</b><span>${e(s)}</span></button>`).join('');
 const srcf=document.getElementById('srcf');
-srcf.innerHTML=[['todas','Todas as fontes']].concat(Object.entries(SRC)).map(([k,l])=>`<button class="chip" aria-pressed="${k==='todas'}" data-s="${k}">${e(l)}</button>`).join('');
+srcf.innerHTML=[['all','All sources']].concat(Object.entries(SRC)).map(([k,l])=>`<button class="chip" aria-pressed="${k==='all'}" data-s="${k}">${e(l)}</button>`).join('');
 function render(){
  const ws=norm(q).split(/\s+/).filter(w=>w.length>2);
- const list=T.filter(t=>(g==='todos'||t.g===g)&&(sf==='todas'||t.src.includes(sf))&&(!ws.length||ws.some(w=>norm([t.term,t.pt,t.meaning,t.met,t.dumb,t.adj].join(' ')).includes(w))));
- document.getElementById('cnt').textContent=`${list.length} de ${T.length} termos`;
- document.getElementById('grid').innerHTML=list.length?list.map(t=>`<article class="tc"><h3>${e(t.term)}</h3><p class="pt">${e(t.pt)}</p><p class="en">${e(t.meaning)}</p>
-  <p class="m"><b>Você já viu:</b> ${e(t.met)}</p><p class="d">${e(t.dumb)}</p><p class="s">${e(t.smart)}</p>
-  <p class="v"><b>Verify.</b> ${e(t.verify)}</p><p class="a"><b>Vizinhos.</b> ${e(t.adj)}</p><p class="f"><b>Na Forja.</b> ${e(t.forja)}</p>
-  <div class="tg">${t.src.map(s=>`<span>${e(SRC[s])}</span>`).join('')}<span>${e(gname(t.g))}</span>${t.gl?`<span>+ glossário</span>`:''}</div></article>`).join('')
-  :'<p class="empty">Nenhum termo com essas palavras. Tente o comportamento: “salvar”, “duas vezes”, “lento”.</p>';
+ const list=T.filter(t=>(g==='all'||t.g===g)&&(sf==='all'||t.src.includes(sf))&&(!ws.length||ws.some(w=>norm([t.term,t.gloss,t.meaning,t.met,t.dumb,t.adj].join(' ')).includes(w))));
+ document.getElementById('cnt').textContent=`${list.length} of ${T.length} terms`;
+ document.getElementById('grid').innerHTML=list.length?list.map(t=>`<article class="tc"><h3>${e(t.term)}</h3><p class="pt">${e(t.gloss)}</p><p class="en">${e(t.meaning)}</p>
+  <p class="m"><b>You've met it:</b> ${e(t.met)}</p><p class="d">${e(t.dumb)}</p><p class="s">${e(t.smart)}</p>
+  <p class="v"><b>Verify.</b> ${e(t.verify)}</p><p class="a"><b>Neighbors.</b> ${e(t.adj)}</p><p class="f"><b>In Forja.</b> ${e(t.forja)}</p>
+  <div class="tg">${t.src.map(s=>`<span>${e(SRC[s])}</span>`).join('')}<span>${e(gname(t.g))}</span>${t.gl?`<span>+ glossary</span>`:''}</div></article>`).join('')
+  :'<p class="empty">No term with those words. Try the behavior: “save”, “twice”, “slow”.</p>';
 }
 groups.addEventListener('click',ev=>{const b=ev.target.closest('.gb');if(!b)return;g=b.dataset.g;for(const c of groups.children)c.setAttribute('aria-pressed',c===b);render()});
 srcf.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;sf=b.dataset.s;for(const c of srcf.children)c.setAttribute('aria-pressed',c===b);render()});
@@ -467,16 +467,16 @@ render();
 function renderG(){
  const ws=norm(document.getElementById('gq').value).split(/\s+/).filter(w=>w.length>2);
  const list=G.filter(x=>!ws.length||ws.some(w=>norm(x.term+' '+x.meaning+' '+x.sec).includes(w)));
- document.getElementById('gcnt').textContent=`${list.length} de ${G.length} termos`;
+ document.getElementById('gcnt').textContent=`${list.length} of ${G.length} terms`;
  const secs=[...new Set(list.map(x=>x.sec))];
- document.getElementById('gl').innerHTML=secs.length?secs.map(s=>`<div class="gs"><h3>${e(s)}</h3><div class="rows">${list.filter(x=>x.sec===s).map(x=>`<div class="gr"><b>${e(x.term)}</b><span>${e(x.meaning)}</span></div>`).join('')}</div></div>`).join(''):'<p class="empty">Nada no glossário com essas palavras.</p>';
+ document.getElementById('gl').innerHTML=secs.length?secs.map(s=>`<div class="gs"><h3>${e(s)}</h3><div class="rows">${list.filter(x=>x.sec===s).map(x=>`<div class="gr"><b>${e(x.term)}</b><span>${e(x.meaning)}</span></div>`).join('')}</div></div>`).join(''):'<p class="empty">Nothing in the glossary with those words.</p>';
 }
 document.getElementById('gq').addEventListener('input',renderG);
 renderG();
 
-const F=D.fontes;
-document.getElementById('fl').innerHTML=Object.values(F).map(f=>`<li>${f.url?`<a href="${e(f.url)}">${e(f.nome)}</a>`:e(f.nome)}<br><span style="color:var(--mut)">${e(f.nota)}</span></li>`).join('');
-document.getElementById('rl').innerHTML=D.referencias.map(([n,u])=>`<li><a href="${e(u)}">${e(n)}</a></li>`).join('');
+const F=D.sources;
+document.getElementById('fl').innerHTML=Object.values(F).map(f=>`<li>${f.url?`<a href="${e(f.url)}">${e(f.name)}</a>`:e(f.name)}<br><span style="color:var(--mut)">${e(f.note)}</span></li>`).join('');
+document.getElementById('rl').innerHTML=D.references.map(([n,u])=>`<li><a href="${e(u)}">${e(n)}</a></li>`).join('');
 }
 </script>
 </body>

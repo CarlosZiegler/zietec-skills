@@ -1,0 +1,22 @@
+<section id="repo-flow" data-transition="fade">
+<p class="eyebrow">From Forja to the repo</p>
+<h2>The same lenses from the plan to the code</h2>
+<div style="display:flex;flex-direction:row;gap:16px;margin-top:64px;align-items:stretch">
+<div class="in" style="--i:0;flex:1;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:8px;border:2px solid #111412"><p style="font-size:30px;font-weight:600">PRD / epic</p><p class="small">what the feature does</p></div>
+<x-shape kind="arrow-right" style="width:48px;height:28px;background:#111412;align-self:center"></x-shape>
+<div class="in" style="--i:1;flex:1;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:8px;background:#B8F5D0"><p style="font-size:30px;font-weight:600">lenses.py</p><p class="small" style="color:#2E3B33">traits → decisions + Verify</p></div>
+<x-shape kind="arrow-right" style="width:48px;height:28px;background:#111412;align-self:center"></x-shape>
+<div class="in" style="--i:2;flex:1;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:8px;border:2px solid #111412"><p style="font-size:30px;font-weight:600">Forja</p><p class="small">flow notes · states · ADRs · criteria</p></div>
+<x-shape kind="arrow-right" style="width:48px;height:28px;background:#111412;align-self:center"></x-shape>
+<div class="in" style="--i:3;flex:1;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:8px;border:2px solid #111412"><p style="font-size:30px;font-weight:600">Handoff</p><p class="small">LENSES.md + block in CLAUDE.md</p></div>
+<x-shape kind="arrow-right" style="width:48px;height:28px;background:#111412;align-self:center"></x-shape>
+<div class="in" style="--i:4;flex:1;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:8px;border:2px solid #111412"><p style="font-size:30px;font-weight:600">Product repo</p><p class="small">.claude/skills/right-word · changed? --before</p></div>
+</div>
+<div class="spacer"></div>
+<div style="display:flex;flex-direction:row;gap:48px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><p style="font-size:28px;font-weight:600">A flow changed?</p><p class="small">lenses.py --before shows what to APPLY and what to REVIEW; the agent updates the ADR, LENSES.md and the flow note.</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><p style="font-size:28px;font-weight:600">UI live?</p><p class="small">audit.py measures CLS, LCP, repeated requests, debounce, labels and numbers, and names each finding.</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><p style="font-size:28px;font-weight:600">Done?</p><p class="small">Only with the Verify of each lens running: property test, golden, e2e or a measurement.</p></div>
+</div>
+<aside>install.py copies the skill to .claude/skills/right-word of the repo and keeps the Lenses block in CLAUDE.md without duplicating.</aside>
+</section>

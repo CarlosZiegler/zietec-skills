@@ -29,7 +29,7 @@ The single source is `scripts/terms.py`. The files in `references/terms/`, `refe
 Material to share (generated from the same source):
 
 - `assets/page/template.html`: the explainer page (anatomy, modes, the terms and the glossary index). To generate it, replace `__DATA__` with `assets/terms.json`.
-- `assets/deck/project/`: the 12-slide deck in the Claude Slides format (deck.json, deck.css and one HTML per slide).
+- `assets/deck/project/`: the 14-slide deck in the Claude Slides format (deck.json, deck.css and one HTML per slide).
 
 ## Renamed in v4
 
