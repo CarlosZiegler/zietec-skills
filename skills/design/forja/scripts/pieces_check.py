@@ -1,60 +1,59 @@
 # -*- coding: utf-8 -*-
-"""Forja · pecas_check: as 5 opções de design são mostradas em peças reais, as mesmas nas 5 (references/option-pieces.md).
+"""Forja · pieces_check: the 5 design options are shown as real pieces, the same ones in all 5 (references/option-pieces.md).
 
-Escolhe-se uma opção vendo os componentes do produto naquele estilo, não uma paleta. Este gate lê o HTML de cada opção
-(sem navegador) e confere:
-  peca-faltando            falta uma peça obrigatória (tela, paleta, tipo, acoes, campos, selecao, lista, cartao, navegacao,
-                           assinatura; com --web, também web)
-  conjunto-diferente       as opções não têm as mesmas peças na mesma ordem (a comparação por peça deixa de ser justa)
-  peca-sem-nome            data-piece-name ausente ou fora do formato "Tipo · o que mostra"
-  peca-vazia               peça com menos de 3 elementos ou menos de 12 caracteres de texto
-  estados-faltando         acoes com menos de 4 estados distintos (data-state), campos com menos de 3, selecao e lista com menos de 2
-  sem-controle-real        acoes sem <button>, campos sem <input>/<select>/<textarea>, selecao sem controle, navegacao sem <a> ou <button>
-  texto-generico           rótulo de exemplo no lugar do texto do produto ("Button", "Botão", "Label", "Lorem ipsum", "Título"…)
-  imagem-de-reserva        <img> sem src ou com src de serviço de imagem de reserva
-  motion-sem-reducao       a opção anima e não trata prefers-reduced-motion
-  dados-diferentes  (WARN) a mesma peça tem textos diferentes entre opções: a comparação pede os mesmos dados
-  peca-extra        (INFO) peça fora do conjunto padrão (tudo bem, se estiver nas 5)
+An option is chosen by seeing the product's components in that style, not a palette. This gate reads the HTML of each
+option (without a browser) and checks:
+  missing-piece              a required piece is missing (screen, palette, type, actions, fields, selection, list, card,
+                             navigation, signature; with --web, also web)
+  different-set              the options do not have the same pieces in the same order (the comparison by piece stops being fair)
+  piece-without-name         data-piece-name absent or outside the format "Kind · what it shows"
+  empty-piece                piece with fewer than 3 elements or fewer than 12 characters of text
+  missing-states             actions with fewer than 4 distinct states (data-state), fields with fewer than 3, selection and list with fewer than 2
+  no-real-control            actions without <button>, fields without <input>/<select>/<textarea>, selection without a control, navigation without <a> or <button>
+  generic-text               sample label in place of the product's text ("Button", "Label", "Lorem ipsum", "Title"…)
+  placeholder-image          <img> without src or with the src of a placeholder image service
+  motion-without-reduction   the option animates and does not handle prefers-reduced-motion
+  different-data    (WARN)   the same piece has different texts between options: the comparison asks for the same data
+  extra-piece       (INFO)   piece outside the default set (fine, if it is in all 5)
 
-Uso: python3 scripts/pieces_check.py build/options/*.html [--web] [--min 5] [--json state/pieces.json]
-Sai com código 1 se houver FAIL ou se nenhuma opção foi lida.
+Usage: python3 scripts/pieces_check.py build/options/*.html [--web] [--min 5] [--json state/pieces.json]
+Exits with code 1 if there is a FAIL or if no option was read.
 """
 import argparse, json, os, re, sys
 from html.parser import HTMLParser
 
-OBRIG = ["tela", "paleta", "tipo", "acoes", "campos", "selecao", "lista", "cartao", "navegacao", "assinatura"]
-OPC = ["sheet", "feedback", "aplicacao", "web", "grafico", "vazio"]
-MIN_ESTADOS = {"acoes": 4, "campos": 3, "selecao": 2, "lista": 2}
-CONTROLE = {"acoes": {"button"}, "campos": {"input", "select", "textarea"}, "selecao": {"button", "input", "select"}, "navegacao": {"a", "button"}}
+REQUIRED = ["screen", "palette", "type", "actions", "fields", "selection", "list", "card", "navigation", "signature"]
+OPTIONAL = ["sheet", "feedback", "application", "web", "chart", "empty"]
+MIN_STATES = {"actions": 4, "fields": 3, "selection": 2, "list": 2}
+CONTROL = {"actions": {"button"}, "fields": {"input", "select", "textarea"}, "selection": {"button", "input", "select"}, "navigation": {"a", "button"}}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
-GENERICO = re.compile(r"^(button|bot[aã]o|label|r[oó]tulo|t[ií]tulo|title|texto|text|placeholder|lorem ipsum.*|click here|clique aqui|item \d+|card title|heading|subtitle|subt[ií]tulo|primary|secondary|primário|secundário)$", re.I)
-RESERVA = re.compile(r"placehold|placekitten|picsum|dummyimage|via\.placeholder|unsplash\.it", re.I)
+GENERIC = re.compile(r"^(button|bot[aã]o|label|r[oó]tulo|t[ií]tulo|title|texto|text|placeholder|lorem ipsum.*|click here|clique aqui|item \d+|card title|heading|subtitle|subt[ií]tulo|primary|secondary|primário|secundário)$", re.I)
+PLACEHOLDER = re.compile(r"placehold|placekitten|picsum|dummyimage|via\.placeholder|unsplash\.it", re.I)
 
 
-class Leitor(HTMLParser):
+class Reader(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.pecas, self.pilha, self.atual, self.fora = [], [], None, 0
-        self.anima = False
+        self.pieces, self.stack, self.current, self.muted = [], [], None, 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag in ("script", "style"):
-            self.fora += 1
-        if self.atual is None and "data-piece" in a:
-            self.atual = dict(id=a["data-piece"], nome=a.get("data-piece-name", ""), tags=[], estados=set(), textos=[], imgs=[], prof=len(self.pilha))
-            self.pecas.append(self.atual)
-        elif self.atual is not None:
-            self.atual["tags"].append(tag)
+            self.muted += 1
+        if self.current is None and "data-piece" in a:
+            self.current = dict(id=a["data-piece"], name=a.get("data-piece-name", ""), tags=[], states=set(), texts=[], imgs=[], depth=len(self.stack))
+            self.pieces.append(self.current)
+        elif self.current is not None:
+            self.current["tags"].append(tag)
             if a.get("data-state"):
-                self.atual["estados"].add(a["data-state"])
+                self.current["states"].add(a["data-state"])
             if tag == "img":
-                self.atual["imgs"].append(a.get("src") or "")
+                self.current["imgs"].append(a.get("src") or "")
             for k in ("placeholder", "value", "aria-label"):
                 if a.get(k) and tag in ("input", "textarea", "button"):
-                    self.atual["textos"].append((tag + "@" + k, a[k].strip()))
+                    self.current["texts"].append((tag + "@" + k, a[k].strip()))
         if tag not in VOID:
-            self.pilha.append(tag)
+            self.stack.append(tag)
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -63,102 +62,102 @@ class Leitor(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag in ("script", "style"):
-            self.fora = max(0, self.fora - 1)
-        if tag in self.pilha:
-            while self.pilha and self.pilha.pop() != tag:
+            self.muted = max(0, self.muted - 1)
+        if tag in self.stack:
+            while self.stack and self.stack.pop() != tag:
                 pass
-        if self.atual is not None and len(self.pilha) <= self.atual["prof"]:
-            self.atual = None
+        if self.current is not None and len(self.stack) <= self.current["depth"]:
+            self.current = None
 
     def handle_data(self, data):
         t = data.strip()
-        if t and self.atual is not None and not self.fora:
-            self.atual["textos"].append((self.pilha[-1] if self.pilha else "", t))
+        if t and self.current is not None and not self.muted:
+            self.current["texts"].append((self.stack[-1] if self.stack else "", t))
 
 
-def le(path):
+def read(path):
     raw = open(path, encoding="utf-8").read()
-    L = Leitor(); L.feed(raw)
-    anima = bool(re.search(r"@keyframes|animation\s*:|transition\s*:", raw))
-    return dict(arquivo=os.path.basename(path), pecas=L.pecas, anima=anima, reduz="prefers-reduced-motion" in raw)
+    R = Reader(); R.feed(raw)
+    animates = bool(re.search(r"@keyframes|animation\s*:|transition\s*:", raw))
+    return dict(file=os.path.basename(path), pieces=R.pieces, animates=animates, reduces="prefers-reduced-motion" in raw)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("arquivos", nargs="*")
-    ap.add_argument("--web", action="store_true", help="o escopo tem web: a peça `web` (a tela em 1440) é obrigatória")
-    ap.add_argument("--min", type=int, default=5, help="número mínimo de opções (padrão 5)")
+    ap.add_argument("files", nargs="*")
+    ap.add_argument("--web", action="store_true", help="the scope has web: the `web` piece (the screen at 1440) is required")
+    ap.add_argument("--min", type=int, default=5, help="minimum number of options (default 5)")
     ap.add_argument("--json")
     a = ap.parse_args()
-    ops = [le(f) for f in a.arquivos if os.path.isfile(f)]
-    finds, medidos = [], 0
-    F = lambda fid, onde, msg: finds.append(("FAIL", fid, onde, msg))
-    W = lambda fid, onde, msg: finds.append(("WARN", fid, onde, msg))
-    N = lambda fid, onde, msg: finds.append(("INFO", fid, onde, msg))
-    obrig = OBRIG + (["web"] if a.web else [])
+    ops = [read(f) for f in a.files if os.path.isfile(f)]
+    finds, measured = [], 0
+    F = lambda fid, where, msg: finds.append(("FAIL", fid, where, msg))
+    W = lambda fid, where, msg: finds.append(("WARN", fid, where, msg))
+    N = lambda fid, where, msg: finds.append(("INFO", fid, where, msg))
+    required = REQUIRED + (["web"] if a.web else [])
     if len(ops) < a.min:
-        F("opcoes-faltando", "-", f"{len(ops)} opção(ões) lida(s), esperado pelo menos {a.min}")
+        F("missing-options", "-", f"{len(ops)} option(s) read, expected at least {a.min}")
     for o in ops:
-        ids = [p["id"] for p in o["pecas"]]
-        for need in obrig:
-            medidos += 1
+        ids = [p["id"] for p in o["pieces"]]
+        for need in required:
+            measured += 1
             if need not in ids:
-                F("peca-faltando", o["arquivo"], f"sem a peça `{need}` (data-piece=\"{need}\")")
-        for p in o["pecas"]:
-            onde = f"{o['arquivo']} · {p['id']}"
-            medidos += 4
-            if not re.match(r"^\S.{1,40}\s·\s\S.{3,}$", p["nome"]):
-                F("peca-sem-nome", onde, f"data-piece-name=\"{p['nome'][:40]}\": use \"Tipo · o que mostra\" (ex.: \"Botões · salvar, cancelar e excluir, estado por estado\")")
-            txt = " ".join(t for _, t in p["textos"])
+                F("missing-piece", o["file"], f"without the piece `{need}` (data-piece=\"{need}\")")
+        for p in o["pieces"]:
+            where = f"{o['file']} · {p['id']}"
+            measured += 4
+            if not re.match(r"^\S.{1,40}\s·\s\S.{3,}$", p["name"]):
+                F("piece-without-name", where, f"data-piece-name=\"{p['name'][:40]}\": use \"Kind · what it shows\" (e.g. \"Buttons · save, cancel and delete, state by state\")")
+            txt = " ".join(t for _, t in p["texts"])
             if len(p["tags"]) < 3 or len(txt) < 12:
-                F("peca-vazia", onde, f"{len(p['tags'])} elemento(s) e {len(txt)} caracteres: a peça mostra o componente de verdade, com o conteúdo do produto")
-            need = MIN_ESTADOS.get(p["id"])
-            if need and len(p["estados"]) < need:
-                F("estados-faltando", onde, f"{len(p['estados'])} estado(s) ({', '.join(sorted(p['estados'])) or 'nenhum'}), mínimo {need}: ponha os estados lado a lado, cada um com data-state")
-            ctl = CONTROLE.get(p["id"])
+                F("empty-piece", where, f"{len(p['tags'])} element(s) and {len(txt)} characters: the piece shows the real component, with the product's content")
+            need = MIN_STATES.get(p["id"])
+            if need and len(p["states"]) < need:
+                F("missing-states", where, f"{len(p['states'])} state(s) ({', '.join(sorted(p['states'])) or 'none'}), minimum {need}: put the states side by side, each with data-state")
+            ctl = CONTROL.get(p["id"])
             if ctl and not ctl & set(p["tags"]):
-                F("sem-controle-real", onde, f"sem <{'>, <'.join(sorted(ctl))}>: o controle é de verdade (foco, hover e pressionado funcionam), não um <div> pintado")
-            for tag, t in p["textos"]:
-                if GENERICO.match(t):
-                    F("texto-generico", onde, f"“{t}”: use o rótulo que o produto usa para essa ação ou esse campo (verdade única)")
+                F("no-real-control", where, f"without <{'>, <'.join(sorted(ctl))}>: the control is real (focus, hover and pressed work), not a painted <div>")
+            for tag, t in p["texts"]:
+                if GENERIC.match(t):
+                    F("generic-text", where, f"“{t}”: use the label the product uses for this action or this field (single source of truth)")
             for src in p["imgs"]:
-                if not src or RESERVA.search(src):
-                    F("imagem-de-reserva", onde, f"<img src=\"{src[:40]}\">: imagem gerada, desenhada no padrão de figuras, ou nenhuma")
-            if p["id"] not in obrig and p["id"] not in OPC:
-                N("peca-extra", onde, "fora do conjunto padrão: mantenha se estiver nas outras opções também")
-        medidos += 1
-        if o["anima"] and not o["reduz"]:
-            F("motion-sem-reducao", o["arquivo"], "há animação ou transição e nenhum @media (prefers-reduced-motion): mostre o estado final parado")
+                if not src or PLACEHOLDER.search(src):
+                    F("placeholder-image", where, f"<img src=\"{src[:40]}\">: a generated image, one drawn to the figure standard, or none")
+            if p["id"] not in required and p["id"] not in OPTIONAL:
+                N("extra-piece", where, "outside the default set: keep it if it is in the other options too")
+        measured += 1
+        if o["animates"] and not o["reduces"]:
+            F("motion-without-reduction", o["file"], "there is an animation or transition and no @media (prefers-reduced-motion): show the final state still")
     if len(ops) > 1:
         ref = ops[0]
-        ids0 = [p["id"] for p in ref["pecas"]]
+        ids0 = [p["id"] for p in ref["pieces"]]
         for o in ops[1:]:
-            ids = [p["id"] for p in o["pecas"]]
-            medidos += 1
+            ids = [p["id"] for p in o["pieces"]]
+            measured += 1
             if ids != ids0:
-                so0, so1 = [i for i in ids0 if i not in ids], [i for i in ids if i not in ids0]
-                det = (f"só em {ref['arquivo']}: {', '.join(so0)}; " if so0 else "") + (f"só em {o['arquivo']}: {', '.join(so1)}; " if so1 else "") or "mesmas peças, ordem diferente"
-                F("conjunto-diferente", o["arquivo"], f"{det.rstrip('; ')}: as 5 opções mostram as mesmas peças na mesma ordem")
-        # mesmos dados: os textos de cada peça (sem os nomes de fonte e hex, que são da opção)
-        limpa = lambda p: sorted({re.sub(r"\s+", " ", t.lower()) for tag, t in p["textos"] if "@" not in tag and not re.search(r"#[0-9a-f]{3,8}\b|\d+/\d+|≈", t.lower())})
-        for p0 in ref["pecas"]:
-            if p0["id"] in ("paleta", "tipo", "assinatura"):
+                only0, only1 = [i for i in ids0 if i not in ids], [i for i in ids if i not in ids0]
+                det = (f"only in {ref['file']}: {', '.join(only0)}; " if only0 else "") + (f"only in {o['file']}: {', '.join(only1)}; " if only1 else "") or "same pieces, different order"
+                F("different-set", o["file"], f"{det.rstrip('; ')}: the 5 options show the same pieces in the same order")
+        # same data: the texts of each piece (without the font names and hex values, which belong to the option)
+        clean = lambda p: sorted({re.sub(r"\s+", " ", t.lower()) for tag, t in p["texts"] if "@" not in tag and not re.search(r"#[0-9a-f]{3,8}\b|\d+/\d+|≈", t.lower())})
+        for p0 in ref["pieces"]:
+            if p0["id"] in ("palette", "type", "signature"):
                 continue
             for o in ops[1:]:
-                p1 = next((p for p in o["pecas"] if p["id"] == p0["id"]), None)
-                if p1 and limpa(p1) != limpa(p0):
-                    dif = sorted(set(limpa(p1)) ^ set(limpa(p0)))
-                    W("dados-diferentes", f"{o['arquivo']} · {p0['id']}", f"texto diferente de {ref['arquivo']} (“{dif[0][:50]}”…): com dados diferentes compara-se o conteúdo, não o estilo")
+                p1 = next((p for p in o["pieces"] if p["id"] == p0["id"]), None)
+                if p1 and clean(p1) != clean(p0):
+                    diff = sorted(set(clean(p1)) ^ set(clean(p0)))
+                    W("different-data", f"{o['file']} · {p0['id']}", f"text different from {ref['file']} (“{diff[0][:50]}”…): with different data you compare the content, not the style")
 
-    print(f"pecas_check · {len(ops)} opção(ões) · peças por opção: " + (", ".join(str(len(o['pecas'])) for o in ops) or "0") + (" · escopo com web" if a.web else ""))
-    ordem = {"FAIL": 0, "WARN": 1, "INFO": 2}
-    for lvl, fid, onde, msg in sorted(finds, key=lambda x: (ordem[x[0]], x[1], x[2])):
-        print(f"{lvl:4} {fid:19} {onde}: {msg}")
+    print(f"pieces_check · {len(ops)} option(s) · pieces per option: " + (", ".join(str(len(o['pieces'])) for o in ops) or "0") + (" · scope with web" if a.web else ""))
+    order = {"FAIL": 0, "WARN": 1, "INFO": 2}
+    for lvl, fid, where, msg in sorted(finds, key=lambda x: (order[x[0]], x[1], x[2])):
+        print(f"{lvl:4} {fid:24} {where}: {msg}")
     nf = sum(1 for x in finds if x[0] == "FAIL")
-    print(f"\n{nf} FAIL, {sum(1 for x in finds if x[0] == 'WARN')} WARN · itens medidos: {medidos}")
+    print(f"\n{nf} FAIL, {sum(1 for x in finds if x[0] == 'WARN')} WARN · items measured: {measured}")
     if a.json:
-        json.dump(dict(opcoes=[dict(arquivo=o["arquivo"], pecas=[p["id"] for p in o["pecas"]]) for o in ops], medidos=medidos, fail=nf,
-                       achados=[dict(nivel=x[0], id=x[1], onde=x[2], msg=x[3]) for x in finds]), open(a.json, "w"), ensure_ascii=False, indent=1)
+        json.dump(dict(options=[dict(file=o["file"], pieces=[p["id"] for p in o["pieces"]]) for o in ops], measured=measured, fail=nf,
+                       findings=[dict(level=x[0], id=x[1], where=x[2], msg=x[3]) for x in finds]), open(a.json, "w"), ensure_ascii=False, indent=1)
     sys.exit(1 if nf or not ops else 0)
 
 

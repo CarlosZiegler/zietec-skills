@@ -90,7 +90,7 @@ Codex: <ok · rota | faltou: alternativa escolhida>. Com o Codex ok, as figuras 
 - Passes de qualidade feitos, nesta ordem: simplificar, gridlines, pior caso, anti-slop (`scripts/slop_check.py` da skill, sem cópia em `build/`, até zerar os FAIL + as 6 perguntas de `references/anti-slop.md` em `build/anti_slop.md`), auto-revisão. Guarde o que mudou.
 - Contrato anti-slop no `design_brief.py` antes da primeira tela.
 - Lançamento: 6 screenshots 1290×2796 e o storyboard; `teaser.json` no formato do `ads-video`.
-- Handoff: `DESIGN.md`, `PRD.md`, `LAWS.md`, `CLAUDE.md` em `build/handoff/`. O avaliador às cegas (SKILL.md §9, passe 6) é do orquestrador: deixe o material pronto com `prints.py <canvas>=<pasta> --flows build/scenarios.py --out out/evaluation[-<canvas>]` (`blind-evaluation.md`).
+- Handoff: `DESIGN.md`, `PRD.md`, `LAWS.md`, `CLAUDE.md` em `build/handoff/`. O avaliador às cegas (SKILL.md §9, passe 6) é do orquestrador: deixe o material pronto com `screenshots.py <canvas>=<pasta> --flows build/scenarios.py --out out/evaluation[-<canvas>]` (`blind-evaluation.md`).
 
 ## Publicação
 

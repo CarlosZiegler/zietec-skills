@@ -127,4 +127,4 @@ Com mais de um canvas, a chave é `canvas/nome`. Exemplos do que costuma morar a
 2. **A cada lote de telas**: rode o gate. Uma regra que falha em 40 pranchas é uma correção em `scenarios.py` ou no kit, não 40 edições.
 3. **Regra nova** (do produto, ou depois de um achado da avaliação): rode primeiro contra o que já está publicado, acerte os falsos positivos da regra, e só então mexa em prancha. Regra larga demais ensina a ignorar o gate.
 4. **Regra nova que pega outro canvas já publicado**: corrija lá também, na mesma rodada (`batch.py <canvas> <lote> --ids …`), ou liste como pendência com o motivo. Nunca fica só no canvas da vez.
-5. **Antes da avaliação às cegas**: 0 FAIL, e os prints saem da mesma lista de fluxos (`prints.py --flows`, em `blind-evaluation.md`).
+5. **Antes da avaliação às cegas**: 0 FAIL, e os prints saem da mesma lista de fluxos (`screenshots.py --flows`, em `blind-evaluation.md`).

@@ -7,7 +7,7 @@ Este arquivo tem os dois pedidos (telas; doc e pitch), a escala, as heurísticas
 ## 1. Preparar o material
 
 ```sh
-python3 scripts/prints.py app=app/project --flows build/scenarios.py --out out/evaluation-app --fonts build/fonts --blobs build/blob_files.json
+python3 scripts/screenshots.py app=app/project --flows build/scenarios.py --out out/evaluation-app --fonts build/fonts --blobs build/blob_files.json
 ```
 
 - Os prints saem de `FLUXOS`, a **mesma lista** que o `coherence_check.py` confere (`references/coherence.md`). Avaliação e gate leem a mesma coisa; uma lista de prints montada à parte envelhece e esconde passos.
@@ -17,7 +17,7 @@ python3 scripts/prints.py app=app/project --flows build/scenarios.py --out out/e
 - Refazer os prints não apaga o relatório: o script só mexe nas pastas de fluxo. `--before` guarda os prints anteriores em `antes/`, para o antes e depois da correção.
 - A tarefa é escrita em `scenarios.py` como a pessoa falaria, com o contexto que ela teria ("Chegou um aviso de que…") e **sem nome de botão nem de tela**.
 
-Para o doc e o pitch, os prints são das páginas e dos slides (`prints.py produto=produto/project --only 'Doc-|Pitch-' --out out/evaluation-produto`) e o material leva dois arquivos, descritos na seção 3.
+Para o doc e o pitch, os prints são das páginas e dos slides (`screenshots.py produto=produto/project --only 'Doc-|Pitch-' --out out/evaluation-produto`) e o material leva dois arquivos, descritos na seção 3.
 
 ## 2. O pedido para telas (copie e preencha)
 
@@ -133,7 +133,7 @@ Nota 2 ou menos em qualquer uma vira item da correção, mesmo sem um P0.
 2. **Depois no gate.** Cada achado pertence a uma família (fluxo que não fecha, conta que não bate, papel × dado, aviso indiscreto, regra dita de dois jeitos). Estenda o gate para a **família**, não para o caso: declare o fluxo que faltava, marque o contador, acrescente a regra em `build/gates/coherence_rules.py`. Rode contra o que está publicado: o que a regra pegar além do achado é correção da mesma rodada.
 3. **Só então as pranchas.** Reconstrua, rode os gates da skill e o de coerência até 0 FAIL.
 4. **Outros canvases.** Regra nova que pega um canvas já publicado: corrija lá também (`batch.py <canvas> <lote> --ids …`) ou registre como pendência com o motivo. Uma incoerência corrigida num canvas e viva em outro é a mesma incoerência.
-5. **Refaça os prints** (`prints.py --flows … --before`) e olhe os fluxos corrigidos em tamanho de leitura.
+5. **Refaça os prints** (`screenshots.py --flows … --before`) e olhe os fluxos corrigidos em tamanho de leitura.
 6. **Registre achado por achado** em `state/evaluation.md`: id, **corrigido** (o que mudou e onde), **em parte** (o que falta e por quê) ou **em aberto** (o que precisa: fonte, decisão do cliente, outra etapa). No fim da seção, o placar por gravidade e "o que as regras novas pegaram" (quantos FAIL, em quais canvases). O `delivery_check.py` cobra o arquivo quando existe um `EVALUATION.md`.
 
 7. **Rodada seguinte: avaliação nova primeiro, conferência depois.** Quem avalia de novo **não recebe** o relatório anterior nem o `state/evaluation.md`: percorre os fluxos como da primeira vez e dá as notas. Só com o relatório novo entregue é que se abre o anterior e se confere achado por achado: **resolvido**, **continua** ou **não conferido** (a tela não foi vista nesta rodada). Essa lista "desde a última rodada" vai no fim do `state/evaluation.md` e **nunca** muda as notas nem os achados da avaliação nova. Achado antigo que continua e a avaliação nova não viu entra como achado dela, com a mesma gravidade.

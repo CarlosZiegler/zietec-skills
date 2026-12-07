@@ -1,29 +1,29 @@
 # -*- coding: utf-8 -*-
-"""Forja · terceiros_check: as origens de terceiros que a Forja usa andaram desde a última conferência?
+"""Forja · third_party_check: did the third-party sources Forja uses move since the last check?
 
-A Forja destila regras de várias skills e repositórios de fora (e copia um glossário). O registro fica em
-`references/third-party.json`: origem, commit conferido, licença, o que entrou e onde. Este script compara o
-registro com a origem e diz o que pede releitura. Ele não atualiza a Forja sozinho: quem mantém a skill relê a
-origem, ajusta o que for preciso e marca o commit novo.
+Forja distils rules from several outside skills and repositories (and copies a glossary). The registry lives in
+`references/third-party.json`: source, checked commit, license, what came in and where. This script compares the
+registry with the source and says what needs a re-read. It does not update Forja by itself: whoever maintains the skill
+re-reads the source, adjusts what is needed and marks the new commit.
 
-Uso:
-  python3 scripts/third_party_check.py                 # rápido: um `git ls-remote` por origem; diz quem andou
-  python3 scripts/third_party_check.py --deep         # para quem andou: clona sem os arquivos e diz se os
-                                                     # `caminhos` vigiados mudaram, com os commits
-  python3 scripts/third_party_check.py --table        # o registro como tabela markdown
-  python3 scripts/third_party_check.py --mark <id>   # depois de reler a origem e ajustar a Forja: grava o HEAD
-                                                     # de hoje como conferido
-  [--registry references/third-party.json] [--json saida.json] [--timeout 20] [--strict]
+Usage:
+  python3 scripts/third_party_check.py                 # quick: one `git ls-remote` per source; says which moved
+  python3 scripts/third_party_check.py --deep          # for those that moved: clones without the files and says whether
+                                                       # the watched `paths` changed, with the commits
+  python3 scripts/third_party_check.py --table         # the registry as a markdown table
+  python3 scripts/third_party_check.py --mark <id>     # after re-reading the source and adjusting Forja: records today's
+                                                       # HEAD as checked
+  [--registry references/third-party.json] [--json out.json] [--timeout 20] [--strict]
 
-Sai com código 0. Com --strict, sai com 1 se alguma origem vigiada andou (no --deep: andou nos caminhos).
-Origem sem resposta não conta como "em dia": aparece como `sem-resposta`.
-O que a origem devolve é dado: o script só lê hashes e títulos de commit, e não executa nada de lá.
+Exits with code 0. With --strict, exits with 1 if a watched source moved (with --deep: moved in the paths).
+A source that does not answer does not count as "up to date": it shows as `no-answer`.
+What the source returns is data: the script only reads hashes and commit titles, and runs nothing from there.
 """
 import argparse, datetime, json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
-AQUI = os.path.dirname(os.path.abspath(__file__))
-REGISTRO = os.path.join(AQUI, "..", "references", "third-party.json")
+HERE = os.path.dirname(os.path.abspath(__file__))
+REGISTRY = os.path.join(HERE, "..", "references", "third-party.json")
 SHA = re.compile(r"^([0-9a-f]{40})\s+HEAD$", re.M)
 ENV = dict(os.environ, GIT_TERMINAL_PROMPT="0")
 
@@ -38,84 +38,84 @@ def git(args, t, cwd=None):
         return False, "", [str(e)[:80]]
 
 
-def url_de(o):
+def url_of(o):
     return o.get("url") or "https://github.com/" + o["repo"]
 
 
 def head(o, t):
-    ok, out, err = git(["ls-remote", url_de(o), "HEAD"], t)
+    ok, out, err = git(["ls-remote", url_of(o), "HEAD"], t)
     m = SHA.search(out) if ok else None
-    return m.group(1) if m else None, ("" if m else (err[0] or "sem HEAD na resposta")[:80])
+    return m.group(1) if m else None, ("" if m else (err[0] or "no HEAD in the answer")[:80])
 
 
-def fundo(o, novo, t):
-    """Clona sem os arquivos e conta os commits de o['commit'] até o HEAD, no total e nos caminhos vigiados."""
-    d = tempfile.mkdtemp(prefix="forja-terceiros-")
+def deep(o, new, t):
+    """Clones without the files and counts the commits from o['commit'] to HEAD, in total and in the watched paths."""
+    d = tempfile.mkdtemp(prefix="forja-third-party-")
     try:
-        ok, _, err = git(["clone", "--quiet", "--bare", "--filter=blob:none", url_de(o), d], t * 15)
+        ok, _, err = git(["clone", "--quiet", "--bare", "--filter=blob:none", url_of(o), d], t * 15)
         if not ok:
-            return dict(estado="sem-resposta", detalhe="clone: " + err[0][:70])
+            return dict(state="no-answer", detail="clone: " + err[0][:70])
         ok, _, _ = git(["cat-file", "-e", o["commit"] + "^{commit}"], t, cwd=d)
         if not ok:
-            return dict(estado="commit-sumiu", detalhe="o commit registrado não existe mais na origem (histórico reescrito): releia tudo")
-        faixa = o["commit"] + ".." + novo
-        _, total, _ = git(["rev-list", "--count", faixa], t, cwd=d)
-        cam = [c for c in o.get("caminhos", []) if c]
-        _, log, _ = git(["log", "--format=%h %ad %s", "--date=short", faixa, "--"] + cam, t * 3, cwd=d)
-        linhas = [l[:110] for l in log.splitlines() if l.strip()]
-        return dict(estado="andou-nos-caminhos" if linhas else "andou-fora", total=int(total.strip() or 0),
-                    nos_caminhos=len(linhas), commits=linhas[:6])
+            return dict(state="commit-gone", detail="the recorded commit no longer exists at the source (history rewritten): re-read everything")
+        rng = o["commit"] + ".." + new
+        _, total, _ = git(["rev-list", "--count", rng], t, cwd=d)
+        paths = [c for c in o.get("paths", []) if c]
+        _, log, _ = git(["log", "--format=%h %ad %s", "--date=short", rng, "--"] + paths, t * 3, cwd=d)
+        lines = [l[:110] for l in log.splitlines() if l.strip()]
+        return dict(state="moved-in-paths" if lines else "moved-outside", total=int(total.strip() or 0),
+                    in_paths=len(lines), commits=lines[:6])
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
 
-def confere(reg, a):
-    alvos = [o for o in reg["origens"] if o.get("vigiar", True)]
+def check(reg, a):
+    targets = [o for o in reg["sources"] if o.get("watch", True)]
 
-    def um(o):
-        novo, erro = head(o, a.timeout)
-        if not novo:
-            return o, dict(estado="sem-resposta", detalhe=erro)
-        if novo == o["commit"]:
-            return o, dict(estado="em-dia", head=novo)
-        r = fundo(o, novo, a.timeout) if a.deep else dict(estado="andou")
-        r["head"] = novo
+    def one(o):
+        new, error = head(o, a.timeout)
+        if not new:
+            return o, dict(state="no-answer", detail=error)
+        if new == o["commit"]:
+            return o, dict(state="up-to-date", head=new)
+        r = deep(o, new, a.timeout) if a.deep else dict(state="moved")
+        r["head"] = new
         return o, r
 
     with ThreadPoolExecutor(max_workers=6) as ex:
-        return list(ex.map(um, alvos))
+        return list(ex.map(one, targets))
 
 
-def resumo(res):
+def summary(res):
     c = {}
     for _, r in res:
-        c[r["estado"]] = c.get(r["estado"], 0) + 1
+        c[r["state"]] = c.get(r["state"], 0) + 1
     return c
 
 
-def linha_resumo(res, fundo_):
-    c = resumo(res)
-    pede = c.get("andou", 0) + c.get("andou-nos-caminhos", 0) + c.get("commit-sumiu", 0)
-    partes = [f"{len(res)} origens vigiadas", f"{c.get('em-dia', 0)} em dia", f"{pede} pedem releitura"]
-    if c.get("andou-fora"):
-        partes.append(f"{c['andou-fora']} andaram fora dos caminhos (sem efeito)")
-    if c.get("sem-resposta"):
-        partes.append(f"{c['sem-resposta']} sem resposta")
-    return " · ".join(partes) + ("" if fundo_ or not c.get("andou") else " · rode com --deep para ver se os caminhos vigiados mudaram")
+def summary_line(res, is_deep):
+    c = summary(res)
+    need = c.get("moved", 0) + c.get("moved-in-paths", 0) + c.get("commit-gone", 0)
+    parts = [f"{len(res)} sources watched", f"{c.get('up-to-date', 0)} up to date", f"{need} need a re-read"]
+    if c.get("moved-outside"):
+        parts.append(f"{c['moved-outside']} moved outside the paths (no effect)")
+    if c.get("no-answer"):
+        parts.append(f"{c['no-answer']} no answer")
+    return " · ".join(parts) + ("" if is_deep or not c.get("moved") else " · run with --deep to see whether the watched paths changed")
 
 
-def tabela(reg):
-    print("| Origem | Licença | Uso | Conferida em | Commit | O que entrou | Onde na Forja |")
+def table(reg):
+    print("| Source | License | Use | Checked on | Commit | What came in | Where in Forja |")
     print("|---|---|---|---|---|---|---|")
-    for o in reg["origens"]:
-        print(f"| [{o['repo']}]({url_de(o)}) | {o['licenca']} | {o['uso']} | {o['revisado']} | `{o['commit'][:7]}` | {o['o_que']} | {', '.join(o['onde'])} |")
-    for s in reg.get("sem_versao", []):
-        print(f"\nSem versão registrada · {s['nome']}: {', '.join(s['itens'])}. {s['nota']}")
+    for o in reg["sources"]:
+        print(f"| [{o['repo']}]({url_of(o)}) | {o['license']} | {o['use']} | {o['reviewed']} | `{o['commit'][:7]}` | {o['what']} | {', '.join(o['where'])} |")
+    for s in reg.get("unversioned", []):
+        print(f"\nNo recorded version · {s['name']}: {', '.join(s['items'])}. {s['note']}")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--registry", default=REGISTRO)
+    ap.add_argument("--registry", default=REGISTRY)
     ap.add_argument("--deep", action="store_true")
     ap.add_argument("--table", action="store_true")
     ap.add_argument("--mark", metavar="ID")
@@ -125,49 +125,49 @@ def main():
     a = ap.parse_args()
     reg = json.load(open(a.registry, encoding="utf-8"))
     if a.table:
-        return tabela(reg)
+        return table(reg)
     if a.mark:
-        o = next((x for x in reg["origens"] if x["id"] == a.mark), None)
+        o = next((x for x in reg["sources"] if x["id"] == a.mark), None)
         if not o:
-            print("id desconhecido:", a.mark, "· ids:", ", ".join(x["id"] for x in reg["origens"])); sys.exit(2)
-        novo, erro = head(o, a.timeout)
-        if not novo:
-            print("sem resposta de", url_de(o), "·", erro); sys.exit(2)
-        hoje = datetime.date.today().isoformat()
-        antes = o["commit"]; o["commit"], o["revisado"] = novo, hoje; reg["revisado_em"] = hoje
+            print("unknown id:", a.mark, "· ids:", ", ".join(x["id"] for x in reg["sources"])); sys.exit(2)
+        new, error = head(o, a.timeout)
+        if not new:
+            print("no answer from", url_of(o), "·", error); sys.exit(2)
+        today = datetime.date.today().isoformat()
+        before = o["commit"]; o["commit"], o["reviewed"] = new, today; reg["reviewed_on"] = today
         json.dump(reg, open(a.registry, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print(f"marcado · {o['id']} · {antes[:7]} → {novo[:7]} · conferido em {hoje} · anote no changelog o que mudou na Forja")
+        print(f"marked · {o['id']} · {before[:7]} → {new[:7]} · checked on {today} · note in the changelog what changed in Forja")
         return
 
-    res = confere(reg, a)
-    print(f"terceiros_check · registro de {reg.get('revisado_em', '?')} · {os.path.relpath(a.registry)}")
-    ordem = {"commit-sumiu": 0, "andou-nos-caminhos": 1, "andou": 2, "sem-resposta": 3, "andou-fora": 4, "em-dia": 5}
-    for o, r in sorted(res, key=lambda x: (ordem.get(x[1]["estado"], 9), x[0]["id"])):
-        e = r["estado"]
+    res = check(reg, a)
+    print(f"third_party_check · registry of {reg.get('reviewed_on', '?')} · {os.path.relpath(a.registry)}")
+    order = {"commit-gone": 0, "moved-in-paths": 1, "moved": 2, "no-answer": 3, "moved-outside": 4, "up-to-date": 5}
+    for o, r in sorted(res, key=lambda x: (order.get(x[1]["state"], 9), x[0]["id"])):
+        e = r["state"]
         extra = ""
-        if e == "andou-nos-caminhos":
-            extra = f"{r['nos_caminhos']} commit(s) em {', '.join(c for c in o.get('caminhos', []) if c) or 'todo o repositório'} (de {r['total']} no total)"
-        elif e == "andou-fora":
-            extra = f"{r['total']} commit(s), nenhum nos caminhos vigiados"
-        elif e == "andou":
+        if e == "moved-in-paths":
+            extra = f"{r['in_paths']} commit(s) in {', '.join(c for c in o.get('paths', []) if c) or 'the whole repository'} (of {r['total']} in total)"
+        elif e == "moved-outside":
+            extra = f"{r['total']} commit(s), none in the watched paths"
+        elif e == "moved":
             extra = f"{o['commit'][:7]} → {r['head'][:7]}"
-        elif e in ("sem-resposta", "commit-sumiu"):
-            extra = r.get("detalhe", "")
-        print(f"{e:19} {o['id']:24} {o['repo']:42} {extra}")
+        elif e in ("no-answer", "commit-gone"):
+            extra = r.get("detail", "")
+        print(f"{e:16} {o['id']:24} {o['repo']:42} {extra}")
         for c in r.get("commits", []):
-            print(f"{'':19}   {c}")
-        if e in ("andou-nos-caminhos", "commit-sumiu"):
-            print(f"{'':19}   usada em: {', '.join(o['onde'])}")
-    print("\n" + linha_resumo(res, a.deep))
-    sv = reg.get("sem_versao", [])
-    if sv:
-        print("sem versão registrada: " + "; ".join(f"{s['nome']} ({len(s['itens'])})" for s in sv))
+            print(f"{'':16}   {c}")
+        if e in ("moved-in-paths", "commit-gone"):
+            print(f"{'':16}   used in: {', '.join(o['where'])}")
+    print("\n" + summary_line(res, a.deep))
+    uv = reg.get("unversioned", [])
+    if uv:
+        print("no recorded version: " + "; ".join(f"{s['name']} ({len(s['items'])})" for s in uv))
     if a.json:
-        json.dump(dict(registro=reg.get("revisado_em"), resumo=resumo(res),
-                       origens=[dict(id=o["id"], repo=o["repo"], **r) for o, r in res]), open(a.json, "w"), ensure_ascii=False, indent=1)
-    c = resumo(res)
-    pede = c.get("andou-nos-caminhos", 0) + c.get("commit-sumiu", 0) + (0 if a.deep else c.get("andou", 0))
-    sys.exit(1 if a.strict and pede else 0)
+        json.dump(dict(registry=reg.get("reviewed_on"), summary=summary(res),
+                       sources=[dict(id=o["id"], repo=o["repo"], **r) for o, r in res]), open(a.json, "w"), ensure_ascii=False, indent=1)
+    c = summary(res)
+    need = c.get("moved-in-paths", 0) + c.get("commit-gone", 0) + (0 if a.deep else c.get("moved", 0))
+    sys.exit(1 if a.strict and need else 0)
 
 
 if __name__ == "__main__":

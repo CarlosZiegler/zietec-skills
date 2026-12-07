@@ -1,21 +1,22 @@
 # -*- coding: utf-8 -*-
-"""Forja · preflight: o que esta máquina tem para rodar a Forja, antes de começar (SKILL.md §0.0).
+"""Forja · preflight: what this machine has to run Forja, before starting (SKILL.md §0.0).
 
-Checa o que dá para checar por script, na máquina onde o build roda: Python e Playwright, um Chromium que abre,
-Node, git, Pillow, a rede para Google Fonts e GitHub, o Codex CLI local, o que a `extract-taste` e o filme do
-produto precisam (Node 18+ com Chromium; ffmpeg com libx264) e, como aviso, se as origens de terceiros andaram
-desde a última conferência (`third_party_check.py`; --no-third-party pula). Grava state/preflight.json com o
-resultado, o que cada falta afeta e a alternativa. O que só o agente vê (ferramenta de artifacts e seus tipos,
-Chrome do usuário com o Mobbin logado, MCP do Appllama, computador ligado com o Codex, subagentes) ele acrescenta
-no mesmo arquivo com --agent (ver SKILL.md §0.0).
+Checks what can be checked by script, on the machine where the build runs: Python and Playwright, a Chromium that opens,
+Node, git, Pillow, the network to Google Fonts and GitHub, the local Codex CLI, what `extract-taste` and the product film
+need (Node 18+ with Chromium; ffmpeg with libx264) and, as a warning, whether the third-party sources moved since the last
+check (`third_party_check.py`; --no-third-party skips it). Writes state/preflight.json with the result, what each missing
+item affects and the alternative. What only the agent sees (the artifacts tool and its types, the user's Chrome with
+Mobbin logged in, the Appllama MCP, a connected computer with Codex, subagents) it adds to the same file with --agent
+(see SKILL.md §0.0).
 
-Uso: python3 scripts/preflight.py [--out state/preflight.json]
-     python3 scripts/preflight.py --out state/preflight.json --agent mobbin=ok appllama=falta codex_remoto=ok …
-Sai com código 1 se faltar algo ESSENCIAL (sem isso o pacote não sai); o resto vira pergunta ou alternativa.
+Usage: python3 scripts/preflight.py [--out state/preflight.json]
+       python3 scripts/preflight.py --out state/preflight.json --agent mobbin=ok appllama=missing codex_remote=ok …
+Exits with code 1 if something ESSENTIAL is missing (without it the package does not come out); the rest becomes a
+question or an alternative.
 """
 import argparse, importlib.util, json, os, shutil, subprocess, sys, urllib.request
 
-ESSENCIAL, OPCIONAL, AVISO = "essencial", "opcional", "aviso"   # aviso: informa quem mantém a skill; nunca vira pergunta ao usuário
+ESSENTIAL, OPTIONAL, WARNING = "essential", "optional", "warning"   # warning: informs whoever maintains the skill; never becomes a question to the user
 
 
 def sh(cmd, t=20):
@@ -39,7 +40,7 @@ def chromium():
     try:
         from playwright.sync_api import sync_playwright
     except Exception as e:
-        return False, "playwright não importa: " + str(e)[:60]
+        return False, "playwright does not import: " + str(e)[:60]
     for exe in ("/usr/bin/google-chrome", None):
         if exe and not os.path.exists(exe):
             continue
@@ -47,113 +48,113 @@ def chromium():
             with sync_playwright() as p:
                 b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else p.chromium.launch()
                 pg = b.new_page(); pg.set_content("<p>ok</p>"); ok = pg.inner_text("p") == "ok"; b.close()
-                return ok, exe or "chromium do playwright"
+                return ok, exe or "playwright's chromium"
         except Exception as e:
             last = str(e)[:80]
     return False, last
 
 
-def terceiros():
-    """Um `git ls-remote` por origem do references/third-party.json. Devolve (tudo em dia?, resumo de uma linha)."""
+def third_party():
+    """One `git ls-remote` per source of references/third-party.json. Returns (all up to date?, one-line summary)."""
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import third_party_check as T
-        reg = json.load(open(T.REGISTRO, encoding="utf-8"))
-        res = T.confere(reg, argparse.Namespace(timeout=10, fundo=False))
-        c = T.resumo(res)
-        quem = ", ".join(o["id"] for o, r in res if r["estado"] == "andou")
-        return not c.get("andou"), T.linha_resumo(res, True) + ((": " + quem) if quem else "")
+        reg = json.load(open(T.REGISTRY, encoding="utf-8"))
+        res = T.check(reg, argparse.Namespace(timeout=10, deep=False))
+        c = T.summary(res)
+        who = ", ".join(o["id"] for o, r in res if r["state"] == "moved")
+        return not c.get("moved"), T.summary_line(res, True) + ((": " + who) if who else "")
     except Exception as e:
-        return True, "não conferido: " + str(e)[:60]
+        return True, "not checked: " + str(e)[:60]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="state/preflight.json")
-    ap.add_argument("--no-third-party", action="store_true", help="não confere as origens de terceiros (16 chamadas de rede, alguns segundos)")
-    ap.add_argument("--agent", nargs="*", default=[], help="chave=ok|falta|pulado|alternativa:<qual> vindas do agente")
+    ap.add_argument("--no-third-party", action="store_true", help="does not check the third-party sources (some network calls, a few seconds)")
+    ap.add_argument("--agent", nargs="*", default=[], help="key=ok|missing|no-login|skipped|alternative:<which> coming from the agent")
     a = ap.parse_args()
-    itens = []
+    items = []
 
-    def add(chave, ok, nivel, afeta, alternativa, detalhe=""):
-        itens.append(dict(chave=chave, ok=bool(ok), nivel=nivel, afeta=afeta, alternativa=alternativa, detalhe=detalhe))
+    def add(key, ok, level, affects, alternative, detail=""):
+        items.append(dict(key=key, ok=bool(ok), level=level, affects=affects, alternative=alternative, detail=detail))
 
-    add("python", sys.version_info >= (3, 9), ESSENCIAL, "todo o motor", "instalar Python 3.9+", sys.version.split()[0])
+    add("python", sys.version_info >= (3, 9), ESSENTIAL, "the whole engine", "install Python 3.9+", sys.version.split()[0])
     ok, det = chromium()
-    add("chromium", ok, ESSENCIAL, "medição do doc, gates por prancha, prints, protótipo",
+    add("chromium", ok, ESSENTIAL, "measuring the doc, the per-artboard gates, screenshots, the prototype",
         "pip install playwright --break-system-packages && python3 -m playwright install chromium", det)
     ok, det = sh("node --version")
-    add("node", ok, ESSENCIAL, "checklogic.js e o contexto dos gates", "instalar Node 18+", det[0] if det else "")
+    add("node", ok, ESSENTIAL, "checklogic.js and the context of the gates", "install Node 18+", det[0] if det else "")
     ok, det = sh("git --version")
-    add("git", ok, OPCIONAL, "clonar a skill e guardar o build", "baixar os arquivos à mão", det[0] if det else "")
-    add("pillow", importlib.util.find_spec("PIL") is not None, OPCIONAL, "contact sheets e WebP das imagens",
+    add("git", ok, OPTIONAL, "cloning the skill and saving the build", "download the files by hand", det[0] if det else "")
+    add("pillow", importlib.util.find_spec("PIL") is not None, OPTIONAL, "contact sheets and WebP of the images",
         "pip install pillow --break-system-packages")
     ok, det = net("https://fonts.googleapis.com/css2?family=Inter")
-    add("rede_fontes", ok, OPCIONAL, "fontes locais para medir (fetch_fonts.py)", "fontes do sistema na medição; dizer na entrega", det)
+    add("net_fonts", ok, OPTIONAL, "local fonts to measure with (fetch_fonts.py)", "system fonts when measuring; say so at delivery", det)
     ok, det = sh("git ls-remote https://github.com/CarlosZiegler/zietec-skills HEAD", 25)
-    add("rede_github", ok, OPCIONAL, "clonar a skill e skills de referência", "usar a cópia local da skill", (det[0][:12] if ok and det else (det[0] if det else "")))
-    # instalado não basta: sem login, as imagens só falham no fim do build (Heimo: código de 15 min pedido no fim)
+    add("net_github", ok, OPTIONAL, "cloning the skill and reference skills", "use the local copy of the skill", (det[0][:12] if ok and det else (det[0] if det else "")))
+    # installed is not enough: without a login, the images only fail at the end of the build (real case: a 15-minute code asked for at the end)
     if shutil.which("codex"):
         ok, det = sh("codex login status 2>&1", 20)
-        logado = ok and det and not any(w in det[0].lower() for w in ("not logged", "no credentials", "unauth", "login required"))
-        add("codex_local", logado, OPCIONAL, "imagens geradas (4.6) nesta máquina",
-            "instalado mas SEM LOGIN: `codex login --device-auth` agora, no pré-voo, com o link e o código mandados ao usuário junto da pergunta",
-            "logado" if logado else ("sem login: " + (det[0] if det else "")))
+        logged = ok and det and not any(w in det[0].lower() for w in ("not logged", "no credentials", "unauth", "login required"))
+        add("codex_local", logged, OPTIONAL, "generated images (4.6) on this machine",
+            "installed but NOT LOGGED IN: `codex login --device-auth` now, in the preflight, with the link and the code sent to the user along with the question",
+            "logged in" if logged else ("no login: " + (det[0] if det else "")))
     else:
-        add("codex_local", False, OPCIONAL, "imagens geradas (4.6) nesta máquina",
-            "Codex no computador do usuário (device_bash), `npm i -g @openai/codex` + login aqui, ChatGPT no Chrome dele, ou SVG refinado + prompts.json",
-            "não instalado")
-        # a ponte não alcançar o Mac NÃO é "Codex inacessível": se os hosts da OpenAI respondem daqui, a rota 2
-        # (instalar nesta máquina + login por código) funciona e vem ANTES do ChatGPT no Chrome (caso real:
-        # a rota foi pulada e 24 imagens saíram à mão pelo Chrome)
+        add("codex_local", False, OPTIONAL, "generated images (4.6) on this machine",
+            "Codex on the user's computer (device_bash), `npm i -g @openai/codex` + login here, ChatGPT in their Chrome, or refined SVG + prompts.json",
+            "not installed")
+        # the bridge not reaching the user's computer is NOT "Codex unreachable": if the OpenAI hosts answer from here,
+        # route 2 (install on this machine + login by code) works and comes BEFORE ChatGPT in Chrome (real case:
+        # the route was skipped and 24 images were made by hand through Chrome)
         ok_a, _ = net("https://auth.openai.com")
         ok_n, det = sh("npm view @openai/codex version", 25)
-        pode = ok_a and ok_n
-        add("codex_nuvem", False, OPCIONAL, "imagens geradas (4.6) nesta máquina, com a conta do usuário",
-            ("POSSÍVEL AGORA: `npm i -g @openai/codex@latest` e `codex login --device-auth` em segundo plano de verdade "
-             "(o processo precisa continuar vivo até o usuário digitar o código); mande o link e o código já") if pode
-            else "hosts da OpenAI ou o npm não respondem daqui: ChatGPT no Chrome do usuário, ou prompts.json para ele rodar",
-            "rota 2 disponível: instale e faça login no pré-voo" if pode else "rota 2 indisponível")
+        possible = ok_a and ok_n
+        add("codex_cloud", False, OPTIONAL, "generated images (4.6) on this machine, with the user's account",
+            ("POSSIBLE NOW: `npm i -g @openai/codex@latest` and `codex login --device-auth` truly in the background "
+             "(the process has to stay alive until the user types the code); send the link and the code right away") if possible
+            else "the OpenAI hosts or npm do not answer from here: ChatGPT in the user's Chrome, or prompts.json for them to run",
+            "route 2 available: install and log in during the preflight" if possible else "route 2 unavailable")
 
-    # medir concorrentes por URL (extract-taste, modo site): Node 18+ e um Chromium nesta máquina
+    # measuring competitors by URL (extract-taste, site mode): Node 18+ and a Chromium on this machine
     okn, det = sh("node -p \"process.versions.node.split('.')[0]\"")
-    maior = int(det[0]) if okn and det and det[0].isdigit() else 0
-    tem_chrome = next((i["ok"] for i in itens if i["chave"] == "chromium"), False)
-    add("extract_taste_site", maior >= 18 and tem_chrome, OPCIONAL, "medir os concorrentes por URL com a extract-taste (4.2), se o usuário aprovar instalar a skill",
-        "prints lidos como imagem + CSS público pelo WebFetch, com os valores a olho marcados com ≈; ou rodar no computador do usuário",
-        f"node {maior or '?'}, chromium {'ok' if tem_chrome else 'falta'} · na nuvem o shell pode não alcançar os sites")
-    # filme do produto (filming-software) e teaser em vídeo: ffmpeg com libx264
+    major = int(det[0]) if okn and det and det[0].isdigit() else 0
+    has_chrome = next((i["ok"] for i in items if i["key"] == "chromium"), False)
+    add("extract_taste_site", major >= 18 and has_chrome, OPTIONAL, "measuring the competitors by URL with extract-taste (4.2), if the user approves installing the skill",
+        "screenshots read as images + public CSS through WebFetch, with the eyeballed values marked with ≈; or run it on the user's computer",
+        f"node {major or '?'}, chromium {'ok' if has_chrome else 'missing'} · in the cloud the shell may not reach the sites")
+    # product film (filming-software) and video teaser: ffmpeg with libx264
     okf, det = sh("ffmpeg -hide_banner -encoders 2>/dev/null | grep -c libx264")
-    add("ffmpeg_x264", okf and det and det[0].strip() not in ("", "0"), OPCIONAL, "filme do produto e teaser em vídeo (10), só se o usuário pedir o vídeo",
-        "fica o storyboard (L-07) e o teaser.json; o vídeo sai depois, numa máquina com ffmpeg", "libx264 ok" if okf else "ffmpeg sem libx264 ou não instalado")
+    add("ffmpeg_x264", okf and det and det[0].strip() not in ("", "0"), OPTIONAL, "product film and video teaser (10), only if the user asks for the video",
+        "the storyboard (L-07) and teaser.json stay; the video comes later, on a machine with ffmpeg", "libx264 ok" if okf else "ffmpeg without libx264 or not installed")
     if not a.no_third_party:
-        okt, det = terceiros()
-        add("terceiros", okt, AVISO, "regras destiladas de skills de fora podem estar atrás da origem",
-            "siga com o que está na skill; quem mantém a Forja roda `third_party_check.py --deep`, relê e marca", det)
+        okt, det = third_party()
+        add("third_party", okt, WARNING, "rules distilled from outside skills may be behind their source",
+            "carry on with what is in the skill; whoever maintains Forja runs `third_party_check.py --deep`, re-reads and marks", det)
 
-    agente = {}
+    agent = {}
     for kv in a.agent:
         if "=" in kv:
-            k, v = kv.split("=", 1); agente[k.strip()] = v.strip()
+            k, v = kv.split("=", 1); agent[k.strip()] = v.strip()
     prev = {}
     if os.path.exists(a.out):
         try:
-            prev = json.load(open(a.out)).get("agente", {})
+            prev = json.load(open(a.out)).get("agent", {})
         except Exception:
             prev = {}
-    prev.update(agente)
+    prev.update(agent)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    json.dump(dict(local=itens, agente=prev), open(a.out, "w"), ensure_ascii=False, indent=1)
+    json.dump(dict(local=items, agent=prev), open(a.out, "w"), ensure_ascii=False, indent=1)
 
-    print("preflight · máquina do build")
-    for i in itens:
-        mark = "ok  " if i["ok"] else ("FALTA" if i["nivel"] == ESSENCIAL else "aviso" if i["nivel"] == AVISO else "falta")
-        print(f"{mark:5} {i['chave']:18} {i['detalhe'][:70]:70} " + ("" if i["ok"] else f"→ afeta: {i['afeta']}; alternativa: {i['alternativa']}"))
+    print("preflight · build machine")
+    for i in items:
+        mark = "ok" if i["ok"] else ("MISSING" if i["level"] == ESSENTIAL else "warning" if i["level"] == WARNING else "missing")
+        print(f"{mark:7} {i['key']:18} {i['detail'][:70]:70} " + ("" if i["ok"] else f"→ affects: {i['affects']}; alternative: {i['alternative']}"))
     if prev:
-        print("do agente: " + ", ".join(f"{k}={v}" for k, v in prev.items()))
-    falta = [i["chave"] for i in itens if not i["ok"] and i["nivel"] == ESSENCIAL]
-    print(("\nESSENCIAL faltando: " + ", ".join(falta)) if falta else "\nessenciais ok")
-    sys.exit(1 if falta else 0)
+        print("from the agent: " + ", ".join(f"{k}={v}" for k, v in prev.items()))
+    missing = [i["key"] for i in items if not i["ok"] and i["level"] == ESSENTIAL]
+    print(("\nESSENTIAL missing: " + ", ".join(missing)) if missing else "\nessentials ok")
+    sys.exit(1 if missing else 0)
 
 
 if __name__ == "__main__":

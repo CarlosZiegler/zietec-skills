@@ -1,17 +1,17 @@
-/* Forja · forja_runtime.js: runtime mínimo de pranchas .dc.html fora do canvas.
+/* Forja · forja_runtime.js: minimal runtime for .dc.html artboards outside the canvas.
  *
- * Roda o template de uma prancha com a lógica dela (class Component extends DCLogic), como o canvas faz em Play:
- * holes {{ a.b }}, <sc-for list as>, <sc-if value>, atributos com valor cru (função, booleano), eventos JSX
+ * Runs the template of an artboard with its own logic (class Component extends DCLogic), as the canvas does in Play:
+ * holes {{ a.b }}, <sc-for list as>, <sc-if value>, attributes with a raw value (function, boolean), JSX events
  * (onClick, onInput, onChange, onSubmit, onKeyDown…), setState / forceUpdate, componentDidMount / DidUpdate,
- * ref, <dc-import> de outra prancha e links entre pranchas (href="X.dc.html").
- * É usado pelo protótipo navegável (prototype.py) e pelo gate de saltos de layout (shift_check.py).
- * Não é o runtime do canvas: serve para navegar e medir. O que só o canvas faz (editor, tweaks) fica de fora.
+ * ref, <dc-import> of another artboard and links between artboards (href="X.dc.html").
+ * It is used by the navigable prototype (prototype.py) and by the layout-shift gate (shift_check.py).
+ * It is not the canvas runtime: it is for navigating and measuring. What only the canvas does (editor, tweaks) is left out.
  *
- * Uso (dentro da página da prancha):
+ * Usage (inside the artboard's page):
  *   ForjaDC.mount(document.getElementById('dc-root'), {template, logic, props, path}, {
- *     boards: {"Card.dc.html": {template, logic, props}},   // para <dc-import>
- *     blobs: {"<id>": "blob:…"},                           // /_blob/<id> → url local (opcional)
- *     onNavigate: (path) => {},                            // clique num link para outra prancha
+ *     boards: {"Card.dc.html": {template, logic, props}},   // for <dc-import>
+ *     blobs: {"<id>": "blob:…"},                           // /_blob/<id> → local url (optional)
+ *     onNavigate: (path) => {},                            // click on a link to another artboard
  *     onError: (msg) => {} });
  */
 (function () {
@@ -34,7 +34,7 @@
     return cur;
   }
 
-  // fechamento correspondente de <tag ...> aberto em start (com aninhamento)
+  // matching close of the <tag ...> opened at start (with nesting)
   function matchClose(s, start, tag) {
     var depth = 0, pos = start, op = '<' + tag, cl = '</' + tag + '>';
     for (;;) {
@@ -52,7 +52,7 @@
 
   function Renderer(inst) { this.inst = inst; }
 
-  // atributos de UMA tag: eventos, valores crus, booleanos, interpolação
+  // attributes of ONE tag: events, raw values, booleans, interpolation
   Renderer.prototype.attrs = function (tag, attrs, ctx) {
     var self = this, out = [];
     var rx = /([^\s=\/>]+)(?:\s*=\s*("([^"]*)"|'([^']*)'))?/g, m;
@@ -67,7 +67,7 @@
           continue;
         }
         if (name === 'ref') { if (v && typeof v === 'object') out.push('data-dc-ref="' + self.inst.reg(v) + '"'); continue; }
-        if (tag === 'dc-import') {   // prop crua para o filho
+        if (tag === 'dc-import') {   // raw prop for the child
           out.push('data-dc-p-' + name + '="' + self.inst.reg({ v: v }) + '"');
           continue;
         }
@@ -110,7 +110,7 @@
     return out.join('');
   };
 
-  // trecho sem sc-for/sc-if: tags (atributos) e texto (holes escapados)
+  // segment without sc-for/sc-if: tags (attributes) and text (escaped holes)
   Renderer.prototype.leaf = function (s, ctx) {
     var self = this;
     return s.replace(/<([a-zA-Z][\w-]*)(\s[^<>]*?)?(\/?)>|([^<]+)/g, function (all, tag, at, slash, text) {
@@ -124,7 +124,7 @@
     });
   };
 
-  // ---------- reconciliação: mantém os nós (foco, seleção e medição de salto de layout como no canvas) ----------
+  // ---------- reconciliation: keeps the nodes (focus, selection and layout-shift measuring as on the canvas) ----------
   function sameKind(a, b) {
     if (a.nodeType !== b.nodeType) return false;
     if (a.nodeType === 1) return a.tagName === b.tagName;
@@ -150,12 +150,12 @@
       var o = oldK[i], n = newK[j];
       if (!o) { par.appendChild(n); j++; continue; }
       if (sameKind(o, n)) { morph(o, n); i++; j++; continue; }
-      // inserção: o antigo atual casa com um novo mais adiante (pulando espaços) → insere os novos antes dele
+      // insertion: the current old one matches a new one further ahead (skipping whitespace) → insert the new ones before it
       if (o.nodeType === 1) {
         var k = j + 1; while (newK[k] && ws(newK[k])) k++;
         if (newK[k] && sameKind(o, newK[k])) { while (j < k) { par.insertBefore(newK[j], o); j++; } continue; }
       }
-      // remoção: um antigo mais adiante (pulando espaços) casa com o novo atual → tira os antigos do meio
+      // removal: an old one further ahead (skipping whitespace) matches the current new one → take out the old ones in between
       if (n.nodeType === 1) {
         var q = i + 1; while (oldK[q] && ws(oldK[q])) q++;
         if (oldK[q] && sameKind(oldK[q], n)) { while (i < q) { par.removeChild(oldK[i]); i++; } continue; }
@@ -167,7 +167,7 @@
   function morph(o, n) {
     if (o.nodeType === 3 || o.nodeType === 8) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
     morphAttrs(o, n);
-    if (o.tagName === 'DC-IMPORT') return;   // o conteúdo é do filho
+    if (o.tagName === 'DC-IMPORT') return;   // the content belongs to the child
     morphChildren(o, n);
   }
 
@@ -188,11 +188,11 @@
     DCLogic.prototype.forceUpdate = function (cb) { self.schedule(cb); };
     var C;
     try { C = new Function('DCLogic', (board.logic || 'class Component extends DCLogic { renderVals(){ return {}; } }') + '\n;return Component;')(DCLogic); }
-    catch (e) { opts.onError && opts.onError((board.path || '?') + ': erro ao avaliar a lógica: ' + e.message); C = function () {}; C.prototype.renderVals = function () { return {}; }; }
+    catch (e) { opts.onError && opts.onError((board.path || '?') + ': error evaluating the logic: ' + e.message); C = function () {}; C.prototype.renderVals = function () { return {}; }; }
     try { this.c = new C(props || {}); if (!this.c.props) this.c.props = props || {}; }
-    catch (e) { opts.onError && opts.onError((board.path || '?') + ': erro no construtor: ' + e.message); this.c = { props: {}, renderVals: function () { return {}; } }; }
+    catch (e) { opts.onError && opts.onError((board.path || '?') + ': error in the constructor: ' + e.message); this.c = { props: {}, renderVals: function () { return {}; } }; }
     this.pending = false; this.cbs = [];
-    // eventos delegados na raiz: o handler é lido do atributo na hora do evento (sobrevive à reconciliação)
+    // events delegated at the root: the handler is read from the attribute at event time (it survives reconciliation)
     DELEGATED.forEach(function (type) {
       root.addEventListener(type, function (e) { self.dispatch(e, type); }, type === 'scroll' || type === 'focusin' || type === 'focusout' || type === 'mouseover' || type === 'mouseout');
     });
@@ -201,16 +201,16 @@
     var attr = 'data-dc-on-' + type;
     for (var el = e.target; el && el !== this.root.parentNode; el = el.parentNode) {
       if (el.nodeType !== 1) continue;
-      if (el.tagName === 'DC-IMPORT' && el !== e.target && el.__dcChild && el.contains(e.target)) return; // o filho trata
+      if (el.tagName === 'DC-IMPORT' && el !== e.target && el.__dcChild && el.contains(e.target)) return; // the child handles it
       if (el.hasAttribute && el.hasAttribute(attr)) {
         var fn = this.handlers[+el.getAttribute(attr)];
         if (typeof fn !== 'function') return;
         if (type === 'submit') e.preventDefault();
         try { fn.call(null, e); }
-        catch (err) { this.opts.onError && this.opts.onError((this.board.path || '?') + ': handler on' + (el.getAttribute('data-dc-handler') || type) + ' lançou: ' + err.message); }
+        catch (err) { this.opts.onError && this.opts.onError((this.board.path || '?') + ': handler on' + (el.getAttribute('data-dc-handler') || type) + ' threw: ' + err.message); }
         if (type !== 'mouseover' && type !== 'mouseout') return;
       }
-      if (type === 'focusin' || type === 'focusout') return;  // foco não sobe
+      if (type === 'focusin' || type === 'focusout') return;  // focus does not bubble
     }
   };
   Instance.prototype.reg = function (v) { this.handlers.push(v); return this.handlers.length - 1; };
@@ -223,7 +223,7 @@
   Instance.prototype.render = function () {
     var opts = this.opts, board = this.board, vals;
     try { vals = this.c.renderVals ? this.c.renderVals() : {}; }
-    catch (e) { opts.onError && opts.onError((board.path || '?') + ': renderVals lançou: ' + e.message); vals = {}; }
+    catch (e) { opts.onError && opts.onError((board.path || '?') + ': renderVals threw: ' + e.message); vals = {}; }
     this.handlers = [];
     var tpl = board.template || '';
     if (opts.blobs) tpl = tpl.replace(/\/_blob\/([0-9a-zA-Z_-]+)/g, function (all, id) { return opts.blobs[id] || all; });
@@ -239,9 +239,9 @@
     try {
       if (first && this.c.componentDidMount) this.c.componentDidMount();
       else if (!first && this.c.componentDidUpdate) this.c.componentDidUpdate(this.c.props, this.c.state);
-    } catch (e) { opts.onError && opts.onError((board.path || '?') + ': ciclo de vida: ' + e.message); }
+    } catch (e) { opts.onError && opts.onError((board.path || '?') + ': lifecycle: ' + e.message); }
   };
-  // marca eventos e refs no HTML novo, antes da reconciliação
+  // marks events and refs in the new HTML, before reconciliation
   Instance.prototype.prep = function (tmp) {
     var self = this;
     Array.prototype.forEach.call(tmp.querySelectorAll('*'), function (el) {
@@ -263,16 +263,16 @@
       var r = self.handlers[+el.getAttribute('data-dc-ref')];
       if (r && typeof r === 'object') r.current = el;
     });
-    // <dc-import name="Card"> monta a prancha irmã Card.dc.html com as props
+    // <dc-import name="Card"> mounts the sibling artboard Card.dc.html with the props
     Array.prototype.forEach.call(this.root.querySelectorAll('dc-import'), function (el) {
-      if (el.parentNode && el.parentNode.closest && el.parentNode.closest('dc-import')) return; // é de um filho
+      if (el.parentNode && el.parentNode.closest && el.parentNode.closest('dc-import')) return; // it belongs to a child
       var name = el.getAttribute('name'), b = opts.boards && (opts.boards[name + '.dc.html'] || opts.boards[name]);
       var props = {};
       Array.prototype.slice.call(el.attributes).forEach(function (a) {
         var m = /^data-dc-p-(.+)$/.exec(a.name);
         if (m) props[camel(m[1])] = self.handlers[+a.value].v;
       });
-      if (!b) { opts.onError && opts.onError((self.board.path || '?') + ': <dc-import name="' + name + '"> sem prancha'); return; }
+      if (!b) { opts.onError && opts.onError((self.board.path || '?') + ': <dc-import name="' + name + '"> has no artboard'); return; }
       var child = el.__dcChild;
       if (child && child.board === b) { child.c.props = Object.assign({}, b.props || {}, props); child.render(); }
       else {
@@ -284,7 +284,7 @@
 
   function mount(root, board, opts) {
     opts = opts || {};
-    // links entre pranchas
+    // links between artboards
     root.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a || !root.contains(a)) return;

@@ -1,31 +1,32 @@
 # -*- coding: utf-8 -*-
-# Forja · parity_check: nenhuma versão nova perde conteúdo da anterior (regra nascida num produto real: "não quero a cada
-# versão perder conteúdos"). Cada prancha das versões antigas precisa de um destino declarado na nova.
+# Forja · parity_check: no new version loses content of the previous one (a rule born in a real product: "I do not want to
+# lose content with every version"). Each artboard of the old versions needs a declared destination in the new one.
 #
-# 1ª rodada (sem --map ou com mapa inexistente): monta o inventário das pastas antigas e grava um rascunho do mapa,
-#    casando pelo nome do arquivo (igual, ou igual trocando o número da versão: V3 → V4); o resto sai como "faltando".
-# Rodadas seguintes: valida o mapa. Falha se uma prancha antiga não estiver no mapa, se o status não for um dos válidos,
-#    se "equivalente"/"trazida de volta"/"mantida" apontar para prancha que não existe na nova, se "descontinuada" não
-#    tiver motivo, ou se houver qualquer "faltando".
+# 1st round (no --map or a map that does not exist): builds the inventory of the old folders and writes a draft of the map,
+#    matching by file name (equal, or equal after swapping the version number: V3 → V4); the rest comes out as "missing".
+# Following rounds: validates the map. Fails if an old artboard is not in the map, if the status is not one of the valid
+#    ones, if "equivalent"/"brought back"/"kept" points to an artboard that does not exist in the new one, if
+#    "discontinued" has no reason, or if there is any "missing".
 #
-# Status válidos: mantida · trazida de volta · equivalente · incorporada na doc · mudou de canvas · descontinuada (motivo
-#   obrigatório, decisão do usuário ou registrada) · fora do canvas · em aberto (pergunta para o usuário) · faltando.
-# O mapa vira página "Paridade <antiga> → <nova>" no canvas Produto (tabela com link de cada prancha) e resumo no deck.
+# Valid statuses: kept · brought back · equivalent · folded into the doc · moved canvas · discontinued (reason required,
+#   a decision of the user or a recorded one) · off canvas · open (a question for the user) · missing.
+# The map becomes the page "Parity <old> → <new>" on the Product canvas (a table with a link to each artboard) and a
+# summary in the deck.
 #
-# --compared (v3.1): a prancha ter destino não prova que ela continua boa. Com esta opção, toda prancha "mantida",
-#    "trazida de volta" ou "equivalente" precisa do campo `comparada` no mapa, com o resultado da comparação 1:1 do print
-#    antigo com o novo (versions-and-parity.md §3): "igual", "pedida: <qual pedido>", "melhoria: <porquê>" ou
-#    "perda corrigida: <o que voltou>"; "fora da amostra" para as que não foram comparadas num pacote grande (o gate
-#    conta quantas). Campo vazio, "perda" sem "corrigida" ou resultado sem porquê é FAIL.
+# --compared (v3.1): an artboard having a destination does not prove it is still good. With this option, every artboard
+#    that is "kept", "brought back" or "equivalent" needs the `compared` field in the map, with the result of the 1:1
+#    comparison of the old screenshot with the new one (versions-and-parity.md §3): "same", "requested: <which request>",
+#    "improvement: <why>" or "loss fixed: <what came back>"; "outside the sample" for those not compared in a large
+#    package (the gate counts how many). An empty field, "loss" without "fixed" or a result without a reason is a FAIL.
 #
-# Uso: python3 scripts/parity_check.py --old <proj_v2> <proj_v3> ... --new <proj_v4> ... --map state/parity.json [--compared]
+# Usage: python3 scripts/parity_check.py --old <proj_v2> <proj_v3> ... --new <proj_v4> ... --map state/parity.json [--compared]
 import os, re, sys, json
 
-OK = ["mantida", "trazida de volta", "equivalente", "incorporada na doc", "mudou de canvas", "descontinuada",
-      "fora do canvas", "em aberto", "faltando"]
-PRECISA_DESTINO = ("mantida", "trazida de volta", "equivalente", "mudou de canvas")
-PRECISA_COMPARAR = ("mantida", "trazida de volta", "equivalente")
-COMPARADA = re.compile(r"^(igual|fora da amostra|(?:pedida|melhoria|perda corrigida)\s*:\s*\S.{4,})$", re.I)
+OK = ["kept", "brought back", "equivalent", "folded into the doc", "moved canvas", "discontinued",
+      "off canvas", "open", "missing"]
+NEEDS_DESTINATION = ("kept", "brought back", "equivalent", "moved canvas")
+NEEDS_COMPARISON = ("kept", "brought back", "equivalent")
+COMPARED = re.compile(r"^(same|outside the sample|(?:requested|improvement|loss fixed)\s*:\s*\S.{4,})$", re.I)
 
 
 def boards(dirs):
@@ -42,7 +43,7 @@ def boards(dirs):
             if f.endswith(".dc.html"):
                 raw = open(os.path.join(d, f)).read()
                 t = re.search(r"<title>(.*?)</title>", raw)
-                out[tag + "/" + f[:-8]] = {"origem": tag, "arquivo": f[:-8], "titulo": names.get(f) or (t.group(1) if t else f[:-8])}
+                out[tag + "/" + f[:-8]] = {"source": tag, "file": f[:-8], "title": names.get(f) or (t.group(1) if t else f[:-8])}
     return out
 
 
@@ -50,10 +51,14 @@ def norm(n):
     return re.sub(r"(?i)\bv\d+\b|-v\d+-|v\d+", "V#", n)
 
 
+def status_of(r):
+    return (r.get("status") or "").split(" (")[0].strip()
+
+
 def main():
     a = sys.argv[1:]
-    comparadas = "--compared" in a
-    if comparadas:
+    compared = "--compared" in a
+    if compared:
         a.remove("--compared")
     def take(flag):
         if flag not in a:
@@ -64,54 +69,53 @@ def main():
         v = a[i + 1:j]; del a[i:j]; return v
     old, new, mp = take("--old"), take("--new"), (take("--map") or ["state/parity.json"])[0]
     O, N = boards(old), boards(new)
-    nfiles = {v["arquivo"] for v in N.values()}
-    nnorm = {norm(v["arquivo"]): v["arquivo"] for v in N.values()}
+    nfiles = {v["file"] for v in N.values()}
+    nnorm = {norm(v["file"]): v["file"] for v in N.values()}
     if not os.path.exists(mp):
         rows = []
         for k, v in O.items():
-            dst = v["arquivo"] if v["arquivo"] in nfiles else nnorm.get(norm(v["arquivo"]), "")
-            rows.append(dict(v, chave=k, nova=dst, status="mantida" if dst else "faltando", motivo=""))
+            dst = v["file"] if v["file"] in nfiles else nnorm.get(norm(v["file"]), "")
+            rows.append(dict(v, key=k, new=dst, status="kept" if dst else "missing", reason=""))
         os.makedirs(os.path.dirname(mp) or ".", exist_ok=True)
         json.dump(rows, open(mp, "w"), ensure_ascii=False, indent=1)
-        f = sum(r["status"] == "faltando" for r in rows)
-        print(f"rascunho gravado em {mp}: {len(rows)} pranchas antigas, {f} sem destino. Classifique cada 'faltando' e rode de novo.")
+        f = sum(r["status"] == "missing" for r in rows)
+        print(f"draft written to {mp}: {len(rows)} old artboards, {f} without a destination. Classify each 'missing' and run again.")
         sys.exit(1)
-    rows = json.load(open(mp)); por = {r.get("chave") or (r.get("origem", "") + "/" + r.get("arquivo", r.get("antiga", ""))): r for r in rows}
-    erros, cont = [], {}
+    rows = json.load(open(mp)); by_key = {r.get("key") or (r.get("source", "") + "/" + r.get("file", r.get("old", ""))): r for r in rows}
+    errors, count = [], {}
     for k, v in O.items():
-        r = por.get(k)
+        r = by_key.get(k)
         if not r:
-            erros.append(f"sem destino: {k} ({v['titulo']})"); continue
+            errors.append(f"no destination: {k} ({v['title']})"); continue
     for r in rows:
-        st = (r.get("status") or "").split(" (")[0].strip()
-        cont[st] = cont.get(st, 0) + 1
-        nome = r.get("chave") or r.get("arquivo") or r.get("antiga")
+        st = status_of(r)
+        count[st] = count.get(st, 0) + 1
+        name = r.get("key") or r.get("file") or r.get("old")
         if st not in OK:
-            erros.append(f"status inválido '{r.get('status')}': {nome}")
-        if st in PRECISA_DESTINO and new and (r.get("nova") or r.get("v4")) not in nfiles:
-            erros.append(f"destino não existe na nova ({r.get('nova') or r.get('v4')}): {nome}")
-        if st == "descontinuada" and not (r.get("motivo") or "(" in (r.get("status") or "")):
-            erros.append(f"descontinuada sem motivo: {nome}")
-        if st == "faltando":
-            erros.append(f"faltando: {nome}")
-        if comparadas and st in PRECISA_COMPARAR:
-            c = (r.get("comparada") or "").strip()
+            errors.append(f"invalid status '{r.get('status')}': {name}")
+        if st in NEEDS_DESTINATION and new and r.get("new") not in nfiles:
+            errors.append(f"destination does not exist in the new version ({r.get('new')}): {name}")
+        if st == "discontinued" and not (r.get("reason") or "(" in (r.get("status") or "")):
+            errors.append(f"discontinued without a reason: {name}")
+        if st == "missing":
+            errors.append(f"missing: {name}")
+        if compared and st in NEEDS_COMPARISON:
+            c = (r.get("compared") or "").strip()
             if not c:
-                erros.append(f"sem-comparacao: {nome} está como '{st}' sem o campo `comparada` (print antigo e novo lado a lado, na ordem do §3)")
-            elif not COMPARADA.match(c):
-                erros.append(f"comparacao-sem-dono: {nome} com comparada='{c[:40]}': use igual, 'pedida: …', 'melhoria: …', 'perda corrigida: …' (com o porquê) ou 'fora da amostra'")
+                errors.append(f"no-comparison: {name} is '{st}' without the `compared` field (old and new screenshot side by side, in the order of §3)")
+            elif not COMPARED.match(c):
+                errors.append(f"comparison-without-owner: {name} with compared='{c[:40]}': use same, 'requested: …', 'improvement: …', 'loss fixed: …' (with the reason) or 'outside the sample'")
     for s in OK:
-        if cont.get(s):
-            print(f"  {s}: {cont[s]}")
-    for e in erros[:40]:
+        if count.get(s):
+            print(f"  {s}: {count[s]}")
+    for e in errors[:40]:
         print("FAIL", e)
-    if comparadas:
-        n = sum(1 for r in rows if (r.get("status") or "").split(" (")[0].strip() in PRECISA_COMPARAR)
-        val = [(r.get("comparada") or "").strip().lower() for r in rows if (r.get("status") or "").split(" (")[0].strip() in PRECISA_COMPARAR]
-        fora = sum(1 for c in val if c == "fora da amostra")
-        print(f"comparadas 1:1: {sum(1 for c in val if COMPARADA.match(c)) - fora} de {n}" + (f" · fora da amostra: {fora}" if fora else ""))
-    print("pranchas antigas:", len(O) or len(rows), "· problemas:", len(erros))
-    sys.exit(1 if erros else 0)
+    if compared:
+        vals = [(r.get("compared") or "").strip().lower() for r in rows if status_of(r) in NEEDS_COMPARISON]
+        outside = sum(1 for c in vals if c == "outside the sample")
+        print(f"compared 1:1: {sum(1 for c in vals if COMPARED.match(c)) - outside} of {len(vals)}" + (f" · outside the sample: {outside}" if outside else ""))
+    print("old artboards:", len(O) or len(rows), "· problems:", len(errors))
+    sys.exit(1 if errors else 0)
 
 
 if __name__ == "__main__":

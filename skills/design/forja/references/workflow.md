@@ -108,7 +108,7 @@ O orquestrador (você) não reconstrói nada: lê o retorno, confere se os port�
 - Passes de qualidade feitos (simplificar, gridlines, pior caso, anti-slop, auto-revisão) e a lista do que mudou, com as contagens do `slop_check.py` e as 6 respostas.
 - Saltos de layout (`shift_check.py`), tradução (`translation_check.py`), leis (`laws_check.py`) e imagens (`images_check.py`) com 0 FAIL, com as contagens do que cada um mediu.
 - Coerência entre telas (`coherence_check.py`, todas as pastas `project` juntas) com 0 FAIL e as contagens.
-- Avaliador às cegas feito por um subagente que não construiu, com o pedido de `blind-evaluation.md` e os prints de `prints.py --flows` (P0 e P1 corrigidos na ordem verdade única → gate → pranchas, cada achado registrado em `state/evaluation.md`), ou a entrega diz que não houve.
+- Avaliador às cegas feito por um subagente que não construiu, com o pedido de `blind-evaluation.md` e os prints de `screenshots.py --flows` (P0 e P1 corrigidos na ordem verdade única → gate → pranchas, cada achado registrado em `state/evaluation.md`), ou a entrega diz que não houve.
 - Lançamento: 6 screenshots e storyboard; handoff: `DESIGN.md`, `PRD.md`, `LAWS.md`, `CLAUDE.md` gerados.
 - Nenhum e-mail do usuário em lugar nenhum; contato no pitch = só o nome.
 - `Artifact action=list scope=files` confirma tudo sob `project/`.

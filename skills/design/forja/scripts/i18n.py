@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-# Forja · i18n EN · PT · DE construído no próprio build. Todo texto é escrito como T(pt, en, de);
-# o build define o idioma corrente (set_lang) e chama os geradores 3 vezes.
-# Configure SCREEN_BASE com o idioma-base das telas (mercado-alvo); pitch e doc têm base PT.
-# Arquivos do idioma-base não têm sufixo; os outros levam -EN/-PT/-DE (telas) ou Pitch-EN-01 / Doc-DE-01.
+# Forja · EN · PT · DE i18n built inside the build itself. Every text is written as T(pt, en, de);
+# the build sets the current language (set_lang) and calls the generators 3 times.
+# Set SCREEN_BASE to the base language of the screens (target market); pitch and doc have a PT base.
+# Files in the base language have no suffix; the others carry -EN/-PT/-DE (screens) or Pitch-EN-01 / Doc-DE-01.
 import re
 
-LANGS = ["en", "pt", "de"]                 # ordem fixa do seletor
-BASE = "pt"                                # idioma-base de pitch e doc
-SCREEN_BASE = "en"                         # idioma-base das telas: troque por "de" ou "pt" conforme o mercado
+LANGS = ["en", "pt", "de"]                 # fixed order of the switcher
+BASE = "pt"                                # base language of pitch and doc
+SCREEN_BASE = "en"                         # base language of the screens: change to "de" or "pt" to match the market
 NAMES = {"en": "English", "pt": "Português", "de": "Deutsch"}
 HTML_LANG = {"en": "en", "pt": "pt-BR", "de": "de"}
 _cur = {"lang": BASE}
@@ -58,7 +58,7 @@ def localize_hrefs(html, l=None):
     return SCREEN_RE.sub(lambda m: f'href="{fname(m.group(1), l)}"', html)
 
 
-# ---------------------------------------------------------------- formatos
+# ---------------------------------------------------------------- formats
 def fmt_num(x, dec=0):
     s = f"{x:,.{dec}f}"
     if _cur["lang"] in ("pt", "de"):

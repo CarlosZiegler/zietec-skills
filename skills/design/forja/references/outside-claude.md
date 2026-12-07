@@ -61,7 +61,7 @@ Sai `site/`:
 
 `--check` falha com link quebrado ou erro de lógica ao abrir uma tela. O `state/site.json` diz o que foi gerado; a entrega aponta para `site/index.html`.
 
-O que se perde sem o canvas: comentar numa prancha, editar à mão e o Export PDF por página (o documento e o pitch se exportam imprimindo a página do visualizador ou com o `prints.py`).
+O que se perde sem o canvas: comentar numa prancha, editar à mão e o Export PDF por página (o documento e o pitch se exportam imprimindo a página do visualizador ou com o `screenshots.py`).
 
 ## 4. Dar um link
 

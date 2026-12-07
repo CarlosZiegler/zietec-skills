@@ -41,7 +41,7 @@ Cada prancha antiga precisa de um destino no `state/parity.json`, com um destes 
 
 `parity_check.py` falha se houver prancha sem destino, destino inexistente, descontinuada sem motivo ou qualquer "faltando". O mapa vira a página **"Paridade V<n-1> → V<n>"** no canvas Produto, com link para cada prancha. O resumo (contagens por status) vai para a entrega.
 
-**Ter destino não basta: compare 1:1, numa ordem fixa** (v3.1; é o passo de comparação da `extract-taste`, ibelick/skills, aplicado ao próprio pacote). A paridade prova que a prancha existe, não que ela continua boa: uma tela pode estar "mantida" e ter perdido o peso do título, o respiro ou a foto de que o dono gostava. Para cada prancha `mantida`, `trazida de volta` ou `equivalente` (e, num ajuste, para cada prancha tocada), ponha o print antigo e o novo lado a lado, no mesmo tamanho (prints de id estável, §5; `prints.py --before` guarda os anteriores), e procure a **primeira** diferença nesta ordem:
+**Ter destino não basta: compare 1:1, numa ordem fixa** (v3.1; é o passo de comparação da `extract-taste`, ibelick/skills, aplicado ao próprio pacote). A paridade prova que a prancha existe, não que ela continua boa: uma tela pode estar "mantida" e ter perdido o peso do título, o respiro ou a foto de que o dono gostava. Para cada prancha `mantida`, `trazida de volta` ou `equivalente` (e, num ajuste, para cada prancha tocada), ponha o print antigo e o novo lado a lado, no mesmo tamanho (prints de id estável, §5; `screenshots.py --before` guarda os anteriores), e procure a **primeira** diferença nesta ordem:
 
 1. tamanho e peso do maior texto;
 2. entrelinha e tracking;
@@ -72,14 +72,14 @@ Achado na quarta versão de um produto: o composer do chat cobria a última mens
 
 - **A barra ocupa espaço no fluxo.** Tab bar, dock, composer e CTA fixo ficam no fim da coluna (flex), e a `<main class="scr">` rola acima deles. A rolagem termina 8 px acima da barra, e a área segura de 34 px fica livre.
 - **Encaixe da dobra no print padrão (390×844).** O último elemento visível termina inteiro, e o resto começa abaixo da dobra. Não deixe título, autor ou rótulo órfão no fim.
-- **Versão longa** separada para telas que rolam (`prints.py` grava em `longas/`).
+- **Versão longa** separada para telas que rolam (`screenshots.py` grava em `longas/`).
 - Listas que cortam de propósito (carrossel) levam `data-scroll="intentional"` e `data-fade`.
 - Gates: `python3 scripts/bars_check.py project --fonts build/fonts [--blobs blobmap.json]` e `python3 scripts/trunc_check.py project …`, os dois com 0 falhas em todos os canvases. Esses gates pegam o que `overlap_check.py` não vê. O overlap compara texto com texto. Estes comparam o conteúdo com as barras, com a borda e com o recorte de cada caixa.
 - Remendo de emergência (deck de reunião em 1 h): no print, um degradê do fundo atrás da barra esconde o conteúdo de baixo. Isso só vale para o print. A correção de verdade é no kit.
 
 ## 5. Prints com id estável
 
-- `python3 scripts/prints.py app=app/project painel=painel/project --out prints --fonts build/fonts --blobs blobmap.json` fotografa tudo em 2x e mantém `prints/index.json`.
+- `python3 scripts/screenshots.py app=app/project painel=painel/project --out prints --fonts build/fonts --blobs blobmap.json` fotografa tudo em 2x e mantém `prints/index.json`.
 - **O id não muda quando a tela muda.** Deck, doc e landing apontam para o id. O índice guarda `uid` (canvas/arquivo), `novo` e `longa`. Depois de cada rodada, liste os prints que mudaram (`state/prints_changes_<round>.json`) para atualizar só esses no deck.
 
 ## 6. Deck a partir dos prints

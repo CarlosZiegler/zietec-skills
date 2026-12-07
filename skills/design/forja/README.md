@@ -105,7 +105,7 @@ Os gates saem com código 1 quando há falha, e com código 2 e linhas `FONTES` 
 | `bars_check.py` | **v2.15.** Gate: conteúdo atrás de tab bar, dock, composer, CTA fixo ou home indicator, e elemento cortado pela dobra ou pela lateral. |
 | `trunc_check.py` | **v2.15.** Gate: texto cortado por largura, por reticências ou pelo recorte de cartão, pílula ou nó. **v2.17**: texto só para leitor de tela e `<details>` fechado não são corte. |
 | `parity_check.py` | **v2.15.** Gate entre versões: cada prancha antiga tem destino (mantida, equivalente, descontinuada com motivo…). Zero "faltando". |
-| `prints.py` | **v2.15.** Prints 2x de todas as pranchas com id estável em `prints/index.json`, e versão longa das telas que rolam. **v2.17**: `--flows build/scenarios.py` gera o material da avaliação às cegas (uma pasta por fluxo, todos os passos, `TASK.md`). |
+| `screenshots.py` | **v2.15.** Prints 2x de todas as pranchas com id estável em `prints/index.json`, e versão longa das telas que rolam. **v2.17**: `--flows build/scenarios.py` gera o material da avaliação às cegas (uma pasta por fluxo, todos os passos, `TASK.md`). |
 | `deck_check.py` | **v2.15.** Gate do deck (tipo Slides): área segura, `object-fit: cover` que corta a tela, imagem cortada, celulares encavalados. Grava um PNG por slide. |
 | `_common.py` | **v2.15.** Base dos gates por prancha: pré-visualização, fontes locais (conferidas, v2.17), `/_blob/<id>` trocado pelo arquivo local. |
 | `slop_check.py` | Passe anti-slop: contagens objetivas de gradiente, sombra, cartão dentro de cartão, travessão etc. **v2.15.3**: eyebrow, palavra em itálico no título, seções numeradas em landing e pitch, seta no fim de link (Frontier Design Benchmark).  **v2.17**: tabela longa sem custo quadrático; `--base-css` avisa classe da tela que repete um nome do kit. |
@@ -144,7 +144,7 @@ python3 scripts/delivery_check.py --ws . --project project --phase final
 # publicação em lotes e material da avaliação às cegas
 python3 scripts/batch.py app l1 --n 15            # depois de publicar: batch.py app l1 --mark <versão>
 python3 scripts/batch.py --status
-python3 scripts/prints.py app=app/project --flows build/scenarios.py --out out/evaluation-app --fonts build/fonts
+python3 scripts/screenshots.py app=app/project --flows build/scenarios.py --out out/evaluation-app --fonts build/fonts
 
 # antes de tudo, e no fim (só se pedido)
 python3 scripts/preflight.py --out state/preflight.json --agent mobbin=ok codex=falta
@@ -155,7 +155,7 @@ python3 tests/run.py
 
 # versão nova de um pacote
 python3 scripts/parity_check.py --old ../v3/app/project --new app/project --map state/parity.json
-python3 scripts/prints.py app=app/project painel=painel/project --out prints --fonts build/fonts
+python3 scripts/screenshots.py app=app/project painel=painel/project --out prints --fonts build/fonts
 python3 scripts/deck_check.py deck --blobs deck/blobs_local.json --shots /tmp/deck
 ```
 

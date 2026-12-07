@@ -1,143 +1,143 @@
 # -*- coding: utf-8 -*-
-"""Forja · gosto_check: o bloco de gosto (Feels / Rules / Swaps / Avoid) de cada opção de design e do DESIGN.md.
+"""Forja · taste_check: the taste block (Feels / Rules / Swaps / Avoid) of each design option and of DESIGN.md.
 
-O formato é o do cabeçalho de um canvas da `extract-taste` (ibelick/skills, MIT), para que o que foi medido num
-concorrente, o que descreve uma opção e o que vai para o repositório do produto se leiam do mesmo jeito:
+The format is the header of an `extract-taste` canvas (ibelick/skills, MIT), so that what was measured on a competitor,
+what describes an option and what goes to the product repository read the same way:
 
-    Feels:  denso e técnico; fundo escuro, quase sem cor; motion que mal se nota
-    Rules:  - Tinta #ededed / #a1a1a1 / #6e6e6e sobre #0b0b0c; nunca texto branco puro
-            - Títulos 500 em 44/46, tracking -0.025em; corpo 15/24 em 400
-            - Uma coluna de texto ≈ 45% da largura, à esquerda; seções 3× o espaço interno
-    Swaps:  nenhuma
-    Avoid:  acento saturado fora de status, sombra em fundo escuro, peso acima de 500
+    Feels:  dense and technical; dark background, almost no color; motion you barely notice
+    Rules:  - Ink #ededed / #a1a1a1 / #6e6e6e on #0b0b0c; never pure white text
+            - Titles 500 at 44/46, tracking -0.025em; body 15/24 at 400
+            - One text column ≈ 45% of the width, on the left; sections 3× the inner spacing
+    Swaps:  none
+    Avoid:  saturated accent outside status, shadow on a dark background, weight above 500
 
-Regra do formato: uma regra só entra se um modelo capaz, ouvindo "faça parecido com isto", erraria sem ela. Por isso
-cada regra tem número, cabe numa linha e fala de layout em proporções, nunca em coordenadas.
+Rule of the format: a rule only goes in if a capable model, told "make it look like this", would get it wrong without
+it. That is why each rule has a number, fits on one line and talks about layout in proportions, never in coordinates.
 
-Lê qualquer arquivo de texto (build/taste.md, build/options.py com o bloco numa string, build/handoff/DESIGN.md).
-O nome de cada bloco é o título markdown ou o campo `nome` mais próximo acima dele.
+Reads any text file (build/taste.md, build/options.py with the block in a string, build/handoff/DESIGN.md).
+The name of each block is the markdown heading or the nearest `name` field above it.
 
-Uso: python3 scripts/taste_check.py build/taste.md --min 5          # antes de mostrar as 5 opções
-     python3 scripts/taste_check.py build/handoff/DESIGN.md --min 1 # no handoff
-     [--json state/taste.json]
-Sai com código 1 se houver FAIL ou se nenhum bloco foi encontrado (0 FAIL sem medir não vale).
+Usage: python3 scripts/taste_check.py build/taste.md --min 5          # before showing the 5 options
+       python3 scripts/taste_check.py build/handoff/DESIGN.md --min 1 # at handoff
+       [--json state/taste.json]
+Exits with code 1 if there is a FAIL or if no block was found (0 FAIL without measuring does not count).
 """
 import argparse, json, re, sys
 
-CAMPO = re.compile(r"^\s*[\"'#>*\s]*\**(Feels|Rules|Swaps|Avoid)\**\s*:\s*(.*)$", re.I)
-TITULO = re.compile(r"^\s*#{1,6}\s+(.+?)\s*$")
-NOME = re.compile(r"""["']?nome["']?\s*[=:]\s*["']([^"']+)["']""")
+FIELD = re.compile(r"^\s*[\"'#>*\s]*\**(Feels|Rules|Swaps|Avoid)\**\s*:\s*(.*)$", re.I)
+HEADING = re.compile(r"^\s*#{1,6}\s+(.+?)\s*$")
+NAME = re.compile(r"""["']?name["']?\s*[=:]\s*["']([^"']+)["']""")
 COORD = re.compile(r"\b[xy]\s*=\s*-?\d|\b(?:left|top|right|bottom)\s*:\s*-?\d+(?:\.\d+)?\s*px", re.I)
-LIMITE = 130
-VAZIO = {"", "-", "—", "...", "…", "tbd", "todo", "a definir", "[a definir]"}
+LIMIT = 130
+EMPTY = {"", "-", "—", "...", "…", "tbd", "todo", "[tbd]", "to be defined"}
 
 
-def limpa(s):
+def clean(s):
     return s.strip().strip("\"',").strip()
 
 
-def blocos(texto):
-    """Devolve [{nome, linha, feels, rules[], swaps, avoid, tem[]}], um por `Feels:` encontrado."""
-    linhas = texto.splitlines()
-    out, cur, campo, ultimo_nome = [], None, None, ""
-    for i, bruta in enumerate(linhas):
-        t = TITULO.match(bruta)
+def blocks(text):
+    """Returns [{name, line, feels, rules[], swaps, avoid, has[]}], one per `Feels:` found."""
+    lines = text.splitlines()
+    out, cur, field, last_name = [], None, None, ""
+    for i, raw in enumerate(lines):
+        t = HEADING.match(raw)
         if t:
-            ultimo_nome = t.group(1).strip("# ").strip()
-        n = NOME.search(bruta)
+            last_name = t.group(1).strip("# ").strip()
+        n = NAME.search(raw)
         if n:
-            ultimo_nome = n.group(1)
-        m = CAMPO.match(bruta)
+            last_name = n.group(1)
+        m = FIELD.match(raw)
         if m:
-            k, v = m.group(1).lower(), limpa(m.group(2))
+            k, v = m.group(1).lower(), clean(m.group(2))
             if k == "feels":
-                cur = dict(nome=ultimo_nome or f"bloco {len(out) + 1}", linha=i + 1, feels=v, rules=[], swaps=None, avoid=None, tem=["feels"])
-                out.append(cur); campo = "feels"; continue
+                cur = dict(name=last_name or f"block {len(out) + 1}", line=i + 1, feels=v, rules=[], swaps=None, avoid=None, has=["feels"])
+                out.append(cur); field = "feels"; continue
             if cur is None:
                 continue
-            cur["tem"].append(k); campo = k
+            cur["has"].append(k); field = k
             if k == "rules":
                 if v.startswith(("-", "•", "*")):
-                    cur["rules"].append(limpa(v.lstrip("-•* ")))
+                    cur["rules"].append(clean(v.lstrip("-•* ")))
             elif k == "swaps":
                 cur["swaps"] = v
             elif k == "avoid":
                 cur["avoid"] = v
             continue
-        if cur is None or campo is None:
+        if cur is None or field is None:
             continue
-        s = bruta.strip()
+        s = raw.strip()
         if not s or t:
-            if campo == "avoid" or t:
-                campo = None            # o bloco acabou
+            if field == "avoid" or t:
+                field = None            # the block ended
             continue
-        if campo == "rules" and s.lstrip("\"'").startswith(("-", "•", "*")):
-            cur["rules"].append(limpa(limpa(s).lstrip("-•* ")))
-        elif campo == "rules" and cur["rules"]:
-            cur["rules"][-1] += " " + limpa(s)   # regra quebrada em duas linhas: conta como uma só (e estoura o limite)
-        elif campo == "avoid" and not CAMPO.match(bruta):
-            campo = None
+        if field == "rules" and s.lstrip("\"'").startswith(("-", "•", "*")):
+            cur["rules"].append(clean(clean(s).lstrip("-•* ")))
+        elif field == "rules" and cur["rules"]:
+            cur["rules"][-1] += " " + clean(s)   # a rule broken over two lines: counts as one (and blows the limit)
+        elif field == "avoid" and not FIELD.match(raw):
+            field = None
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("arquivo")
-    ap.add_argument("--min", type=int, default=1, help="número mínimo de blocos (5 para as opções de design)")
+    ap.add_argument("file")
+    ap.add_argument("--min", type=int, default=1, help="minimum number of blocks (5 for the design options)")
     ap.add_argument("--json")
     a = ap.parse_args()
     try:
-        bs = blocos(open(a.arquivo, encoding="utf-8").read())
+        bs = blocks(open(a.file, encoding="utf-8").read())
     except OSError as e:
-        print(f"gosto_check · {a.arquivo}\nFAIL sem-arquivo          {e}"); sys.exit(1)
-    finds, medidos = [], 0
-    F = lambda fid, nome, msg: finds.append(("FAIL", fid, nome, msg))
-    W = lambda fid, nome, msg: finds.append(("WARN", fid, nome, msg))
+        print(f"taste_check · {a.file}\nFAIL no-file              {e}"); sys.exit(1)
+    finds, measured = [], 0
+    F = lambda fid, name, msg: finds.append(("FAIL", fid, name, msg))
+    W = lambda fid, name, msg: finds.append(("WARN", fid, name, msg))
     if len(bs) < a.min:
-        F("blocos-faltando", a.arquivo, f"{len(bs)} bloco(s) de gosto, esperado pelo menos {a.min}: cada opção de design (e o DESIGN.md) leva o seu Feels / Rules / Swaps / Avoid")
+        F("missing-blocks", a.file, f"{len(bs)} taste block(s), expected at least {a.min}: each design option (and DESIGN.md) carries its own Feels / Rules / Swaps / Avoid")
     for b in bs:
-        n = b["nome"]
-        medidos += 4 + len(b["rules"])
-        if b["feels"].lower() in VAZIO:
-            F("feels-vazio", n, "Feels sem texto: diga em uma linha como a opção se sente (densidade, cor, motion)")
-        elif len(b["feels"]) > LIMITE:
-            W("feels-longo", n, f"Feels com {len(b['feels'])} caracteres (limite {LIMITE}): uma linha")
+        n = b["name"]
+        measured += 4 + len(b["rules"])
+        if b["feels"].lower() in EMPTY:
+            F("empty-feels", n, "Feels has no text: say in one line how the option feels (density, color, motion)")
+        elif len(b["feels"]) > LIMIT:
+            W("long-feels", n, f"Feels has {len(b['feels'])} characters (limit {LIMIT}): one line")
         if not 3 <= len(b["rules"]) <= 6:
-            F("regras-contagem", n, f"{len(b['rules'])} regra(s): são de 3 a 6, só as que um modelo capaz erraria sem elas")
+            F("rules-count", n, f"{len(b['rules'])} rule(s): there are 3 to 6, only the ones a capable model would get wrong without them")
         for r in b["rules"]:
-            curta = r if len(r) <= 70 else r[:67] + "…"
+            short = r if len(r) <= 70 else r[:67] + "…"
             if not re.search(r"\d", r):
-                F("regra-sem-numero", n, f"“{curta}”: regra sem número não orienta quem constrói (peso, tamanho, hex, ms, proporção)")
-            if len(r) > LIMITE:
-                F("regra-longa", n, f"“{curta}”: {len(r)} caracteres, limite {LIMITE} (uma linha por regra)")
+                F("rule-without-number", n, f"“{short}”: a rule without a number does not guide the builder (weight, size, hex, ms, proportion)")
+            if len(r) > LIMIT:
+                F("long-rule", n, f"“{short}”: {len(r)} characters, limit {LIMIT} (one line per rule)")
             if COORD.search(r):
-                F("regra-com-coordenada", n, f"“{curta}”: layout se escreve em proporção e relação (“coluna ≈ 45% da largura”), nunca em coordenada; a regra precisa caber numa página que a referência nunca teve")
+                F("rule-with-coordinate", n, f"“{short}”: layout is written as proportion and relation (“column ≈ 45% of the width”), never as a coordinate; the rule has to fit a page the reference never had")
         if b["swaps"] is None:
-            F("swaps-ausente", n, "falta a linha Swaps: diga a fonte aberta que substitui cada fonte paga, ou “nenhuma”")
-        if b["avoid"] is None or b["avoid"].lower() in VAZIO:
-            F("avoid-vazio", n, "falta o Avoid: o que esta opção nunca faz (é o que impede o desvio na construção)")
-    # opções que só mudam de nome
-    chave = lambda b: tuple(sorted(re.sub(r"\s+", " ", r.lower()) for r in b["rules"]))
-    vistos = {}
+            F("missing-swaps", n, "the Swaps line is missing: name the open font that replaces each paid font, or “none”")
+        if b["avoid"] is None or b["avoid"].lower() in EMPTY:
+            F("empty-avoid", n, "Avoid is missing: what this option never does (it is what prevents drift during the build)")
+    # options that only change their name
+    key = lambda b: tuple(sorted(re.sub(r"\s+", " ", r.lower()) for r in b["rules"]))
+    seen = {}
     for b in bs:
-        k = chave(b)
-        if b["rules"] and k in vistos:
-            F("opcoes-iguais", b["nome"], f"mesmas regras de “{vistos[k]}”: duas opções com as mesmas regras são uma opção só")
-        vistos.setdefault(k, b["nome"])
+        k = key(b)
+        if b["rules"] and k in seen:
+            F("same-options", b["name"], f"same rules as “{seen[k]}”: two options with the same rules are a single option")
+        seen.setdefault(k, b["name"])
     if len(bs) >= 3:
-        em_todos = set.intersection(*[set(re.sub(r"\s+", " ", r.lower()) for r in b["rules"]) for b in bs]) if all(b["rules"] for b in bs) else set()
-        for r in sorted(em_todos):
-            W("regra-em-todas", a.arquivo, f"“{r[:70]}” aparece em todos os blocos: é piso da casa, não o que diferencia a opção; tire daqui")
+        in_all = set.intersection(*[set(re.sub(r"\s+", " ", r.lower()) for r in b["rules"]) for b in bs]) if all(b["rules"] for b in bs) else set()
+        for r in sorted(in_all):
+            W("rule-in-all", a.file, f"“{r[:70]}” appears in every block: it is the house floor, not what sets the option apart; take it out")
 
-    print(f"gosto_check · {a.arquivo} · {len(bs)} bloco(s)" + (": " + " | ".join(b["nome"][:28] for b in bs) if bs else ""))
-    for lvl, fid, nome, msg in sorted(finds, key=lambda x: x[0] != "FAIL"):
-        print(f"{lvl:4} {fid:20} {nome[:32]}: {msg}")
+    print(f"taste_check · {a.file} · {len(bs)} block(s)" + (": " + " | ".join(b["name"][:28] for b in bs) if bs else ""))
+    for lvl, fid, name, msg in sorted(finds, key=lambda x: x[0] != "FAIL"):
+        print(f"{lvl:4} {fid:22} {name[:32]}: {msg}")
     nf = sum(1 for x in finds if x[0] == "FAIL")
-    print(f"\n{nf} FAIL, {sum(1 for x in finds if x[0] == 'WARN')} WARN · itens medidos: {medidos}")
+    print(f"\n{nf} FAIL, {sum(1 for x in finds if x[0] == 'WARN')} WARN · items measured: {measured}")
     if a.json:
-        json.dump(dict(arquivo=a.arquivo, blocos=len(bs), medidos=medidos, fail=nf,
-                       achados=[dict(nivel=x[0], id=x[1], bloco=x[2], msg=x[3]) for x in finds],
-                       nomes=[b["nome"] for b in bs]), open(a.json, "w"), ensure_ascii=False, indent=1)
+        json.dump(dict(file=a.file, blocks=len(bs), measured=measured, fail=nf,
+                       findings=[dict(level=x[0], id=x[1], block=x[2], msg=x[3]) for x in finds],
+                       names=[b["name"] for b in bs]), open(a.json, "w"), ensure_ascii=False, indent=1)
     sys.exit(1 if nf or not bs else 0)
 
 

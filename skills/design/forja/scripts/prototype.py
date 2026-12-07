@@ -1,30 +1,30 @@
 # -*- coding: utf-8 -*-
-"""Forja · prototype.py: protótipo navegável fiel às telas, num HTML só, e a checagem da navegação.
+"""Forja · prototype.py: navigable prototype faithful to the screens, in a single HTML, and the navigation check.
 
-É o ÚLTIMO passo do pacote e só roda quando o usuário pede (SKILL.md §12): ajustes ainda podem mudar as telas,
-e montar e checar o protótipo leva tempo.
+It is the LAST step of the package and only runs when the user asks (SKILL.md §12): adjustments can still change the
+screens, and building and checking the prototype takes time.
 
-Lê as pranchas publicadas (as mesmas .dc.html do canvas, com lógica) e gera um HTML autocontido:
-- cada tela roda com a lógica dela (forja_runtime.js): toques, sheets, filtros, toggles e campos funcionam;
-- os links entre pranchas (href="X.dc.html") navegam dentro do protótipo, com voltar/avançar e endereço (#/X);
-- lateral com as telas por página do canvas, busca, "leva para" e "vem de" da tela atual;
-- modo celular (390 com rolagem, como no Play) e modo tela cheia para desktop.
+Reads the published artboards (the same .dc.html of the canvas, with logic) and generates a self-contained HTML:
+- each screen runs with its own logic (forja_runtime.js): taps, sheets, filters, toggles and fields work;
+- the links between artboards (href="X.dc.html") navigate inside the prototype, with back/forward and an address (#/X);
+- a sidebar with the screens by canvas page, search, "leads to" and "comes from" of the current screen;
+- phone mode (390 with scroll, as in Play) and full-screen mode for desktop.
 
-Uso:
+Usage:
   python3 scripts/prototype.py <project> [<project2> …] --out out/prototype.html
-         [--only "<regex sobre o nome>"] [--lang de]   # só as pranchas de um idioma (sufixo -EN/-PT/-DE; sem sufixo = base)
-         [--base-lang de]                              # idioma das pranchas sem sufixo (padrão: o <html lang> delas)
-         [--fonts build/fonts] [--blobs build/blob_files.json] [--title "Produto · protótipo"]
+         [--only "<regex on the name>"] [--lang de]    # only the artboards of one language (suffix -EN/-PT/-DE; no suffix = base)
+         [--base-lang de]                              # language of the artboards without a suffix (default: their <html lang>)
+         [--fonts build/fonts] [--blobs build/blob_files.json] [--title "Product · prototype"]
          [--start Main.dc.html]
   python3 scripts/prototype.py … --check [--clicks] [--json state/prototype_check.json]
 
---blobs: JSON {"<id do blob>": "caminho/local.webp"} para as imagens /_blob/<id> (sem ele, as imagens ficam vazias).
---fonts: pasta do scripts/fetch_fonts.py (local.css + woff2), embutida no HTML; sem ela, vale o <link> do Google Fonts.
+--blobs: JSON {"<blob id>": "local/path.webp"} for the images /_blob/<id> (without it, the images stay empty).
+--fonts: folder of scripts/fetch_fonts.py (local.css + woff2), embedded in the HTML; without it, the Google Fonts <link> applies.
 
---check abre o protótipo no Chromium e falha (código 1) com:
-  link-quebrado    href para prancha que não está no protótipo
-  erro-de-runtime  erro de lógica ao abrir a tela (ou, com --clicks, ao tocar em cada controle com handler)
-e lista, sem falhar: telas que a entrada não alcança, telas sem saída, e quantos controles cada tela tem.
+--check opens the prototype in Chromium and fails (code 1) with:
+  broken-link     href to an artboard that is not in the prototype
+  runtime-error   logic error when opening the screen (or, with --clicks, when tapping each control with a handler)
+and lists, without failing: screens the entry does not reach, screens with no way out, and how many controls each screen has.
 """
 import argparse, base64, json, os, re, sys, html as H
 from collections import deque
@@ -107,7 +107,7 @@ def load(projects, only, lang, base_lang):
             b["w"] = meta.get("w") or b["w"] or 390
             b["h"] = meta.get("h") or b["h"] or 844
             b["expand"] = meta.get("expand") == "fill"
-            b["page"] = pname.get(meta.get("page") or first_page, meta.get("page") or "Telas")
+            b["page"] = pname.get(meta.get("page") or first_page, meta.get("page") or "Screens")
             b["name"] = meta.get("title") or b["title"] or rel
             key = tag + rel
             b["path"] = key
@@ -124,10 +124,10 @@ def fonts_css(d):
         return ""
     css = open(os.path.join(d, "local.css"), encoding="utf-8").read()
 
-    def emb(m):   # qualquer formato que o local.css declare (woff2 do fetch_fonts; ttf, otf ou woff de uma fonte própria)
+    def emb(m):   # any format local.css declares (woff2 from fetch_fonts; ttf, otf or woff of a font of your own)
         p = os.path.join(d, m.group(1))
-        tipo = {"woff2": "font/woff2", "woff": "font/woff", "ttf": "font/ttf", "otf": "font/otf"}[m.group(2).lower()]
-        return f"url(data:{tipo};base64," + base64.b64encode(open(p, "rb").read()).decode() + ")" if os.path.exists(p) else m.group(0)
+        mime = {"woff2": "font/woff2", "woff": "font/woff", "ttf": "font/ttf", "otf": "font/otf"}[m.group(2).lower()]
+        return f"url(data:{mime};base64," + base64.b64encode(open(p, "rb").read()).decode() + ")" if os.path.exists(p) else m.group(0)
     return re.sub(r"""url\(\s*['"]?(?!data:|https?:)([^'")]+?\.(woff2?|ttf|otf))['"]?\s*\)""", emb, css)
 
 
@@ -188,23 +188,23 @@ button{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<nav id="side" aria-label="Telas">
-<header><h1>__TITLE__</h1><input id="q" type="search" placeholder="Buscar tela (/)" aria-label="Buscar tela"></header>
+<nav id="side" aria-label="Screens">
+<header><h1>__TITLE__</h1><input id="q" type="search" placeholder="Search screen (/)" aria-label="Search screen"></header>
 <div id="list"></div>
 </nav>
 <div id="main">
 <div id="bar">
-<button class="b" id="tSide" aria-label="Mostrar ou esconder a lista de telas" aria-pressed="true">☰</button>
-<button class="b" id="back" aria-label="Voltar (seta para a esquerda)">←</button>
-<button class="b" id="fwd" aria-label="Avançar (seta para a direita)">→</button>
-<button class="b" id="home" aria-label="Voltar à entrada">Entrada</button>
+<button class="b" id="tSide" aria-label="Show or hide the list of screens" aria-pressed="true">☰</button>
+<button class="b" id="back" aria-label="Back (left arrow)">←</button>
+<button class="b" id="fwd" aria-label="Forward (right arrow)">→</button>
+<button class="b" id="home" aria-label="Back to the entry">Entry</button>
 <div id="name" aria-live="polite"></div>
-<button class="b" id="fit" aria-pressed="true" title="Encaixar na janela">Encaixar</button>
-<button class="b" id="tInfo" aria-pressed="true" title="Ligações da tela">Ligações</button>
+<button class="b" id="fit" aria-pressed="true" title="Fit to the window">Fit</button>
+<button class="b" id="tInfo" aria-pressed="true" title="Links of the screen">Links</button>
 </div>
-<div id="stage"><div id="dev"><iframe id="fr" title="Tela"></iframe></div></div>
+<div id="stage"><div id="dev"><iframe id="fr" title="Screen"></iframe></div></div>
 </div>
-<aside id="info" aria-label="Ligações da tela"></aside>
+<aside id="info" aria-label="Links of the screen"></aside>
 <script>
 var D = __DATA__;
 var RUNTIME = __RUNTIME__;
@@ -225,15 +225,15 @@ function list(){
       var w=(D.dead[k]||[]).length||ERR[k]?'<span class="w">!</span>':'';
       out.push('<a href="#/'+encodeURIComponent(k)+'"'+cur+' title="'+esc(k)+'">'+esc(b.name)+w+'</a>');});
   });
-  document.getElementById('list').innerHTML=out.join('')||'<p style="padding:8px;color:var(--mut)">Nenhuma tela.</p>';
+  document.getElementById('list').innerHTML=out.join('')||'<p style="padding:8px;color:var(--mut)">No screen.</p>';
 }
 function info(k){
   var b=D.boards[k], o=[];
-  o.push('<h3>Tela</h3><div>'+esc(b.name)+'</div><div style="color:var(--mut)">'+esc(k)+' · '+b.w+'×'+b.h+'</div>');
-  o.push('<h3>Leva para</h3><ul>'+(b.links.length?b.links.map(function(t){return D.boards[t]?'<li><a href="#/'+encodeURIComponent(t)+'">'+esc(D.boards[t].name)+'</a></li>':'<li class="err">'+esc(t)+' (não existe)</li>';}).join(''):'<li style="color:var(--mut)">nenhuma tela</li>')+'</ul>');
+  o.push('<h3>Screen</h3><div>'+esc(b.name)+'</div><div style="color:var(--mut)">'+esc(k)+' · '+b.w+'×'+b.h+'</div>');
+  o.push('<h3>Leads to</h3><ul>'+(b.links.length?b.links.map(function(t){return D.boards[t]?'<li><a href="#/'+encodeURIComponent(t)+'">'+esc(D.boards[t].name)+'</a></li>':'<li class="err">'+esc(t)+' (does not exist)</li>';}).join(''):'<li style="color:var(--mut)">no screen</li>')+'</ul>');
   var inc=(incoming[k]||[]).filter(function(x){return D.boards[x];});
-  o.push('<h3>Vem de</h3><ul>'+(inc.length?inc.map(function(t){return '<li><a href="#/'+encodeURIComponent(t)+'">'+esc(D.boards[t].name)+'</a></li>';}).join(''):'<li style="color:var(--mut)">'+(k===D.start?'entrada':'nenhuma tela leva aqui')+'</li>')+'</ul>');
-  if(ERR[k])o.push('<h3>Erros</h3><ul>'+ERR[k].map(function(e){return '<li class="err">'+esc(e)+'</li>';}).join('')+'</ul>');
+  o.push('<h3>Comes from</h3><ul>'+(inc.length?inc.map(function(t){return '<li><a href="#/'+encodeURIComponent(t)+'">'+esc(D.boards[t].name)+'</a></li>';}).join(''):'<li style="color:var(--mut)">'+(k===D.start?'entry':'no screen leads here')+'</li>')+'</ul>');
+  if(ERR[k])o.push('<h3>Errors</h3><ul>'+ERR[k].map(function(e){return '<li class="err">'+esc(e)+'</li>';}).join('')+'</ul>');
   document.getElementById('info').innerHTML=o.join('');
 }
 function blob(s){return String(s||'').replace(/\/_blob\/([0-9a-zA-Z_-]+)/g,function(a,id){return BLOBS[id]||a;});}
@@ -249,10 +249,10 @@ function boot(fr,k){
   try{
     w.ForjaDC.mount(w.document.getElementById('dc-root'),b,{boards:D.boards,blobs:BLOBS,
       onNavigate:function(t){go(t);},onError:function(m){note(k,m);}});
-  }catch(e){note(k,'falha ao montar: '+e.message);}
+  }catch(e){note(k,'failed to mount: '+e.message);}
   window.__forja.ready=k;
 }
-function note(k,m){(ERR[k]=ERR[k]||[]).push(m);if(window.console)console.error('[prototipo] '+m);if(hist[pos]===k)info(k);}
+function note(k,m){(ERR[k]=ERR[k]||[]).push(m);if(window.console)console.error('[prototype] '+m);if(hist[pos]===k)info(k);}
 function show(k){
   var b=D.boards[k]; if(!b)return;
   var dev=document.getElementById('dev'), fr=document.getElementById('fr');
@@ -272,7 +272,7 @@ function show(k){
   list();info(k);
 }
 function go(k,replace){
-  if(!D.boards[k]){alert('Esta tela não está no protótipo: '+k);return;}
+  if(!D.boards[k]){alert('This screen is not in the prototype: '+k);return;}
   if(replace){hist[pos]=k;}else{hist=hist.slice(0,pos+1);hist.push(k);pos=hist.length-1;}
   history.replaceState(null,'','#/'+encodeURIComponent(k));
   show(k);
@@ -304,14 +304,14 @@ go(D.boards[first]?first:D.start);
 def build(a):
     boards, pages, order = load(a.projects, a.only, a.lang, a.base_lang)
     if not boards:
-        sys.exit("nenhuma prancha encontrada (confira as pastas, --only e --lang)")
+        sys.exit("no artboard found (check the folders, --only and --lang)")
     start = a.start if a.start in boards else next((k for k in order if os.path.basename(k).startswith("Main")), order[0])
     dead = {k: [t for t in b["links"] if t not in boards] for k, b in boards.items()}
     dead = {k: v for k, v in dead.items() if v}
     data = dict(title=a.title, boards=boards, pages=pages, order=order, start=start, dead=dead)
     runtime = open(os.path.join(HERE, "forja_runtime.js"), encoding="utf-8").read()
     js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
-    lang = (boards[start].get("lang") or "pt")
+    lang = (boards[start].get("lang") or "en")
     page = (SHELL.replace("__TITLE__", H.escape(a.title)).replace("__LANG__", H.escape(lang))
             .replace("__FONTS__", js(fonts_css(a.fonts))).replace("__BLOBS__", js(blobs_js(a.blobs)))
             .replace("__RUNTIME__", js(runtime)).replace("__DATA__", js(data)))
@@ -344,9 +344,9 @@ CLICK_JS = r"""async () => {
       else if (ev === 'submit') el.dispatchEvent(new w.Event('submit', {bubbles: true, cancelable: true}));
       else el.dispatchEvent(new w.Event(ev, {bubbles: true}));
       n++;
-    } catch (e) { w.onerror && w.onerror('toque em ' + ev + ': ' + e.message); }
+    } catch (e) { w.onerror && w.onerror('tap on ' + ev + ': ' + e.message); }
     await new Promise(r => setTimeout(r, 30));
-    if (window.__forja.ready === null) break;   // navegou para outra tela
+    if (window.__forja.ready === null) break;   // navigated to another screen
   }
   return n;
 }"""
@@ -368,7 +368,7 @@ def check(a, boards, order, start, dead):
             try:
                 pg.wait_for_function("k => window.__forja.ready === k", arg=k, timeout=8000)
             except Exception:
-                errs.setdefault(k, []).append("a tela não montou em 8 s")
+                errs.setdefault(k, []).append("the screen did not mount in 8 s")
                 continue
             pg.wait_for_timeout(60)
             ctrls[k] = pg.evaluate("() => document.getElementById('fr').contentDocument.querySelectorAll('[data-dc-handler]').length")
@@ -383,20 +383,20 @@ def check(a, boards, order, start, dead):
     unreachable = [k for k in order if k not in seen]
     noexit = [k for k in order if not boards[k]["links"]]
     nfail = sum(len(v) for v in dead.values()) + sum(len(v) for v in errs.values())
-    print(f"protótipo · {len(order)} telas · entrada {start}")
+    print(f"prototype · {len(order)} screens · entry {start}")
     for k, v in dead.items():
         for t in v:
-            print(f"FAIL link-quebrado    {k} → {t}")
+            print(f"FAIL broken-link    {k} → {t}")
     for k, v in errs.items():
         for e in sorted(set(v)):
-            print(f"FAIL erro-de-runtime  {k}: {e[:160]}")
-    print(f"INFO {len(unreachable)} tela(s) que a entrada não alcança" + (": " + ", ".join(unreachable[:12]) + (" …" if len(unreachable) > 12 else "") if unreachable else ""))
-    print(f"INFO {len(noexit)} tela(s) sem link para outra tela (confira se é fim de flow)")
-    print(f"INFO controles com handler: {sum(ctrls.values())} em {sum(1 for v in ctrls.values() if v)} telas" + (" (todos tocados)" if a.clicks else ""))
+            print(f"FAIL runtime-error  {k}: {e[:160]}")
+    print(f"INFO {len(unreachable)} screen(s) the entry does not reach" + (": " + ", ".join(unreachable[:12]) + (" …" if len(unreachable) > 12 else "") if unreachable else ""))
+    print(f"INFO {len(noexit)} screen(s) with no link to another screen (check whether it is the end of a flow)")
+    print(f"INFO controls with a handler: {sum(ctrls.values())} on {sum(1 for v in ctrls.values() if v)} screens" + (" (all tapped)" if a.clicks else ""))
     print(f"\n{nfail} FAIL")
     if a.json:
-        json.dump(dict(start=start, telas=len(order), links_quebrados=dead, erros={k: sorted(set(v)) for k, v in errs.items()},
-                       inalcancaveis=unreachable, sem_saida=noexit, controles=ctrls), open(a.json, "w"), ensure_ascii=False, indent=1)
+        json.dump(dict(start=start, screens=len(order), broken_links=dead, errors={k: sorted(set(v)) for k, v in errs.items()},
+                       unreachable=unreachable, no_exit=noexit, controls=ctrls), open(a.json, "w"), ensure_ascii=False, indent=1)
     return nfail
 
 
@@ -409,7 +409,7 @@ def main():
     ap.add_argument("--base-lang", default="")
     ap.add_argument("--fonts", default=os.environ.get("FORJA_FONTS", ""))
     ap.add_argument("--blobs", default="")
-    ap.add_argument("--title", default="Protótipo")
+    ap.add_argument("--title", default="Prototype")
     ap.add_argument("--start", default="Main.dc.html")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--clicks", action="store_true")
@@ -417,7 +417,7 @@ def main():
     a = ap.parse_args()
     boards, order, start, dead = build(a)
     size = os.path.getsize(a.out)
-    print(f"gravado {a.out} · {len(order)} telas · {size / 1e6:.1f} MB" + ("  (acima de 16 MB não publica: use --lang ou --only)" if size > 16e6 else ""))
+    print(f"written {a.out} · {len(order)} screens · {size / 1e6:.1f} MB" + ("  (above 16 MB it does not publish: use --lang or --only)" if size > 16e6 else ""))
     if a.check:
         sys.exit(1 if check(a, boards, order, start, dead) else 0)
 

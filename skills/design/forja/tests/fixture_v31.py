@@ -1,19 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Forja · produtos de teste da v3.1, cada um na sua pasta:
+"""Forja · test products of v3.1 and v3.2, each in its own folder:
 
-  gosto/         build/taste.md com 5 blocos bons; um com um defeito de cada tipo; um options.py com o bloco numa string
-  mesa/          5 opções de design em HTML, uma delas mais alta, para o seletor com mesa
-  par31/         duas versões de um canvas e o mapa de paridade, para a comparação 1:1
-  terceiros/     uma origem git local com um commit fora e outro dentro do caminho vigiado, e o registro
+  taste/         build/taste.md with 5 good blocks; one with a defect of each kind; an options.py with the block in a string
+  board/         5 design options in HTML, one of them taller, for the picker with the board
+  par31/         two versions of a canvas and the parity map, for the 1:1 comparison
+  pieces/bad/    two options as pieces with a defect of each kind (v3.2)
+  third-party/   a local git source with one commit outside and another inside the watched path, and the registry
 
-Uso: python3 tests/fixture_v31.py <pasta>
+Usage: python3 tests/fixture_v31.py <folder>
 """
 import json, os, subprocess, sys
 
 W = sys.argv[1]
 w = lambda p, t: (os.makedirs(os.path.dirname(os.path.join(W, p)) or ".", exist_ok=True), open(os.path.join(W, p), "w", encoding="utf-8").write(t))
 
-BLOCO = """## {n} · {nome}
+BLOCK = """## {n} · {name}
 Feels:  {feels}
 Rules:  - {r1}
         - {r2}
@@ -21,99 +22,100 @@ Rules:  - {r1}
 Swaps:  {swaps}
 Avoid:  {avoid}
 """
-BONS = [
-    ("Coral e tinta", "quente e direto; coral em blocos, tinta quase preta", "Primária #FF5A3C só em blocos e no número-herói; texto em #101418",
-     "Títulos 700 em 34/38, tracking -0.02em; corpo 16/24 em 400", "Raio 12 em controles, 20 em cartões; contorno 1px a 8%", "nenhuma", "gradiente de lavagem, coral em texto"),
-    ("Dois tons", "elétrico e limpo; azul e lima em duotom", "Azul #2B59FF em superfícies inteiras; lima #C6F432 em 1 destaque por tela",
-     "Títulos 600 em 32/36; números em 56/56 a 700", "Cartões sem borda, raio 16; seções a 3× o espaço interno", "Söhne → Inter", "lima em texto, sombra colorida"),
-    ("Editorial claro", "calmo, de revista; papel quente e serifa no display", "Fundo #F7F3EC, tinta #1C1A17 e #6B655C; vinho #7A2E2E em 1 elemento",
-     "Display em serifa 500 a 40/44; interface em grotesca 15/22", "Fios de 1px a 12% no lugar de cartões; coluna ≈ 60% da largura", "Tiempos → Source Serif 4", "cartão com sombra, caixa alta"),
-    ("Noturno", "premium e quieto; escuro de verdade, ouro discreto", "Fundo #0E0F12, painéis #16181D; texto #F3EFE6 / #A6A29A",
-     "Ouro #C9A35A só no número-herói e no foco; 0 gradientes", "Raio 10; fios brancos a 8%; hover só de cor em 120ms", "nenhuma", "sombra em fundo escuro"),
-    ("Da casa", "nativo e arejado; vidro nas barras, cinza frio", "Primária #0A7D5A; cinzas frios de #F6F7F8 a #111; 1 acento por tela",
-     "Inter 600 em 28/32 nos títulos; corpo 17/24 no mobile", "Vidro só em barra e sheet: blur 20, saturate 1.4, aro 1px a 10%", "nenhuma", "vidro em conteúdo, emoji"),
+GOOD = [
+    ("Coral and ink", "warm and direct; coral in blocks, almost black ink", "Primary #FF5A3C only in blocks and the hero number; text in #101418",
+     "Titles 700 at 34/38, tracking -0.02em; body 16/24 at 400", "Radius 12 on controls, 20 on cards; 1px outline at 8%", "none", "wash gradient, coral in text"),
+    ("Two-tone", "electric and clean; blue and lime as a duotone", "Blue #2B59FF on whole surfaces; lime #C6F432 in 1 highlight per screen",
+     "Titles 600 at 32/36; numbers at 56/56 in 700", "Borderless cards, radius 16; sections at 3× the inner spacing", "Söhne → Inter", "lime in text, colored shadow"),
+    ("Light editorial", "calm, magazine-like; warm paper and a serif display", "Background #F7F3EC, ink #1C1A17 and #6B655C; wine #7A2E2E in 1 element",
+     "Serif display 500 at 40/44; interface in a grotesque at 15/22", "1px rules at 12% instead of cards; column ≈ 60% of the width", "Tiempos → Source Serif 4", "card with a shadow, uppercase"),
+    ("Nocturne", "premium and quiet; truly dark, discreet gold", "Background #0E0F12, panels #16181D; text #F3EFE6 / #A6A29A",
+     "Gold #C9A35A only on the hero number and focus; 0 gradients", "Radius 10; white rules at 8%; color-only hover in 120ms", "none", "shadow on a dark background"),
+    ("House style", "native and airy; glass on the bars, cool gray", "Primary #0A7D5A; cool grays from #F6F7F8 to #111; 1 accent per screen",
+     "Inter 600 at 28/32 for titles; body 17/24 on mobile", "Glass only on bar and sheet: blur 20, saturate 1.4, 1px rim at 10%", "none", "glass on content, emoji"),
 ]
-w("gosto/bom.md", "# Opções\n\n" + "\n".join(BLOCO.format(n=i + 1, nome=b[0], feels=b[1], r1=b[2], r2=b[3], r3=b[4], swaps=b[5], avoid=b[6]) for i, b in enumerate(BONS)))
-w("gosto/ruim.md", """## 1 · Vaga
-Feels:  moderna
-Rules:  - Títulos pesados e bastante respiro
-        - Botão em x = 752 com raio 12
-Swaps:  nenhuma
+w("taste/good.md", "# Options\n\n" + "\n".join(BLOCK.format(n=i + 1, name=b[0], feels=b[1], r1=b[2], r2=b[3], r3=b[4], swaps=b[5], avoid=b[6]) for i, b in enumerate(GOOD)))
+w("taste/bad.md", """## 1 · Vague
+Feels:  modern
+Rules:  - Heavy titles and plenty of breathing room
+        - Button at x = 752 with radius 12
+Swaps:  none
 
-## 2 · Cópia
-Feels:  outra
-Rules:  - Primária #FF5A3C só em blocos; texto em #101418
-        - Títulos 700 em 34/38
-        - Raio 12 em controles
-Avoid:  nada demais
+## 2 · Copy
+Feels:  another
+Rules:  - Primary #FF5A3C only in blocks; text in #101418
+        - Titles 700 at 34/38
+        - Radius 12 on controls
+Avoid:  nothing much
 
-## 3 · Cópia de novo
-Feels:  mais uma
-Rules:  - Primária #FF5A3C só em blocos; texto em #101418
-        - Títulos 700 em 34/38
-        - Raio 12 em controles
-Swaps:  nenhuma
-Avoid:  tudo
+## 3 · Copy again
+Feels:  one more
+Rules:  - Primary #FF5A3C only in blocks; text in #101418
+        - Titles 700 at 34/38
+        - Radius 12 on controls
+Swaps:  none
+Avoid:  everything
 """)
-w("gosto/options.py", '''OPCOES = [
-    dict(nome="Coral e tinta", familia="vibrante", gosto="""
-        Feels:  quente e direto; coral em blocos
-        Rules:  - Primária #FF5A3C só em blocos; texto em #101418
-                - Títulos 700 em 34/38, tracking -0.02em
-                - Raio 12 em controles, 20 em cartões
-        Swaps:  nenhuma
-        Avoid:  gradiente de lavagem
+w("taste/options.py", '''OPTIONS = [
+    dict(name="Coral and ink", family="vivid", taste="""
+        Feels:  warm and direct; coral in blocks
+        Rules:  - Primary #FF5A3C only in blocks; text in #101418
+                - Titles 700 at 34/38, tracking -0.02em
+                - Radius 12 on controls, 20 on cards
+        Swaps:  none
+        Avoid:  wash gradient
     """),
 ]
 ''')
-w("gosto/sem-bloco.md", "# DESIGN.md\n\n## Marca\nsem o bloco de gosto\n")
+w("taste/no-block.md", "# DESIGN.md\n\n## Brand\nwithout the taste block\n")
 
-for i, (nome, cor, tinta, fundo) in enumerate([("Coral", "#ff5a3c", "#101418", "#fff8f4"), ("Dois tons", "#2b59ff", "#0b1020", "#f2f5ff"),
-                                               ("Editorial", "#7a2e2e", "#1c1a17", "#f7f3ec"), ("Noturno", "#c9a35a", "#f3efe6", "#0e0f12"), ("Da casa", "#0a7d5a", "#111", "#f6f7f8")], 1):
-    alt = 1700 if i == 3 else 820
-    w(f"mesa/{i}.html", f"<!doctype html><html><head><meta charset=utf-8><style>body{{margin:0;background:{fundo};color:{tinta};font:16px/1.4 system-ui;"
-                        f"min-height:{alt}px;padding:48px;box-sizing:border-box}}b{{color:{cor};font-size:72px}}</style></head><body><h1>{nome}</h1><b>1.248</b>"
-                        "<p>marcadores dentro da variante não podem quebrar o seletor: __R__ __C__ __V__ </script></p></body></html>")
+for i, (name, color, ink, bg) in enumerate([("Coral", "#ff5a3c", "#101418", "#fff8f4"), ("Two-tone", "#2b59ff", "#0b1020", "#f2f5ff"),
+                                            ("Editorial", "#7a2e2e", "#1c1a17", "#f7f3ec"), ("Nocturne", "#c9a35a", "#f3efe6", "#0e0f12"), ("House", "#0a7d5a", "#111", "#f6f7f8")], 1):
+    height = 1700 if i == 3 else 820
+    w(f"board/{i}.html", f"<!doctype html><html><head><meta charset=utf-8><style>body{{margin:0;background:{bg};color:{ink};font:16px/1.4 system-ui;"
+                         f"min-height:{height}px;padding:48px;box-sizing:border-box}}b{{color:{color};font-size:72px}}</style></head><body><h1>{name}</h1><b>1,248</b>"
+                         "<p>markers inside the variant must not break the picker: __R__ __C__ __V__ </script></p></body></html>")
 
 for v in ("v1", "v2"):
     for n in ("A", "B", "C", "D"):
         w(f"par31/{v}/project/{n}.dc.html", f"<title>{n}</title>")
-linhas = [dict(origem="v1", arquivo=n, titulo=n, chave="v1/" + n, nova=n, status="mantida", motivo="") for n in ("A", "B", "C", "D")]
-w("par31/state/sem.json", json.dumps(linhas, ensure_ascii=False, indent=1))
-for l, c in zip(linhas, ("igual", "melhoria: título de 28 para 34 para caber o nome longo em DE", "perda", "fora da amostra")):
-    l["comparada"] = c
-w("par31/state/ruim.json", json.dumps(linhas, ensure_ascii=False, indent=1))
-linhas[2]["comparada"] = "perda corrigida: a foto do hero voltou"
-w("par31/state/bom.json", json.dumps(linhas, ensure_ascii=False, indent=1))
+rows = [dict(source="v1", file=n, title=n, key="v1/" + n, new=n, status="kept", reason="") for n in ("A", "B", "C", "D")]
+w("par31/state/none.json", json.dumps(rows, ensure_ascii=False, indent=1))
+for l, c in zip(rows, ("same", "improvement: title from 28 to 34 to fit the long name in DE", "loss", "outside the sample")):
+    l["compared"] = c
+w("par31/state/bad.json", json.dumps(rows, ensure_ascii=False, indent=1))
+rows[2]["compared"] = "loss fixed: the hero photo came back"
+w("par31/state/good.json", json.dumps(rows, ensure_ascii=False, indent=1))
 
-# opções em peças: duas opções com um defeito de cada tipo (v3.2)
-S = lambda pid, nome, corpo: f'<section data-piece="{pid}" data-piece-name="{nome}">{corpo}</section>'
-OKP = lambda pid, nome: S(pid, nome, "<div><b>Jiboia</b><small>Sala, a cada 7 dias</small><span>250 ml</span></div>")
-RUIM = "".join([
-    OKP("tela", "Tela-chave · Hoje, com as regas do dia"),
-    S("paleta", "paleta", "<div><i></i><i></i><span>#157A43 ação primária</span></div>"),
-    S("tipo", "Fontes e escala · do número ao apoio", "<b>Aa</b>"),
-    S("acoes", "Botões · regar e adiar", '<div><button data-state="repouso">Button</button><button>Regar agora</button><span>Adiar para amanhã</span></div>'),
-    S("campos", "Campos · nome e quantidade", '<div data-state="vazio"><span>Nome da planta</span></div><div data-state="foco"><span>Jiboia da sala</span></div><div data-state="erro"><span>Informe ao menos 20 ml</span></div>'),
-    S("selecao", "Seleção · período e cômodo", '<div><button data-state="selecionado">Hoje</button><button data-state="repouso">Semana</button><span>Mês</span></div>'),
-    S("lista", "Lista · planta a regar e regada", '<div data-state="repouso"><b>Jiboia</b><small>Sala</small></div><div data-state="concluido"><b>Costela-de-adão</b><small>Regada</small></div>'),
-    S("cartao", "Cartão de dado · regas de hoje", '<div><b>3</b><small>regas de hoje</small><img src="https://placehold.co/80x80"></div>'),
-    S("navegacao", "Navegação · topo e barra de abas", '<nav><a href="#hoje">Hoje</a><a href="#plantas">Plantas</a><a href="#ajustes">Ajustes</a></nav>'),
+# options as pieces: two options with a defect of each kind (v3.2)
+S = lambda pid, name, body: f'<section data-piece="{pid}" data-piece-name="{name}">{body}</section>'
+OKP = lambda pid, name: S(pid, name, "<div><b>Pothos</b><small>Living room, every 7 days</small><span>250 ml</span></div>")
+NAV = S("navigation", "Navigation · top bar and tab bar", '<nav><a href="#today">Today</a><a href="#plants">Plants</a><a href="#settings">Settings</a></nav>')
+BAD = "".join([
+    OKP("screen", "Key screen · Today, with the day's waterings"),
+    S("palette", "palette", "<div><i></i><i></i><span>#157A43 primary action</span></div>"),
+    S("type", "Fonts and scale · from the number to the support text", "<b>Aa</b>"),
+    S("actions", "Buttons · water and postpone", '<div><button data-state="rest">Button</button><button>Water now</button><span>Postpone to tomorrow</span></div>'),
+    S("fields", "Fields · name and amount", '<div data-state="empty"><span>Plant name</span></div><div data-state="focus"><span>Living room pothos</span></div><div data-state="error"><span>Enter at least 20 ml</span></div>'),
+    S("selection", "Selection · period and room", '<div><button data-state="selected">Today</button><button data-state="rest">Week</button><span>Month</span></div>'),
+    S("list", "List · plant to water and watered", '<div data-state="rest"><b>Pothos</b><small>Living room</small></div><div data-state="done"><b>Monstera</b><small>Watered</small></div>'),
+    S("card", "Data card · today's waterings", '<div><b>3</b><small>waterings today</small><img src="https://placehold.co/80x80"></div>'),
+    NAV,
 ])
-w("pecas/ruim/1-a.html", "<!doctype html><html><head><style>.x{animation:gira 1s infinite}@keyframes gira{to{opacity:1}}</style></head><body>" + RUIM + "</body></html>")
-w("pecas/ruim/2-b.html", "<!doctype html><html><head><style>.x{color:red}</style></head><body>" + RUIM.replace(S("navegacao", "Navegação · topo e barra de abas", '<nav><a href="#hoje">Hoje</a><a href="#plantas">Plantas</a><a href="#ajustes">Ajustes</a></nav>'), "")
-  .replace("<b>Costela-de-adão</b><small>Regada</small>", "<b>Samambaia</b><small>Regada ontem</small>") + S("assinatura", "Momento assinatura · o anel fecha", "<div><b>3</b><small>de 3 regas</small><span>feitas</span></div>") + "</body></html>")
+w("pieces/bad/1-a.html", "<!doctype html><html><head><style>.x{animation:spin 1s infinite}@keyframes spin{to{opacity:1}}</style></head><body>" + BAD + "</body></html>")
+w("pieces/bad/2-b.html", "<!doctype html><html><head><style>.x{color:red}</style></head><body>" + BAD.replace(NAV, "")
+  .replace("<b>Monstera</b><small>Watered</small>", "<b>Fern</b><small>Watered yesterday</small>") + S("signature", "Signature moment · the ring closes", "<div><b>3</b><small>of 3 waterings</small><span>done</span></div>") + "</body></html>")
 
-T = os.path.join(W, "terceiros"); O = os.path.join(T, "orig")
+T = os.path.join(W, "third-party"); O = os.path.join(T, "orig")
 os.makedirs(O, exist_ok=True)
 g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "-c", "commit.gpgsign=false"] + list(a), cwd=O, check=True, capture_output=True, text=True).stdout.strip()
 g("init", "-q", ".")
-w("terceiros/orig/skills/x/SKILL.md", "a\n"); w("terceiros/orig/docs/a.md", "d\n")
-g("add", "-A"); g("commit", "-qm", "inicio"); c0 = g("rev-parse", "HEAD")
-w("terceiros/orig/docs/a.md", "d\nb\n"); g("commit", "-qam", "docs: fora dos caminhos"); c1 = g("rev-parse", "HEAD")
-o = lambda i, commit, cam, **k: dict(dict(id=i, repo="local/" + i, url=O, commit=commit, revisado="2026-12-01", licenca="MIT", uso="destilada", caminhos=cam, o_que="x", onde=["a.md"]), **k)
-reg = dict(revisado_em="2026-12-01", origens=[o("fora", c0, ["skills/x"]), o("emdia", c1, []), o("some", c0, [], url=os.path.join(T, "nao-existe")),
-                                              o("mudo", c0, [], url=os.path.join(T, "nao-existe"), vigiar=False)])
-w("terceiros/reg.json", json.dumps(reg, ensure_ascii=False, indent=1))
-w("terceiros/dentro.sh", f"cd {O} && echo c >> skills/x/SKILL.md && git -c user.email=t@t -c user.name=t -c commit.gpgsign=false commit -qam 'x: regra nova'\n")
-print("fixture v3.1 em", W)
+w("third-party/orig/skills/x/SKILL.md", "a\n"); w("third-party/orig/docs/a.md", "d\n")
+g("add", "-A"); g("commit", "-qm", "start"); c0 = g("rev-parse", "HEAD")
+w("third-party/orig/docs/a.md", "d\nb\n"); g("commit", "-qam", "docs: outside the paths"); c1 = g("rev-parse", "HEAD")
+o = lambda i, commit, paths, **k: dict(dict(id=i, repo="local/" + i, url=O, commit=commit, reviewed="2026-12-01", license="MIT", use="distilled", paths=paths, what="x", where=["a.md"]), **k)
+reg = dict(reviewed_on="2026-12-01", sources=[o("outside", c0, ["skills/x"]), o("uptodate", c1, []), o("gone", c0, [], url=os.path.join(T, "does-not-exist")),
+                                              o("muted", c0, [], url=os.path.join(T, "does-not-exist"), watch=False)])
+w("third-party/reg.json", json.dumps(reg, ensure_ascii=False, indent=1))
+w("third-party/inside.sh", f"cd {O} && echo c >> skills/x/SKILL.md && git -c user.email=t@t -c user.name=t -c commit.gpgsign=false commit -qam 'x: new rule'\n")
+print("fixture v3.1 in", W)

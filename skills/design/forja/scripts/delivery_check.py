@@ -1,53 +1,53 @@
 # -*- coding: utf-8 -*-
-"""Forja · entrega_check: o portão do workflow. Os outros gates medem as pranchas; este mede se os passos aconteceram (v2.16).
+"""Forja · delivery_check: the workflow gate. The other gates measure the artboards; this one measures whether the steps happened (v2.16).
 
-Nasceu na revisão de um produto real (2026-12-05): todos os gates por prancha davam 0 FAIL e mesmo assim faltavam a
-análise visual de concorrentes, a passada de simplificar, o alinhamento fechado, o handoff enviado e metade da landing.
-Um passo que só existe no texto da skill é pulado sob pressão; aqui cada passo deixa um arquivo, e a falta do arquivo
-é falha.
+Born in the review of a real product (2026-12-05): every per-artboard gate gave 0 FAIL and still the visual analysis of
+competitors, the simplify pass, the closed alignment, the handoff actually sent and half of the landing were missing.
+A step that only exists in the text of the skill gets skipped under pressure; here each step leaves a file, and the
+missing file is a failure.
 
-Uso (a partir da pasta do build, a que tem build/, state/ e project/):
-  python3 scripts/delivery_check.py --ws . --phase inicio                     # antes do primeiro canvas de telas (v2.17)
-  python3 scripts/delivery_check.py --ws . --project project                 # antes de publicar
-  python3 scripts/delivery_check.py --ws . --project project --phase final    # antes da mensagem de entrega
-  … --canvas app --project app/project                                      # pacote em vários canvases: um por vez
-  … --render                                                                # mede também página de doc quase vazia e slide pela metade
-  … --history                                                             # produto com versões anteriores: exige fontes, paridade e features
-  … --sections hero,planos,faq                                                # seções exigidas na landing; sem valor = a lista padrão; "" = nenhuma
+Usage (from the build folder, the one with build/, state/ and project/):
+  python3 scripts/delivery_check.py --ws . --phase start                     # before the first canvas of screens (v2.17)
+  python3 scripts/delivery_check.py --ws . --project project                 # before publishing
+  python3 scripts/delivery_check.py --ws . --project project --phase final   # before the delivery message
+  … --canvas app --project app/project                                       # package split over several canvases: one at a time
+  … --render                                                                 # also measures an almost empty doc page and a half-empty slide
+  … --history                                                                # product with previous versions: requires sources, parity and features
+  … --sections hero,plans,faq                                                # sections required on the landing; no value = the default list; "" = none
 
-Fases. `inicio` confere o que pertence à primeira etapa e vale para o produto inteiro: pré-voo, diário, progresso,
-referências visuais, brief de design, leis, lentes e a verdade única (build/scenarios.py com pessoas e fluxos). Roda
-antes de qualquer canvas de telas: pesquisa deixada para o fim aparece como o mesmo FAIL em toda etapa seguinte, e um
-FAIL que se repete deixa de ser lido. `pre` relê esses registros no workspace (nada se repete por canvas) e
-acrescenta os do canvas: simplificar, gridlines, anti-slop, coerência e avaliação às cegas. `final` acrescenta a entrega,
-uma vez por workspace, mesmo com vários canvases.
+Phases. `start` checks what belongs to the first stage and holds for the whole product: preflight, log, progress,
+visual references, design brief, laws, lenses and the single source of truth (build/scenarios.py with people and flows).
+It runs before any canvas of screens: research left for the end shows up as the same FAIL at every following stage, and
+a FAIL that repeats stops being read. `pre` re-reads those records in the workspace (nothing is repeated per canvas) and
+adds the ones of the canvas: simplify, gridlines, anti-slop, coherence and blind evaluation. `final` adds the delivery,
+once per workspace, even with several canvases.
 
-O que confere:
-  passos       visual_references.py (>= 3 concorrentes de fora), build/taste.md (bloco de gosto das opções, v3.1),
-               state/pieces.json (as opções em peças reais, v3.2),
-               simplificar (contagens antes e depois), gridlines
-               (0 desvios ou cada um com porquê), anti_slop.md, avaliação às cegas, leis aprovadas, lentes,
-               scenarios.py, state/coherence.json (saída do coherence_check.py, com 0 FAIL), state/progress.md
-  landing      seções marcadas com data-sec: hero, prova, como-funciona, diferencial, planos, faq, cta-final;
-               todo item do menu aponta para uma seção que existe
-  amostra      as telas-amostra do app (M-*) contam uma história só: data-scenario igual, ou data-scenario-note visível
-  rascunho     nenhum marcador de rascunho nem frase de bastidor no texto visível das telas ([A DEFINIR], "preço a
-               confirmar", TODO, "valor de exemplo", "a confirmar com")
-  altura       nenhuma prancha acima de --max-height (8000 px, o limite do tipo Design): divide-se em duas, não se corta
-  idiomas      quantas pranchas existem num idioma só (a entrega precisa dizer)
-  doc e pitch  (--render) página de doc com menos de 12 % ocupado; slide com mais de 30 % vazio embaixo
-  fase final   state/delivery.json: handoff_enviado, lista_de_produtos, fontes_listadas, pergunta_prototipo, guardado_em
-Sai com código 1 se houver FAIL.
+What it checks:
+  steps        visual_references.py (>= 3 outside competitors), build/taste.md (taste block of the options, v3.1),
+               state/pieces.json (the options as real pieces, v3.2),
+               simplify (counts before and after), gridlines
+               (0 deviations or each one with a reason), anti_slop.md, blind evaluation, approved laws, lenses,
+               scenarios.py, state/coherence.json (output of coherence_check.py, with 0 FAIL), state/progress.md
+  landing      sections marked with data-sec: hero, proof, how-it-works, differentiator, plans, faq, final-cta;
+               every menu item points to a section that exists
+  sample       the sample screens of the app (M-*) tell a single story: the same data-scenario, or a visible data-scenario-note
+  draft        no draft marker and no backstage sentence in the visible text of the screens ([TBD], "price to be
+               confirmed", TODO, "sample value", "to be confirmed with")
+  height       no artboard above --max-height (8000 px, the limit of the Design type): it is split in two, not cut
+  languages    how many artboards exist in a single language (the delivery has to say so)
+  doc & pitch  (--render) doc page with less than 12 % used; slide with more than 30 % empty at the bottom
+  final phase  state/delivery.json: handoff_sent, product_list, sources_listed, prototype_question, saved_at
+Exits with code 1 if there is a FAIL.
 """
 import argparse, glob, json, os, re, sys
 
-SECOES = ["hero", "prova", "como-funciona", "diferencial", "planos", "faq", "cta-final"]
+SECTIONS = ["hero", "proof", "how-it-works", "differentiator", "plans", "faq", "final-cta"]
 FINAL = {
-    "handoff_enviado": "os arquivos de handoff chegaram ao usuário (enviados, ou copiados para a pasta dele com a cópia confirmada), não só gerados",
-    "lista_de_produtos": "a lista de todos os produtos Forja, com link, está na mensagem",
-    "fontes_listadas": "a lista de Fontes com link está na mensagem",
-    "pergunta_prototipo": "a pergunta do protótipo navegável foi feita",
-    "guardado_em": "o build foi guardado fora da sessão (repositório ou pasta do usuário): diga onde",
+    "handoff_sent": "the handoff files reached the user (sent, or copied to their folder with the copy confirmed), not just generated",
+    "product_list": "the list of all the Forja products, with links, is in the message",
+    "sources_listed": "the Sources list with links is in the message",
+    "prototype_question": "the question about the navigable prototype was asked",
+    "saved_at": "the build was saved outside the session (repository or the user's folder): say where",
 }
 
 
@@ -66,218 +66,224 @@ def first(ws, *cands):
     return None
 
 
+def report(header, fails, warns):
+    print(header)
+    for i, m in fails:
+        print(f"FAIL {i:30} {m}")
+    for i, m in warns:
+        print(f"WARN {i:30} {m}")
+    print(f"\n{len(fails)} FAIL, {len(warns)} WARN")
+    sys.exit(1 if fails else 0)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ws", default=".")
     ap.add_argument("--project", nargs="+", default=["project"])
-    ap.add_argument("--phase", choices=["inicio", "pre", "final"], default="pre")
-    ap.add_argument("--canvas", default="", help="pacote em vários canvases: o nome deste (app, plataforma…); os registros por canvas são procurados com o sufixo -<canvas> antes do nome comum")
+    ap.add_argument("--phase", choices=["start", "pre", "final"], default="pre")
+    ap.add_argument("--canvas", default="", help="package split over several canvases: the name of this one (app, platform…); the per-canvas records are looked up with the suffix -<canvas> before the common name")
     ap.add_argument("--history", action="store_true")
     ap.add_argument("--render", action="store_true")
-    ap.add_argument("--sections", nargs="?", const=",".join(SECOES), default=",".join(SECOES),
-                    help="seções exigidas na landing, separadas por vírgula; sem valor = a lista padrão (%(const)s); \"\" = nenhuma")
-    ap.add_argument("--max-height", type=int, default=8000, help="altura máxima de uma prancha em px (o tipo Design aceita até 8000)")
-    ap.add_argument("--fonts", default=os.environ.get("FORJA_FONTS", ""), help="pasta com local.css (padrão: <ws>/build/fonts)")
+    ap.add_argument("--sections", nargs="?", const=",".join(SECTIONS), default=",".join(SECTIONS),
+                    help="sections required on the landing, comma-separated; no value = the default list (%(const)s); \"\" = none")
+    ap.add_argument("--max-height", type=int, default=8000, help="maximum height of an artboard in px (the Design type accepts up to 8000)")
+    ap.add_argument("--fonts", default=os.environ.get("FORJA_FONTS", ""), help="folder with local.css (default: <ws>/build/fonts)")
     a = ap.parse_args()
     ws = a.ws
-    fails, warns, medidos = [], [], 0
+    fails, warns, measured = [], [], 0
     F = lambda i, m: fails.append((i, m))
     W = lambda i, m: warns.append((i, m))
     cv = a.canvas
-    do_canvas = lambda *nomes: tuple(x for n in nomes for x in ((re.sub(r"(\.\w+)$", rf"-{cv}\1", n), n) if cv else (n,)))
+    per_canvas = lambda *names: tuple(x for n in names for x in ((re.sub(r"(\.\w+)$", rf"-{cv}\1", n), n) if cv else (n,)))
 
-    # ---------- passos do workflow
-    # (id, candidatos, o que é, pertence à primeira etapa?)
-    passos = [
-        ("preflight", ("state/preflight.json",), "pré-voo gravado", True),
-        ("diario", ("state/forja-log.md", "FORJA-LOG.md"), "diário do processo: desvios, custo, causa e correção", True),
-        ("progresso", ("state/progress.md",), "o que está feito e o que falta, por etapa: é por onde a retomada começa", True),
-        ("referencias-visuais", ("build/visual_references.py",), "análise visual dos concorrentes (design-options.md §1)", True),
-        ("design-brief", ("build/design_brief.py",), "brief de design com as decisões", True),
-        ("pecas", ("state/pieces.json",), "as 5 opções em peças reais, conferidas com o pieces_check.py --json (references/option-pieces.md); produto começado antes da v3.2: dispense com state/pieces.json {\"dispensado\": \"motivo\"}", True),
-        ("gosto", ("build/taste.md",), "bloco de gosto (Feels / Rules / Swaps / Avoid) das opções de design, conferido com o taste_check.py; produto começado antes da v3.1: o bloco da opção escolhida", True),
-        ("leis", ("build/laws.py",), "leis do produto", True),
-        ("lentes", ("build/lenses.md",), "lentes das features (right-word)", True),
-        ("verdade-unica", ("build/scenarios.py",), "pessoas, fatos e fluxos de exemplo num arquivo só (references/coherence.md)", True),
-        ("simplificar", do_canvas("state/simplify.md", "build/simplify.md"), "passada de simplificar com as contagens antes e depois", False),
-        ("gridlines", do_canvas("state/gridlines.json"), "alinhamento medido (desvios por tela)", False),
-        ("anti-slop", do_canvas("build/anti_slop.md"), "as 6 respostas do portão anti-slop", False),
-        ("coerencia", ("state/coherence.json",), "saída do coherence_check.py --json (fluxos, fatos por pessoa, contas, papel × dado)", False),
+    # ---------- steps of the workflow
+    # (id, candidates, what it is, does it belong to the first stage?)
+    steps = [
+        ("preflight", ("state/preflight.json",), "preflight recorded", True),
+        ("log", ("state/forja-log.md", "FORJA-LOG.md"), "process log: deviations, cost, cause and fix", True),
+        ("progress", ("state/progress.md",), "what is done and what is left, per stage: it is where a resume starts", True),
+        ("visual-references", ("build/visual_references.py",), "visual analysis of the competitors (design-options.md §1)", True),
+        ("design-brief", ("build/design_brief.py",), "design brief with the decisions", True),
+        ("pieces", ("state/pieces.json",), "the 5 options as real pieces, checked with pieces_check.py --json (references/option-pieces.md); product started before v3.2: waive it with state/pieces.json {\"waived\": \"reason\"}", True),
+        ("taste", ("build/taste.md",), "taste block (Feels / Rules / Swaps / Avoid) of the design options, checked with taste_check.py; product started before v3.1: the block of the chosen option", True),
+        ("laws", ("build/laws.py",), "product laws", True),
+        ("lenses", ("build/lenses.md",), "feature lenses (right-word)", True),
+        ("single-source", ("build/scenarios.py",), "example people, facts and flows in one file (references/coherence.md)", True),
+        ("simplify", per_canvas("state/simplify.md", "build/simplify.md"), "simplify pass with the counts before and after", False),
+        ("gridlines", per_canvas("state/gridlines.json"), "measured alignment (deviations per screen)", False),
+        ("anti-slop", per_canvas("build/anti_slop.md"), "the 6 answers of the anti-slop gate", False),
+        ("coherence", ("state/coherence.json",), "output of coherence_check.py --json (flows, facts per person, sums, role × data)", False),
     ]
-    for pid, cands, oque, primeira in passos:
-        if a.phase == "inicio" and not primeira:
+    for sid, cands, what, first_stage in steps:
+        if a.phase == "start" and not first_stage:
             continue
-        medidos += 1
+        measured += 1
         if not first(ws, *cands):
-            depois = " · pertence à primeira etapa: rode --phase inicio antes do primeiro canvas de telas" if primeira and a.phase != "inicio" else ""
-            F("passo-sem-registro", f"{pid}: falta {' ou '.join(cands)} ({oque}){depois}")
+            after = " · belongs to the first stage: run --phase start before the first canvas of screens" if first_stage and a.phase != "start" else ""
+            F("step-without-record", f"{sid}: {' or '.join(cands)} is missing ({what}){after}")
     rv = rd(os.path.join(ws, "build/visual_references.py")) or ""
     if rv and len(re.findall(r"https?://", rv)) < 3:
-        F("referencias-rasas", "visual_references.py com menos de 3 concorrentes com URL: a análise é de produtos de fora, não das ferramentas internas do cliente")
-    cn = rd(os.path.join(ws, "build/scenarios.py")) or ""
-    if cn and not (re.search(r"^PESSOAS\s*=", cn, re.M) and re.search(r"^FLUXOS\s*(=|\+=)", cn, re.M)):
-        F("verdade-unica-sem-contrato", "build/scenarios.py sem PESSOAS ou sem FLUXOS: o gate de coerência e os prints da avaliação leem dali (references/coherence.md)")
-    lz = rd(os.path.join(ws, "build/laws.py")) or ""
-    if lz and re.search(r'status\s*=\s*"proposta"', lz):
-        W("leis-propostas", f"{len(re.findall(r'status\s*=\s*\"proposta\"', lz))} leis ainda como proposta: liste na entrega")
+        F("shallow-references", "visual_references.py has fewer than 3 competitors with a URL: the analysis is of outside products, not of the client's internal tools")
+    sc = rd(os.path.join(ws, "build/scenarios.py")) or ""
+    if sc and not (re.search(r"^PEOPLE\s*=", sc, re.M) and re.search(r"^FLOWS\s*(=|\+=)", sc, re.M)):
+        F("single-source-without-contract", "build/scenarios.py has no PEOPLE or no FLOWS: the coherence gate and the evaluation screenshots read from there (references/coherence.md)")
+    lw = rd(os.path.join(ws, "build/laws.py")) or ""
+    if lw and re.search(r'status\s*=\s*"proposed"', lw):
+        W("proposed-laws", f"{len(re.findall(r'status\s*=\s*\"proposed\"', lw))} laws still proposed: list them at delivery")
     pj = first(ws, "state/pieces.json")
     if pj:
         c = json.load(open(pj, encoding="utf-8"))
-        if c.get("dispensado"):
-            W("pecas-dispensadas", f"state/pieces.json dispensa as peças das opções: {str(c['dispensado'])[:80]}")
+        if c.get("waived"):
+            W("pieces-waived", f"state/pieces.json waives the pieces of the options: {str(c['waived'])[:80]}")
         elif c.get("fail", 1) > 0:
-            F("pecas-abertas", f"state/pieces.json com {c.get('fail', '?')} FAIL: corrija as opções e rode o pieces_check.py --json de novo")
-        elif not c.get("medidos"):
-            F("pecas-vazias", "state/pieces.json não mediu nada (0 FAIL sem medir não vale)")
+            F("pieces-open", f"state/pieces.json with {c.get('fail', '?')} FAIL: fix the options and run pieces_check.py --json again")
+        elif not c.get("measured"):
+            F("pieces-empty", "state/pieces.json measured nothing (0 FAIL without measuring does not count)")
     if a.history:
-        for n, oque in (("state/sources.json", "inventário de fontes"), ("state/parity.json", "destino de cada prancha antiga"),
-                        ("state/features.json", "mapa de features")):
-            medidos += 1
+        for n, what in (("state/sources.json", "inventory of sources"), ("state/parity.json", "destination of each old artboard"),
+                        ("state/features.json", "feature map")):
+            measured += 1
             if not first(ws, n):
-                F("historico-sem-registro", f"{n}: {oque} (rode sources_check.py)")
-    if a.phase == "inicio":
-        print(f"entrega_check · fase inicio · {medidos} itens medidos (o que vale para o produto inteiro, antes das telas)")
-        for i, m in fails:
-            print(f"FAIL {i:26} {m}")
-        for i, m in warns:
-            print(f"WARN {i:26} {m}")
-        print(f"\n{len(fails)} FAIL, {len(warns)} WARN")
-        sys.exit(1 if fails else 0)
-    sp = rd(first(ws, *do_canvas("state/simplify.md", "build/simplify.md")) or "") or ""
-    if sp and not (re.search(r"antes", sp, re.I) and re.search(r"depois", sp, re.I) and re.search(r"\d", sp)):
-        F("simplificar-sem-contagem", "simplificar: faltam as contagens antes e depois (elementos, ações primárias, cores, tamanhos)")
-    gl = first(ws, *do_canvas("state/gridlines.json"))
+                F("history-without-record", f"{n}: {what} (run sources_check.py)")
+    if a.phase == "start":
+        report(f"delivery_check · phase start · {measured} items measured (what holds for the whole product, before the screens)", fails, warns)
+    sp = rd(first(ws, *per_canvas("state/simplify.md", "build/simplify.md")) or "") or ""
+    if sp and not (re.search(r"before", sp, re.I) and re.search(r"after", sp, re.I) and re.search(r"\d", sp)):
+        F("simplify-without-count", "simplify: the counts before and after are missing (elements, primary actions, colors, sizes)")
+    gl = first(ws, *per_canvas("state/gridlines.json"))
     if gl:
         g = json.load(open(gl))
-        dv = g.get("desvios", None)
+        dv = g.get("deviations", None)
         if dv is None:
-            F("gridlines-sem-total", "gridlines.json sem `desvios`")
-        elif dv > 0 and len(g.get("justificados", [])) < dv:
-            F("gridlines-aberto", f"{dv} desvios acima de 1 px e {len(g.get('justificados', []))} justificados: corrija no padding do contêiner")
+            F("gridlines-without-total", "gridlines.json has no `deviations`")
+        elif dv > 0 and len(g.get("justified", [])) < dv:
+            F("gridlines-open", f"{dv} deviations above 1 px and {len(g.get('justified', []))} justified: fix them in the padding of the container")
     cj = first(ws, "state/coherence.json")
     if cj:
         c = json.load(open(cj, encoding="utf-8"))
         if c.get("fail", 1) > 0:
-            F("coerencia-aberta", f"state/coherence.json com {c.get('fail', '?')} FAIL: corrija na verdade única e rode o coherence_check.py de novo")
-        elif not c.get("medidos"):
-            F("coerencia-vazia", "state/coherence.json não mediu nada (0 FAIL sem medir não vale)")
-    # avaliação às cegas: material (README), relatório de quem avaliou (EVALUATION.md) e registro achado por achado
-    pasta = [f"out/evaluation-{cv}"] if cv else sorted({os.path.relpath(os.path.dirname(x), ws) for x in glob.glob(os.path.join(ws, "out/evaluation*/README.md"))}) or ["out/evaluation"]
-    mat = [d for d in pasta if first(ws, d + "/README.md")]
-    rel = [d for d in pasta if first(ws, d + "/EVALUATION.md")]
-    reg = first(ws, "state/evaluation.md")
-    medidos += 1
-    if not mat and not reg:
-        F("sem-avaliacao", f"avaliador às cegas: falta {pasta[0]}/README.md (prints.py --flows gera o material; molde em references/blind-evaluation.md) ou state/evaluation.md dizendo quem avaliou")
-    elif mat and not rel and not reg:
-        W("avaliacao-nao-feita", f"{', '.join(mat)}: material pronto e nenhum relatório (EVALUATION.md): a avaliação ainda não aconteceu; diga na entrega")
-    elif rel and not reg:
-        (F if a.phase == "final" else W)("avaliacao-sem-registro", f"{', '.join(rel)}/EVALUATION.md existe e state/evaluation.md não: registre achado por achado (corrigido, em parte, em aberto com o motivo)")
+            F("coherence-open", f"state/coherence.json with {c.get('fail', '?')} FAIL: fix it in the single source of truth and run coherence_check.py again")
+        elif not c.get("measured"):
+            F("coherence-empty", "state/coherence.json measured nothing (0 FAIL without measuring does not count)")
+    # blind evaluation: material (README), the evaluator's report (EVALUATION.md) and the record finding by finding
+    folders = [f"out/evaluation-{cv}"] if cv else sorted({os.path.relpath(os.path.dirname(x), ws) for x in glob.glob(os.path.join(ws, "out/evaluation*/README.md"))}) or ["out/evaluation"]
+    material = [d for d in folders if first(ws, d + "/README.md")]
+    reports = [d for d in folders if first(ws, d + "/EVALUATION.md")]
+    record = first(ws, "state/evaluation.md")
+    measured += 1
+    if not material and not record:
+        F("no-evaluation", f"blind evaluator: {folders[0]}/README.md is missing (screenshots.py --flows generates the material; template in references/blind-evaluation.md) or state/evaluation.md saying who evaluated")
+    elif material and not reports and not record:
+        W("evaluation-not-done", f"{', '.join(material)}: material ready and no report (EVALUATION.md): the evaluation has not happened yet; say so at delivery")
+    elif reports and not record:
+        (F if a.phase == "final" else W)("evaluation-without-record", f"{', '.join(reports)}/EVALUATION.md exists and state/evaluation.md does not: record it finding by finding (fixed, partly, open with the reason)")
 
-    # ---------- pranchas
+    # ---------- artboards
     files = {}
     for p in a.project:
         for f in glob.glob(os.path.join(ws, p, "*.dc.html")) + glob.glob(os.path.join(p, "*.dc.html")):
             files[os.path.basename(f)] = f
-    secoes = [x.strip() for x in a.sections.split(",") if x.strip()]
-    # altura: o tipo Design aceita prancha de até 8000 px; acima disso ela não publica, e cortar conteúdo para caber é perda
+    sections = [x.strip() for x in a.sections.split(",") if x.strip()]
+    # height: the Design type accepts an artboard of up to 8000 px; above that it does not publish, and cutting content to fit is a loss
     for n in sorted(files):
         m = re.search(r'"\$preview": ?\{"width": ?(\d+), ?"height": ?(\d+)\}', open(files[n], encoding="utf-8").read())
         if m:
-            medidos += 1
+            measured += 1
             if int(m.group(2)) > a.max_height:
-                F("prancha-alta-demais", f"{n}: {m.group(2)} px (limite {a.max_height}): divida em duas pranchas com a costura dita na nota (“continua em …”); não corte conteúdo para caber")
+                F("artboard-too-tall", f"{n}: {m.group(2)} px (limit {a.max_height}): split it in two artboards with the seam said in the note (“continues in …”); do not cut content to fit")
     for n in sorted(files):
         if not re.fullmatch(r"(Main|D-Landing|S-Landing)(-[A-Z]{2})?\.dc\.html", n):
             continue
         src = open(files[n], encoding="utf-8").read()
-        if "data-index-page" in src:   # o Main de um canvas sem landing é um índice
+        if "data-index-page" in src:   # the Main of a canvas without a landing is an index
             continue
-        medidos += 1
-        tem = set(re.findall(r'data-sec="([^"]+)"', src))
-        falta = [x for x in secoes if x not in tem]
-        if falta:
-            F("landing-incompleta", f"{n}: sem a seção {', '.join(falta)} (marque cada seção com data-sec)")
-        ids = set(re.findall(r'\bid="([^"]+)"', src)) | tem
-        orf = [h for h in set(re.findall(r'<a\b[^>]*href="#([^"]+)"', src)) if h not in ids]
-        if orf:
-            F("menu-sem-secao", f"{n}: o menu aponta para #{', #'.join(sorted(orf)[:4])}, que não existe na página")
-        fotos = re.findall(r'src="(/_blob/[^"]+)"', src)
-        rep = sorted({f for f in fotos if fotos.count(f) > 1})
+        measured += 1
+        has = set(re.findall(r'data-sec="([^"]+)"', src))
+        missing = [x for x in sections if x not in has]
+        if missing:
+            F("landing-incomplete", f"{n}: missing the section {', '.join(missing)} (mark each section with data-sec)")
+        ids = set(re.findall(r'\bid="([^"]+)"', src)) | has
+        orphans = [h for h in set(re.findall(r'<a\b[^>]*href="#([^"]+)"', src)) if h not in ids]
+        if orphans:
+            F("menu-without-section", f"{n}: the menu points to #{', #'.join(sorted(orphans)[:4])}, which does not exist on the page")
+        photos = re.findall(r'src="(/_blob/[^"]+)"', src)
+        rep = sorted({f for f in photos if photos.count(f) > 1})
         if rep:
-            W("foto-repetida", f"{n}: a mesma imagem aparece {max(fotos.count(f) for f in rep)} vezes na página")
-    # marcador de rascunho no texto visível de uma tela (não vale para doc e pitch, onde "[A DEFINIR]" pode ser decisão pendente dita ao leitor)
-    RASC = re.compile(r"\[[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{3,}\]|\[[^\]<]{0,80}(a confirmar|a definir)[^\]<]{0,20}\]|\b(preço|valor|texto) a (confirmar|definir)\b|lorem ipsum", re.I)
-    TODO = re.compile(r"\bTODO\b|\bFIXME\b")   # só em maiúsculas: "todo mês" e "Todo" (ES) são texto normal
-    # frase de bastidor: o que quem construiu diria a quem aprova, escrito na tela de quem usa (v2.17)
-    BAST = re.compile(r"\b(valor|valores|regra|regras|preço|preços) de exemplo\b|\ba (confirmar|definir|validar) com\b|\bainda não (definid|decidid)[oa]s?\b|\bpergunta para (o|a) (cliente|time|jurídico)\b|\bexample (value|price)s?\b|\bto be confirmed\b", re.I)
-    nr = 0
+            W("repeated-photo", f"{n}: the same image appears {max(photos.count(f) for f in rep)} times on the page")
+    # draft marker in the visible text of a screen (does not apply to doc and pitch, where "[TBD]" may be a pending decision said to the reader)
+    DRAFT = re.compile(r"\[(TBD|TBC)\]|\[[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{3,}\]|\[[^\]<]{0,80}(to be confirmed|to be defined|a confirmar|a definir)[^\]<]{0,20}\]"
+                       r"|\b(price|value|text|copy) to be (confirmed|defined)\b|\b(preço|valor|texto) a (confirmar|definir)\b|lorem ipsum", re.I)
+    TODO = re.compile(r"\bTODO\b|\bFIXME\b")   # uppercase only: "todo mês" (PT) and "Todo" (ES) are normal text
+    # backstage sentence: what the builder would say to the approver, written on the user's screen (v2.17)
+    BACKSTAGE = re.compile(r"\b(sample|example) (value|price|rule)s?\b|\bto be (confirmed|defined|validated) with\b|\bnot yet (defined|decided)\b|\bquestion for (the )?(client|team|legal)\b"
+                           r"|\b(valor|valores|regra|regras|preço|preços) de exemplo\b|\ba (confirmar|definir|validar) com\b|\bainda não (definid|decidid)[oa]s?\b|\bpergunta para (o|a) (cliente|time|jurídico)\b", re.I)
+    nscreens = 0
     for n in sorted(files):
-        if re.match(r"(Doc|Pitch|L-|Dir-|DS-|MAPA|PAR-)", n):
+        if re.match(r"(Doc|Pitch|L-|Dir-|DS-|MAP|PAR-)", n):
             continue
         src = open(files[n], encoding="utf-8").read()
         if "data-index-page" in src or "data-internal" in src:
             continue
         vis = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", src, flags=re.S)
         vis = re.sub(r"<[^>]+>", " ", vis)
-        m = RASC.search(vis) or TODO.search(vis)
-        nr += 1
+        m = DRAFT.search(vis) or TODO.search(vis)
+        nscreens += 1
         if m:
-            F("rascunho-na-tela", f"{n}: “{m.group(0)[:50]}” aparece para a pessoa; use um valor de exemplo e diga isso na nota da prancha")
-        elif BAST.search(vis):
-            F("rascunho-na-tela", f"{n}: frase de bastidor na tela (“{BAST.search(vis).group(0)[:50]}”): quem usa o produto não lê recado de quem construiu; o aviso vai na nota da prancha, fora da tela (página interna do pacote, como decisões ou flow com notas, leva data-internal na raiz)")
-    medidos += nr
-    # amostra do app: uma história só
-    por_idioma = {}
+            F("draft-on-screen", f"{n}: “{m.group(0)[:50]}” shows to the person; use a sample value and say so in the note of the artboard")
+        elif BACKSTAGE.search(vis):
+            F("draft-on-screen", f"{n}: backstage sentence on the screen (“{BACKSTAGE.search(vis).group(0)[:50]}”): whoever uses the product does not read a message from the builder; the notice goes in the note of the artboard, off the screen (an internal page of the package, such as decisions or a flow with notes, carries data-internal on the root)")
+    measured += nscreens
+    # app sample: a single story
+    by_lang = {}
     for n in sorted(files):
         m = re.fullmatch(r"M-[A-Za-z0-9]+?(-[A-Z]{2})?\.dc\.html", n)
         if not m:
             continue
         src = open(files[n], encoding="utf-8").read()
         c = re.search(r'data-scenario="([^"]+)"', src)
-        por_idioma.setdefault(m.group(1) or "", []).append((n, c.group(1) if c else None, "data-scenario-note" in src))
-    for lang, lst in por_idioma.items():
-        medidos += len(lst)
-        sem = [n for n, c, _ in lst if c is None]
-        if sem:
-            F("amostra-sem-cenario", f"{len(sem)} telas-amostra sem data-scenario (ex.: {sem[0]}): cada tela diz de quem são os dados")
+        by_lang.setdefault(m.group(1) or "", []).append((n, c.group(1) if c else None, "data-scenario-note" in src))
+    for lang, lst in by_lang.items():
+        measured += len(lst)
+        without = [n for n, c, _ in lst if c is None]
+        if without:
+            F("sample-without-scenario", f"{len(without)} sample screens without data-scenario (e.g. {without[0]}): each screen says whose data it shows")
             continue
         base = lst[0][1]
-        fora = [n for n, c, nota in lst if c != base and not nota]
-        if fora:
-            F("amostra-mistura-cenarios", f"{', '.join(fora[:4])}: outra pessoa que não {base}, sem data-scenario-note visível na tela")
-    # idiomas
-    uni = [n for n in files if not re.fullmatch(r"(Main|[MD]-[A-Za-z0-9]+?|Pitch|Doc)(-[A-Z]{2})?(-\d\d)?\.dc\.html", n)]
-    if files and len(uni) > len(files) / 2:
-        W("um-idioma-so", f"{len(uni)} de {len(files)} pranchas existem num idioma só: diga na entrega")
+        others = [n for n, c, note in lst if c != base and not note]
+        if others:
+            F("sample-mixes-scenarios", f"{', '.join(others[:4])}: a person other than {base}, without a data-scenario-note visible on the screen")
+    # languages
+    single = [n for n in files if not re.fullmatch(r"(Main|[MD]-[A-Za-z0-9]+?|Pitch|Doc)(-[A-Z]{2})?(-\d\d)?\.dc\.html", n)]
+    if files and len(single) > len(files) / 2:
+        W("single-language", f"{len(single)} of {len(files)} artboards exist in a single language: say so at delivery")
 
-    # ---------- ocupação de doc e pitch
+    # ---------- how full doc and pitch are
     if a.render:
         _S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _S)
         from preview import localize, warn_no_fonts
         sys.path.remove(_S); sys.path.append(_S)
         from playwright.sync_api import sync_playwright
         fd = a.fonts or os.path.join(ws, "build", "fonts")
-        com_fontes = bool(a.fonts) or os.path.exists(os.path.join(fd, "local.css"))   # --fonts dado e quebrado: o localize para com a mensagem
-        if not com_fontes:
+        with_fonts = bool(a.fonts) or os.path.exists(os.path.join(fd, "local.css"))   # --fonts given and broken: localize stops with the message
+        if not with_fonts:
             warn_no_fonts()
-        alvo = sorted(n for n in files if re.fullmatch(r"(Doc|Pitch)(-[A-Z]{2})?-\d\d\.dc\.html", n))
-        ult = {}
-        for n in alvo:
-            ult[re.sub(r"\d\d\.dc\.html$", "", n)] = n
+        targets = sorted(n for n in files if re.fullmatch(r"(Doc|Pitch)(-[A-Z]{2})?-\d\d\.dc\.html", n))
+        last = {}
+        for n in targets:
+            last[re.sub(r"\d\d\.dc\.html$", "", n)] = n
         with sync_playwright() as p:
             exe = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None
             b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else p.chromium.launch()
-            for n in alvo:
+            for n in targets:
                 raw = open(files[n], encoding="utf-8").read()
                 m = re.search(r'"\$preview": ?\{"width": ?(\d+), ?"height": ?(\d+)\}', raw)
                 if not m:
                     continue
                 w, h = int(m.group(1)), int(m.group(2))
-                tmp = f"/tmp/forja_entrega_{os.getpid()}.html"
-                if com_fontes:
+                tmp = f"/tmp/forja_delivery_{os.getpid()}.html"
+                if with_fonts:
                     html = localize(raw, fd)
-                else:   # sem fontes locais: mede com a fonte do sistema (a ocupação muda pouco)
+                else:   # no local fonts: measures with the system font (how full the page is changes little)
                     html = re.sub(r'<script type="text/x-dc".*?</script>', "", raw.replace('<script src="./support.js"></script>', ""), flags=re.S)
                 open(tmp, "w", encoding="utf-8").write(html)
                 pg = b.new_page(viewport={"width": w, "height": h}, reduced_motion="reduce")
@@ -290,46 +296,40 @@ def main():
                   while ((t = tw.nextNode())) { if (!t.textContent.trim()) continue; const el = t.parentElement;
                     if (!el || el.closest('header,footer,[data-footer],[data-skip]')) continue;
                     const rg = document.createRange(); rg.selectNodeContents(t);
-                    for (const q of rg.getClientRects()) { if (q.height < 2 || q.top > ar.top + 0.9 * ar.height) continue;   // rodapé do slide não conta
+                    for (const q of rg.getClientRects()) { if (q.height < 2 || q.top > ar.top + 0.9 * ar.height) continue;   // the slide footer does not count
                       top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); n++; } }
                   area.querySelectorAll('img,svg,table,figure,.phbox,.phwrap,[data-mock]').forEach(e => { const q = e.getBoundingClientRect();
                     if (q.height > 24 && !e.closest('header,footer')) { top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); } });
-                  return {h: ar.height, usado: n ? Math.max(0, bot - Math.max(top, ar.top)) : 0, baixo: n ? Math.max(0, ar.bottom - bot) : ar.height, capa: !!root.querySelector('[data-cover]') || root.querySelectorAll('h1').length > 0 && n < 14};
+                  return {h: ar.height, used: n ? Math.max(0, bot - Math.max(top, ar.top)) : 0, below: n ? Math.max(0, ar.bottom - bot) : ar.height, cover: !!root.querySelector('[data-cover]') || root.querySelectorAll('h1').length > 0 && n < 14};
                 }""")
                 pg.close()
-                medidos += 1
-                capa = ("data-cover" in raw or n.endswith("-01.dc.html")) if n.startswith("Pitch") else r["capa"]
-                if capa or n in ult.values():
+                measured += 1
+                cover = ("data-cover" in raw or n.endswith("-01.dc.html")) if n.startswith("Pitch") else r["cover"]
+                if cover or n in last.values():
                     continue
-                if n.startswith("Doc") and r["usado"] < 0.12 * r["h"]:
-                    F("pagina-quase-vazia", f"{n}: {round(100 * r['usado'] / r['h'])} % da página usado: junte com a anterior")
-                elif n.startswith("Pitch") and r["baixo"] > 0.30 * r["h"]:
-                    W("slide-pela-metade", f"{n}: {round(100 * r['baixo'] / r['h'])} % do slide vazio embaixo: componha o slide inteiro")
+                if n.startswith("Doc") and r["used"] < 0.12 * r["h"]:
+                    F("almost-empty-page", f"{n}: {round(100 * r['used'] / r['h'])} % of the page used: merge it with the previous one")
+                elif n.startswith("Pitch") and r["below"] > 0.30 * r["h"]:
+                    W("half-empty-slide", f"{n}: {round(100 * r['below'] / r['h'])} % of the slide empty at the bottom: compose the whole slide")
             b.close()
 
-    # ---------- fase final
+    # ---------- final phase
     if a.phase == "final":
-        ej = {}
-        ep = os.path.join(ws, "state/delivery.json")
-        if os.path.exists(ep):
-            ej = json.load(open(ep))
-        for k, oque in FINAL.items():
-            medidos += 1
-            if not ej.get(k):
-                F("entrega-incompleta", f"{k}: {oque}")
+        dj = {}
+        dp = os.path.join(ws, "state/delivery.json")
+        if os.path.exists(dp):
+            dj = json.load(open(dp))
+        for k, what in FINAL.items():
+            measured += 1
+            if not dj.get(k):
+                F("delivery-incomplete", f"{k}: {what}")
         for hf in ("DESIGN.md", "PRD.md", "CLAUDE.md"):
             if not first(ws, f"build/handoff/{hf}"):
-                F("handoff-faltando", f"build/handoff/{hf}")
+                F("handoff-missing", f"build/handoff/{hf}")
         if not first(ws, "state/published.json"):
-            W("sem-publicado", "state/published.json não existe: batch.py --mark grava canvas, lote, versão e sha de cada arquivo (é o que diz o que está no ar sem listar o canvas)")
+            W("no-published", "state/published.json does not exist: batch.py --mark records canvas, batch, version and sha of each file (it is what says what is live without listing the canvas)")
 
-    print(f"entrega_check · fase {a.phase} · {medidos} itens medidos · {len(files)} pranchas")
-    for i, m in fails:
-        print(f"FAIL {i:26} {m}")
-    for i, m in warns:
-        print(f"WARN {i:26} {m}")
-    print(f"\n{len(fails)} FAIL, {len(warns)} WARN")
-    sys.exit(1 if fails else 0)
+    report(f"delivery_check · phase {a.phase} · {measured} items measured · {len(files)} artboards", fails, warns)
 
 
 if __name__ == "__main__":
