@@ -2,7 +2,7 @@
 
 Gerado pela skill `right-word` (`skills/product/right-word/scripts/gerar.py --forja`). Não edite à mão: mude `termos.py` lá e gere de novo.
 
-Completa o software-craft-glossary com a lista de 57 palavras do @chenchengpro (resposta ao post do @poteto) e os 12 cards dumb→smart de engenharia do @vineerpasam. Os termos que o glossário já tinha (coyote time, optimistic UI, feature flag, backoff with jitter…) ficam no arquivo original.
+Completa o software-craft-glossary com a lista de 57 palavras do @chenchengpro (resposta ao post do @poteto) e os 12 cards dumb→smart de engenharia do @vineerpasam. Os termos que o glossário já tinha (coyote time, optimiztic UI, feature flag, backoff with jitter…) ficam no arquivo original.
 
 Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O **Prompt** é o pedido já com o termo e o critério; copie o padrão para notas de flow, leis e `CLAUDE.md`.
 
@@ -184,7 +184,7 @@ Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O
 
 **Meaning.** Named design decisions (color.surface.raised, space.3, radius.card) used everywhere instead of raw values, so the system changes in one place.
 
-**Ask.** Are there raw colours, spacings or radii outside the token file?
+**Ask.** Are there raw colors, spacings or radii outside the token file?
 
 **Prompt.** Replace raw values with design tokens: no hex, px spacing or radius literals outside tokens.css; components read semantic tokens, not palette tokens.
 
@@ -198,7 +198,7 @@ Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O
 
 **Meaning.** Adjusting position so shapes look aligned even when their bounding boxes are not (a play triangle nudged right, a round icon slightly larger).
 
-**Ask.** Does any icon or glyph look off-centre even though its box is centred?
+**Ask.** Does any icon or glyph look off-centre even though its box is centerd?
 
 **Prompt.** Optically align icons in buttons: nudge asymmetric glyphs by their visual centroid (play +1.5 px right) and scale circles ~6% larger than squares.
 
@@ -226,7 +226,7 @@ Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O
 
 **Meaning.** An object keeps the same name, icon, color and position everywhere it appears, so people recognize it instead of re-reading it.
 
-**Ask.** Does this entity keep one name, icon, colour and place on every screen?
+**Ask.** Does this entity keep one name, icon, color and place on every screen?
 
 **Prompt.** Give each entity a stable identity: one name, one icon, one color token, reused in lists, detail, search and notifications; never rename between screens.
 
@@ -284,7 +284,7 @@ Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O
 
 **Ask.** How many font sizes does this screen use, and do they come from one scale?
 
-**Prompt.** Use a type scale with a 1.25 ratio and at most 5 sizes (e.g. 14, 16, 20, 25, 31); emphasis comes from weight and colour, never from a new size.
+**Prompt.** Use a type scale with a 1.25 ratio and at most 5 sizes (e.g. 14, 16, 20, 25, 31); emphasis comes from weight and color, never from a new size.
 
 **Verify.** Count distinct computed font sizes per screen: 5 or fewer, all from the scale.
 
@@ -354,9 +354,9 @@ Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O
 
 ### Poka-yoke
 
-**Meaning.** Mistake-proofing: shape the input so the wrong action can't happen, instead of detecting it afterwards.
+**Meaning.** Mistake-proofing: shape the input so the wrong action can't happen, instead of detecting it afterward.
 
-**Ask.** Which wrong inputs could the UI make impossible instead of validating afterwards?
+**Ask.** Which wrong inputs could the UI make impossible instead of validating afterward?
 
 **Prompt.** Poka-yoke the date range: the end picker disables dates before the start; quantities use a stepper bounded by stock; no free-text for enums.
 
@@ -698,7 +698,7 @@ Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O
 
 **Meaning.** A place where you can change behavior without editing in that place (Feathers), usually an injected dependency or interface, used to test and to swap.
 
-**Ask.** Where can behaviour be swapped for a test or another provider without editing the caller?
+**Ask.** Where can behavior be swapped for a test or another provider without editing the caller?
 
 **Prompt.** Add a seam at the clock and the email sender: inject them as parameters so tests pass a fake clock and an in-memory outbox.
 

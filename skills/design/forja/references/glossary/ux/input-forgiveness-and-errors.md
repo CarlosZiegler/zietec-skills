@@ -12,7 +12,7 @@ Concepts for designing around real human timing, mistakes, uncertainty, and reco
 
 **Moves.** Add small, explicit tolerance windows; buffer intent; widen effective hit areas; and treat boundary-adjacent actions as humanly plausible rather than automatically invalid.
 
-**Verify.** Test realistic mistiming, interruptions, latency, and slow users. The grace window should be bounded, intentional, and observable.
+**Verify.** Test realiztic mistiming, interruptions, latency, and slow users. The grace window should be bounded, intentional, and observable.
 
 **Adjacent.** Input buffering, hysteresis, forgiving format, error prevention.
 
@@ -82,7 +82,7 @@ Concepts for designing around real human timing, mistakes, uncertainty, and reco
 
 **Moves.** Trim whitespace, accept common separators, normalize case where safe, tolerate punctuation, show examples, and parse meaning rather than surface formatting.
 
-**Verify.** Test realistic pasted, typed, international, and malformed input. Never relax validation where ambiguity would change meaning.
+**Verify.** Test realiztic pasted, typed, international, and malformed input. Never relax validation where ambiguity would change meaning.
 
 **Adjacent.** Typo tolerance, constrained input, validation timing, coyote time.
 

@@ -10,7 +10,7 @@ Read the smallest relevant file first. Entries are intentionally concise and pra
 | [`ux/interaction-and-motion.md`](ux/interaction-and-motion.md) | Physical interaction and motion quality | hitstop, interruptibility, velocity handoff, rubber-banding |
 | [`ux/input-forgiveness-and-errors.md`](ux/input-forgiveness-and-errors.md) | Human timing mistakes, validation, recovery, destructive actions | coyote time, input buffering, undo, validation timing |
 | [`ux/navigation-and-information-architecture.md`](ux/navigation-and-information-architecture.md) | Findability, labels, hierarchy, disclosure | information scent, progressive disclosure, wayfinding |
-| [`ux/async-states-and-feedback.md`](ux/async-states-and-feedback.md) | Loading, optimistic updates, rollback, stale data | optimistic UI, skeleton screen, rollback, loading masking |
+| [`ux/async-states-and-feedback.md`](ux/async-states-and-feedback.md) | Loading, optimiztic updates, rollback, stale data | optimiztic UI, skeleton screen, rollback, loading masking |
 | [`ux/layout-stability.md`](ux/layout-stability.md) | Layout shift, reserved space, font and hydration movement | CLS, scroll anchoring, hydration shift, late-injected UI |
 | [`ux/visual-consistency-and-density.md`](ux/visual-consistency-and-density.md) | Visual hierarchy, identity, tokens, alignment, typography, density | stable identity, design tokens, Gestalt principles, safe area / overscan |
 | [`ux/copy-and-content-clarity.md`](ux/copy-and-content-clarity.md) | Interface language, action labels, scanability, localization | microcopy, verb-first labels, front-loading, localization |

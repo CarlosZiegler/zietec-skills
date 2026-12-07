@@ -104,7 +104,7 @@ A good-looking diagram is not drawn with fixed coordinates. The way is this:
 
 ## 8. Brand with a real person
 
-When the brand is a person (the specialist, the influencer), they have to be in evidence. Even so, **do not generate their face or copy photos of them**. Use frames with the caption "Official photo of <name> · archive of <brand>". Before & After goes in only as a frame for real authorized photos. The frames and the authorization go in as an open point at delivery.
+When the brand is a person (the specializt, the influencer), they have to be in evidence. Even so, **do not generate their face or copy photos of them**. Use frames with the caption "Official photo of <name> · archive of <brand>". Before & After goes in only as a frame for real authorized photos. The frames and the authorization go in as an open point at delivery.
 
 ## 9. Theme per plan or collection
 

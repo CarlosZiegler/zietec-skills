@@ -2,7 +2,7 @@
 
 Concepts for networked software, uncertain timing, and user trust while work is in flight.
 
-### Optimistic UI
+### Optimiztic UI
 
 **Meaning.** The interface shows the likely successful result before the server confirms it, while keeping a truthful failure and rollback path.
 
@@ -50,33 +50,33 @@ Concepts for networked software, uncertain timing, and user trust while work is 
 
 **Use.** Buttons, uploads, saves, messages, jobs, purchases, deployments, and background processing.
 
-**Ask.** Can the user tell the difference between not started, in progress, succeeded, failed, and cancelled?
+**Ask.** Can the user tell the difference between not started, in progress, succeeded, failed, and canceled?
 
 **Moves.** Make pending state explicit, prevent unsafe duplicate submission, preserve input, show progress when known, and keep a recovery path visible.
 
 **Verify.** Test double click, navigation away, network loss, timeout, retry, and completion after the user leaves the screen.
 
-**Adjacent.** Visibility of system status, idempotent submission, optimistic UI, progress indicator.
+**Adjacent.** Visibility of system status, idempotent submission, optimiztic UI, progress indicator.
 
 ### Rollback
 
-**Meaning.** The system undoes or compensates for an optimistic or partial change when confirmation fails.
+**Meaning.** The system undoes or compensates for an optimiztic or partial change when confirmation fails.
 
-**Use.** Optimistic UI, multi-step writes, distributed transactions, local-first sync, deployments, and reversible user actions.
+**Use.** Optimiztic UI, multi-step writes, distributed transactions, local-first sync, deployments, and reversible user actions.
 
 **Ask.** If any step fails, what user-visible state remains, and is it truthful?
 
-**Moves.** Design compensation before optimism, preserve prior state, order dependent operations carefully, and explain irreversible residue clearly.
+**Moves.** Design compensation before optimizm, preserve prior state, order dependent operations carefully, and explain irreversible residue clearly.
 
 **Verify.** Force failure at every step, including after partial success, and compare final local/server/user-visible states.
 
-**Adjacent.** Optimistic UI, undo, reconciliation, graceful degradation.
+**Adjacent.** Optimiztic UI, undo, reconciliation, graceful degradation.
 
 ### Reconciliation
 
-**Meaning.** The process of merging local optimistic or offline state with authoritative server or shared state.
+**Meaning.** The process of merging local optimiztic or offline state with authoritative server or shared state.
 
-**Use.** Collaboration, offline-first apps, cached data, optimistic mutations, sync engines, and multi-device use.
+**Use.** Collaboration, offline-first apps, cached data, optimiztic mutations, sync engines, and multi-device use.
 
 **Ask.** Which copy wins when versions disagree, and can the user understand why?
 
@@ -84,7 +84,7 @@ Concepts for networked software, uncertain timing, and user trust while work is 
 
 **Verify.** Test concurrent edits, offline/online transitions, deleted parents, reordering, partial failure, and repeated sync.
 
-**Adjacent.** Optimistic UI, conflict resolution UI, eventual consistency UX, linearizability.
+**Adjacent.** Optimiztic UI, conflict resolution UI, eventual consistency UX, linearizability.
 
 ### Stale-while-revalidate
 
@@ -124,7 +124,7 @@ Concepts for networked software, uncertain timing, and user trust while work is 
 
 **Moves.** Prioritize above-the-task content, defer secondary data, parallelize independent requests, avoid waterfalls, and render partial states intentionally.
 
-**Verify.** Measure time to first useful interaction and inspect request/render order on realistic networks.
+**Verify.** Measure time to first useful interaction and inspect request/render order on realiztic networks.
 
 **Adjacent.** Perceived latency, skeleton screen, progressive enhancement, bottleneck.
 
@@ -140,7 +140,7 @@ Concepts for networked software, uncertain timing, and user trust while work is 
 
 **Verify.** Compare click-to-content latency before and after prefetching, and monitor wasted bytes, server load, cache hit rate, and mispredictions.
 
-**Adjacent.** Perceived latency, loading priority, stale-while-revalidate, optimistic UI.
+**Adjacent.** Perceived latency, loading priority, stale-while-revalidate, optimiztic UI.
 
 ### Animate the result, not the wait
 
@@ -168,7 +168,7 @@ Concepts for networked software, uncertain timing, and user trust while work is 
 
 **Verify.** Exercise the matrix in tests or storybook-style fixtures; verify that no state renders as a blank, broken, or misleading screen.
 
-**Adjacent.** Empty state, graceful degradation, error prevention and recovery, optimistic UI.
+**Adjacent.** Empty state, graceful degradation, error prevention and recovery, optimiztic UI.
 
 ### Empty state
 
@@ -192,11 +192,11 @@ Concepts for networked software, uncertain timing, and user trust while work is 
 
 **Ask.** What changes within the first frame or first perceptible instant after input, before network or computation results are known?
 
-**Moves.** Use pressed states, optimistic affordances, haptics, sound, or immediate visual transitions; clearly separate acknowledgement from final success or failure.
+**Moves.** Use pressed states, optimiztic affordances, haptics, sound, or immediate visual transitions; clearly separate acknowledgement from final success or failure.
 
 **Verify.** Measure input-to-first-visible-response on target devices and compare it with time-to-final-result; test slow and failed operations.
 
-**Adjacent.** Perceived latency, optimistic UI, response time limits, hitstop.
+**Adjacent.** Perceived latency, optimiztic UI, response time limits, hitstop.
 
 ### Loading masking (corridors, elevators, fades)
 
@@ -206,8 +206,8 @@ Concepts for networked software, uncertain timing, and user trust while work is 
 
 **Ask.** Can necessary loading happen behind motion or narration that preserves momentum instead of interrupting it with a visible wait?
 
-**Moves.** Prefetch behind constrained spaces, gate progress with natural animation or dialogue, use fades to hide asset swaps, and always provide a fallback when loading exceeds the mask.
+**Moves.** Prefetch behind constrained spaces, gate progress with natural animation or dialog, use fades to hide asset swaps, and always provide a fallback when loading exceeds the mask.
 
-**Verify.** Measure exposed waiting under realistic disk/network conditions and test low-end paths where the mask is shorter than the load.
+**Verify.** Measure exposed waiting under realiztic disk/network conditions and test low-end paths where the mask is shorter than the load.
 
 **Adjacent.** Prefetch on intent, perceived latency, skeleton screen, animate the result, not the wait.

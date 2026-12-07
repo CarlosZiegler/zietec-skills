@@ -96,7 +96,7 @@ Concepts for stable visual identity, hierarchy, alignment, typography, and infor
 
 **Moves.** Tune spacing, typography, grouping, and progressive disclosure for the audience; offer density modes when expertise or device size varies widely.
 
-**Verify.** Measure scanning time, error rate, zoom usage, and task completion across expert and novice users at realistic data volumes.
+**Verify.** Measure scanning time, error rate, zoom usage, and task completion across expert and novice users at realiztic data volumes.
 
 **Adjacent.** Visual hierarchy, progressive disclosure, cognitive load, optical alignment.
 

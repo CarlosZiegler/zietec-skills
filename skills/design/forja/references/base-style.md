@@ -1,54 +1,54 @@
-# Estilo base da Forja: minimal nativo com vidro
+# Forja's base style: native minimal with glass
 
-**É o padrão de todo pacote.** Leia antes da direção de arte (seção 4). O produto só sai desta base se o usuário pedir outro estilo com palavras ("quero editorial", "quero retrô"). A variação entre produtos acontece **dentro** da base (seção 9).
+**It is the default of every package.** Read it before the art direction (section 4). The product only leaves this base if the user asks for another style in words ("I want editorial", "I want retro"). The variation between products happens **within** the base (section 9).
 
-Referências do usuário (nov/2026):
-- **App novo do Claude** (iOS/Android, nov/2026): quase vazio, saudação em serifa no centro, uma marca pequena colorida, controles de vidro flutuando sobre o conteúdo, tab bar em pílula, sheets com cantos grandes, listas sem cartão.
-- **Revolut**: número grande no topo, ações em círculos com rótulo embaixo, cartões agrupados com raio grande, fundo que respira.
-- **Flighty**: dado em primeiro lugar, números grandes e tabulares, status com cor + texto, linha do tempo, densidade sem bagunça.
-- **iOS 26 (Liquid Glass)**: vidro só no cromo que flutua sobre o conteúdo.
+The user's references (Nov 2026):
+- **New Claude app** (iOS/Android, Nov 2026): almost empty, greeting in serif in the center, one small colored mark, glass controls floating over the content, tab bar in a pill, sheets with large corners, lists without cards.
+- **Revolut**: large number at the top, actions in circles with the label below, grouped cards with a large radius, a background that breathes.
+- **Flighty**: data first, large tabular numbers, status with color + text, timeline, density without clutter.
+- **iOS 26 (Liquid Glass)**: glass only on the chrome that floats over the content.
 
-Não copie telas, marcas ou ícones dessas referências. Pegue a **disciplina**: pouca coisa na tela, uma hierarquia clara, vidro no lugar certo.
+Do not copy screens, brands or icons from these references. Take the **discipline**: few things on the screen, a clear hierarchy, glass in the right place.
 
-Esta base é a **direção**. A **disciplina** de acabamento, com número e verificação (hierarquia, escala de espaço, escala tipográfica, cor em OKLCH com cinzas tingidos, sombras em dois níveis, componentes, escuro), está na skill ui-craft (`skills/design/ui-craft/references/regras.md`). Em conflito, vale esta base para o estilo e a ui-craft para as medidas.
+This base is the **direction**. The **discipline** of finish, with numbers and verification (hierarchy, spacing scale, type scale, color in OKLCH with tinted grays, shadows in two levels, components, dark), is in the ui-craft skill (`skills/design/ui-craft/references/rules.md`). In a conflict, this base holds for the style and ui-craft for the measurements.
 
-## 1. Cor
+## 1. Color
 
-| Papel | Claro | Escuro |
+| Role | Light | Dark |
 |---|---|---|
-| Fundo | `#F2F3F5` (cinza frio quase branco) | `#0B0C0E` |
-| Superfície (cartão, sheet sólido) | `#FFFFFF` | `#16171A` |
-| Texto | `#0F1115` | `#F4F5F7` |
-| Texto secundário | `#5F6570` (≥ 4,5:1 no fundo) | `#A1A6AF` |
-| Linha | `rgba(15,17,21,.08)` | `rgba(255,255,255,.08)` |
-| Ação primária | **cor própria do produto** (escolhida pelo usuário, ver §9.0); tinta `#0F1115` só se ele escolher preto e nenhum outro produto já usa | branco (contraste ≥ 4,5:1) |
-| **Acento do produto** | **um**, escolhido por produto (seção 6) | o mesmo, ajustado |
+| Background | `#F2F3F5` (cool gray, almost white) | `#0B0C0E` |
+| Surface (card, solid sheet) | `#FFFFFF` | `#16171A` |
+| Text | `#0F1115` | `#F4F5F7` |
+| Secondary text | `#5F6570` (≥ 4.5:1 on the background) | `#A1A6AF` |
+| Line | `rgba(15,17,21,.08)` | `rgba(255,255,255,.08)` |
+| Primary action | **the product's own color** (chosen by the user, see §9.0); ink `#0F1115` only if they choose black and no other product already uses it | white (contrast ≥ 4.5:1) |
+| **Product accent** | **one**, chosen per product (section 6) | the same, adjusted |
 
-- O acento aparece pouco: a marca do produto, o estado ativo, o número-herói, um indicador. Nunca em blocos grandes de fundo.
-- Status (erro, alerta, ok) sempre com forma + texto, nunca só cor.
-- Uma família de cinzas (fria). Nada de bege, creme ou papel nesta base.
+- The accent shows up little: the product's mark, the active state, the hero number, an indicator. Never in large background blocks.
+- Status (error, alert, ok) always with shape + text, never color alone.
+- One family of grays (cool). No beige, cream or paper in this base.
 
-## 2. Tipografia (legibilidade primeiro)
+## 2. Typography (legibility first)
 
-- **Sans para toda a interface**: Inter (padrão) ou Geist, pelo Google Fonts. Corpo 16 px no mobile (mínimo 15), 15–16 px no desktop, altura de linha 1,4–1,5, peso 400/500/600.
-- **Uma serifa só para momentos de display**: saudação, título de tela vazia, capa do pitch. Opções: Newsreader, Source Serif 4 ou Fraunces (opsz baixo). Nunca em botão, rótulo, tabela ou parágrafo longo de interface.
-- **Números**: sans 600–700, `tabular-nums`, tracking levemente negativo nos grandes (estilo Flighty/Revolut). Um número-herói por tela, no máximo.
-- **Proibido**: fonte manuscrita ou script (Caveat, Kalam, Pacifico, Dancing Script, Indie Flower, Permanent Marker, Shadows Into Light…), condensada no corpo, monoespaçada fora de produto dev, caixa-alta longa com tracking largo.
-- Títulos com `text-wrap: balance`; nenhum texto abaixo de 12 px (legendas 12–13 px com contraste ≥ 4,5:1).
-- **Fonte de reserva com a métrica casada, no kit.** Enquanto a fonte baixada não chega, o texto aparece na reserva; se ela é mais larga, a linha quebra diferente e a tela pula ao carregar. O kit declara, para **cada família** que usa, uma face de reserva local com `size-adjust` medido (`@font-face{font-family:"<família>-fb";src:local("Arial"),local("Liberation Sans");size-adjust:<n>%}`, uma por peso quando a diferença muda) e a põe logo depois da família em `font-family`. Uma reserva casada para a sans não serve para a serifa: meça cada uma. Título no limite da largura, que quebra em uma ou duas linhas conforme a fonte, se resolve encurtando o título. Gate: `shift_check.py`.
+- **Sans for the whole interface**: Inter (default) or Geist, from Google Fonts. Body 16 px on mobile (minimum 15), 15–16 px on desktop, line height 1.4–1.5, weight 400/500/600.
+- **One serif only for display moments**: greeting, title of an empty screen, pitch cover. Options: Newsreader, Source Serif 4 or Fraunces (low opsz). Never in a button, label, table or long interface paragraph.
+- **Numbers**: sans 600–700, `tabular-nums`, slightly negative tracking on the large ones (Flighty/Revolut style). One hero number per screen, at most.
+- **Forbidden**: handwritten or script font (Caveat, Kalam, Pacifico, Dancing Script, Indie Flower, Permanent Marker, Shadows Into Light…), condensed in the body, monospace outside a dev product, long uppercase with wide tracking.
+- Titles with `text-wrap: balance`; no text below 12 px (captions 12–13 px with contrast ≥ 4.5:1).
+- **Fallback font with matched metrics, in the kit.** While the downloaded font has not arrived, the text shows in the fallback; if it is wider, the line breaks differently and the screen jumps on load. The kit declares, for **each family** it uses, a local fallback face with a measured `size-adjust` (`@font-face{font-family:"<family>-fb";src:local("Arial"),local("Liberation Sans");size-adjust:<n>%}`, one per weight when the difference changes) and puts it right after the family in `font-family`. A fallback matched for the sans does not serve the serif: measure each one. A title at the limit of the width, which breaks into one or two lines depending on the font, is solved by shortening the title. Gate: `shift_check.py`.
 
-## 3. Vidro (regra, não enfeite)
+## 3. Glass (a rule, not decoration)
 
-**Onde o vidro é obrigatório** (cromo que flutua sobre conteúdo):
-- botões circulares de topo (menu, perfil, fechar, ações): 40–44 px;
-- **tab bar flutuante** em pílula (4–5 ícones, o ativo com uma pílula sólida por trás);
-- barra de entrada ou de CTA flutuante no rodapé;
-- **bottom sheets** e modais (raio 28–32 px, alça de arrasto, cabeçalho com X em círculo + título + ação);
-- menus, popovers e toolbar do desktop.
+**Where glass is mandatory** (chrome that floats over content):
+- circular top buttons (menu, profile, close, actions): 40–44 px;
+- **floating tab bar** in a pill (4–5 icons, the active one with a solid pill behind it);
+- floating input or CTA bar at the bottom;
+- **bottom sheets** and modals (radius 28–32 px, drag handle, header with X in a circle + title + action);
+- menus, popovers and the desktop toolbar.
 
-**Onde o vidro é proibido**: cartões de conteúdo, linhas de lista, gráficos, tabelas, fundo de tela inteira. Conteúdo é sólido ou sem container.
+**Where glass is forbidden**: content cards, list rows, charts, tables, full-screen background. Content is solid or has no container.
 
-**Receita** (claro). O vidro tem que *parecer material*: translúcido, com borda de luz em cima, e com conteúdo visível por trás. Branco a 90% com sombra é um cartão branco, não vidro.
+**Recipe** (light). The glass has to *look like a material*: translucent, with an edge of light on top, and with content visible behind it. White at 90% with a shadow is a white card, not glass.
 
 ```css
 .glass {
@@ -56,154 +56,154 @@ Esta base é a **direção**. A **disciplina** de acabamento, com número e veri
   backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.85),   /* luz batendo na borda de cima */
-    inset 0 0 0 .5px rgba(255,255,255,.5),  /* aro interno claro */
-    0 0 0 .5px rgba(15,17,21,.10),          /* contorno fino de fora */
-    0 10px 30px rgba(15,17,21,.12);         /* separa do conteúdo */
+    inset 0 1px 0 rgba(255,255,255,.85),   /* light hitting the top edge */
+    inset 0 0 0 .5px rgba(255,255,255,.5),  /* light inner rim */
+    0 0 0 .5px rgba(15,17,21,.10),          /* thin outer outline */
+    0 10px 30px rgba(15,17,21,.12);         /* separates it from the content */
 }
 ```
 
-**Espessura e estado único** (do Solid Glass, deeplethe/solid-glass, MIT):
-- **Profundidade é espessura**, em 3 níveis: *painel* fino (botão de topo, pílula, chip flutuante ≈ 45 % de opacidade), *barra/cartão* (tab bar, barra de baixo ≈ 55–60 %), *folha* grossa (sheet, menu, popover, diálogo ≈ 82–96 %). Quanto mais texto o vidro carrega, mais grosso.
-- O acabamento mora **na borda**: aro de luz em cima, linha interna clara, contorno de 0,5–1 px, sombra de contato pequena e uma sombra longa só para folhas.
-- **Escuro:** `blur(26–28px)` **sem** `saturate` (não infla as cores) e aro bem mais discreto (≈ 16 % de branco).
-- **Um estado só:** hover, selecionado e aberto vestem o mesmo painelzinho de vidro claro (ou a mesma tinta sutil); nada de três estilos para três estados.
+**Thickness and a single state** (from Solid Glass, deeplethe/solid-glass, MIT):
+- **Depth is thickness**, in 3 levels: thin *panel* (top button, pill, floating chip ≈ 45% opacity), *bar/card* (tab bar, bottom bar ≈ 55–60%), thick *sheet* (sheet, menu, popover, dialog ≈ 82–96%). The more text the glass carries, the thicker.
+- The finish lives **at the edge**: rim of light on top, light inner line, outline of 0.5–1 px, small contact shadow and a long shadow only for sheets.
+- **Dark:** `blur(26–28px)` **without** `saturate` (it does not inflate the colors) and a much more discreet rim (≈ 16% white).
+- **A single state:** hover, selected and open wear the same little panel of light glass (or the same subtle tint); no three styles for three states.
 
-**Vidro como material** (glass-package do Mihir Modi, MIT; complementa a receita acima):
-- **O blur cresce com a incerteza sobre o que está atrás**, não com a importância: bolso de vidro sobre cartões que devem ser reconhecidos ≈ 8 px; cromo fixo sobre conteúdo qualquer (tab bar, topo) ≈ 20 px; painel flutuante que precisa ser lido sobre qualquer coisa (menu, popover, sheet) ≈ 24 px com tinta quase opaca (≈ 97%).
-- **`saturate()` não é opcional no claro**: o blur puxa as cores para o cinza; sem `saturate(1.4–1.9)` o vidro fica sujo. No escuro, continua sem saturate (acima).
-- Seis propriedades juntas fazem o material: blur, saturate, tinta (legibilidade), aro fino (onde a superfície acaba), sombra em camadas (está acima de algo) e cantos contínuos. Tirar qualquer uma deixa de convencer.
-- Menu e popover quase sempre pedem a tinta defensiva do painel: um quarto nível "mais leve" para menu costuma virar CSS morto.
+**Glass as a material** (Mihir Modi's glass-package, MIT; it complements the recipe above):
+- **The blur grows with the uncertainty about what is behind**, not with importance: a glass pocket over cards that must be recognized ≈ 8 px; fixed chrome over any content (tab bar, top) ≈ 20 px; a floating panel that has to be read over anything (menu, popover, sheet) ≈ 24 px with an almost opaque tint (≈ 97%).
+- **`saturate()` is not optional in light**: the blur pulls the colors toward gray; without `saturate(1.4–1.9)` the glass looks dirty. In dark, still without saturate (above).
+- Six properties together make the material: blur, saturate, tint (legibility), thin rim (where the surface ends), layered shadow (it is above something) and continuous corners. Removing any one stops it from convincing.
+- Menu and popover almost always ask for the defensive tint of the panel: a fourth "lighter" level for a menu usually becomes dead CSS.
 
-**Tab bar de vidro (padrão iOS 26 / app do Claude / Lightyear)**:
-- cápsula flutuante a 8–12 px da borda inferior, altura 60–64, 3–5 itens;
-- item ativo = **pílula clara e sutil** (`rgba(15,17,21,.07)`, ou vidro mais claro) com ícone em tinta ou acento, **nunca um bloco preto sólido**; inativos em cinza `#5F6570`;
-- rótulos de 10–11 px sob os ícones quando há 4+ abas (Apple: nome específico, não "Início");
-- **sempre** com conteúdo rolando por trás na artboard (foto, cartão, lista), e um esmaecido suave (scroll edge) entre o conteúdo e a barra.
+**Glass tab bar (iOS 26 / Claude app / Lightyear pattern)**:
+- floating capsule 8–12 px from the bottom edge, height 60–64, 3–5 items;
+- active item = **light, subtle pill** (`rgba(15,17,21,.07)`, or lighter glass) with the icon in ink or accent, **never a solid black block**; inactive ones in gray `#5F6570`;
+- 10–11 px labels under the icons when there are 4+ tabs (Apple: a specific name, not "Home");
+- **always** with content scrolling behind it on the artboard (photo, card, list), and a soft fade (scroll edge) between the content and the bar.
 
-**CTA flutuante**: o botão sólido flutua **sozinho** (pílula em tinta, sombra macia `0 8px 24px rgba(15,17,21,.18)`), com um esmaecido do fundo por baixo. **Nunca** coloque um botão sólido dentro de outra cápsula de vidro ou com aro cinza (vira "borda dupla"). Apple: nunca empilhe uma superfície translúcida sobre outra.
+**Floating CTA**: the solid button floats **alone** (pill in ink, soft shadow `0 8px 24px rgba(15,17,21,.18)`), with a fade of the background underneath. **Never** put a solid button inside another glass capsule or with a gray rim (it becomes a "double border"). Apple: never stack one translucent surface on another.
 
-Escuro: `rgba(28,29,33,.62)` com borda `rgba(255,255,255,.08)`. O vidro precisa de algo atrás para aparecer: deixe o conteúdo rolar por baixo da tab bar e dos botões de topo; nas artboards estáticas, mostre conteúdo passando por trás. Se o navegador não suportar `backdrop-filter`, o fallback é a superfície sólida a 94%.
+Dark: `rgba(28,29,33,.62)` with border `rgba(255,255,255,.08)`. Glass needs something behind it to show: let the content scroll under the tab bar and the top buttons; on static artboards, show content passing behind. If the browser does not support `backdrop-filter`, the fallback is the solid surface at 94%.
 
-## 4. Layout e componentes
+## 4. Layout and components
 
-- **Respiro**: margem lateral 20 px no mobile; grade de 4/8 px; uma ação primária por tela.
-- **Listas como no app do Claude**: linhas simples com ícone de traço à esquerda, texto, metadado discreto à direita; cabeçalho de seção pequeno e cinza; nada de cartão por linha.
-- **Cartões só para agrupar** (estilo Revolut): raio 20–24 px, superfície branca, sem borda pesada, sombra quase nula; no máximo 2 níveis de caixa.
-- **Topo**: título grande à esquerda (34 px, 700) ou serifa centralizada em tela vazia; botões circulares de vidro nos cantos.
-- **Ações rápidas** (estilo Revolut): círculos de 52–56 px com ícone e rótulo de 12–13 px embaixo.
-- **Dados** (estilo Flighty): número grande + unidade pequena, linha do tempo vertical, chip de status com ponto colorido + texto, comparação "antes → agora".
-- **Estado vazio**: quase nada na tela, uma frase em serifa, a marca pequena, a ação na barra de baixo.
-- **Ícones**: um conjunto de traço 1,5–1,75 px (estilo Lucide), em SVG inline. Sem emoji.
-- **Raios**: 12 (campos e chips), 20–24 (cartões), 28–32 (sheets), 999 (pílulas e círculos).
-- **Pitch e doc**: a mesma base. Slides e páginas brancas ou cinza frio, Inter no texto, a serifa de display nos títulos grandes, um número-herói por slide, fotos do Codex em cartões de raio 20–24. Nada de fonte manuscrita nem textura de papel.
-- **Desktop**: mesma base; sidebar clara e silenciosa (lista como no mobile), conteúdo com largura máxima, toolbar e diálogos de vidro, tabelas densas com `tabular-nums`.
+- **Breathing room**: side margin 20 px on mobile; 4/8 px grid; one primary action per screen.
+- **Lists as in the Claude app**: simple rows with a stroke icon on the left, text, discreet metadata on the right; small gray section header; no card per row.
+- **Cards only for grouping** (Revolut style): radius 20–24 px, white surface, no heavy border, almost no shadow; at most 2 levels of box.
+- **Top**: large title on the left (34 px, 700) or centered serif on an empty screen; circular glass buttons in the corners.
+- **Quick actions** (Revolut style): 52–56 px circles with an icon and a 12–13 px label below.
+- **Data** (Flighty style): large number + small unit, vertical timeline, status chip with a colored dot + text, "before → now" comparison.
+- **Empty state**: almost nothing on the screen, one sentence in serif, the small mark, the action in the bottom bar.
+- **Icons**: one set with a 1.5–1.75 px stroke (Lucide style), in inline SVG. No emoji.
+- **Radii**: 12 (fields and chips), 20–24 (cards), 28–32 (sheets), 999 (pills and circles).
+- **Pitch and doc**: the same base. Slides and pages in white or cool gray, Inter in the text, the display serif in the large titles, one hero number per slide, Codex photos in cards with a 20–24 radius. No handwritten font or paper texture.
+- **Desktop**: same base; light, quiet sidebar (list as on mobile), content with a maximum width, glass toolbar and dialogs, dense tables with `tabular-nums`.
 
-## 5. Detalhes que separam 8 de 10 (Emil Kowalski, Apple, Appllama)
+## 5. Details that separate an 8 from a 10 (Emil Kowalski, Apple, Appllama)
 
-Aplique em toda tela antes de olhar a captura final:
+Apply them on every screen before looking at the final capture:
 
-- **Raio concêntrico**: elemento dentro de outro arredondado usa `raio interno = raio externo − espaçamento`. Cartão 24 com respiro 6 → linha selecionada 18. Nada de seleção encostando na borda do cartão.
-- **Seleção em lista (planos, opções)**: a linha selecionada fica *inset* (margem de 6 px dentro do cartão), com fundo sutil (`rgba(15,17,21,.04)`) **ou** anel de 1,5 px em tinta/acento, nunca os dois pesados juntos. Marcador = círculo preenchido no acento com check branco (estilo iOS), não um "donut" grosso. Separadores finos (0,5 px) entre linhas não selecionadas, recuados do lado do texto.
-- **Uma borda só**: nada de borda cinza em volta de botão sólido, cartão com borda + sombra forte, ou contorno dentro de contorno.
-- **Cinzas**: preenchimentos cinza só como camada sutil (≤ 6% de tinta) ou superfície #F2F3F5; um bloco cinza médio chapado parece desabilitado.
-- **Pressionar**: `scale(.97)` no `:active` em 100–160 ms; linhas de lista ganham fundo (não escala).
-- **Easing**: `cubic-bezier(.23,1,.32,1)` para entrar, `cubic-bezier(.32,.72,0,1)` para sheets; nunca `ease-in`; nada nasce de `scale(0)` (use .95 + opacidade); popover cresce a partir do gatilho.
-- **Tipo**: títulos grandes com tracking `-0.02em` e entrelinha 1.05–1.15; corpo com entrelinha 1.45 e no máximo ~65 caracteres; ênfase pelo peso da mesma família (não misture serifa dentro de um título sans).
-- **Números**: `tabular-nums` em tudo que conta; "R$ 799" com o centavo/sufixo menor quando for número-herói (estilo Revolut `$19.98`).
-- **Avatar e ícone** com `flex-shrink: 0`; nada esmagado.
-- **Datas**: relativas até 7 dias, depois absolutas.
-- **Plural certo** ("1 aluna", "2 alunas").
-- **Toque**: alvos ≥ 44 px; ações destrutivas longe da ação principal.
-- **Rótulo de botão centralizado e numa linha só** (regra, não gosto): `.btn`, `.btn2`, pílulas e chips têm `text-align:center; white-space:nowrap`. Se dois botões lado a lado não cabem com o texto inteiro, **empilhe** (coluna de largura total) ou encurte o rótulo; nunca deixe quebrar em duas linhas nem alinhar à esquerda. Vale nos 3 idiomas: alemão é o pior caso.
-- **Constância de marcadores**: um só jeito de dizer "feito" no produto inteiro: círculo na cor primária do produto com check branco, em série, exercício, passo, item de lista e confirmação. Verde (`success`) fica para status **com texto** (pílula "Enviado", mensagem "Código certo"), nunca para o círculo de concluído. Seleção (rádio, plano) é outra coisa e tem o seu marcador próprio, também igual em toda parte. Antes de entregar, procure duas formas diferentes para o mesmo significado (check verde aqui, preto ali; pílula num lugar, texto no outro) e una.
+- **Concentric radius**: an element inside another rounded one uses `inner radius = outer radius − spacing`. Card 24 with 6 of breathing room → selected row 18. No selection touching the edge of the card.
+- **Selection in a list (plans, options)**: the selected row sits *inset* (6 px margin inside the card), with a subtle background (`rgba(15,17,21,.04)`) **or** a 1.5 px ring in ink/accent, never both heavy together. Marker = filled circle in the accent with a white check (iOS style), not a thick "donut". Thin separators (0.5 px) between unselected rows, indented on the text side.
+- **A single border**: no gray border around a solid button, card with border + strong shadow, or outline inside an outline.
+- **Grays**: gray fills only as a subtle layer (≤ 6% ink) or surface #F2F3F5; a flat medium-gray block looks disabled.
+- **Pressing**: `scale(.97)` on `:active` in 100–160 ms; list rows get a background (not scale).
+- **Easing**: `cubic-bezier(.23,1,.32,1)` to enter, `cubic-bezier(.32,.72,0,1)` for sheets; never `ease-in`; nothing is born from `scale(0)` (use .95 + opacity); a popover grows from the trigger.
+- **Type**: large titles with tracking `-0.02em` and line height 1.05–1.15; body with line height 1.45 and at most ~65 characters; emphasis by the weight of the same family (do not mix serif inside a sans title).
+- **Numbers**: `tabular-nums` on everything that counts; "R$ 799" with the cents/suffix smaller when it is a hero number (Revolut style `$19.98`).
+- **Avatar and icon** with `flex-shrink: 0`; nothing squashed.
+- **Dates**: relative up to 7 days, then absolute.
+- **The right plural** ("1 student", "2 students").
+- **Touch**: targets ≥ 44 px; destructive actions far from the main action.
+- **Button label centered and on a single line** (a rule, not taste): `.btn`, `.btn2`, pills and chips have `text-align:center; white-space:nowrap`. If two buttons side by side do not fit with the whole text, **stack them** (full-width column) or shorten the label; never let it break into two lines or align left. It holds in the 3 languages: German is the worst case.
+- **Constancy of markers**: a single way of saying "done" in the whole product: a circle in the product's primary color with a white check, on a set, exercise, step, list item and confirmation. Green (`success`) is for status **with text** (pill "Sent", message "Right code"), never for the done circle. Selection (radio, plan) is something else and has its own marker, also the same everywhere. Before delivering, look for two different forms for the same meaning (green check here, black there; pill in one place, text in another) and unify.
 
-### 5b. Acabamento que vale em toda tela, mobile e web (do Stageshow, `craft.md`)
+### 5b. Finish that holds on every screen, mobile and web (from Stageshow, `craft.md`)
 
-O enquadramento do Stageshow é só da vitrine (`showcase-stageshow.md`); o acabamento vale no app inteiro:
-- **Texto nunca encosta:** ≥ 12 px de respiro de qualquer borda de cartão, linha ou painel (8 px em lista densa); vizinhos com `gap` fixo de 8–12 px, nunca sobra de `space-between`.
-- **Nada quase encostando:** bordas a 1–3 px uma da outra parecem acidente; alinhe exato ou afaste ≥ 8 px. E nada termina "quase" na borda: ou respiro inteiro, ou sai dela de propósito.
-- **Título e subtítulo são um item** (4–6 px entre eles); o respiro vem do padding da linha. Mais espaço acima de um título do que abaixo.
-- **Rótulo centrado na letra, não na caixa:** `text-box: trim-both cap alphabetic` em pílula, botão com ícone, inicial no avatar e campo.
-- **Formas aninhadas com padding igual** e raio externo = raio interno + padding (já é a regra concêntrica).
-- **Controle abraça o conteúdo** (nada de `flex: 1` com o conteúdo numa ponta); ícone e chip com `flex: none`.
-- **Colunas alinhadas:** linhas de uma lista dividem a mesma grade; valor à direita muda contra a borda direita.
-- **Um número grande por tela;** os outros são linhas. Valor centralizado centra os dígitos, com o símbolo da moeda pendurado.
-- **Ícones de um conjunto só, um traço, um tamanho;** pequenos (≤ 14 px) preenchidos; nenhum glifo desenhado à mão; emoji não é ícone.
-- **IA sem brilhinho, varinha, estrela ou roxo;** mostre o que ela faz. **Nada de logo inventado** (letra em quadrado colorido).
-- **Ponto, selo e anel ficam dentro da borda** do conteúdo, nunca cortados.
-- **Botão cheio mantém a cor no hover** (um passo da própria cor, nunca vira cinza).
-- **Lista é feita de uma linha-padrão só;** linha montada à mão é onde o padding desanda.
-- **Toda mudança se move** (número rola, rótulo do botão muda no próprio botão, texto digitado vira chip no lugar) e o resultado aparece cheio, nunca uma superfície vazia por um quarto de segundo.
-- **Simplifique antes de polir:** o menor número de superfícies e textos que explicam a tela; borda e selo só quando ganham o lugar.
+Stageshow's framing is only for the showcase (`showcase-stageshow.md`); the finish holds in the whole app:
+- **Text never touches:** ≥ 12 px of breathing room from any edge of a card, row or panel (8 px in a dense list); neighbors with a fixed `gap` of 8–12 px, never the leftover of `space-between`.
+- **Nothing almost touching:** edges 1–3 px from each other look like an accident; align exactly or move ≥ 8 px apart. And nothing ends "almost" at the edge: either full breathing room, or it leaves it on purpose.
+- **Title and subtitle are one item** (4–6 px between them); the breathing room comes from the padding of the row. More space above a title than below.
+- **Label centered on the letter, not on the box:** `text-box: trim-both cap alphabetic` on a pill, button with an icon, initial in the avatar and field.
+- **Nested shapes with equal padding** and outer radius = inner radius + padding (it is already the concentric rule).
+- **A control hugs the content** (no `flex: 1` with the content at one end); icon and chip with `flex: none`.
+- **Aligned columns:** rows of a list share the same grid; a value on the right changes against the right edge.
+- **One large number per screen;** the others are lines. A centered value centers the digits, with the currency symbol hanging.
+- **Icons from a single set, one stroke, one size;** small ones (≤ 14 px) filled; no hand-drawn glyph; an emoji is not an icon.
+- **AI without sparkles, wand, star or purple;** show what it does. **No invented logo** (a letter in a colored square).
+- **Dot, badge and ring stay inside the edge** of the content, never cut.
+- **A filled button keeps its color on hover** (one step of its own color, it never turns gray).
+- **A list is made of a single standard row;** a hand-assembled row is where the padding goes wrong.
+- **Every change moves** (a number rolls, the button label changes on the button itself, typed text becomes a chip in place) and the result shows up full, never an empty surface for a quarter of a second.
+- **Simplify before polishing:** the smallest number of surfaces and texts that explain the screen; border and badge only when they earn their place.
 
-## 6. Fluxos de entrada (login e cadastro)
+## 6. Entry flows (sign-in and sign-up)
 
-Estude 10–20 telas reais antes (seção 8). O padrão que funciona (Revolut, Lightyear, app do Claude):
-1. **Boas-vindas**: 2–3 slides curtos (título grande + 1 linha + imagem), indicador de progresso em segmentos no topo, e **dois botões empilhados de largura total**: primário "Criar conta" e secundário "Entrar".
-2. **Entrar**: Apple / Google primeiro (botões de largura total com o ícone da marca do provedor), depois e-mail; ou só telefone/e-mail com **link mágico ou código de 6 dígitos** (campos separados, colar preenche tudo, reenviar com contagem).
-3. **Código**: teclado numérico, foco automático, erro inline ("Código incorreto. Faltam 2 tentativas"), sem botão "Continuar" quando o 6º dígito já envia.
-4. **Permissões** (notificações, fotos) pedidas **no momento do uso**, com uma tela de pré-pedido explicando o ganho.
-5. Navegação: login é porta de mão única (voltar não volta ao login); login pedido por uma ação abre como modal e conclui a ação.
-Todo pacote tem esse fluxo no mobile (dentro da tela 6, Onboarding ativo, ou como telas 6a–6c) e um login simples no desktop quando houver painel.
+Study 10–20 real screens first (section 8). The pattern that works (Revolut, Lightyear, the Claude app):
+1. **Welcome**: 2–3 short slides (large title + 1 line + image), progress indicator in segments at the top, and **two stacked full-width buttons**: primary "Create account" and secondary "Sign in".
+2. **Sign in**: Apple / Google first (full-width buttons with the icon of the provider's brand), then email; or only phone/email with a **magic link or 6-digit code** (separate fields, pasting fills everything, resend with a countdown).
+3. **Code**: numeric keyboard, automatic focus, inline error ("Wrong code. 2 attempts left"), with no "Continue" button when the 6th digit already submits.
+4. **Permissions** (notifications, photos) requested **at the moment of use**, with a pre-request screen explaining the gain.
+5. Navigation: sign-in is a one-way door (back does not go back to sign-in); a sign-in requested by an action opens as a modal and completes the action.
+Every package has this flow on mobile (inside screen 6, Active onboarding, or as screens 6a–6c) and a simple sign-in on desktop when there is a panel.
 
-## 7. Motion (com as skills do Emil)
+## 7. Motion (with Emil's skills)
 
-- Sheets sobem com mola curta (`cubic-bezier(.32,.72,0,1)`, 380–450 ms), fundo escurece 20%.
-- Botões: escala 0,97 no toque, 120 ms. Tab bar: a pílula do ativo desliza entre ícones.
-- Números mudam com rolagem de dígitos; nada de fade-in em cada cartão ao rolar.
-- `prefers-reduced-motion` respeitado em tudo.
-- **Escada de durações pela área que muda** (glass-package, MIT), não pela importância: pressionar e foco 0 ms; hover de link 100 ms; estado (cor, fundo, troca de ícone) 150 ms; popover e chevron 200 ms; overlay e região que recolhe 300 ms; **troca de página 260 ms** (no caminho crítico até o conteúdo; é o menor crossfade que não parece piscar); tema inteiro 400 ms. Peça vista poucas vezes na sessão (abertura, foto que é o assunto) pode ter tempo próprio. Uma curva da casa para tudo deixa elementos diferentes parecendo um sistema.
+- Sheets rise with a short spring (`cubic-bezier(.32,.72,0,1)`, 380–450 ms), background darkens 20%.
+- Buttons: scale 0.97 on touch, 120 ms. Tab bar: the pill of the active one slides between icons.
+- Numbers change with rolling digits; no fade-in on each card on scroll.
+- `prefers-reduced-motion` respected in everything.
+- **Ladder of durations by the area that changes** (glass-package, MIT), not by importance: press and focus 0 ms; link hover 100 ms; state (color, background, icon swap) 150 ms; popover and chevron 200 ms; overlay and collapsing region 300 ms; **page switch 260 ms** (on the critical path to the content; it is the shortest crossfade that does not look like a blink); whole theme 400 ms. A piece seen few times in the session (opening, a photo that is the subject) can have its own timing. One house curve for everything makes different elements look like one system.
 
-## 8. Pesquisa de referência antes da tela-chave
+## 8. Reference research before the key screen
 
-Antes das direções (§4.5 da skill), estude telas reais do mesmo tipo:
-- **Mobbin**, se o pré-voo marcou `mobbin=ok` (`preflight-and-scope.md`; senão, a alternativa que o usuário escolheu): busque o app de referência (Revolut, Lightyear, Flighty…) e o tipo de tela/fluxo (Onboarding, Logging in, Paywall, Home). Anote o *padrão* (esqueleto, hierarquia, onde fica o CTA, como mostra progresso), nunca copie pixels nem marcas.
-- **Appllama** (MCP pago, opcional; skills MIT em github.com/Appllama/appllama-skills): 20–30 telas da categoria quando o MCP estiver conectado.
-- Registre em `design_brief.py` → Referências: "pegar: …; evitar: …" com o app e a tela.
-- Para os **flows** (app completo), a pesquisa é por flow e obrigatória: `flows.md` §1b.
+Before the directions (§4.5 of the skill), study real screens of the same kind:
+- **Mobbin**, if the preflight marked `mobbin=ok` (`preflight-and-scope.md`; otherwise, the alternative the user chose): search for the reference app (Revolut, Lightyear, Flighty…) and the kind of screen/flow (Onboarding, Logging in, Paywall, Home). Note the *pattern* (skeleton, hierarchy, where the CTA is, how it shows progress), never copy pixels or brands.
+- **Appllama** (paid MCP, optional; MIT skills at github.com/Appllama/appllama-skills): 20–30 screens of the category when the MCP is connected.
+- Record in `design_brief.py` → References: "take: …; avoid: …" with the app and the screen.
+- For the **flows** (full app), the research is per flow and mandatory: `flows.md` §1b.
 
-## 9. O que varia de produto para produto
+## 9. What varies from product to product
 
-**9.0 Cinco opções de design, escolhidas pelo usuário** (v2.15.3; antes eram 4 paletas numa mini tela). O produto ganha estilo e cor próprios a partir de 5 opções completas: 2 vibrantes, 2 elegantes e 1 da casa (esta base com a primária do produto). O passo a passo está em `design-options.md`. O que vale aqui:
-- `docs/forja/used-palettes.md`: nenhum produto novo repete a primária de outro;
-- a escolhida vai para o `design_brief.py`, o `tokens.json` e uma linha nova de `used-palettes.md`;
-- nas opções fora da casa, fundo, fontes, raios e superfície podem sair desta base (fundo colorido, escuro de verdade, serifa editorial, contorno no lugar de sombra), mas este arquivo continua valendo como **piso**: legibilidade (§2), vidro só no cromo e nunca em conteúdo (§3), detalhes (§5 e 5b), fluxo de entrada (§6), motion (§7) e o checklist (§10).
+**9.0 Five design options, chosen by the user** (since v2.15.3; before, it was 4 palettes on a mini screen). The product gets its own style and color from 5 complete options: 2 vivid, 2 elegant and 1 house (this base with the product's primary). The step by step is in `design-options.md`. What holds here:
+- `docs/forja/used-palettes.md`: no new product repeats the primary of another;
+- the chosen one goes to `design_brief.py`, `tokens.json` and a new line of `used-palettes.md`;
+- in the options outside the house one, background, fonts, radii and surface can leave this base (colored background, truly dark, editorial serif, outline in place of shadow), but this file still holds as the **floor**: legibility (§2), glass only on the chrome and never on content (§3), details (§5 and 5b), entry flow (§6), motion (§7) and the checklist (§10).
 
-Dentro da opção escolhida, grave no `design_brief.py`:
-1. **Acento** (um), com contraste medido; diferente dos últimos pacotes do conjunto a evitar.
-2. **Marca pequena**: símbolo, monograma ou glifo próprio, usado como o "spark" do Claude, pequeno e raro.
-3. **Serifa de display** ou nenhuma.
-4. **Fotografia** do Codex: luz e tratamento coerentes com o produto, sempre recortadas em cartões de raio 20–24 ou sangrando sob o vidro.
-5. **Número-herói e vocabulário de dados** do produto.
-6. **Modo**: claro por padrão na casa; escuro quando o uso é noturno ou de "cabine" (ex.: viagem, foco, monitoramento), ou quando a opção escolhida é escura.
+Within the chosen option, record in `design_brief.py`:
+1. **Accent** (one), with measured contrast; different from the last packages of the set to avoid.
+2. **Small mark**: its own symbol, monogram or glyph, used like Claude's "spark", small and rare.
+3. **Display serif** or none.
+4. **Photography** from Codex: light and treatment consistent with the product, always cropped in cards with a 20–24 radius or bleeding under the glass.
+5. **Hero number and data vocabulary** of the product.
+6. **Mode**: light by default in the house one; dark when the use is at night or "cockpit"-like (e.g. travel, focus, monitoring), or when the chosen option is dark.
 
-A página Direções guarda as 5 opções e, abaixo, as 3 direções de estrutura no estilo escolhido: elas variam em estrutura (o que é o herói da tela, onde fica a ação, densidade), não em estética.
+The Directions page keeps the 5 options and, below, the 3 structure directions in the chosen style: they vary in structure (what the hero of the screen is, where the action is, density), not in aesthetics.
 
-## 10. Checklist da base (entra no passe anti-slop)
+## 10. Checklist of the base (it goes into the anti-slop pass)
 
-- [ ] Toda figura grande é imagem gerada (Codex ok) ou SVG no padrão mínimo de `figures-and-images.md` §3; nada de clipart (casa de triângulo com chaminé, boneco de bolinha, contorno grosso em forma simples)
-- [ ] Legenda de figura ou gráfico numa grade ou numa linha só, sem item órfão na segunda linha
-- [ ] Título sem hífen automático (`hyphens: auto` só em corpo de texto longo)
+- [ ] Every large figure is a generated image (Codex ok) or SVG by the minimum standard of `figures-and-images.md` §3; no clipart (triangle house with a chimney, stick figure with a ball head, thick outline on a simple shape)
+- [ ] Legend of a figure or chart in a grid or on a single line, with no orphan item on the second line
+- [ ] Title without automatic hyphenation (`hyphens: auto` only in long body text)
 
-- [ ] Fundo cinza frio quase branco (ou escuro) e superfícies brancas; nada de creme ou papel.
-- [ ] Inter/Geist em toda a interface; serifa só em display; nenhuma fonte manuscrita.
-- [ ] Corpo ≥ 15 px no mobile; contraste medido.
-- [ ] Vidro em todo cromo flutuante (topo, tab bar, barra de baixo, sheets, menus) e em nenhum conteúdo.
-- [ ] Primária própria do produto (escolhida, não repetida de outro produto) e um acento usado pouco.
-- [ ] Listas sem cartão por linha; cartões só para agrupar.
-- [ ] Um número-herói por tela, no máximo.
-- [ ] Tab bar de vidro de verdade (translúcida, aro de luz, conteúdo por trás, ativo em pílula clara, não bloco preto).
-- [ ] CTA sólido flutuando sozinho, sem cápsula/aro em volta.
-- [ ] Seleções inset com raio concêntrico; nenhuma seleção encostando na borda.
-- [ ] Fluxo de entrada (boas-vindas → entrar → código) desenhado.
-- [ ] Detalhes da §5 conferidos na captura em 2× (zoom), não só no tamanho normal.
-- [ ] Nenhum rótulo de botão quebrando linha ou estourando (portão no navegador: `scrollWidth > clientWidth` em `.btn,.btn2,.gpill,.chip,.pill`, ignorando selos e `::after`), nos 3 idiomas.
-- [ ] Um marcador de "feito" só (primária + check branco); verde de status não se confunde com a primária.
+- [ ] Cool gray background, almost white (or dark), and white surfaces; no cream or paper.
+- [ ] Inter/Geist in the whole interface; serif only in display; no handwritten font.
+- [ ] Body ≥ 15 px on mobile; measured contrast.
+- [ ] Glass on all floating chrome (top, tab bar, bottom bar, sheets, menus) and on no content.
+- [ ] The product's own primary (chosen, not repeated from another product) and one accent used little.
+- [ ] Lists with no card per row; cards only for grouping.
+- [ ] One hero number per screen, at most.
+- [ ] Real glass tab bar (translucent, rim of light, content behind, active one in a light pill, not a black block).
+- [ ] Solid CTA floating alone, with no capsule/rim around it.
+- [ ] Inset selections with a concentric radius; no selection touching the edge.
+- [ ] Entry flow (welcome → sign in → code) drawn.
+- [ ] Details of §5 checked on the capture at 2× (zoom), not only at normal size.
+- [ ] No button label breaking the line or overflowing (gate in the browser: `scrollWidth > clientWidth` on `.btn,.btn2,.gpill,.chip,.pill`, ignoring badges and `::after`), in the 3 languages.
+- [ ] A single "done" marker (primary + white check); status green is not confused with the primary.
 
-## 11. Padrões de componentes e pesquisa de flows
+## 11. Component patterns and flow research
 
-- Vitrine (pitch, landing, bento, cards, teaser): `showcase-stageshow.md`.
+- Showcase (pitch, landing, bento, cards, teaser): `showcase-stageshow.md`.
 
-- Componentes reutilizáveis (régua numérica, gráficos com linha de base, heatmap, anel com parciais, quadro de fila, estados de IA, anatomia de componente): `ui-patterns.md`.
-- Estrutura de cada flow pesquisada no Mobbin e no Appllama antes de desenhar: `flows.md` §1b. O visual já está decidido aqui; a pesquisa é para passos, ramos, erro e desfazer.
+- Reusable components (numeric ruler, charts with a baseline, heatmap, ring with partials, queue board, AI states, component anatomy): `ui-patterns.md`.
+- Structure of each flow researched on Mobbin and Appllama before drawing: `flows.md` §1b. The visuals are already decided here; the research is for steps, branches, error and undo.

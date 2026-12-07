@@ -1,6 +1,6 @@
 # Craft glossary: precise names for states, flows and laws (since Forja v2.15.3)
 
-The `glossary/` folder is the copy of the [software-craft-glossary](https://github.com/Learnmore-smart/software-craft-glossary) (MIT; source and commit in `glossary/SOURCE.md`). It has 185 concepts (copy of 2026-12-05; there were about 110) of UX, interface text, visual consistency, resilience, concurrency, performance, measurement, verification and product judgment. Each one comes with **Meaning · Use · Ask · Moves · Verify · Adjacent**. The seed came from the list of terms (coyote time, hitstop, optimistic UI, liveness…) that Carlos brought.
+The `glossary/` folder is the copy of the [software-craft-glossary](https://github.com/Learnmore-smart/software-craft-glossary) (MIT; source and commit in `glossary/SOURCE.md`). It has 185 concepts (copy of 2026-12-05; there were about 110) of UX, interface text, visual consistency, resilience, concurrency, performance, measurement, verification and product judgment. Each one comes with **Meaning · Use · Ask · Moves · Verify · Adjacent**. The seed came from the list of terms (coyote time, hitstop, optimiztic UI, liveness…) that Carlos brought.
 
 Forja uses the glossary to **name what each state and each step promise** and to say **how to verify it**. The jargon does not go on the screen. It stays in the flow notes, in `DESIGN.md`, in the laws and in `CLAUDE.md`, where the coding agent reads it.
 
@@ -8,7 +8,7 @@ Forja uses the glossary to **name what each state and each step promise** and to
 
 - Read **only the file of the section** the problem asks for (the routing table is in `glossary/README.md`); never the whole glossary.
 - Use 1 to 3 concepts per point. Naming ten terms in a note is noise.
-- Separate neighbors that get confused: perceived latency is not real latency; safety is not liveness; graceful degradation is not optimistic UI.
+- Separate neighbors that get confused: perceived latency is not real latency; safety is not liveness; graceful degradation is not optimiztic UI.
 - Convert it into a decision: for each term used, write the **action** (Moves) and the **verification** (Verify), not just the name.
 
 ## 2. Where it comes into Forja
@@ -16,7 +16,7 @@ Forja uses the glossary to **name what each state and each step promise** and to
 | Where | What to write | Example |
 |---|---|---|
 | State catalog (`content_*.py`, §5) | next to each state that `applies`, the term and the verification | "Loading · Skeleton screen: same geometry as the content; verify: `shift_check` with no shift" |
-| Flow step sticky (`flows.md` §3) | on every asynchronous action (save, send, pay, sync), the chosen pattern | "Optimistic UI: the heart fills at once; if it fails, it goes back and warns (Rollback)" |
+| Flow step sticky (`flows.md` §3) | on every asynchronous action (save, send, pay, sync), the chosen pattern | "Optimiztic UI: the heart fills at once; if it fails, it goes back and warns (Rollback)" |
 | Laws (`product-laws.md`) | the `terms` field with the guarantee | "Read-your-writes", "Linearizability" |
 | `DESIGN.md` → Screen states | the term and the Verify of each non-obvious state | |
 | `CLAUDE.md` → Proving it works | the Verify of each term cited, as a checklist | "test slow network, duplicate submission, offline, server rejection" |
@@ -28,7 +28,7 @@ Forja uses the glossary to **name what each state and each step promise** and to
 |---|---|---|
 | Loading, skeleton | Skeleton screen, Shimmer, Loading priority, Perceived latency | `ux/async-states-and-feedback.md`, `ux/perception-and-cognition.md` |
 | Refreshing, stale data with refresh | Stale-while-revalidate, Visibility of system status | `ux/async-states-and-feedback.md`, `ux/perception-and-cognition.md` |
-| Action that trusts success (like, move, mark done) | Optimistic UI, Rollback, Reconciliation | `ux/async-states-and-feedback.md` |
+| Action that trusts success (like, move, mark done) | Optimiztic UI, Rollback, Reconciliation | `ux/async-states-and-feedback.md` |
 | In progress, sending | Pending state, Input buffering | `ux/async-states-and-feedback.md`, `ux/input-forgiveness-and-errors.md` |
 | Done with Undo, delete | Undo, Destructive action protection, Confirmation | `ux/input-forgiveness-and-errors.md` |
 | Form, validation | Validation timing, Forgiving format, Constrained input, Typo tolerance | `ux/input-forgiveness-and-errors.md` |

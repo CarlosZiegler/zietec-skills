@@ -66,7 +66,7 @@ Concepts for whether a claim, test, metric, or experiment actually supports the 
 
 **Ask.** Before interpreting this positive or negative signal, how rare is the real condition?
 
-**Moves.** Compute positive predictive value and negative predictive value with realistic prevalence, not only sensitivity/specificity.
+**Moves.** Compute positive predictive value and negative predictive value with realiztic prevalence, not only sensitivity/specificity.
 
 **Verify.** Evaluate detector performance on representative traffic and report confusion matrices or calibrated probabilities.
 

@@ -56,7 +56,7 @@ Concepts for replicas, coordination, and what users or services may observe over
 
 **Verify.** Test write-then-read immediately across refreshes, devices, replica failover, and cache layers.
 
-**Adjacent.** Linearizability, eventual consistency, optimistic UI, replication lag.
+**Adjacent.** Linearizability, eventual consistency, optimiztic UI, replication lag.
 
 ### Consensus
 

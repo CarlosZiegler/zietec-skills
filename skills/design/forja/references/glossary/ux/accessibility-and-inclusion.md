@@ -144,14 +144,14 @@ Concepts for making interaction available across bodies, senses, devices, attent
 
 ### Subtitles and captions
 
-**Meaning.** Spoken dialogue and important audio information are represented as timed text; captions also carry non-speech sound meaning.
+**Meaning.** Spoken dialog and important audio information are represented as timed text; captions also carry non-speech sound meaning.
 
 **Use.** Games, video, voice interfaces, tutorials, livestreams, noisy environments, hearing accessibility, and language comprehension.
 
-**Ask.** Can a user understand essential dialogue, speaker identity, timing, and meaningful sound cues without hearing the audio?
+**Ask.** Can a user understand essential dialog, speaker identity, timing, and meaningful sound cues without hearing the audio?
 
 **Moves.** Provide accurate synchronized captions, distinguish speakers, include relevant sound effects, control size/contrast/background, and avoid covering critical visuals.
 
-**Verify.** Test with sound off, long lines, overlapping speakers, fast dialogue, small screens, bright scenes, and user-configured caption sizes.
+**Verify.** Test with sound off, long lines, overlapping speakers, fast dialog, small screens, bright scenes, and user-configured caption sizes.
 
 **Adjacent.** Readable text at distance, color independence, localization, safe area / overscan.

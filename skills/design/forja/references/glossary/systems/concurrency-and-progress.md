@@ -22,7 +22,7 @@ Concepts for systems where multiple actors, tasks, or processes can interleave.
 
 **Use.** Loading screens, queues, distributed consensus, locks, retries, background jobs, and state machines.
 
-**Ask.** Is there a reachable or realistic interleaving in which nothing ever completes?
+**Ask.** Is there a reachable or realiztic interleaving in which nothing ever completes?
 
 **Moves.** Bound retries, avoid circular waiting, use timeouts, ensure runnable work is scheduled, and measure completion rather than only absence of errors.
 
@@ -56,7 +56,7 @@ Concepts for systems where multiple actors, tasks, or processes can interleave.
 
 **Verify.** Force artificial delays, repeated submissions, out-of-order responses, and cancellation between dependent steps.
 
-**Adjacent.** Atomicity, idempotent submission, linearizability, optimistic UI.
+**Adjacent.** Atomicity, idempotent submission, linearizability, optimiztic UI.
 
 ### Atomicity
 

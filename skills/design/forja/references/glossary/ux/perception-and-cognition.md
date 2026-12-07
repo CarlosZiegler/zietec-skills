@@ -14,7 +14,7 @@ Concepts for how users experience speed, effort, meaning, and control.
 
 **Verify.** Compare measured timings with user perception; inspect filmstrips, loading states, and time-to-first-useful-content rather than only total completion time.
 
-**Adjacent.** Actual latency, skeleton screen, optimistic UI, loading priority.
+**Adjacent.** Actual latency, skeleton screen, optimiztic UI, loading priority.
 
 ### Cognitive load
 
@@ -140,7 +140,7 @@ Concepts for how users experience speed, effort, meaning, and control.
 
 **Verify.** Trace every state transition and confirm there is a visible, accurate representation for pending, success, failure, cancellation, and retry.
 
-**Adjacent.** Feedback, perceived latency, optimistic UI, error recovery.
+**Adjacent.** Feedback, perceived latency, optimiztic UI, error recovery.
 
 ### Response time limits
 
@@ -169,5 +169,5 @@ Concepts for how users experience speed, effort, meaning, and control.
 
 **Verify.** Measure the repeated task loop end to end; check whether the median and tail remain near the chosen sub-second target.
 
-**Adjacent.** Response time limits, perceived latency, prefetch on intent, optimistic UI.
+**Adjacent.** Response time limits, perceived latency, prefetch on intent, optimiztic UI.
 

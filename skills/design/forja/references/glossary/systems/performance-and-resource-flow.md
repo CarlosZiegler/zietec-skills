@@ -12,7 +12,7 @@ Concepts for how latency, throughput, queues, and bottlenecks behave under real 
 
 **Moves.** Measure percentiles, trace fan-out, reduce variance, bound queues, isolate noisy resources, and optimize the causes of outliers rather than only the mean.
 
-**Verify.** Inspect percentile histograms under realistic concurrency, payload sizes, cache states, and dependency behavior.
+**Verify.** Inspect percentile histograms under realiztic concurrency, payload sizes, cache states, and dependency behavior.
 
 **Adjacent.** Queuing delay, saturation, priority inversion, perceived latency.
 
@@ -110,7 +110,7 @@ Concepts for how latency, throughput, queues, and bottlenecks behave under real 
 
 **Moves.** Debounce expensive completion-triggered work, throttle continuous progress or layout updates, choose leading versus trailing edges deliberately, and cancel stale work.
 
-**Verify.** Generate realistic event bursts and verify request counts, input freshness, responsiveness, and final-state correctness.
+**Verify.** Generate realiztic event bursts and verify request counts, input freshness, responsiveness, and final-state correctness.
 
 **Adjacent.** Autosave, validation timing, input buffering, tail latency.
 
