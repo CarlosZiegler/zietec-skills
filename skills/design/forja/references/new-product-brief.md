@@ -1,114 +1,114 @@
-# Brief para o subagente: produto novo
+# Brief for the subagent: new product
 
-Modelo do prompt que o orquestrador manda a um subagente para construir **um** pacote Forja. Troque `<…>` e mantenha o resto. `<WS>` é a pasta de trabalho da sessão (scratchpad); `<forja>` é a pasta desta skill.
+Template of the prompt the orchestrator sends to a subagent to build **one** Forja package. Replace `<…>` and keep the rest. `<WS>` is the work folder of the session (scratchpad); `<forja>` is the folder of this skill.
 
 ---
 
-Construa e publique o pacote Forja v2 completo de UMA ideia nova: Direções (as 5 opções de design com a escolhida marcada + 3 direções de estrutura), Mobile (9 telas), Desktop (9), Estados, o **app completo e os flows** nas superfícies <app completo mobile + web | só web | só mobile>, Pitch (14 slides), Documentação de Produto (A4, 6 seções + anexo Leis do produto) e Lançamento, **em EN · PT · DE desde o início** (Direções, Estados, App completo, Flows e Lançamento só no idioma-base), com seletor de idioma, num canvas novo do tipo Design. Gere também os arquivos de handoff (`DESIGN.md`, `PRD.md`, `LAWS.md`, `CLAUDE.md`). O protótipo navegável **não** é seu: ele vem no fim, só se o usuário pedir.
+Build and publish the complete Forja package of ONE new idea: Directions (the 5 design options with the chosen one marked + 3 structure directions), Mobile (9 screens), Desktop (9), States, the **full app and the flows** on the surfaces <full app mobile + web | web only | mobile only>, Pitch (14 slides), Product Documentation (A4, 6 sections + appendix Product laws) and Launch, **in EN · PT · DE from the start** (Directions, States, Full app, Flows and Launch only in the base language), with a language switcher, on a new canvas of the Design type. Also generate the handoff files (`DESIGN.md`, `PRD.md`, `LAWS.md`, `CLAUDE.md`). The navigable prototype is **not** yours: it comes at the end, only if the user asks.
 
-## Leia primeiro, nesta ordem
+## Read first, in this order
 
-1. `<forja>/SKILL.md`, a skill autoritativa. Siga à risca, principalmente a seção 4 (direção de arte própria), a 7 (portão do pitch) e a 8 (idiomas).
-2. `<forja>/references/build-and-publishing.md`: motor, verificação, publicação e notas aprendidas.
-2b. `<forja>/references/states-and-quality.md`, `<forja>/references/launch-and-handoff.md`, `<forja>/references/flows.md`, `<forja>/references/product-laws.md` e `<forja>/references/craft-glossary.md`.
-2c. `<WS>/state/preflight.json`: o que existe e o que o usuário mandou pular. Ferramenta `falta` ou `pulado` não se usa; diga na entrega o que isso tirou.
-3. `<forja>/scripts/`: ferramentas reutilizáveis.
-4. Referência de código, se existir na sessão: `<WS>/forja/<produto-mais-recente>/build/`. Reaproveite a **mecânica** (preview, medição, paginação, verificação, lógica, i18n), **não o visual**.
-5. A documentação do tipo Design que o `quickstart` devolver (`format.md`, `print.md`).
+1. `<forja>/SKILL.md`, the authoritative skill. Follow it to the letter, especially section 4 (its own art direction), 7 (pitch gate) and 8 (languages).
+2. `<forja>/references/build-and-publishing.md`: engine, verification, publishing and lessons learned.
+2b. `<forja>/references/states-and-quality.md`, `<forja>/references/launch-and-handoff.md`, `<forja>/references/flows.md`, `<forja>/references/product-laws.md` and `<forja>/references/craft-glossary.md`.
+2c. `<WS>/state/preflight.json`: what exists and what the user said to skip. A tool marked `missing` or `skipped` is not used; say at delivery what that took away.
+3. `<forja>/scripts/`: reusable tools.
+4. Code reference, if it exists in the session: `<WS>/forja/<most-recent-product>/build/`. Reuse the **mechanics** (preview, measurement, pagination, verification, logic, i18n), **not the visuals**.
+5. The documentation of the Design type that `quickstart` returns (`format.md`, `print.md`).
 
-## Pasta
+## Folder
 
-`<WS>/forja/<slug>/build/` com o motor e `<WS>/forja/<slug>/project/` vazia.
+`<WS>/forja/<slug>/build/` with the engine and `<WS>/forja/<slug>/project/` empty.
 
-- Crie `brand.py` com os tokens próprios e reescreva os componentes de que precisar.
-- No fim, procure sobras de produtos anteriores (nomes, fontes, cores) em `build/*.py project/`; o resultado deve voltar vazio, salvo menção justificada.
+- Create `brand.py` with its own tokens and rewrite the components you need.
+- At the end, look for leftovers of earlier products (names, fonts, colors) in `build/*.py project/`; the result should come back empty, except for a justified mention.
 
-## A ideia
+## The idea
 
-<Descrição completa: produto de referência (link e fatos), versão proposta, fluxo, mercado, quem paga, preço de referência.>
+<Full description: reference product (link and facts), proposed version, flow, market, who pays, reference price.>
 
-**Núcleo já comunicado ao usuário (mantenha):** <bullets do overview>
+**Core already communicated to the user (keep it):** <bullets of the overview>
 
-**Correções já comunicadas (aprofunde com pesquisa):** <concorrente direto, PI, regra legal…>
+**Corrections already communicated (deepen with research):** <direct competitor, IP, legal rule…>
 
-**Pesquise (2 fontes para afirmação legal; preços com fonte; nada inventado):** <lista específica>
+**Research (2 sources for a legal claim; prices with a source; nothing invented):** <specific list>
 
-**Brief de produto (etapa 0.1, mantenha):** <cole o `product_brief.py` ou o resumo: ICP, aha, evento de ativação, preço, retenção, canal, hipótese mais arriscada, veredito>
+**Product brief (stage 0.1, keep it):** <paste `product_brief.py` or the summary: ICP, aha, activation event, price, retention, channel, riskiest hypothesis, verdict>
 
-## Idiomas e público
+## Languages and audience
 
-- Telas: idioma-base <EN|DE|PT>, com os outros 2 pelo seletor. Alemão "<du|Sie>" (consumidor: du; B2B: Sie).
-- Pitch e doc: base PT, com EN e DE. Público do pitch: <sócio ou mentor>. Contato só "<Nome do usuário>", nunca e-mail.
+- Screens: base language <EN|DE|PT>, with the other 2 through the switcher. German "<du|Sie>" (consumer: du; B2B: Sie).
+- Pitch and doc: base <language>, with the other 2. Pitch audience: <partner or mentor>. Contact only "<User's name>", never an email.
 
-## Telas
+## Screens
 
-<O que as 9 telas mobile e as 9 desktop devem cobrir neste produto, com no mínimo 3 interações reais. Se houver 3D ou gráfico, peça CSS 3D / SVG, sem CDN.>
+<What the 9 mobile screens and the 9 desktop ones must cover in this product, with at least 3 real interactions. If there is 3D or a chart, ask for CSS 3D / SVG, with no CDN.>
 
-## Nome
+## Name
 
-<Nome escolhido na etapa 0.2 e as 2 alternativas.> Use o escolhido em tudo. Se não houver nome ainda, rode a skill `nome` em modo rápido (ou: curto, funciona em EN/DE/PT, checagem de conflito na App Store e na web, DPMA/EUIPO [A DEFINIR] sem busca formal, conotações nos 3 idiomas) e justifique.
+<Name chosen in stage 0.2 and the 2 alternatives.> Use the chosen one everywhere. If there is no name yet, run the `naming` skill in quick mode (or: short, works in EN/DE/PT, conflict check on the App Store and on the web, DPMA/EUIPO [TBD] without a formal search, connotations in the 3 languages) and justify it.
 
-## Direção de arte (caprichar)
+## Art direction (make it excellent)
 
-Opção de design escolhida pelo usuário (`design-options.md`): <nome, família, paleta por papel com hex, fontes, forma, superfície, motion>; `out/options.html` e `build/options.py` estão em `<WS>`. As 5 entram na página Direções, com a escolhida marcada. Referências de concorrentes e de flows já pesquisadas pelo orquestrador: `build/visual_references.py`, `build/flow_references.py` (o Mobbin é do orquestrador; você não tem o Chrome do usuário). Pode refinar, mas:
+Design option chosen by the user (`design-options.md`): <name, family, palette by role with hex, fonts, shape, surface, motion>; `out/options.html` and `build/options.py` are in `<WS>`. The 5 go on the Directions page, with the chosen one marked. References of competitors and of flows already researched by the orchestrator: `build/visual_references.py`, `build/flow_references.py` (Mobbin belongs to the orchestrator; you do not have the user's Chrome). You may refine, but:
 
-- evite o "conjunto a evitar": leia o `brand.py` de todos os produtos anteriores e não repita fonte + paleta + arquétipo;
-- meça o contraste por script; alvos ≥ 44 px (≥ 48–56 px quando a mão está ocupada ou o público é infantil); sem emoji e sem gradiente de fundo.
+- avoid the "set to avoid": read the `brand.py` of every earlier product and do not repeat font + palette + archetype;
+- measure the contrast by script; targets ≥ 44 px (≥ 48–56 px when the hand is busy or the audience is children); no emoji and no background gradient.
 
-## Direções
+## Directions
 
-<"Pare nas direções": construa as 3 direções da tela-chave (SKILL.md 4.5), devolva o `directions.html` e a tabela de eixos e espere a escolha. Ou: "Siga a recomendada" (lote ou usuário ausente).>
+<"Stop at the directions": build the 3 directions of the key screen (SKILL.md 4.5), return `directions.html` and the table of axes and wait for the choice. Or: "Follow the recommended one" (batch or user absent).>
 
-## Estados, onboarding e upgrade
+## States, onboarding and upgrade
 
-- Marque o catálogo de estados por tela e desenhe a página Estados, com o pior caso da lista.
-- Tela 6 = onboarding ativo até o evento de ativação; tela 7 = upgrade no limite com os 3 planos.
+- Mark the state catalog per screen and draw the States page, with the worst case of the list.
+- Screen 6 = active onboarding up to the activation event; screen 7 = upgrade at the limit with the 3 plans.
 
-## Imagens e figuras
+## Images and figures
 
-Codex: <ok · rota | faltou: alternativa escolhida>. Com o Codex ok, as figuras grandes são **imagens geradas** (`figures-and-images.md`): hero da landing, boas-vindas, estado vazio, objeto central do produto como figura híbrida, capa do pitch e fundos da loja, de 10 a 16 no total. Nada de figura com cara de clipart. Gate `images_check.py` com 0 FAIL.
+Codex: <ok · route | missing: alternative chosen>. With Codex ok, the large figures are **generated images** (`figures-and-images.md`): landing hero, welcome, empty state, central object of the product as a hybrid figure, pitch cover and store backgrounds, 10 to 16 in total. No figure that looks like clipart. Gate `images_check.py` with 0 FAIL.
 
-## Leis do produto
+## Product laws
 
-`build/laws.py` com as leis (aprovadas: <lista> · propostas: <lista>), em `product-laws.md`. Anexo "Leis do produto" no doc, nos 3 idiomas; a lei que vale num passo de flow aparece no sticky dele; `LAWS.md` gerado por `laws_check.py --md`.
+`build/laws.py` with the laws (approved: <list> · proposed: <list>), in `product-laws.md`. Appendix "Product laws" in the doc, in the 3 languages; the law that holds at a flow step shows up on its sticky; `LAWS.md` generated by `laws_check.py --md`.
 
-## Verdade única e coerência (obrigatório, antes da primeira tela)
+## Single source of truth and coherence (mandatory, before the first screen)
 
-`build/scenarios.py` com `PESSOAS`, `FATOS` e `FLUXOS` (e `MATRIZ` e `SENSIVEIS` se há mais de um papel), em `coherence.md`. As telas leem dali. A cada lote, `python3 scripts/coherence_check.py --ws . --project <pastas> --json state/coherence.json` com 0 FAIL.
+`build/scenarios.py` with `PEOPLE`, `FACTS` and `FLOWS` (and `MATRIX` and `SENSITIVE` if there is more than one role), in `coherence.md`. The screens read from there. At each batch, `python3 scripts/coherence_check.py --ws . --project <folders> --json state/coherence.json` with 0 FAIL.
 
-## Progresso, publicação e diário (obrigatório)
+## Progress, publishing and log (mandatory)
 
-- **Antes de começar**, escreva a seção desta etapa em `state/progress.md` (o que entra, Feito, Falta, próximo passo exato). Atualize a cada passo.
-- Publique em lotes com `python3 scripts/batch.py <canvas> <lote>`; logo depois de cada publicação, `batch.py … --mark <versão>` e uma linha com a hora no `CHANGELOG.md` do projeto. Detalhe em `resuming-and-publishing.md`. Se você for interrompido, quem retomar começa por esses arquivos.
-- **O diário é seu também**: cada desvio do que a skill manda (script que deu falso achado, passo que não coube, ferramenta que faltou) vira uma linha numerada em `state/forja-log.md`, na hora, com o trecho do script quando for o caso. Continue a numeração que estiver lá.
+- **Before starting**, write the section of this stage in `state/progress.md` (what goes in, Done, Missing, exact next step). Update it at each step.
+- Publish in batches with `python3 scripts/batch.py <canvas> <batch>`; right after each publish, `batch.py … --mark <version>` and a line with the time in the project's `CHANGELOG.md`. Detail in `resuming-and-publishing.md`. If you are interrupted, whoever resumes starts from those files.
+- **The log is yours too**: each deviation from what the skill says (script that gave a false finding, step that did not fit, tool that was missing) becomes a numbered line in `state/forja-log.md`, right then, with the excerpt of the script when that is the case. Continue the numbering that is there.
 
-## Portões (obrigatórios)
+## Gates (mandatory)
 
-- Renderize e **olhe** os 42 slides: matriz sem "?", 8 riscos visíveis, Gantt visual, próximo passo com data posterior a hoje, nenhum miolo vazio ou texto cortado.
-- Doc: todas as páginas com `main.scrollHeight ≤ 948` nos 3 idiomas.
-- Telas: `checklogic.js` passa em todas, links e seletor corretos, sem overflow; `shift_check.py` (saltos), `translation_check.py` (nada de outro idioma, `--keep state/do_not_translate.txt`) e `laws_check.py` com 0 FAIL. Informe quantas pranchas, trechos e leis cada um mediu.
-- Passes de qualidade feitos, nesta ordem: simplificar, gridlines, pior caso, anti-slop (`scripts/slop_check.py` da skill, sem cópia em `build/`, até zerar os FAIL + as 6 perguntas de `references/anti-slop.md` em `build/anti_slop.md`), auto-revisão. Guarde o que mudou.
-- Contrato anti-slop no `design_brief.py` antes da primeira tela.
-- Lançamento: 6 screenshots 1290×2796 e o storyboard; `teaser.json` no formato do `ads-video`.
-- Handoff: `DESIGN.md`, `PRD.md`, `LAWS.md`, `CLAUDE.md` em `build/handoff/`. O avaliador às cegas (SKILL.md §9, passe 6) é do orquestrador: deixe o material pronto com `screenshots.py <canvas>=<pasta> --flows build/scenarios.py --out out/evaluation[-<canvas>]` (`blind-evaluation.md`).
+- Render and **look at** the 42 slides: matrix with no "?", 8 risks visible, visual Gantt, next step with a date after today, no empty middle or clipped text.
+- Doc: every page with `main.scrollHeight ≤ 948` in the 3 languages.
+- Screens: `checklogic.js` passes on all of them, links and switcher correct, no overflow; `shift_check.py` (shifts), `translation_check.py` (nothing of another language, `--keep state/do_not_translate.txt`) and `laws_check.py` with 0 FAIL. Report how many artboards, passages and laws each one measured.
+- Quality passes done, in this order: simplify, gridlines, worst case, anti-slop (the skill's `scripts/slop_check.py`, with no copy in `build/`, until the FAILs are zero + the 6 questions of `references/anti-slop.md` in `build/anti_slop.md`), self-review. Keep what changed.
+- Anti-slop contract in `design_brief.py` before the first screen.
+- Launch: 6 screenshots 1290×2796 and the storyboard; `teaser.json` in the format of `ads-video`.
+- Handoff: `DESIGN.md`, `PRD.md`, `LAWS.md`, `CLAUDE.md` in `build/handoff/`. The blind evaluator (SKILL.md §9, pass 6) belongs to the orchestrator: leave the material ready with `screenshots.py <canvas>=<folder> --flows build/scenarios.py --out out/evaluation[-<canvas>]` (`blind-evaluation.md`).
 
-## Publicação
+## Publishing
 
 1. `Artifact action=quickstart intent=design design_systems=false` → `type_url`.
-2. Publish com `type_url`, `title` = "<Nome> · <descrição curta em PT>" e `auto_open: "after_first_write"`. Siga as instruções do tipo.
-3. `project/canvas.json` com 11 páginas: direcoes, mobile, desktop, estados, pitch, pitch-en, pitch-de, doc, doc-en, doc-de e lancamento.
-4. Publish com `url` do artifact, `root` = `<WS>/forja/<slug>` e chaves `"project/..."` (em duas chamadas se o tipo pedir `canvas.json` + `Main` primeiro).
-5. `action=list scope=files` para confirmar. Não verifique visualmente depois de publicar.
+2. Publish with `type_url`, `title` = "<Name> · <short description in the base language>" and `auto_open: "after_first_write"`. Follow the instructions of the type.
+3. `project/canvas.json` with 11 pages: directions, mobile, desktop, states, pitch, pitch-en, pitch-de, doc, doc-en, doc-de and launch.
+4. Publish with the `url` of the artifact, `root` = `<WS>/forja/<slug>` and keys `"project/..."` (in two calls if the type asks for `canvas.json` + `Main` first).
+5. `action=list scope=files` to confirm. Do not verify visually after publishing.
 
-## Retorno (curto, em português)
+## Reply (short, in English; the orchestrator answers the user in their language)
 
-- URL do artifact.
-- Nome e por quê.
-- Direção de arte em 2 linhas (hex, fontes, arquétipo, motion) e a direção de estrutura escolhida.
-- O que os passes de qualidade mudaram e os estados em aberto.
-- Caminhos dos arquivos de handoff e do `teaser.json`.
-- 3–5 hipóteses.
-- Correções factuais em relação à ideia.
-- Contagens por idioma (telas, slides, páginas do doc), app completo (telas, flows, passos), leis (total, aprovadas, propostas), contagens medidas pelos gates e problemas conhecidos.
-- Fontes (URLs).
-- **Descrição de 1 linha do produto** para a lista de apps.
+- URL of the artifact.
+- Name and why.
+- Art direction in 2 lines (hex, fonts, archetype, motion) and the structure direction chosen.
+- What the quality passes changed and the open states.
+- Paths of the handoff files and of `teaser.json`.
+- 3–5 hypotheses.
+- Factual corrections in relation to the idea.
+- Counts per language (screens, slides, doc pages), full app (screens, flows, steps), laws (total, approved, proposed), counts measured by the gates and known problems.
+- Sources (URLs).
+- **1-line description of the product** for the list of apps.

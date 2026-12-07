@@ -1,93 +1,93 @@
-# Telas completas e flows (como num arquivo de Figma ou no Mobbin)
+# Full screens and flows (as in a Figma file or on Mobbin)
 
-O pacote não para nas 9 telas-amostra. Depois delas (e antes do doc/pitch final), a Forja desenha **o app inteiro**: cada tela do v1 e cada flow passo a passo, com cada ação e cada ramo. É o que o usuário fez no Doro (≈ 90 telas mobile + portal) e no AutoFolio (23 telas no app + uma página por feature, como "Adicionar carro (inteligente)" com 31 passos em 3 linhas).
+The package does not stop at the 9 sample screens. After them (and before the final doc/pitch), Forja draws **the whole app**: each v1 screen and each flow step by step, with each action and each branch. It is what the user did in Doro (≈ 90 mobile screens + portal) and in AutoFolio (23 screens in the app + one page per feature, such as "Add car (smart)" with 31 steps in 3 rows).
 
-Também vale **sempre que o usuário trouxer uma feature nova** num pacote existente: uma página nova só daquela feature, com o flow completo, nome terminando em "(aprovar)".
+It also holds **whenever the user brings a new feature** to an existing package: a new page for that feature only, with the complete flow, with a name ending in "(to approve)".
 
-## 1. Inventário de telas (antes de desenhar)
+## 1. Screen inventory (before drawing)
 
-O inventário segue as **superfícies escolhidas no pré-voo** (app completo mobile + web, só web, só mobile; `preflight-and-scope.md` §3). Superfície fora do escopo aparece no inventário como "não se aplica, por escolha do usuário".
+The inventory follows the **surfaces chosen in the preflight** (full app mobile + web, web only, mobile only; `preflight-and-scope.md` §3). A surface out of scope shows up in the inventory as "does not apply, by the user's choice".
 
-Gere `build/inventory.py` a partir do PRD (user stories + RF), uma linha por tela:
+Generate `build/inventory.py` from the PRD (user stories + FR), one row per screen:
 
 ```python
-TELAS = [
-  # id,          nome,                  área,      flow(s),          origem
-  ("M-Hoje",     "Hoje",                "aluna",   ["F3"],           "US-03"),
-  ("M-Treino-Serie", "Registrar série", "aluna",   ["F3"],           "US-05"),
+SCREENS = [
+  # id,          name,                  area,      flow(s),          origin
+  ("M-Today",    "Today",               "student", ["F3"],           "US-03"),
+  ("M-Workout-Set", "Log set",          "student", ["F3"],           "US-05"),
   ...
 ]
 FLOWS = [
-  # id, nome, quem, gatilho, resultado, telas principais em ordem, ramos
-  ("F3", "Fazer o treino do dia", "aluna", "toca Começar treino", "sessão salva com cargas", [...], ["pular exercício", "sem conexão", "sair no meio"]),
+  # id, name, who, trigger, result, main screens in order, branches
+  ("F3", "Do the workout of the day", "student", "taps Start workout", "session saved with loads", [...], ["skip exercise", "no connection", "leave midway"]),
 ]
 ```
 
-- Toda user story aparece em pelo menos uma tela; toda tela pertence a pelo menos um flow. O script falha se sobrar story sem tela.
-- Conte: um v1 típico tem 40–90 telas mobile e 15–40 desktop (com estados). Menos de 30 no total é sinal de amostra, não de app.
-- **Cobertura por categoria** (checklist do catálogo do beUI Pro): passe o inventário contra estas categorias e marque o que não se aplica, por escrito:
-  - **Entrada**: boas-vindas, criar conta, entrar, código ou link mágico, recuperar acesso, permissões com pré-pedido.
-  - **Núcleo**: a tela principal, o item em detalhe, criar, editar, excluir com desfazer, buscar e filtrar.
-  - **Comunicação**: conversa ou mensagens com a equipe, notificações dentro do app, lembretes.
-  - **Pagamento**: paywall ou planos, checkout, sucesso, falha, cancelar, renovar.
-  - **Perfil e configurações**: conta, privacidade, exportar dados, excluir conta, idioma, notificações.
-  - **Estados** de cada tela do núcleo: vazio, carregando, erro, offline, sem permissão, limite do plano, sucesso.
+- Every user story shows up on at least one screen; every screen belongs to at least one flow. The script fails if a story is left without a screen.
+- Count: a typical v1 has 40–90 mobile screens and 15–40 desktop ones (with states). Fewer than 30 in total is a sign of a sample, not of an app.
+- **Coverage by category** (checklist from the beUI Pro catalog): run the inventory against these categories and mark what does not apply, in writing:
+  - **Entry**: welcome, create account, sign in, code or magic link, recover access, permissions with a pre-request.
+  - **Core**: the main screen, the item in detail, create, edit, delete with undo, search and filter.
+  - **Communication**: conversation or messages with the team, in-app notifications, reminders.
+  - **Payment**: paywall or plans, checkout, success, failure, cancel, renew.
+  - **Profile and settings**: account, privacy, export data, delete account, language, notifications.
+  - **States** of each core screen: empty, loading, error, offline, no permission, plan limit, success.
 
-  Uma categoria inteira faltando é a pergunta que o usuário vai fazer depois ("a aluna consegue falar com o coach?"). Responda antes, no inventário.
+  A whole category missing is the question the user will ask later ("can the student talk to the coach?"). Answer it first, in the inventory.
 
-## 1b. Pesquisa de flow no Mobbin e no Appllama (obrigatória antes de desenhar cada flow)
+## 1b. Flow research on Mobbin and Appllama (mandatory before drawing each flow)
 
-O visual vem do `base-style.md`; a **estrutura** do flow (quantos passos, onde ficam os ramos, como erra e como desfaz) vem de apps reais. Para cada flow do inventário que tenha um equivalente conhecido (entrar, criar conta, onboarding, conversa, checkout, assinatura, filtro, editar perfil, enviar arquivo, compartilhar, convidar…):
+The visuals come from `base-style.md`; the **structure** of the flow (how many steps, where the branches are, how it fails and how it undoes) comes from real apps. For each flow of the inventory that has a known equivalent (sign in, create account, onboarding, conversation, checkout, subscription, filter, edit profile, upload file, share, invite…):
 
-1. **Mobbin, no Chrome do usuário**, só se o pré-voo marcou `mobbin=ok` (`preflight-and-scope.md`; senão, a alternativa que o usuário escolheu, ou pule se ele mandou pular). **Quem pesquisa é o orquestrador**, antes de delegar: o subagente não tem o Chrome do usuário (no Empore a pesquisa ficou por fazer por isso). Use o menu *Flows* ou a busca de flows, em iOS e, se houver painel, Web. URL que funciona: `https://mobbin.com/search/apps/ios?content_type=flows&sort=trending&filter=flowActions.<Ação>`, com a ação escrita como no menu (ex.: `Chatting+%26+Sending+Messages`, `Creating+Account`, `Filtering+%26+Sorting`, `Editing+Profile`). Cada resultado mostra a sequência de telas e o número de passos.
-2. Escolha **3 a 5 flows**: 1–2 da mesma categoria do produto e 2–3 de referência de qualidade (Revolut, Airbnb, Flighty, Linear, o app do Claude…).
-3. **Appllama**, quando o MCP estiver conectado: 20–30 telas da categoria para os estados (vazio, erro, carregando) que o Mobbin mostra pouco.
-4. Anote em `build/flow_references.py`, por flow: `app · nº de passos · onde está a ação principal · como trata erro e vazio · como desfaz/confirma · o que pegar · o que evitar`. Só o padrão: **não** copie pixels, textos, marcas nem coloque capturas de outros apps no canvas.
-5. Na página do flow, o primeiro sticky da linha principal diz em 2–3 linhas "Referências: <app> faz em N passos, com X; pegamos Y; evitamos Z".
-6. Compare: se o nosso flow tem o dobro de passos das referências, corte; se elas têm um ramo que o nosso não tem (desfazer, rascunho, offline), acrescente.
+1. **Mobbin, in the user's Chrome**, only if the preflight marked `mobbin=ok` (`preflight-and-scope.md`; otherwise, the alternative the user chose, or skip if they said to skip). **The orchestrator does the research**, before delegating: the subagent does not have the user's Chrome (in Empore the research was left undone because of that). Start at `https://mobbin.com/discover/apps/ios/latest`, open the *Flows* menu and filter by the action, in iOS and, if there is a panel, Web. The action is written as in the menu (e.g. "Chatting & Sending Messages", "Creating Account", "Filtering & Sorting", "Editing Profile"). Each result shows the sequence of screens and the number of steps. (The old address `mobbin.com/search/apps/ios?content_type=flows…` returns 404 since December 2026; if the menu moves again, note it in `state/forja-log.md`.)
+2. Choose **3 to 5 flows**: 1–2 from the same category as the product and 2–3 as quality references (Revolut, Airbnb, Flighty, Linear, the Claude app…).
+3. **Appllama**, when the MCP is connected: 20–30 screens of the category for the states (empty, error, loading) that Mobbin shows little of.
+4. Note in `build/flow_references.py`, per flow: `app · no. of steps · where the main action is · how it handles error and empty · how it undoes/confirms · what to take · what to avoid`. Only the pattern: do **not** copy pixels, texts, brands or put captures of other apps on the canvas.
+5. On the page of the flow, the first sticky of the main row says in 2–3 lines "References: <app> does it in N steps, with X; we take Y; we avoid Z".
+6. Compare: if our flow has twice the steps of the references, cut; if they have a branch ours does not (undo, draft, offline), add it.
 
-Sem Chrome nem Appllama, ou com a pesquisa pulada pelo usuário, diga isso numa linha no relatório e siga com os padrões do `base-style.md` §6 e do `ui-patterns.md`. A pesquisa nunca some em silêncio.
+Without Chrome or Appllama, or with the research skipped by the user, say so in one line in the report and go on with the patterns of `base-style.md` §6 and of `ui-patterns.md`. The research never disappears silently.
 
-## 2. Páginas no canvas
+## 2. Pages on the canvas
 
-| Página | Conteúdo |
+| Page | Content |
 |---|---|
-| **App · aluna (mobile)** (nome pelo papel do produto) | todas as telas do inventário, numeradas e na ordem da navegação, em linhas por área (Entrada, Hoje, Treinos, Check-in, Plano, Perfil). Só no idioma-base. |
-| **Painel · equipe (desktop)** | o mesmo para o desktop, quando houver. |
-| **Flow F1 · <nome>** … uma página por flow | o flow passo a passo (seção 3). |
-| **Mapa de flows** | 1 artboard-diagrama: as áreas, os flows e como se ligam (setas), com links para cada página. |
+| **App · student (mobile)** (named after the role of the product) | every screen of the inventory, numbered and in navigation order, in rows by area (Entry, Today, Workouts, Check-in, Plan, Profile). Only in the base language. |
+| **Panel · team (desktop)** | the same for desktop, when there is one. |
+| **Flow F1 · <name>** … one page per flow | the flow step by step (section 3). |
+| **Flow map** | 1 diagram artboard: the areas, the flows and how they connect (arrows), with links to each page. |
 
-As 9 telas em EN · PT · DE continuam nas páginas Mobile/Desktop do pacote. As páginas de app completo e flows ficam **só no idioma-base** (o seletor de idioma some delas) para o tamanho não explodir; o handoff lista as strings para tradução.
+The 9 screens in EN · PT · DE stay on the Mobile/Desktop pages of the package. The full-app and flow pages are **only in the base language** (the language switcher disappears from them) so the size does not explode; the handoff lists the strings for translation.
 
-## 3. Como desenhar uma página de flow (padrão AutoFolio)
+## 3. How to draw a flow page (AutoFolio pattern)
 
-- **Linhas** com uma nota `title1` em cima de cada uma (≥ 223 px acima):
-  1. **Caminho principal** (feliz), do gatilho ao resultado;
-  2. **Ramos e estados** (erro, vazio, offline, limite do plano, permissão negada, confiança baixa da IA…);
-  3. **Caminhos alternativos** (outra entrada, desfazer, editar depois, outro papel).
-- **Cada passo é uma tela inteira** (390×844 ou 1440×…), com o elemento tocado em destaque sutil (anel de 2 px no acento + selo numerado "1" no canto do alvo) e título de board `✓ F3·P4 · Registrar série`.
-- **Embaixo de cada tela, um sticky** (`w` igual à tela, ≥ 160 px abaixo) com: **ação** → **resultado**; regra de negócio (RN/RF do PRD) e a **lei** que vale ali, se houver (L-03); o que acontece se falhar; tempo esperado. Em toda ação assíncrona (salvar, enviar, pagar, sincronizar), o padrão escolhido com o nome do glossário e a verificação ("Optimistic UI: marca na hora; se o servidor recusar, volta e avisa", `craft-glossary.md`). As **notas de dev** do passo vêm das lentes da feature: `lentes.py "<o que o passo faz>" --formato nota` (right-word), uma linha por lente que vale ali (ex.: "Idempotency: Idempotency-Key por tentativa"). Frases curtas.
-- **Setas entre passos**: nota `kind: arrow` não é sua; use a ordem + o selo e, nas telas, **links de protótipo** (`<a href="F3-P5.dc.html">`) no elemento tocado, para que `#play-F3-P1` toque o flow inteiro.
-- **Sheets, teclados, permissões do sistema e toasts** viram passos próprios (o estado com a folha aberta), não uma nota.
-- **No fim da linha principal**, um sticky "Perguntas para você" com as decisões em aberto do flow.
-- Espaçamento: 80 px entre telas da mesma linha; 120 px + altura do sticky entre linhas.
+- **Rows** with a `title1` note above each one (≥ 223 px above):
+  1. **Main path** (happy), from the trigger to the result;
+  2. **Branches and states** (error, empty, offline, plan limit, permission denied, low AI confidence…);
+  3. **Alternative paths** (another entry, undo, edit later, another role).
+- **Each step is a whole screen** (390×844 or 1440×…), with the tapped element subtly highlighted (2 px ring in the accent + numbered badge "1" at the corner of the target) and board title `✓ F3·P4 · Log set`.
+- **Below each screen, a sticky** (`w` equal to the screen, ≥ 160 px below) with: **action** → **result**; the business rule (BR/FR of the PRD) and the **law** that holds there, if any (L-03); what happens if it fails; expected time. On every asynchronous action (save, send, pay, sync), the chosen pattern with the glossary name and the verification ("Optimistic UI: marks at once; if the server refuses, it goes back and warns", `craft-glossary.md`). The **dev notes** of the step come from the lenses of the feature: `lenses.py "<what the step does>" --format note` (right-word), one line per lens that holds there (e.g. "Idempotency: Idempotency-Key per attempt"). Short sentences.
+- **Arrows between steps**: the `kind: arrow` note is not yours to use; use the order + the badge and, on the screens, **prototype links** (`<a href="F3-P5.dc.html">`) on the tapped element, so that `#play-F3-P1` plays the whole flow.
+- **Sheets, keyboards, system permissions and toasts** become steps of their own (the state with the sheet open), not a note.
+- **At the end of the main row**, a sticky "Questions for you" with the open decisions of the flow.
+- Spacing: 80 px between screens of the same row; 120 px + the height of the sticky between rows.
 
-## 4. Construção e qualidade
+## 4. Build and quality
 
-- Reaproveite os componentes do pacote (mesmo `brand.py`, vidro, tab bar, CTA, seleção). Telas de flow não inventam estilo.
-- Dados realistas e coerentes entre passos (a mesma aluna, o mesmo treino, os mesmos números do passo anterior).
-- Cada flow passa no `slop_check.py`, no checklogic (links do protótipo levam ao próximo passo) e no portão de overflow.
-- Olhe o flow em contact sheet por linha: a sequência conta a história sem ler as notas?
-- No handoff, `PRD.md` ganha a tabela de flows (id, gatilho, passos, ramos) e `CLAUDE.md` diz "implemente flow por flow, na ordem F1…Fn; cada flow é pronto quando o e2e percorre o caminho principal e os ramos".
+- Reuse the components of the package (same `brand.py`, glass, tab bar, CTA, selection). Flow screens do not invent style.
+- Realistic data, coherent across steps (the same student, the same workout, the same numbers as the previous step).
+- Each flow passes `slop_check.py`, checklogic (prototype links lead to the next step) and the overflow gate.
+- Look at the flow in a contact sheet per row: does the sequence tell the story without reading the notes?
+- In the handoff, `PRD.md` gets the table of flows (id, trigger, steps, branches) and `CLAUDE.md` says "implement flow by flow, in the order F1…Fn; each flow is done when the e2e walks the main path and the branches".
 
-## 5. Feature nova num pacote existente
+## 5. New feature in an existing package
 
-1. Ler o canvas.json publicado e os componentes do build.
-2. Inventário só da feature (telas novas + telas que mudam), com os ramos.
-3. Página "**<Feature> (aprovar)**" com as 3 linhas da seção 3 e as perguntas.
-4. Telas existentes que mudam aparecem no flow com o sufixo "· muda" e uma nota do que mudou.
-5. Nada de reescrever as outras páginas; publicar em modo patch.
+1. Read the published canvas.json and the components of the build.
+2. Inventory of the feature only (new screens + screens that change), with the branches.
+3. A "**<Feature> (to approve)**" page with the 3 rows of section 3 and the questions.
+4. Existing screens that change show up in the flow with the suffix "· changes" and a note of what changed.
+5. No rewriting of the other pages; publish in patch mode.
 
-## 6. Tamanho (aprendido num produto com três gerações)
+## 6. Size (learned in a product with three generations)
 
-O pacote trilíngue + app completo + 14 flows deu 441 arquivos (205 do pacote + 57 telas do app + 23 do painel + 154 passos + mapa), 14 MB e 28 páginas. O tipo Design aceita 512 arquivos e 40 páginas por canvas. Se o inventário passar disso, publique os flows num **segundo canvas** ("<Produto> · App e flows") e ponha um link nos dois. Não corte passos para caber.
+The trilingual package + full app + 14 flows came to 441 files (205 of the package + 57 app screens + 23 of the panel + 154 steps + map), 14 MB and 28 pages. The Design type accepts 512 files and 40 pages per canvas. If the inventory goes past that, publish the flows on a **second canvas** ("<Product> · App and flows") and put a link on both. Do not cut steps to fit.
