@@ -1,6 +1,6 @@
 # Forja: changelog
 
-> From v4.0.0 on, this file is written in English. The entries below v4.0.0 are the history of the Portuguese versions: they were translated, but the file names, flags and keys they mention are the ones of their time (in Portuguese). The table of what each one is called now is in [MIGRATION-v3-to-v4.md](MIGRATION-v3-to-v4.md).
+> From v4.0.0 on, this file is written in English. The entries below v4.0.0 are the history of the Portuguese versions: they were translated, but the file names, flags, keys and gate rule ids they mention are the ones of their time (in Portuguese). The table of what each one is called now is in [MIGRATION-v3-to-v4.md](MIGRATION-v3-to-v4.md).
 
 ### v4.0.0 (2026-12-07) — everything in English
 Carlos's request on Dec 7: "I want READMEs etc. all in English. Main language is English. Here I can talk in Portuguese, but docs and scripts all have to be in English; the artifacts can be created in Portuguese" and, about how deep to go, "build a v4 then, so there is no compatibility problem: everything in English".
@@ -12,358 +12,355 @@ Carlos's request on Dec 7: "I want READMEs etc. all in English. Main language is
 - **Partner skills**: `produto` → `product`, `nome` → `naming`, `simplificar-design` → `simplify-design`; `ui-craft` and `right-word` with scripts, flags and references in English.
 - **Fixes that came along**: the Mobbin address for the logged-in check and for the flow research (`https://mobbin.com/discover/apps/ios/latest`; the old search address returns 404); the preflight says plainly that the Codex device-code step is a login, not an error; `picker.py` accepts `B` (board) besides `M`; `outside-claude.md` lists Claude Code among the agents.
 
-### v3.2.0 (2026-12-06) — opções em peças reais, guia e modo de explicação, a Forja fora do Claude
-Pedidos do Carlos em 06/12, logo depois da v3.1: "quando mostrar os elementos devemos montar elementos reais ricos em detalhes para a pessoa escolher, assim como o vídeo" (o da `extract-taste`), "mostrando componentes fica melhor de escolher", "preciso de um modo de explicação dos steps e o que a skill faz, algo detalhado", "na explicação da skill lista as skills de terceiros e como é usada, monta um diagrama de fases com nossa skill de diagramas", "pode ver como Codex e Gemini Neon fazem os artifacts e ajustar a skill para ser usada lá, ou instruir o agente", e sobre o canvas de componentes: "a parte do repositório não precisa agora, apenas carrega no handoff a skill, o link e como usar". 83 testes, 0 falhando (10 novos).
+### v3.2.0 (2026-12-06) — options as real pieces, guide and explained mode, Forja outside Claude
+Carlos's requests on Dec 6, right after v3.1: "when showing the elements we should build real elements rich in detail for the person to choose, like the video" (the one of `extract-taste`), "showing components makes it easier to choose", "I need an explanation mode of the steps and what the skill does, something detailed", "in the explanation of the skill list the third-party skills and how each is used, build a phase diagram with our diagram skill", "can you see how Codex and Gemini Neon make artifacts and adjust the skill to be used there, or instruct the agent", and about the component canvas: "the repository part is not needed now, just carry in the handoff the skill, the link and how to use it". 83 tests, 0 failing (10 new).
 
-As opções em peças reais (`references/pecas-das-opcoes.md`):
-- **Uma folha de peças por opção, não uma tela só.** Conjunto padrão: tela-chave, paleta com a fatia de cada cor, fontes e escala de tipo, botões, campos, seleção, lista, cartão do número-herói, navegação e momento assinatura (obrigatórias), mais sheet, feedback e aplicação; com web no escopo, a tela em 1440. Cada peça leva `data-peca` e um nome "Tipo · o que mostra"; os estados ficam lado a lado com `data-estado`. Mesmas peças, mesma ordem e mesmos dados nas 5. Vem do canvas da `extract-taste` (peças nomeadas, estados lado a lado, assinatura, aplicação), das regras de acabamento do Stageshow e do catálogo de gestos do bencho.dev; nada foi copiado.
-- **Molde** (`scripts/opcoes_molde.py`): o conteúdo das peças escrito uma vez, as 5 opções como tokens por papel mais o CSS de estrutura de cada uma. Rodado direto, gera as 5 opções de um produto fictício (Vaso), que servem de régua de acabamento e de produto de teste.
-- **Gate** (`scripts/pecas_check.py`): peça obrigatória faltando, conjuntos diferentes entre opções, peça sem nome ou vazia, estados de menos, controle que não é controle, texto genérico ("Button", "Label"), imagem de reserva, animação sem `prefers-reduced-motion`; avisa quando a mesma peça tem textos diferentes entre opções. O `entrega_check.py` cobra o `state/pecas.json` na primeira etapa (produto começado antes: `{"dispensado": "motivo"}`).
-- **Comparar por peça no `seletor.py`**: a mesa ganhou uma pílula em cima, com "Tudo" e um botão por peça. Escolher "Botões" recorta cada opção nos botões dela e põe as cinco lado a lado; `[` e `]` trocam de peça; duplo clique abre a opção sozinha já rolada até a peça. A largura de cada opção na mesa agora cresce até o conteúdo. Por quê: uma tela só esconde quase tudo o que diferencia um estilo de outro.
+The options as real pieces (`references/pecas-das-opcoes.md`):
+- **A sheet of pieces per option, not a single screen.** Default set: key screen, palette with the share of each color, fonts and type scale, buttons, fields, selection, list, hero-number card, navigation and signature moment (required), plus sheet, feedback and application; with web in scope, the screen at 1440. Each piece carries `data-peca` and a name "Type · what it shows"; the states sit side by side with `data-estado`. Same pieces, same order and same data in all 5. It comes from the canvas of `extract-taste` (named pieces, states side by side, signature, application), from the finish rules of Stageshow and from the gesture catalog of bencho.dev; nothing was copied.
+- **Mold** (`scripts/opcoes_molde.py`): the content of the pieces written once, the 5 options as tokens per role plus the structural CSS of each one. Run directly, it generates the 5 options of a fictional product (Vaso), which serve as the yardstick for finish and as a test product.
+- **Gate** (`scripts/pecas_check.py`): required piece missing, different sets between options, piece with no name or empty, too few states, a control that is not a control, generic text ("Button", "Label"), fallback image, animation without `prefers-reduced-motion`; it warns when the same piece has different texts between options. `entrega_check.py` requires `state/pecas.json` in the first stage (product started earlier: `{"dispensado": "reason"}`).
+- **Compare by piece in `seletor.py`**: the board got a pill on top, with "All" and one button per piece. Choosing "Buttons" crops each option to its buttons and puts the five side by side; `[` and `]` switch pieces; a double click opens the option alone, already scrolled to the piece. The width of each option on the board now grows to fit the content. Why: a single screen hides almost everything that sets one style apart from another.
 
-Guia e modo de explicação:
-- **`GUIA.md` e `guia.html`**, gerados por `scripts/guia.py` a partir de `references/guia.json` e do `terceiros.json`: o que entra e o que sai, as sete etapas (o que cada uma faz, por que existe, o que pede de você, o que sai, o que prova, o que usa de fora), o ciclo de prova, como pedir, a tabela das skills de terceiros com licença e uso, e a primeira frase de cada script. `guia.py --check` falha quando o guia gravado está atrás dos dados.
-- **Dois diagramas no método da `diagram-design`** (cathrynlavery/diagram-design, MIT): as sete etapas no tipo Steps, com a etapa 3 como a única focal, e o ciclo de prova no tipo Loop, com os registros do build no centro. Papéis de cor próprios (papel frio, tinta verde-escura, um azul-cobalto), grade de 4 px, ícones Tabler; os dois passam no `self_check.py` e no `verify_geometry.py` da skill. No guia, os mesmos papéis são variáveis CSS, para o tema escuro.
-- **No `SKILL.md`**: "Forja, explica" mostra o guia e o caminho do pedido, sem construir; "Forja, modo explicado" abre cada etapa com três linhas (o que vou fazer, por quê, o que sai) e fecha com o que os gates mediram.
+Guide and explained mode:
+- **`GUIA.md` and `guia.html`**, generated by `scripts/guia.py` from `references/guia.json` and from `terceiros.json`: what goes in and what comes out, the seven stages (what each one does, why it exists, what it asks of you, what comes out, what it proves, what it uses from outside), the proof cycle, how to ask, the table of third-party skills with license and use, and the first sentence of each script. `guia.py --check` fails when the saved guide is behind the data.
+- **Two diagrams in the method of `diagram-design`** (cathrynlavery/diagram-design, MIT): the seven stages in the Steps type, with stage 3 as the only focal one, and the proof cycle in the Loop type, with the build records in the center. Its own color roles (cool paper, dark green ink, one cobalt blue), 4 px grid, Tabler icons; both pass the `self_check.py` and the `verify_geometry.py` of the skill. In the guide, the same roles are CSS variables, for the dark theme.
+- **In `SKILL.md`**: "Forja, explain" shows the guide and the path of the request, without building; "Forja, explained mode" opens each stage with three lines (what I am going to do, why, what comes out) and closes with what the gates measured.
 
-Fora do Claude (`references/fora-do-claude.md`, `scripts/site.py`):
-- **O pacote como site estático**: `site.py` monta `site/` com um índice, um visualizador por canvas (feito pelo `prototipo.py`: todas as pranchas com a lógica delas, lateral por página, busca), a mesa das opções, o handoff e o guia, e grava `state/site.json`. `--check` repassa a checagem de navegação.
-- **O que troca em cada passo** no Codex, no Antigravity (onde roda o Gemini 4 Neon), no Gemini CLI e em outros: onde instalar, pergunta em texto no lugar da pergunta com opções, o subagente do próprio agente para a avaliação às cegas, imagens pelo gerador do agente, `/_blob/<md5>` para imagens sem upload, e como dar um link (Sites no Codex; hospedagem estática em qualquer um), sempre com o ok do usuário.
-- `artifact_design` deixou de ser essencial no pré-voo: sem os tipos Design, a Forja segue no modo site e diz isso na pergunta única.
-- Handoff: `AGENTS.md` com o mesmo conteúdo do `CLAUDE.md` (e `GEMINI.md` para o Gemini CLI).
-- **Não foi provado dentro do Codex nem do Antigravity**: o que depende das ferramentas deles foi escrito a partir da documentação pública de dezembro de 2026. A primeira rodada em cada um corrige este arquivo pelo diário.
+Outside Claude (`references/fora-do-claude.md`, `scripts/site.py`):
+- **The package as a static site**: `site.py` builds `site/` with an index, one viewer per canvas (made by `prototipo.py`: all the artboards with their logic, a sidebar per page, search), the board of the options, the handoff and the guide, and writes `state/site.json`. `--check` re-runs the navigation check.
+- **What changes at each step** in Codex, in Antigravity (where Gemini 4 Neon runs), in Gemini CLI and in others: where to install, a text question in place of the question with options, the agent's own subagent for the blind evaluation, images by the agent's generator, `/_blob/<md5>` for images without an upload, and how to give a link (Sites in Codex; static hosting in any of them), always with the user's ok.
+- `artifact_design` stopped being essential in the preflight: without the Design types, Forja goes on in site mode and says so in the single question.
+- Handoff: `AGENTS.md` with the same content as `CLAUDE.md` (and `GEMINI.md` for Gemini CLI).
+- **It was not proven inside Codex or Antigravity**: what depends on their tools was written from the public documentation of December 2026. The first run in each one corrects this file from the log.
 
 Handoff:
-- **Canvas de componentes**: saiu a referência ao boilerplate. A seção do `CLAUDE.md` leva o link da skill `component-canvas`, como instalar e os quatro passos de uso.
+- **Component canvas**: the reference to the boilerplate is gone. The section of `CLAUDE.md` carries the link of the `component-canvas` skill, how to install it and the four steps of use.
 
-Registro de terceiros: entrou `cathrynlavery/diagram-design` (commit `d493a68`); `ibelick/skills` e Stageshow ganharam os arquivos novos em "onde". 18 origens.
+Third-party registry: `cathrynlavery/diagram-design` came in (commit `d493a68`); `ibelick/skills` and Stageshow got the new files under "where". 18 sources.
 
-### v3.1.0 (2026-12-06) — bloco de gosto, mesa das opções, comparação 1:1, filme do produto, registro de terceiros
-Pedido do Carlos em 06/12, depois de ver a `extract-taste` do ibelick: "vi que essa skill ajuda demais", "quero poder ter o filming-software como opção", "o component-canvas vai para o meu boilerplate como referência no handoff", "o create-canvas não podemos adotar para dar melhor visualização nas opções?" e "temos que verificar na Forja e atualizar as skills de terceiros usadas". A v2.15.3 já citava a `extract-taste` para medir concorrentes; esta versão leva o método dela para dentro do fluxo. 73 testes, 0 falhando (16 novos).
+### v3.1.0 (2026-12-06) — taste block, board of the options, 1:1 comparison, product film, third-party registry
+Carlos's request on Dec 6, after seeing ibelick's `extract-taste`: "I saw that this skill helps a lot", "I want to be able to have filming-software as an option", "the component-canvas goes to my boilerplate as a reference in the handoff", "can't we adopt create-canvas to give a better view of the options?" and "we have to check in Forja and update the third-party skills used". v2.15.3 already cited `extract-taste` to measure competitors; this version brings its method into the flow. 73 tests, 0 failing (16 new).
 
-A `extract-taste` mais fundo (ibelick/skills, MIT; nada de lá foi copiado):
-- **Bloco de gosto por opção, com gate** (`scripts/gosto_check.py`, `references/opcoes-de-design.md` §1, §2 e §5). Cada concorrente medido e cada uma das 5 opções fecha num bloco Feels / Rules / Swaps / Avoid: de 3 a 6 regras, uma linha cada, todas com número, layout em proporção. O gate falha com regra sem número, regra longa, coordenada, bloco sem Swaps ou Avoid e duas opções com as mesmas regras; regra repetida nas 5 vira aviso. O bloco da escolhida vai para o `design_brief.py` e para o `DESIGN.md`, e o `entrega_check.py` cobra o `build/gosto.md` como passo da primeira etapa (produto começado antes da v3.1: basta o bloco da opção escolhida). Por quê: a tabela das 5 descrevia a opção em palavras, e nada impedia a opção de derivar para a base da casa durante a construção.
-- **Os pacotes do próprio dono se medem** (`opcoes-de-design.md` §1): os que ele elogiou entram em `referencias_visuais.py` com os valores lidos do código (`brand.py`, tokens), e a opção da casa parte deles. A primária e a marca pequena continuam sem repetir.
-- **Comparação 1:1 na paridade** (`references/versoes-e-paridade.md` §3, `parity_check.py --comparadas`, `atualizar-produto.md`). Ter destino não prova que a prancha continua boa. Print antigo e novo lado a lado, primeira diferença numa ordem fixa (maior texto, entrelinha e tracking, tinta, fios e raios, espaço, estados e tempos), e cada diferença com dono: pedida, melhoria ou perda corrigida. O gate cobra o campo `comparada` de toda prancha mantida; "fora da amostra" é aceito e contado. É a resposta ao "sempre que cria uma nova versão algo se perde" para o caso em que a tela não some, só piora.
-- **`taste/<produto>/` no repositório do produto** (`lancamento-e-handoff.md`): opcional, gerado pelo agente de código a partir dos tokens e dos prints do handoff, com a linha no `CLAUDE.md`. Os canvases dos concorrentes ficam fora do repositório.
-- **Pré-voo** (`preflight.py`): `extract_taste_site` (Node 18+ e Chromium para o modo site) e a chave do agente `extract_taste`.
+`extract-taste` deeper (ibelick/skills, MIT; nothing from there was copied):
+- **Taste block per option, with a gate** (`scripts/gosto_check.py`, `references/opcoes-de-design.md` §1, §2 and §5). Each measured competitor and each of the 5 options closes in a Feels / Rules / Swaps / Avoid block: 3 to 6 rules, one line each, all with a number, layout as a proportion. The gate fails on a rule without a number, a long rule, a coordinate, a block without Swaps or Avoid and two options with the same rules; a rule repeated in all 5 becomes a warning. The block of the chosen one goes to `design_brief.py` and to `DESIGN.md`, and `entrega_check.py` requires `build/gosto.md` as a step of the first stage (product started before v3.1: the block of the chosen option is enough). Why: the table of the 5 described the option in words, and nothing stopped the option from drifting to the house base during construction.
+- **The owner's own packages get measured** (`opcoes-de-design.md` §1): the ones he praised go into `referencias_visuais.py` with the values read from the code (`brand.py`, tokens), and the house option starts from them. The primary and the small mark still do not repeat.
+- **1:1 comparison in parity** (`references/versoes-e-paridade.md` §3, `parity_check.py --comparadas`, `atualizar-produto.md`). Having a destination does not prove the artboard is still good. Old and new screenshot side by side, first difference in a fixed order (largest text, line height and tracking, ink, rules and radii, spacing, states and timings), and each difference with an owner: requested, improvement or loss fixed. The gate requires the `comparada` field of every kept artboard; "outside the sample" is accepted and counted. It is the answer to "every time a new version is created something gets lost" for the case where the screen does not disappear, it only gets worse.
+- **`taste/<product>/` in the product repository** (`lancamento-e-handoff.md`): optional, generated by the coding agent from the tokens and the screenshots of the handoff, with the line in `CLAUDE.md`. The canvases of the competitors stay out of the repository.
+- **Preflight** (`preflight.py`): `extract_taste_site` (Node 18+ and Chromium for site mode) and the agent key `extract_taste`.
 
-Ver as opções:
-- **Mesa no `seletor.py`**: as 5 opções (ou as 3 direções) lado a lado, com zoom, pan, nome clicável que copia e altura que cresce até o conteúdo. Duplo clique ou a tecla do número abre a opção sozinha, em tamanho real e com o motion; `Esc` ou `M` volta, `0` enquadra. `--abrir sozinha` mantém o comportamento antigo; `--largura`, `--altura`, `--colunas`. A interação segue as convenções da `create-canvas`; o código é próprio. O `canvas.js` da `extract-taste` não foi usado: ele monta cada peça a partir de um `<template>` dentro da página, e as opções da Forja são páginas HTML inteiras.
-- Conserto: os marcadores internos do seletor (`__R__`, `__C__`) dentro do HTML de uma variante eram substituídos junto. As variantes agora entram por último.
+Seeing the options:
+- **Board in `seletor.py`**: the 5 options (or the 3 directions) side by side, with zoom, pan, a clickable name that copies and a height that grows to fit the content. A double click or the number key opens the option alone, at real size and with the motion; `Esc` or `M` goes back, `0` frames. `--abrir sozinha` keeps the old behavior; `--largura`, `--altura`, `--colunas`. The interaction follows the conventions of `create-canvas`; the code is our own. The `canvas.js` of `extract-taste` was not used: it builds each piece from a `<template>` inside the page, and Forja's options are whole HTML pages.
+- Fix: the internal markers of the picker (`__R__`, `__C__`) inside the HTML of a variant were replaced along with the rest. The variants now go in last.
 
-Lançamento e handoff (`references/lancamento-e-handoff.md`, SKILL.md §10):
-- **Filme do produto como opção** (`filming-software`, ibelick/skills): o app "filmado" numa tela por uma lente, com câmera e cortes secos. Ao lado do `ads-video`, só a pedido, com o ok do usuário para instalar, telas do próprio pacote e um teste de 3 planos antes do render final. O pré-voo ganhou `ffmpeg_x264`.
-- **Canvas de componentes no `CLAUDE.md`** (`component-canvas`): o canvas do boilerplate do dono é a referência; componente pronto mostra ali todos os estados da matriz do `DESIGN.md`. O repositório e a rota do boilerplate ficam como `[confirmar no setup]`.
-- `DESIGN.md` com a seção **Gosto**; skills recomendadas com `extract-taste`, `component-canvas`, `create-canvas` e `npx impeccable detect src/`.
+Launch and handoff (`references/lancamento-e-handoff.md`, SKILL.md §10):
+- **Product film as an option** (`filming-software`, ibelick/skills): the app "filmed" on a screen through a lens, with camera and hard cuts. Next to `ads-video`, only on request, with the user's ok to install, screens from the package itself and a 3-shot test before the final render. The preflight got `ffmpeg_x264`.
+- **Component canvas in `CLAUDE.md`** (`component-canvas`): the canvas of the owner's boilerplate is the reference; a finished component shows there all the states of the matrix of `DESIGN.md`. The repository and the route of the boilerplate stay as `[confirmar no setup]`.
+- `DESIGN.md` with the **Taste** section; recommended skills with `extract-taste`, `component-canvas`, `create-canvas` and `npx impeccable detect src/`.
 
-Origens de terceiros:
-- **Registro e checagem** (`references/terceiros.json`, `scripts/terceiros_check.py`): 17 origens com commit conferido, licença, o que entrou e onde. O modo rápido diz quem andou; `--fundo` diz se os caminhos que a Forja usa mudaram e mostra os commits; `--marcar <id>` grava a conferência; `--tabela` imprime o registro. No pré-voo vira uma linha de **aviso**, que nunca é pergunta ao usuário (`--sem-terceiros` pula). Antes só o glossário tinha o commit de origem anotado. As skills citadas só por link do ui-skills.com e do skills.sh e os sites ficam listados como "sem versão registrada".
-- **Glossário** (`references/glossario/`): cópia do commit `c2de6c2` (era `271e8b3`). De cerca de 110 para 185 termos; 4 arquivos novos (texto de interface, consistência visual e densidade, verificação e qualidade, julgamento de produto) e termos novos em 11. Ficam de fora os arquivos de jogos, gráficos e netcode. `glossario-craft.md` ganhou as rotas novas. 37 termos do `forja-extra.md` agora existem também no glossário: vale a entrada do glossário; tirar os repetidos é da `right-word`.
-- **`anti-ui-slop` v14** (uizze; `references/anti-slop.md`): o contrato ganhou a linha do padrão da categoria e do oposto previsível; duas contagens a mais (controle inerte, vistas de dados com os três estados); crítica da tela-chave em outro contexto, uma diferença por vez, no máximo três rodadas, ficando com o melhor candidato. Não entrou: gerar a interface como imagem antes de implementar.
-- **Impeccable** (`anti-slop.md`, `references/avaliacao-as-cegas.md`): do piso de craft, o que faltava (modal por reflexo, mono como fantasia, fonte de sistema como display, glifo no lugar de ícone, halo sem deslocamento, cinza sobre cor, limites de tracking e de medida, símbolo carregado proibido). Da rubrica de crítica: um achado por defeito, o próximo ponto de cada nota e a conferência "desde a última rodada", que nunca muda as notas da avaliação nova. O comando do detector no `CLAUDE.md` passou a `npx impeccable detect src/`.
-- Sem mudança que afete a Forja: `emilkowalski/skills`, `craft`, `gridlines`, Stageshow, TanStack Oracles, Appllama, `agent-skills` da Vercel, `interface-skills`, `solid-glass`, `revenue-centric-design` e `ibelick/skills` (em dia); `MengTo/skills` e `taste-skill` (andaram fora do que usamos).
+Third-party sources:
+- **Registry and check** (`references/terceiros.json`, `scripts/terceiros_check.py`): 17 sources with a verified commit, license, what came in and where. The quick mode says who moved; `--fundo` says whether the paths Forja uses changed and shows the commits; `--marcar <id>` records the check; `--tabela` prints the registry. In the preflight it becomes one **warning** line, which is never a question to the user (`--sem-terceiros` skips it). Before, only the glossary had the source commit written down. The skills cited only by a link from ui-skills.com and skills.sh and the sites are listed as "no version recorded".
+- **Glossary** (`references/glossario/`): copy of commit `c2de6c2` (it was `271e8b3`). From about 110 to 185 terms; 4 new files (interface copy, visual consistency and density, verification and quality, product judgment) and new terms in 11. The files on games, graphics and netcode are left out. `glossario-craft.md` got the new routes. 37 terms of `forja-extra.md` now also exist in the glossary: the glossary entry wins; removing the repeated ones belongs to `right-word`.
+- **`anti-ui-slop` v14** (uizze; `references/anti-slop.md`): the contract got the line of the category default and the predictable opposite; two more counts (inert control, data views with the three states); critique of the key screen in another context, one difference at a time, at most three rounds, keeping the best candidate. Not included: generating the interface as an image before implementing.
+- **Impeccable** (`anti-slop.md`, `references/avaliacao-as-cegas.md`): from the craft floor, what was missing (modal by reflex, mono as a costume, system font as display, glyph in place of an icon, halo with no offset, gray on color, limits of tracking and of measure, loaded symbol forbidden). From the critique rubric: one finding per defect, the next point of each score and the "since the last round" check, which never changes the scores of the new evaluation. The detector command in `CLAUDE.md` became `npx impeccable detect src/`.
+- No change that affects Forja: `emilkowalski/skills`, `craft`, `gridlines`, Stageshow, TanStack Oracles, Appllama, Vercel's `agent-skills`, `interface-skills`, `solid-glass`, `revenue-centric-design` and `ibelick/skills` (up to date); `MengTo/skills` and `taste-skill` (they moved outside what we use).
 
-O que ficou de fora, de propósito: `session-reels` e `ui-skills-root` (sem lugar na Forja); um modo para rodar fora do Claude, sem o canvas do Claude Design (falta decidir); a limpeza do `forja-extra.md` (é da `right-word`).
+What was left out, on purpose: `session-reels` and `ui-skills-root` (no place in Forja); a mode to run outside Claude, without the Claude Design canvas (still to decide); the cleanup of `forja-extra.md` (it belongs to `right-word`).
 
-### v3.0.0 (2026-12-06) — a linha v2.17.1 com nome e ramo novos
-Mesmo conteúdo da v2.17.1, sem regra, script ou teste diferente (57 testes, 0 falhando). O que muda é o endereço.
+### v3.0.0 (2026-12-06) — the v2.17.1 line with a new name and branch
+Same content as v2.17.1, with no different rule, script or test (57 tests, 0 failing). What changes is the address.
 
-- **Ramo `forja-v3`**: é o que o carregador da conta passa a clonar (`docs/forja/skill-da-conta/SKILL.md`). O ramo `forja-v2` fica onde estava (v2.15.2), para comparar ou voltar.
-- **Por que virar v3**: desde a v2.15 entraram fontes e legado antes do build, o portão de entrega, a verdade única, a coerência entre telas como gate, a avaliação às cegas com molde, a publicação em lotes com registro e a skill sem nome de cliente. É outra forma de trabalhar, não um ajuste.
-- **Para usar na conta**: o SKILL.md salvo na conta precisa apontar para `forja-v3` (uma linha).
+- **Branch `forja-v3`**: it is what the account loader now clones (`docs/forja/skill-da-conta/SKILL.md`). The `forja-v2` branch stays where it was (v2.15.2), to compare or to go back.
+- **Why become v3**: since v2.15, sources and legacy before the build, the delivery gate, the single source of truth, coherence between screens as a gate, the blind evaluation with a mold, publishing in batches with a record and the skill without a client name all came in. It is another way of working, not an adjustment.
+- **To use it in the account**: the SKILL.md saved in the account has to point to `forja-v3` (one line).
 
-### v2.17.1 (2026-12-06) — skill sem nome de cliente
-A skill precisa servir a qualquer produto. Os arquivos anteriores à v2.17 ainda citavam o projeto em que cada regra nasceu.
+### v2.17.1 (2026-12-06) — skill without a client name
+The skill has to serve any product. The files from before v2.17 still cited the project in which each rule was born.
 
-- **Nome de cliente fora da skill** (30 trechos em `SKILL.md`, `README.md`, 8 references e 10 scripts): cada lição continua lá, com o número e o porquê, mas como "caso de origem" ou "num produto real". Os exemplos de `fontes-e-legado.md` usam um produto fictício (Acme).
-- **Crédito a autor fora do glossário**: "Nielsen's three limits" virou "Three limits". Os nomes de leis que são o próprio termo técnico (Hick, Fitts, Jakob, Postel, Hyrum, Goodhart, Little, Doherty) ficam: o glossário é consultado por esses nomes.
-- **O que não mudou**: nenhuma regra, script ou teste (57 testes, 0 falhando). A história por projeto continua neste changelog e em `docs/forja/paletas-usadas.md`, que são registro, não instrução.
+- **Client name out of the skill** (30 passages in `SKILL.md`, `README.md`, 8 references and 10 scripts): each lesson is still there, with the number and the reason, but as "origin case" or "in a real product". The examples of `fontes-e-legado.md` use a fictional product (Acme).
+- **Author credit out of the glossary**: "Nielsen's three limits" became "Three limits". The names of laws that are the technical term itself (Hick, Fitts, Jakob, Postel, Hyrum, Goodhart, Little, Doherty) stay: the glossary is consulted by those names.
+- **What did not change**: no rule, script or test (57 tests, 0 failing). The history per project stays in this changelog and in `docs/forja/paletas-usadas.md`, which are a record, not an instruction.
 
-### v2.17.0 (2026-12-06) — coerência entre telas como gate, fontes conferidas, retomada com registro
-Nasceu da segunda rodada grande com a skill: um produto com história refeito em seis canvases, com diário do processo (146 linhas), seis avaliações às cegas (305 achados, 14 graves, todos com os gates por prancha em 0 FAIL) e quatro quedas do servidor. A análise, com a tabela de causas e a decisão por item, está em `docs/forja/analise-rodada-2.md`. Caso de origem de todos os itens: Salles Platform, rodada 2 (as linhas citadas são do diário daquele build).
+### v2.17.0 (2026-12-06) — coherence between screens as a gate, fonts verified, resuming with a record
+It was born from the second big run with the skill: a product with a history redone in six canvases, with a process log (146 lines), six blind evaluations (305 findings, 14 severe, all with the per-artboard gates at 0 FAIL) and four server crashes. The analysis, with the table of causes and the decision per item, is in `docs/forja/analise-rodada-2.md` (in v4: `round-2-analysis.md`). Origin case of all the items: Salles Platform, round 2 (the lines cited are from the log of that build).
 
-O que os gates por prancha não viam:
-- **Coerência entre telas vira gate da skill** (`scripts/coerencia_check.py`, `references/coerencia.md`). O projeto declara em `build/cenarios.py` as pessoas, os fatos e os **fluxos** (pessoa, papel, pranchas na ordem, estado esperado em cada passo) e, se há mais de um papel, a matriz papel × dado. O gate confere o que é genérico: toda prancha de um fluxo existe; a pessoa, o papel e o aparelho não mudam no meio; o estado segue do clique e o último passo diz o que se vê depois da ação; todo valor em dinheiro e toda data de uma pessoa existem nos fatos dela; parcela × n = total da tela; percentual × base = valor; dia da semana × data; contadores e somas da mesma tela; aviso, tela de bloqueio ou widget com nome junto de dado sensível; nome + dado sensível numa tela de papel que a matriz nega. Regras do domínio ficam em `build/gates/coerencia_regras.py`. Por quê: as avaliações acharam o que nenhum gate mede (fluxo que termina na ficha de outra pessoa, total que não soma, papel vendo o que não devia). Origem: linhas 54, 77, 78 e 80; o gate do projeto tinha 64 regras, das quais estas generalizam.
-- **Os prints da avaliação saem da mesma lista de fluxos** (`prints.py --fluxos`): uma pasta por fluxo, todos os passos, `TAREFA.md`; o relatório de quem avaliou não é apagado ao refazer. Por quê: lista de prints à parte escondeu passos (corte fixo em 10) e um script apagava a pasta com o relatório. Origem: linhas 54, 62 e 79.
-- **Avaliação às cegas com molde** (`references/avaliacao-as-cegas.md`): o pedido para telas (o que recebe, o que não abre, como percorrer, o que conferir), o pedido para doc e pitch (perguntas de leitura num arquivo, gabarito em outro), P0 a P3, as dez heurísticas com nota e a **regra de correção**: verdade única, depois o gate (a família do erro), depois as pranchas; o que a regra nova pegar em outro canvas corrige lá também; prints refeitos; achado por achado em `state/avaliacao.md`. Por quê: a skill pedia a avaliação e cada etapa improvisava o pedido. Origem: linhas 76, 105 e 119.
+What the per-artboard gates did not see:
+- **Coherence between screens becomes a gate of the skill** (`scripts/coerencia_check.py`, `references/coerencia.md`). The project declares in `build/cenarios.py` the people, the facts and the **flows** (person, role, artboards in order, expected state at each step) and, if there is more than one role, the role × data matrix. The gate checks what is generic: every artboard of a flow exists; the person, the role and the device do not change midway; the state follows from the click and the last step says what is seen after the action; every amount of money and every date of a person exist in that person's facts; installment × n = total on the screen; percentage × base = amount; weekday × date; counters and sums on the same screen; a notification, lock screen or widget with a name next to sensitive data; name + sensitive data on a screen of a role the matrix denies. Domain rules stay in `build/gates/coerencia_regras.py`. Why: the evaluations found what no gate measures (a flow that ends on another person's record, a total that does not add up, a role seeing what it should not). Origin: lines 54, 77, 78 and 80; the project's gate had 64 rules, of which these generalize.
+- **The evaluation screenshots come from the same list of flows** (`prints.py --fluxos`): one folder per flow, all the steps, `TAREFA.md`; the evaluator's report is not erased when redoing. Why: a separate list of screenshots hid steps (fixed cut at 10) and a script erased the folder with the report. Origin: lines 54, 62 and 79.
+- **Blind evaluation with a mold** (`references/avaliacao-as-cegas.md`): the request for screens (what the evaluator receives, what they do not open, how to walk through, what to check), the request for doc and pitch (reading questions in one file, answer key in another), P0 to P3, the ten heuristics with a score and the **fix rule**: single source of truth, then the gate (the family of the error), then the artboards; what the new rule catches in another canvas gets fixed there too; screenshots redone; finding by finding in `state/avaliacao.md`. Why: the skill asked for the evaluation and each stage improvised the request. Origin: lines 76, 105 and 119.
 
-Medir com a fonte certa:
-- **Fontes nos gates de layout** (`preview.py`, `_common.py`, `overlap_check.py`, `shift_check.py`, `prints.py`, `entrega_check.py --render`): o caminho de `--fonts` vira absoluto; a pasta, o `local.css` e cada arquivo declarado são conferidos antes de medir; depois de carregar, `document.fonts` diz se uma face falhou ou se uma família usada ficou sem face. Qualquer falta **para o gate** com linhas `FONTES` e código 2. Por quê: com caminho relativo o `localize` montava `url(file://build/fonts/…)`, nenhuma fonte carregava e `bars_check`, `trunc_check` e `overlap_check` mediam com a fonte de reserva, calados (o `shift_check` embute as fontes e não era afetado; ganhou a mesma conferência). Origem: linha 136 (10 falsos cortes) e, pelo mesmo defeito, linha 109 (4 rodadas num rodapé).
-- `shift_check.py`: `data-shift="intencional"` vale também para o salto ao carregar. Origem: linha 138.
-- Fonte de reserva com métrica casada entra no kit (`estilo-base.md` §2). Origem: linhas 39, 63, 98 e 110.
+Measuring with the right font:
+- **Fonts in the layout gates** (`preview.py`, `_common.py`, `overlap_check.py`, `shift_check.py`, `prints.py`, `entrega_check.py --render`): the path of `--fonts` becomes absolute; the folder, the `local.css` and each declared file are checked before measuring; after loading, `document.fonts` says whether a face failed or a family in use was left without a face. Any gap **stops the gate** with `FONTES` lines and code 2. Why: with a relative path `localize` built `url(file://build/fonts/…)`, no font loaded and `bars_check`, `trunc_check` and `overlap_check` measured with the fallback font, silently (`shift_check` embeds the fonts and was not affected; it got the same check). Origin: line 136 (10 false cuts) and, by the same defect, line 109 (4 rounds on a footer).
+- `shift_check.py`: `data-shift="intencional"` also holds for the jump on load. Origin: line 138.
+- A fallback font with matched metrics goes into the kit (`estilo-base.md` §2). Origin: lines 39, 63, 98 and 110.
 
-Não perder o trabalho numa queda:
-- **Retomada e publicação em lotes** (`scripts/lote.py`, `references/retomada-e-publicacao.md`): seção da etapa no `progresso.md` antes de começar; lotes pequenos com um `canvas.json` que nunca aponta para prancha que não subiu; `state/publicado.json` (canvas, lote, versão, arquivos, sha) gravado logo depois de cada publicação; linha com a hora no changelog do projeto; `--conferir` contra o publicado e contra a cópia anterior; correção de uma prancha sem listar o canvas. Por quê: o servidor caiu quatro vezes; com registro em dia a retomada custou minutos, sem ele o coordenador concluiu que nada estava publicado. Origem: linhas 57, 88, 103, 105, 123, 132 e 137; os cinco scripts de lote do projeto repetiam o mesmo padrão.
+Not losing the work in a crash:
+- **Resuming and publishing in batches** (`scripts/lote.py`, `references/retomada-e-publicacao.md`): a section for the stage in `progresso.md` before starting; small batches with a `canvas.json` that never points to an artboard that was not uploaded; `state/publicado.json` (canvas, batch, version, files, sha) written right after each publication; a line with the time in the project changelog; `--conferir` against what is published and against the previous copy; fixing one artboard without listing the canvas. Why: the server went down four times; with the record up to date resuming cost minutes, without it the coordinator concluded that nothing was published. Origin: lines 57, 88, 103, 105, 123, 132 and 137; the project's five batch scripts repeated the same pattern.
 
-Ordem e ruído:
-- **O que vale para o produto inteiro vem primeiro** (`SKILL.md` 0.0 item 0c, `entrega_check.py --fase inicio`): pesquisa, referências visuais, brief, leis e verdade única antes do primeiro canvas de telas; os canvases seguintes leem o workspace. `--canvas` acha a avaliação de cada canvas. Origem: linhas 35, 51, 75 e 128 (o mesmo FAIL em quatro etapas).
-- `fontes_check.py --superficie`: a etapa de um canvas responde só pelas features dela. Origem: linhas 52 e 129 (2.774 e 2.114 FAIL de outras superfícies).
-- `fontes_check.py`: `guardados.json` (o que o usuário aprovou) separado de `ficou-de-fora.json` (o que saiu de propósito, com motivo e origem). Origem: linha 102.
-- `imagens_check.py`: inventário de figuras do pacote com um canvas só vira um achado que diz para passar todas as pastas. Origem: linha 68.
-- `check_links.py`: a mensagem diz que `Main`, `M-` e `D-` são prefixos reservados; `data-um-idioma` na raiz; prancha fora da convenção que tem seletor passa a ter o seletor conferido; o resumo separa "na convenção", "fora da convenção com seletor" e "um idioma só". Origem: linhas 70 e 130.
-- `entrega_check.py`: `--secoes` sem valor usa a lista padrão; prancha acima de 8.000 px é falha, com a regra de dividir em duas; frase de bastidor na tela conta como rascunho; cobra `state/coerencia.json` e `state/progresso.md`; a cópia confirmada para a pasta do usuário vale como handoff enviado. Origem: linhas 91, 100, 107 e 142.
-- `trunc_check.py`: texto só para leitor de tela não é corte; `<details>` fechado fica de fora em `trunc_check`, `bars_check` e `overlap_check`. Origem: linhas 92 e 99.
-- `slop_check.py`: a regra `hifen-em-titulo` lê só o CSS (uma tabela de 100 linhas levava ~13 s por prancha); `--base-css` avisa classe da tela que repete um nome do kit. O texto da skill passa a mandar rodar o script da skill, não a cópia em `build/`, que era a causa do WARN de gradiente por prancha. Origem: linhas 29, 93, 124, 125 e 143.
-- Os scripts não deixam a pasta da skill na frente do caminho de importação (o `i18n.py` molde sombreava o do projeto) e usam um temporário por processo. Origem: linhas 47 e 122.
+Order and noise:
+- **What holds for the whole product comes first** (`SKILL.md` 0.0 item 0c, `entrega_check.py --fase inicio`): research, visual references, brief, laws and single source of truth before the first canvas of screens; the following canvases read the workspace. `--canvas` finds the evaluation of each canvas. Origin: lines 35, 51, 75 and 128 (the same FAIL in four stages).
+- `fontes_check.py --superficie`: the stage of a canvas answers only for its own features. Origin: lines 52 and 129 (2,774 and 2,114 FAIL from other surfaces).
+- `fontes_check.py`: `guardados.json` (what the user approved) separated from `ficou-de-fora.json` (what left on purpose, with reason and origin). Origin: line 102.
+- `imagens_check.py`: an inventory of the package's figures run with a single canvas becomes one finding that says to pass all the folders. Origin: line 68.
+- `check_links.py`: the message says that `Main`, `M-` and `D-` are reserved prefixes; `data-um-idioma` on the root; an artboard outside the convention that has a switcher now has the switcher checked; the summary separates "in the convention", "outside the convention with a switcher" and "one language only". Origin: lines 70 and 130.
+- `entrega_check.py`: `--secoes` with no value uses the default list; an artboard above 8,000 px is a failure, with the rule to split it in two; a backstage sentence on the screen counts as a draft; it requires `state/coerencia.json` and `state/progresso.md`; the confirmed copy to the user's folder counts as handoff sent. Origin: lines 91, 100, 107 and 142.
+- `trunc_check.py`: text only for screen readers is not a cut; a closed `<details>` is left out in `trunc_check`, `bars_check` and `overlap_check`. Origin: lines 92 and 99.
+- `slop_check.py`: the `hifen-em-titulo` rule reads only the CSS (a 100-row table took ~13 s per artboard); `--base-css` warns about a class of the screen that repeats a name of the kit. The text of the skill now says to run the script of the skill, not the copy in `build/`, which was the cause of the gradient WARN per artboard. Origin: lines 29, 93, 124, 125 and 143.
+- The scripts do not leave the skill folder at the front of the import path (the `i18n.py` mold shadowed the project's) and use one temporary per process. Origin: lines 47 and 122.
 
-Regras de conteúdo (uma linha cada, na reference do assunto): custo recorrente e taxas junto do preço, com o total do período; uma moeda só por cobrança; frase de bastidor na tela conta como rascunho; sessão expirada e aviso por cima de dado ganham fundo neutro; ação que publica para o cliente tem confirmação (o que sai, para quem, quando) e desfazer; índice olhado em tamanho de leitura; imagem gerada não leva legenda que afirme autenticidade. Origem: avaliações do Site (P-01, P-03, P-09), do dono (D-02) e linhas 118 e 125.
+Content rules (one line each, in the reference of the subject): recurring cost and fees next to the price, with the total for the period; a single currency per charge; a backstage sentence on the screen counts as a draft; expired session and a notice over data get a neutral background; an action that publishes to the customer has a confirmation (what goes out, to whom, when) and an undo; the index looked at in reading size; a generated image does not carry a caption that claims authenticity. Origin: evaluations of the Site (P-01, P-03, P-09), of the owner (D-02) and lines 118 and 125.
 
-**Diário do processo**: numerado, escrito por quem executa cada etapa (subagente inclusive), e o orquestrador registra o que ele mesmo conferiu. Origem: o próprio diário (três números repetidos, linha 105).
+**Process log**: numbered, written by whoever runs each stage (subagent included), and the orchestrator records what it checked itself. Origin: the log itself (three repeated numbers, line 105).
 
-Testes: 57 (39 novos), com um mini-produto coerente e outro com um erro plantado de cada família. Prova com 10 pranchas reais: antes, caminho relativo e absoluto davam geometria diferente nas 10 (nenhuma fonte carregada com o relativo); agora dão a mesma.
+Tests: 57 (39 new), with one coherent mini-product and another with a planted error of each family. Proof with 10 real artboards: before, relative and absolute path gave different geometry in all 10 (no font loaded with the relative one); now they give the same.
 
-### v2.16.3 (2026-12-05) — verdade única antes das telas
-Da avaliação às cegas do App da aluna (Salles): 4 achados graves, todos de coerência entre telas. Regra nova na seção 5: dados de exemplo e regras de privacidade num arquivo só cada, com um gate de coerência do produto antes da avaliação. `entrega_check.py` ganha `rascunho-na-tela` ("[A DEFINIR]", "preço a confirmar", TODO no texto visível). `gen_images.py` roda com a entrada padrão fechada (sem terminal o Codex esperava até o timeout).
+### v2.16.3 (2026-12-05) — single source of truth before the screens
+From the blind evaluation of the student app (Salles): 4 severe findings, all about coherence between screens. New rule in section 5: sample data and privacy rules in one file each, with a product coherence gate before the evaluation. `entrega_check.py` gets `rascunho-na-tela` ("[A DEFINIR]", "preço a confirmar", TODO in the visible text). `gen_images.py` runs with standard input closed (without a terminal Codex waited until the timeout).
 
-### v2.16.2 (2026-12-05) — o que o build do App da aluna (Salles) achou
-- `gen_images.py`: o prompt não pede mais para salvar o arquivo (o Codex chamava outra ferramenta e esperava aprovação até o timeout de 420 s); aceita `ref` (imagens de referência) por item.
-- `shift_check.py`: arquivo temporário por processo; as fatias de `--parte` rodando em paralelo escreviam no mesmo.
-- `check_links.py`: pacote de um idioma só não exige seletor.
-- Índice não é landing: `Main` com `data-indice` fica fora de `entrega_check.py` e `imagens_check.py`.
+### v2.16.2 (2026-12-05) — what the build of the student app (Salles) found
+- `gen_images.py`: the prompt no longer asks to save the file (Codex called another tool and waited for approval until the 420 s timeout); it accepts `ref` (reference images) per item.
+- `shift_check.py`: one temporary file per process; the slices of `--parte` running in parallel wrote to the same one.
+- `check_links.py`: a package in a single language does not require a switcher.
+- An index is not a landing: `Main` with `data-indice` stays out of `entrega_check.py` and `imagens_check.py`.
 
-### v2.16.1 (2026-12-05) — diário do processo
-Pedido do Carlos: "faz changelog do que está acontecendo no processo de usar a Forja, pois quero estes dados para termos análises e corrigir a skill". Todo run mantém `state/forja-log.md` (quando, etapa, esperado, aconteceu, custo, causa, correção), cobrado pelo `entrega_check.py`. Com história, as páginas Paridade e Mapa de features do último pacote são lidas primeiro. `fontes_check.py` resolve a `prova` relativa à pasta do build.
+### v2.16.1 (2026-12-05) — process log
+Carlos's request: "make a changelog of what is happening in the process of using Forja, because I want this data so we can analyze and fix the skill". Every run keeps `state/forja-log.md` (when, stage, expected, happened, cost, cause, fix), required by `entrega_check.py`. With a history, the Parity and Feature map pages of the last package are read first. `fontes_check.py` resolves the `prova` relative to the build folder.
 
-### v2.16.0 (2026-12-05) — fontes e legado, portão do workflow, figuras sem boneco
-Nasceu da revisão do Salles Platform (a primeira rodada grande com a v2.15.3) e do que o Carlos disse em 05/12: "sempre que cria uma nova versão algo se perde, uma tela boa, uma foto legal, um flow", "me liste os documentos, files e conversas que você vai analisar", "imagens de bonecos têm que ter qualidade", "por que você não tem acesso ao meu Codex?". Todos os gates por prancha davam 0 FAIL e o pacote tinha 5 áudios e 4 PDFs sem ler, features encolhidas, passos pulados e metade da landing.
+### v2.16.0 (2026-12-05) — sources and legacy, workflow gate, figures without a drawn body
+It was born from the review of Salles Platform (the first big run with v2.15.3) and from what Carlos said on Dec 5: "every time a new version is created something gets lost, a good screen, a nice photo, a flow", "list for me the documents, files and conversations you are going to analyze", "images of bodies have to have quality", "why don't you have access to my Codex?". All the per-artboard gates gave 0 FAIL and the package had 5 audios and 4 PDFs unread, shrunken features, skipped steps and half of the landing.
 
-Não perder nada:
-- **Fontes e legado** (`references/fontes-e-legado.md`, `scripts/fontes_check.py`): passo 0 da seção 0.0. Produto com história (qualquer artifact, conversa ou build anterior, com qualquer nome) não é produto novo. Toda fonte entra em `state/fontes.json`, lida com prova; a lista vai para o usuário e o build espera o "ok". Cada prancha antiga ganha destino, o mapa de features vira o escopo (feature do v1 sem tela ou flow é falha; feature que encolheu pede motivo) e o que o usuário elogia entra em `guardados.json`.
-- **Pacote grande em vários canvases**: acima de 150 pranchas, um canvas por superfície mais Produto, Design System e índice.
-- **Onde o build mora**: guardado fora da sessão no fim de cada rodada, com o lugar dito na entrega.
+Losing nothing:
+- **Sources and legacy** (`references/fontes-e-legado.md`, `scripts/fontes_check.py`): step 0 of section 0.0. A product with a history (any artifact, conversation or previous build, under any name) is not a new product. Every source goes into `state/fontes.json`, read with proof; the list goes to the user and the build waits for the "ok". Each old artboard gets a destination, the feature map becomes the scope (a v1 feature with no screen or flow is a failure; a feature that shrank asks for a reason) and what the user praises goes into `guardados.json`.
+- **Large package in several canvases**: above 150 artboards, one canvas per surface plus Product, Design System and index.
+- **Where the build lives**: kept outside the session at the end of each round, with the place stated in the delivery.
 
-Provar que os passos aconteceram:
-- **Portão do workflow** (`scripts/entrega_check.py`): cada passo deixa um arquivo (referências visuais com 3 concorrentes de fora, simplificar com contagens, gridlines fechado, anti-slop, avaliação às cegas). Confere também a landing por `data-sec` e o menu sem seção, a amostra do app com uma história só (`data-cenario`), página de doc quase vazia, slide pela metade e, na fase final, handoff enviado, lista de produtos, Fontes, pergunta do protótipo e onde o build ficou.
+Proving the steps happened:
+- **Workflow gate** (`scripts/entrega_check.py`): each step leaves a file (visual references with 3 outside competitors, simplify with counts, gridlines closed, anti-slop, blind evaluation). It also checks the landing by `data-sec` and the menu without a section, the app sample with a single story (`data-cenario`), a nearly empty doc page, a half-filled slide and, in the final phase, handoff sent, list of products, Sources, the prototype question and where the build stayed.
 
-Figuras e Codex:
-- **Rota da nuvem antes de desistir** (`preflight.py`: `codex_nuvem`): a ponte não alcançar o Mac não é "Codex inacessível". O login por código roda em segundo plano de verdade. Trocar de rota é escolha do usuário (`codex_escolha`); sem ela, `imagens_check.py` falha.
-- **Nenhum boneco desenhado** (`imagens_check.py`: `figura-desenhada`): corpo ou pessoa em SVG em qualquer prancha. Anatomia com o grupo destacado em pontos medidos e inventário de figuras com o veredito de quem olhou (`--figuras`).
+Figures and Codex:
+- **Cloud route before giving up** (`preflight.py`: `codex_nuvem`): the bridge not reaching the Mac is not "Codex inaccessible". The login by code really runs in the background. Switching routes is the user's choice (`codex_escolha`); without it, `imagens_check.py` fails.
+- **No drawn body** (`imagens_check.py`: `figura-desenhada`): a body or a person in SVG on any artboard. Anatomy with the group highlighted at measured points and an inventory of figures with the verdict of whoever looked (`--figuras`).
 
-Gates corrigidos:
-- `check_links.py`: qualquer conjunto de idiomas (`--langs`, `--screen-base`, `--doc-base`); doc com contagem diferente por idioma pede `--doc-pages` numa falha só; diz quantas pranchas existem num idioma só. Antes era fixo em EN · PT · DE (442 falsos problemas no Salles).
-- `overlap_check.py`: `moldura-sobre-texto` (celular ou tela de mockup cobrindo título ou rodapé).
-- `shift_check.py`: `--parte i/n` para rodar em fatias paralelas; amostra não é gate.
-- `slop_check.py`: o mesmo gradiente em mais da metade das pranchas vira um aviso só (`gradiente-no-kit`).
+Gates fixed:
+- `check_links.py`: any set of languages (`--langs`, `--screen-base`, `--doc-base`); a doc with a different count per language asks for `--doc-pages` in a single failure; it says how many artboards exist in one language only. Before, it was fixed at EN · PT · DE (442 false problems in Salles).
+- `overlap_check.py`: `moldura-sobre-texto` (a phone or mockup screen covering a title or footer).
+- `shift_check.py`: `--parte i/n` to run in parallel slices; a sample is not a gate.
+- `slop_check.py`: the same gradient on more than half of the artboards becomes a single warning (`gradiente-no-kit`).
 
-### v2.15.3 (2026-12-04) — pré-voo, 5 opções, ajuste sem versão, leis do produto, protótipo no fim
-Nasceu da análise do Empore (a primeira rodada com a v2.15.2) e dos pedidos do Carlos de 04/12: "ajustes não criam versão nova", "5 opções de design, vibrantes e elegantes", "checar se tem tudo antes de começar (um amigo pode não ter Mobbin)", "o app todo, mobile e web, tirando as dúvidas antes" e "um HTML fiel às telas para verificar a navegação, só no final".
+### v2.15.3 (2026-12-04) — preflight, 5 options, adjustment without a version, product laws, prototype at the end
+It was born from the analysis of Empore (the first run with v2.15.2) and from Carlos's requests of Dec 4: "adjustments do not create a new version", "5 design options, vibrant and elegant", "check that everything is there before starting (a friend may not have Mobbin)", "the whole app, mobile and web, clearing up the doubts first" and "an HTML faithful to the screens to check the navigation, only at the end".
 
-Fluxo:
-- **Pré-voo e escopo** (`references/preflight-e-escopo.md`, `scripts/preflight.py`): antes de tudo, checar a máquina e as ferramentas (tipos de artifact, subagentes, Chrome + Mobbin, Appllama, Codex no computador do usuário) e fazer **uma** pergunta. Ela cobre as superfícies (app completo mobile + web por padrão, só web, só mobile) e, para cada ferramenta que falta, dar acesso, usar outra coisa ou pular.
-- **5 opções de design** (`references/opcoes-de-design.md`, `scripts/seletor.py`): no lugar das 4 paletas. São 2 vibrantes, 2 elegantes e 1 da casa, a partir dos concorrentes, com a tela-chave real e um piso de refinamento. As 3 direções de estrutura vêm depois, no estilo escolhido.
-- **Ajuste não cria versão nova** (`atualizar-produto.md` §0b): mesmo artifact, mesmo link, cópia de `project/` antes e paridade antes → depois. Versão nova só a pedido explícito e confirmado.
-- **Protótipo navegável no fim, só se pedido** (`references/prototipo-navegavel.md`, `scripts/prototipo.py`, `scripts/forja_runtime.js`): HTML fiel às telas, com a lógica de cada prancha. A checagem dá link quebrado e erro ao tocar (FAIL) e telas inalcançáveis ou sem saída (lista).
+Flow:
+- **Preflight and scope** (`references/preflight-e-escopo.md`, `scripts/preflight.py`): before anything, check the machine and the tools (artifact types, subagents, Chrome + Mobbin, Appllama, Codex on the user's computer) and ask **one** question. It covers the surfaces (full app mobile + web by default, web only, mobile only) and, for each missing tool, give access, use something else or skip.
+- **5 design options** (`references/opcoes-de-design.md`, `scripts/seletor.py`): in place of the 4 palettes. They are 2 vibrant, 2 elegant and 1 of the house, from the competitors, with the real key screen and a floor of refinement. The 3 structure directions come afterward, in the chosen style.
+- **An adjustment does not create a new version** (`atualizar-produto.md` §0b): same artifact, same link, copy of `project/` before and parity before → after. A new version only on an explicit, confirmed request.
+- **Navigable prototype at the end, only if asked** (`references/prototipo-navegavel.md`, `scripts/prototipo.py`, `scripts/forja_runtime.js`): HTML faithful to the screens, with the logic of each artboard. The check reports a broken link and an error on tap (FAIL) and unreachable or dead-end screens (list).
 
-Provar que funciona:
-- **Leis do produto** (`references/leis-do-produto.md`, `scripts/leis_check.py`): as regras de negócio viram leis sobre todo o domínio, com autoridade no PRD, observação, checkpoint, modelo independente e o defeito a pegar. O `LEIS.md` é a entrada do TanStack Oracles (`oracles-design`), e o `CLAUDE.md` ganha a seção "Provar que funciona".
-- **Glossário de craft** (`references/glossario/`, cópia MIT do software-craft-glossary; `references/glossario-craft.md`): termo e verificação em estados, notas de flow, leis e handoff.
-- **Avaliador às cegas** (§9, passe 6): um subagente que não construiu percorre os flows pelos prints e classifica os achados em P0–P3.
+Proving it works:
+- **Product laws** (`references/leis-do-produto.md`, `scripts/leis_check.py`): the business rules become laws about the whole domain, with authority in the PRD, observation, checkpoint, independent model and the defect to catch. `LEIS.md` is the input of TanStack Oracles (`oracles-design`), and `CLAUDE.md` gets the "Proving it works" section.
+- **Craft glossary** (`references/glossario/`, MIT copy of the software-craft-glossary; `references/glossario-craft.md`): term and verification in states, flow notes, laws and handoff.
+- **Blind evaluator** (§9, pass 6): a subagent that did not build walks the flows through the screenshots and classifies the findings as P0–P3.
 
-Correções do Empore:
-- **Queda de sessão** (1h06 de build, 3 arquivos publicados): publicação em lotes e `state/progresso.md` a cada etapa, com a retomada a partir dele (`fluxo-de-trabalho.md` §3b, `build-e-publicacao.md`).
-- **Itens de paridade em alemão no doc EN e PT**: novo gate `traducao_check.py`.
-- **Preço com imposto ao lado de preços sem**: cada preço registra com ou sem imposto, a periodicidade e o plano, e a matriz usa uma base só.
-- **Mobbin não pesquisado** (o subagente não tem o Chrome): a pesquisa passa a ser do orquestrador, antes de delegar.
-- **Telas, doc e flows sem revisão humana-like**: entra o avaliador às cegas.
-- **Imagens como espaço reservado**: as rotas agora passam pelo pré-voo (`device_bash` no computador do usuário, ChatGPT no Chrome dele, ou pular).
-- **Cópia antiga da skill na conta**: carregador em `docs/forja/skill-da-conta/SKILL.md`, que clona o ramo e segue o `SKILL.md` completo.
+Fixes from Empore:
+- **Session crash** (1h06 of build, 3 files published): publishing in batches and `state/progresso.md` at each stage, with resuming from it (`fluxo-de-trabalho.md` §3b, `build-e-publicacao.md`).
+- **Parity items in German in the EN and PT doc**: new gate `traducao_check.py`.
+- **Price with tax next to prices without**: each price records with or without tax, the period and the plan, and the matrix uses a single basis.
+- **Mobbin not researched** (the subagent does not have Chrome): the research now belongs to the orchestrator, before delegating.
+- **Screens, doc and flows without a human-like review**: the blind evaluator comes in.
+- **Images as placeholders**: the routes now go through the preflight (`device_bash` on the user's computer, ChatGPT in their Chrome, or skip).
+- **Old copy of the skill in the account**: loader in `docs/forja/skill-da-conta/SKILL.md`, which clones the branch and follows the full `SKILL.md`.
 
-Acabamento visual (skill nova `ui-craft`, mesmo dia):
-- Direção de arte pode partir do `tokens.py` da ui-craft (escalas OKLCH, cinzas tingidos, tipo, espaço, raio, sombras, claro e escuro, contraste checado).
-- §9 e o passe anti-slop rodam o `auditar.py` da ui-craft nas telas-chave (desktop, celular e escuro), com o id da regra em cada achado.
+Visual finish (new skill `ui-craft`, same day):
+- The art direction can start from the `tokens.py` of ui-craft (OKLCH scales, tinted grays, type, spacing, radius, shadows, light and dark, checked contrast).
+- §9 and the anti-slop pass run the `auditar.py` of ui-craft on the key screens (desktop, mobile and dark), with the rule id in each finding.
 
-Lentes automáticas (right-word v2, mesmo dia):
-- Depois do PRD, cada épico passa pelo `lentes.py` da right-word: traços da feature (pagamento, reserva, offline, lista, exclusão, colaboração, integração, job, regra…) → lentes com decisão padrão e Verify. Sem rodada de perguntas; só "Em aberto" vai para o dono, já com o padrão.
-- As decisões alimentam as notas de dev dos flows, os estados, os ADRs do ARD e os critérios de aceite; o handoff ganha `LENTES.md` e a instrução de instalar a right-word no repo do produto (`instalar.py`), com o bloco "Lentes" no `CLAUDE.md`.
+Automatic lenses (right-word v2, same day):
+- After the PRD, each epic goes through the `lentes.py` of right-word: traits of the feature (payment, booking, offline, list, deletion, collaboration, integration, job, rule…) → lenses with a default decision and a Verify. No round of questions; only "Open" goes to the owner, already with the default.
+- The decisions feed the dev notes of the flows, the states, the ADRs of the ARD and the acceptance criteria; the handoff gets `LENTES.md` and the instruction to install right-word in the product repo (`instalar.py`), with the "Lenses" block in `CLAUDE.md`.
 
-Vocabulário (entrou no mesmo dia, com a skill nova `right-word`):
-- `references/glossario/forja-extra.md`: 54 termos que o glossário não tinha, da lista de 57 palavras do @chenchengpro e das duas séries de cards dumb→smart do @vineerpasam (código e UI) (idempotency, invariant, tracer bullet, blast radius, response time limits, undo over confirm, tabular numerals, time to value…). Cada termo traz Prompt, Verify e onde entra na Forja. O `leis_check` aceita os termos nas leis.
-- O arquivo é gerado pela `right-word` (`scripts/gerar.py --forja`), que é a fonte única.
+Vocabulary (it came in on the same day, with the new skill `right-word`):
+- `references/glossario/forja-extra.md`: 54 terms the glossary did not have, from the list of 57 words of @chenchengpro and the two series of dumb→smart cards of @vineerpasam (code and UI) (idempotency, invariant, tracer bullet, blast radius, response time limits, undo over confirm, tabular numerals, time to value…). Each term brings a Prompt, a Verify and where it comes into Forja. `leis_check` accepts the terms in the laws.
+- The file is generated by `right-word` (`scripts/gerar.py --forja`), which is the single source.
 
-ibelick/skills (MIT, entrou no mesmo dia):
-- `extract-taste` nas 5 opções: os concorrentes viram valores medidos (paleta com fatias, fontes, escala de tipo, regras com número), não impressões. Sem ela, prints e CSS lidos a olho com `≈`.
-- `photographing-software` + `device-frames`: a foto realista do produto num aparelho, opcional, para a capa do pitch, o hero da landing e a loja.
-- `create-design-md` e `improve-ui`: produto que já existe em código (ex.: Vilonio) parte do design real e de uma auditoria com prova (`atualizar-produto.md` §0c).
-- `fixing-accessibility`, `fixing-motion-performance`, `fixing-metadata` e `baseline-ui`: entram nas skills recomendadas do `CLAUDE.md`.
-- Código de terceiros: só roda com o ok do usuário. A geometria nova dos aparelhos (iPhone 17/18 com 402×874) **não** mudou o padrão de 390×844; fica para decisão do Carlos.
+ibelick/skills (MIT, came in on the same day):
+- `extract-taste` in the 5 options: the competitors become measured values (palette with shares, fonts, type scale, rules with a number), not impressions. Without it, screenshots and CSS read by eye with `≈`.
+- `photographing-software` + `device-frames`: the realistic photo of the product on a device, optional, for the pitch cover, the landing hero and the store.
+- `create-design-md` and `improve-ui`: a product that already exists in code (e.g. Vilonio) starts from the real design and from an audit with proof (`atualizar-produto.md` §0c).
+- `fixing-accessibility`, `fixing-motion-performance`, `fixing-metadata` and `baseline-ui`: they go into the recommended skills of `CLAUDE.md`.
+- Third-party code: it only runs with the user's ok. The new geometry of the devices (iPhone 17/18 at 402×874) did **not** change the default of 390×844; it is left for Carlos to decide.
 
-Imagens e figuras (pedido do Carlos depois do Heimo, que saiu com 0 imagens e figuras em CSS com cara de clipart; o login do Codex foi pedido só no fim do build):
-- **Codex por padrão** (`references/figuras-e-imagens.md`): com o Codex logado, toda figura grande é imagem gerada (hero, boas-vindas, estado vazio, objeto central como figura híbrida, capa do pitch, fundos da loja; 10 a 16 por pacote). Sem Codex, SVG no padrão mínimo; nunca clipart.
-- **Figura híbrida**: a imagem é o fundo, e os estados são botões HTML em pontos medidos (`pontos.json`).
-- **Login no começo**: o pré-voo só marca `ok` serviço logado e respondendo (`codex login status`, Mobbin abrindo a busca, Chrome respondendo); o login do Codex na nuvem acontece no pré-voo e as imagens são geradas logo depois da opção escolhida.
-- `imagens_check.py`: superfícies obrigatórias sem imagem gerada = FAIL com o Codex ok (no Heimo, 6 FAIL); `slop_check.py`: `hifen-em-titulo` ("1º an-dar") e clipart no catálogo anti-slop.
+Images and figures (Carlos's request after Heimo, which came out with 0 images and CSS figures that looked like clipart; the Codex login was asked for only at the end of the build):
+- **Codex by default** (`references/figuras-e-imagens.md`): with Codex logged in, every large figure is a generated image (hero, welcome, empty state, central object as a hybrid figure, pitch cover, store backgrounds; 10 to 16 per package). Without Codex, SVG at the minimum standard; never clipart.
+- **Hybrid figure**: the image is the background, and the states are HTML buttons at measured points (`pontos.json`).
+- **Login at the start**: the preflight only marks as `ok` a service that is logged in and responding (`codex login status`, Mobbin opening the search, Chrome responding); the Codex login in the cloud happens in the preflight and the images are generated right after the option is chosen.
+- `imagens_check.py`: required surfaces without a generated image = FAIL with Codex ok (in Heimo, 6 FAIL); `slop_check.py`: `hifen-em-titulo` ("1º an-dar") and clipart in the anti-slop catalog.
 
-Gates e scripts:
-- `shift_check.py` (base: `fix-layout-shift`, Emil Kowalski): CLS ao carregar e, depois de cada toque, controle que muda de tamanho ou sai do lugar, e conteúdo acima que se mexe. Roda as pranchas com a lógica delas.
-- `slop_check.py`, regras do Frontier Design Benchmark (Contra Labs): `eyebrow`, `italico-no-titulo`, `secao-numerada` (landing e pitch) e `seta-em-link`.
-- `checklogic.js`: os handlers recebem um evento falso (`target.value`, `preventDefault`), e `onInput`/`onChange` param de dar falso erro.
-- `estilo-base.md`: vidro como material (blur pela incerteza do fundo, `saturate` obrigatório no claro) e a escada de durações (150/200/300 ms, página 260 ms), do glass-package (MIT).
-- **Testes**: `tests/fixture.py` (produto de teste com defeitos plantados) e `tests/rodar.py` (15 testes; cada gate novo pega o seu defeito, as telas boas passam e os gates antigos continuam rodando).
-
-
-
+Gates and scripts:
+- `shift_check.py` (base: `fix-layout-shift`, Emil Kowalski): CLS on load and, after each tap, a control that changes size or moves, and content above that shifts. It runs the artboards with their logic.
+- `slop_check.py`, rules from the Frontier Design Benchmark (Contra Labs): `eyebrow`, `italico-no-titulo`, `secao-numerada` (landing and pitch) and `seta-em-link`.
+- `checklogic.js`: the handlers receive a fake event (`target.value`, `preventDefault`), and `onInput`/`onChange` stop giving a false error.
+- `estilo-base.md`: glass as a material (blur by the uncertainty of the background, `saturate` required in light) and the ladder of durations (150/200/300 ms, page 260 ms), from the glass-package (MIT).
+- **Tests**: `tests/fixture.py` (test product with planted defects) and `tests/rodar.py` (15 tests; each new gate catches its defect, the good screens pass and the old gates keep running).
 
 ### v2.15.2 (2026-11-27)
-- `prints.py` aceita `uid` com e sem `.png` no índice antigo, para não trocar ids de prints já usados no deck. Achado no Salles V5.1.
+- `prints.py` accepts `uid` with and without `.png` in the old index, so as not to change the ids of screenshots already used in the deck. Found in Salles V5.1.
 
 ### v2.15.1 (2026-11-27)
-- Correção: o `CTX_JS` do `overlap_check.py` lia `process.argv[1]` (o próprio script) em vez de `process.argv[2]` (a prancha). Com isso, o estado de `renderVals()` nunca entrava, e os gates de sobreposição, barras e truncamento mediam as telas sem estado. Achado no Salles V5.
+- Fix: the `CTX_JS` of `overlap_check.py` read `process.argv[1]` (the script itself) instead of `process.argv[2]` (the artboard). Because of that, the state of `renderVals()` never came in, and the overlap, bars and truncation gates measured the screens without state. Found in Salles V5.
 
-### v2.15 (2026-11-27) — versões sem perder conteúdo, barras e dobra, deck a partir dos prints
-Nasceu no Salles Club. Foram 4 versões em 5 dias, mais de 500 pranchas e um deck de 73 slides para reunião com o cliente. As reclamações do usuário viraram regra: "não quero a cada versão perder conteúdos", "quero os artifacts organizados", "imagens do celular encavaladas, telas cortando" e "diagramas feios".
-- Novo `references/versoes-e-paridade.md`, que cobre:
-  - alinhar o que vai ser entregue antes de começar;
-  - inventário das versões anteriores e Mapa de features (feature pedida em reunião sem tela = falha);
-  - versão nova em artifacts novos, com títulos `<Produto> · V<n> · <superfície>`, páginas em ordem fixa e um artifact "Índice de entregas";
-  - paridade com status fechados;
-  - barras fixas ocupando espaço no fluxo e encaixe da dobra;
-  - prints com id estável e deck a partir deles (chave → id do print, caixa na proporção do print, nada encavalado);
-  - diagramas medidos (grid, nós com altura automática, conectores ortogonais com raio limitado);
-  - marca com pessoa real (só molduras);
-  - tema por plano.
-- Novos scripts:
-  - `bars_check.py`: barras e dobra; no Salles foram 323 achados → 0;
-  - `trunc_check.py`: truncamento; 27 → 0;
-  - `parity_check.py`: rascunho e validação do mapa de paridade;
-  - `prints.py`: prints 2x com `index.json` estável e versões longas;
-  - `deck_check.py`: área segura, cover que corta, imagem cortada, celulares encavalados;
-  - `_common.py`: base comum.
-- SKILL.md: descrição cobre "versão nova"; §9 ganha os gates de barras, truncamento, paridade e deck; tabela de referências e de scripts atualizada.
-- README reescrito: o que a skill entrega, como roda, tabela de todos os scripts e comparação v1 × v2.
+### v2.15 (2026-11-27) — versions without losing content, bars and fold, deck from the screenshots
+It was born in Salles Club. There were 4 versions in 5 days, more than 500 artboards and a 73-slide deck for a meeting with the client. The user's complaints became rules: "I don't want to lose content with every version", "I want the artifacts organized", "phone images piled on each other, screens getting cut" and "ugly diagrams".
+- New `references/versoes-e-paridade.md`, which covers:
+  - aligning what is going to be delivered before starting;
+  - inventory of the previous versions and Feature map (a feature asked for in a meeting with no screen = failure);
+  - a new version in new artifacts, with titles `<Product> · V<n> · <surface>`, pages in a fixed order and a "Delivery index" artifact;
+  - parity with closed statuses;
+  - fixed bars taking up space in the flow and the fit of the fold;
+  - screenshots with a stable id and the deck built from them (key → screenshot id, box in the proportion of the screenshot, nothing piled up);
+  - measured diagrams (grid, nodes with automatic height, orthogonal connectors with a limited radius);
+  - a brand with a real person (frames only);
+  - theme per plan.
+- New scripts:
+  - `bars_check.py`: bars and fold; in Salles there were 323 findings → 0;
+  - `trunc_check.py`: truncation; 27 → 0;
+  - `parity_check.py`: draft and validation of the parity map;
+  - `prints.py`: 2x screenshots with a stable `index.json` and long versions;
+  - `deck_check.py`: safe area, cover that crops, cropped image, phones piled up;
+  - `_common.py`: common base.
+- SKILL.md: the description covers "new version"; §9 gets the bars, truncation, parity and deck gates; table of references and of scripts updated.
+- README rewritten: what the skill delivers, how it runs, a table of all the scripts and a v1 × v2 comparison.
 
-### v2.14 (2026-11-24) — sobreposição vira gate
-- Achado no Corner: a tabela de “Quem vê o quê” usava `class="tbl pm"`; `.pm` é o marcador de progresso global (absoluto, com translateX), e a tabela cobria a barra lateral. Nenhum gate via, porque overflow e botões medem bordas, não camadas.
-- Novo `scripts/overlap_check.py`: renderiza com o preview (holes escapados) e marca texto sobre texto (caixas de texto visíveis que se cruzam, fora de pais comuns, tolerância de 2 px), controle sobre texto e elemento absoluto/fixo com tabela ou lista cobrindo texto de fora. Ignora badge, knob, celular do pitch, camadas (dialog, sheet, menu, toast, dock, abas, painel lateral) e mede só a parte visível de texto cortado por overflow.
-- SKILL.md §9: o gate entra nas checagens, com a regra de nomes de classe com prefixo da tela.
-- Rodado no Corner (0 FAIL após renomear `pm`, `kv`, `wk`, `.d`, `h2`, `.msgb` e um rótulo de segmento), Lumbo e Mossy (0 FAIL) e Salles (3 FAIL reais: pílula de prazo sobre o nome da treinadora em Pedidos de troca; não corrigido, só relatado).
+### v2.14 (2026-11-24) — overlap becomes a gate
+- Found in Corner: the "Who sees what" table used `class="tbl pm"`; `.pm` is the global progress marker (absolute, with translateX), and the table covered the sidebar. No gate saw it, because overflow and buttons measure edges, not layers.
+- New `scripts/overlap_check.py`: it renders with the preview (holes escaped) and flags text over text (visible text boxes that cross, outside common parents, 2 px tolerance), control over text and an absolute/fixed element with a table or list covering outside text. It ignores badge, knob, the phone of the pitch, layers (dialog, sheet, menu, toast, dock, tabs, side panel) and measures only the visible part of text cut by overflow.
+- SKILL.md §9: the gate goes into the checks, with the rule of class names prefixed with the screen.
+- Run on Corner (0 FAIL after renaming `pm`, `kv`, `wk`, `.d`, `h2`, `.msgb` and a segment label), Lumbo and Mossy (0 FAIL) and Salles (3 real FAIL: a deadline pill over the trainer's name in Swap requests; not fixed, only reported).
 
-### v2.13 (2026-11-24) — hole é texto e idioma congelado
-- Achado no Mossy: o `<svg>` do ícone ia como valor de hole (`{{ x.i }}`); o runtime escapa e o código aparecia na tela. A pré-visualização local não escapava, então nenhum gate viu.
-- `preview.py`: escapa todo hole, como o runtime.
-- Novo `scripts/holes_check.py`: hole de texto cujo valor no bloco de lógica é HTML → FAIL. Ícone por item vai no template, escolhido por classe (`ic-{{ x.c }}`) ou `sc-if`.
-- Novo `scripts/i18n_check.py`: lista com `T()` no topo do módulo congela o idioma da importação (EN/DE saíam em PT). Use função ou `lambda`.
-- SKILL.md §9: os dois gates entram nas checagens.
+### v2.13 (2026-11-24) — a hole is text, and the frozen language
+- Found in Mossy: the `<svg>` of the icon went in as the value of a hole (`{{ x.i }}`); the runtime escapes it and the code showed on the screen. The local preview did not escape, so no gate saw it.
+- `preview.py`: escapes every hole, like the runtime.
+- New `scripts/holes_check.py`: a text hole whose value in the logic block is HTML → FAIL. An icon per item goes in the template, chosen by class (`ic-{{ x.c }}`) or `sc-if`.
+- New `scripts/i18n_check.py`: a list with `T()` at the top of the module freezes the language of the import (EN/DE came out in PT). Use a function or a `lambda`.
+- SKILL.md §9: the two gates go into the checks.
 
-### v2.12 (2026-11-24) — acabamento do Stageshow em todas as telas
-- `estilo-base.md` §5b: o acabamento do Stageshow (respiro ≥ 12 px, nada a 1–3 px, título+subtítulo como um item, rótulo centrado na letra, controle que abraça o conteúdo, colunas alinhadas, um número grande, um conjunto de ícones, IA sem brilhinho, toda mudança se move) vale no app inteiro, mobile e web. O enquadramento continua só na vitrine.
+### v2.12 (2026-11-24) — Stageshow finish on every screen
+- `estilo-base.md` §5b: the Stageshow finish (breathing room ≥ 12 px, nothing at 1–3 px, title+subtitle as one item, label centered on the letter, a control that hugs its content, aligned columns, one big number, one set of icons, AI without sparkles, every change moves) holds in the whole app, mobile and web. The framing stays only in the showcase.
 
-### v2.11 (2026-11-24) — Stageshow, Impeccable, Solid Glass e outras fontes
-- Novo `references/vitrine-stageshow.md` (Stageshow, Benji Taylor, MIT): enquadramento de UI de mentira para pitch, landing, bento, cards e teaser; 3–7 palavras reais; herói saindo pela borda com satélites; regras de bento; loop de 10–16 s com pôster.
-- `anti-slop.md`: catálogo do Impeccable (eyebrow proibido, cartão fantasma, faixa lateral, sombra dura, texto em gradiente, bege por reflexo, ponto pulsando, mola em rotina, travessão demais, slogan "não X, Y", superfícies do navegador com tema) e onde a Forja diverge; crítica com rubrica (carga cognitiva, Nielsen 0–4, P0–P3), revisão de movimento e checagem de originalidade.
-- `estilo-base.md`: vidro com espessura em 3 níveis e estado único (Solid Glass); escuro sem saturate.
+### v2.11 (2026-11-24) — Stageshow, Impeccable, Solid Glass and other sources
+- New `references/vitrine-stageshow.md` (Stageshow, Benji Taylor, MIT): framing of mock UI for pitch, landing, bento, cards and teaser; 3–7 real words; a hero leaving through the edge with satellites; bento rules; a 10–16 s loop with a poster.
+- `anti-slop.md`: catalog from Impeccable (eyebrow forbidden, ghost card, side stripe, hard shadow, gradient text, beige by reflex, pulsing dot, spring in routine, too many em dashes, the "not X, Y" slogan, themed browser surfaces) and where Forja diverges; critique with a rubric (cognitive load, Nielsen 0–4, P0–P3), motion review and originality check.
+- `estilo-base.md`: glass with thickness in 3 levels and a single state (Solid Glass); dark without saturate.
 - `slop_check.py`: texto-gradiente, sombra-dura, faixa-lateral, mola-overshoot, travessao-demais, contraste-forcado, cartao-dentro-de-cartao.
-- SKILL.md: pitch e landing usam a vitrine; fontes externas listadas (aiforui.dev, MengTo/skills, Open Design).
+- SKILL.md: pitch and landing use the showcase; external sources listed (aiforui.dev, MengTo/skills, Open Design).
 
-### v2.10 (2026-11-24) — cor primária própria por produto
-- O preto virou identidade do Salles Squad; o Carlos pediu cores novas para o Mossy. Agora cada produto tem a sua primária, escolhida pelo usuário entre 4 paletas aplicadas numa mini tela, sem repetir produtos anteriores (`docs/forja/paletas-usadas.md`).
-- `estilo-base.md`: tabela da base, §9.0, regra de marcador de "feito" e checklist atualizados.
+### v2.10 (2026-11-24) — its own primary color per product
+- Black became the identity of Salles Squad; Carlos asked for new colors for Mossy. Now each product has its own primary, chosen by the user among 4 palettes applied to a mini screen, without repeating earlier products (`docs/forja/paletas-usadas.md`).
+- `estilo-base.md`: table of the base, §9.0, the rule of the "done" marker and the checklist updated.
 
-### v2.9 (2026-11-23) — papéis, configurações em 3 níveis e página de IA
-- `padroes-ui.md` §9: papéis como conjuntos de permissão (uma pessoa, vários papéis; registro profissional libera o que a lei reserva); configurações em 3 níveis (plano → equipe → usuário) com limiares ajustáveis; perguntar cedo se o produto é de um cliente ou de muitos (multi-tenant desde a v1).
-- `padroes-ui.md` §10: features de IA numa página própria, uma linha por feature, com onde roda, guarda, quem aprova e onde liga/desliga; regras (nunca prescreve, estimado marcado e editável, aprovação humana, estatística em código).
+### v2.9 (2026-11-23) — roles, settings in 3 levels and an AI page
+- `padroes-ui.md` §9: roles as sets of permissions (one person, several roles; a professional registration unlocks what the law reserves); settings in 3 levels (plan → team → user) with adjustable thresholds; ask early whether the product is for one client or for many (multi-tenant from v1).
+- `padroes-ui.md` §10: AI features on a page of their own, one line per feature, with where it runs, the guard, who approves and where it turns on/off; rules (it never prescribes, an estimate is marked and editable, human approval, statistics in code).
 
-### v2.8 (2026-11-23) — padrões das bibliotecas na skill e pesquisa de flows
-- Novo `references/padroes-ui.md`: régua numérica, stepper; gráficos (linha de base pessoal, heatmap com Semanal/Mensal/Anual, anel com parciais, barras por período, barra empilhada); quadro "precisa de você · em andamento · feito"; estados de espera e de IA; microinterações por gesto; anatomia de componente com `data-slot` e `prompt.md`; o que não trazer.
-- `flows.md` §1: checklist de cobertura por categoria (entrada, núcleo, comunicação, pagamento, perfil, estados). Nova §1b obrigatória: antes de cada flow, 3–5 flows reais no Mobbin (Chrome do usuário, URL de busca de flows) e no Appllama; notas em `build/referencias_flows.py`; sticky "Referências" na página; comparar passos e ramos. Sem copiar telas.
-- SKILL.md: 4b e tabela de referências apontam para os dois.
+### v2.8 (2026-11-23) — the patterns of the libraries in the skill, and flow research
+- New `references/padroes-ui.md`: numeric ruler, stepper; charts (personal baseline, heatmap with Weekly/Monthly/Yearly, ring with partials, bars per period, stacked bar); the "needs you · in progress · done" board; waiting and AI states; microinteractions per gesture; anatomy of a component with `data-slot` and `prompt.md`; what not to bring.
+- `flows.md` §1: coverage checklist per category (entry, core, communication, payment, profile, states). New required §1b: before each flow, 3–5 real flows on Mobbin (the user's Chrome, flow search URL) and on Appllama; notes in `build/referencias_flows.py`; "References" sticky on the page; compare steps and branches. Without copying screens.
+- SKILL.md: 4b and the table of references point to both.
 
-### v2.7 (2026-11-23) — constância de UI e bibliotecas de referência
-- Feedback do usuário no Salles Squad: rótulos de botão quebrando em duas linhas e alinhados à esquerda; check verde na lista de exercícios e preto nas séries.
-- `estilo-base.md` §5: rótulo de botão centralizado e numa linha (empilhar ou encurtar quando não cabe, conferir em alemão); um marcador de "feito" só (tinta + check branco), verde só em status com texto. Checklist com o portão de botões no navegador.
-- Nova §11: o que pegar de libraries.dev, pro.beui.dev, uiarc.dev, bencho.dev, boardui.com, affectui.com, kobra.systems e ui.watermelon.sh.
-- `design-system.md`: README de componente com anatomia (partes nomeadas e `data-slot`).
+### v2.7 (2026-11-23) — UI constancy and reference libraries
+- User feedback in Salles Squad: button labels breaking onto two lines and left-aligned; green check in the exercise list and black in the sets.
+- `estilo-base.md` §5: button label centered and on one line (stack or shorten when it does not fit, check in German); a single "done" marker (ink + white check), green only in a status with text. Checklist with the button gate in the browser.
+- New §11: what to take from libraries.dev, pro.beui.dev, uiarc.dev, bencho.dev, boardui.com, affectui.com, kobra.systems and ui.watermelon.sh.
+- `design-system.md`: component README with anatomy (named parts and `data-slot`).
 
-### v2.6 (2026-11-23) — design system com craft
-- Novo `references/design-system.md` (craft-system/setup/sync de diego3g/craft, MIT): fundamentos por papel, regras de interação únicas, componentes com matriz de estados e índice; artifact do tipo Design System + instalado no canvas (`project/ds/…`, `designSystems`) + páginas "Design system" + `var(--token)` nas telas + auditoria de hex soltos.
-- SKILL.md: entregável 1b.
+### v2.6 (2026-11-23) — design system with craft
+- New `references/design-system.md` (craft-system/setup/sync from diego3g/craft, MIT): foundations per role, single interaction rules, components with a state matrix and an index; an artifact of the Design System type + installed in the canvas (`project/ds/…`, `designSystems`) + "Design system" pages + `var(--token)` in the screens + an audit of loose hex values.
+- SKILL.md: deliverable 1b.
 
-### v2.5 (2026-11-23) — app completo e flows
-- Novo `references/flows.md`: inventário de telas a partir do PRD (`build/inventario.py`), página do app completo (mobile e desktop), uma página por flow no padrão do AutoFolio (linhas: caminho principal, ramos/estados, alternativos; tela inteira por passo com o alvo marcado; sticky com ação → resultado, regra e falha; links de protótipo; perguntas no fim) e mapa de flows. Feature nova = página "<Feature> (aprovar)".
-- SKILL.md: entregável 4b; app completo e flows só no idioma-base.
-- O padrão visual do Salles Squad v3 (v2.3–v2.4) fica como padrão da Forja v2.
+### v2.5 (2026-11-23) — full app and flows
+- New `references/flows.md`: inventory of screens from the PRD (`build/inventario.py`), a page of the full app (mobile and desktop), one page per flow in the AutoFolio pattern (rows: main path, branches/states, alternatives; a whole screen per step with the target marked; a sticky with action → result, rule and failure; prototype links; questions at the end) and a flow map. A new feature = a "<Feature> (approve)" page.
+- SKILL.md: deliverable 4b; full app and flows only in the base language.
+- The visual standard of Salles Squad v3 (v2.3–v2.4) stays as the standard of Forja v2.
 
-### v2.4 (2026-11-23) — detalhes (Emil/Apple/Appllama), vidro de verdade, login
-- Feedback do usuário no Salles Squad v3 (nota 8): CTA preto dentro de cápsula com aro cinza, seleção de plano encostando na borda e cinza chapado, tab bar "branca" e não de vidro.
-- `estilo-base.md`: receita de vidro com aro de luz e conteúdo por trás; tab bar iOS 26 (ativo em pílula clara, rótulos); CTA sólido flutuando sozinho; nova §5 "Detalhes" (raio concêntrico, seleção inset, uma borda só, press, easing, tipo, números, plural, datas); nova §6 fluxo de entrada (boas-vindas → entrar → código); nova §8 pesquisa no Mobbin/Appllama antes da tela-chave; checklist ampliado.
-- SKILL.md: tela 6 passa a incluir o fluxo de entrada (6a–6c); §4.5 pede pesquisa antes e detalhes depois.
-- Fontes: emilkowalski/skills (emil-design-eng, apple-design, ui-cheatsheet; MIT), Appllama skills (MIT), Mobbin (padrões de Revolut e Lightyear, sem copiar).
+### v2.4 (2026-11-23) — details (Emil/Apple/Appllama), real glass, login
+- User feedback in Salles Squad v3 (score 8): a black CTA inside a capsule with a gray ring, the plan selection touching the edge and flat gray, a tab bar that was "white" and not glass.
+- `estilo-base.md`: glass recipe with a rim of light and content behind; iOS 26 tab bar (active in a light pill, labels); a solid CTA floating on its own; new §5 "Details" (concentric radius, inset selection, a single border, press, easing, type, numbers, plural, dates); new §6 entry flow (welcome → sign in → code); new §8 research on Mobbin/Appllama before the key screen; extended checklist.
+- SKILL.md: screen 6 now includes the entry flow (6a–6c); §4.5 asks for research before and details after.
+- Sources: emilkowalski/skills (emil-design-eng, apple-design, ui-cheatsheet; MIT), Appllama skills (MIT), Mobbin (patterns from Revolut and Lightyear, without copying).
 
-### v2.3 (2026-11-23) — base visual padrão: minimal nativo com vidro
-- Novo `references/estilo-base.md`: padrão de todo pacote, na linha do app novo do Claude (nov/2026), Revolut, Flighty e iOS 26. Fundo cinza frio quase branco, Inter/Geist na interface, serifa só em display, vidro obrigatório no cromo flutuante (topo, tab bar, barra de baixo, sheets, menus) e proibido no conteúdo, listas sem cartão por linha, número-herói por tela, ação primária em tinta.
-- Seção 4 reescrita: a variação entre produtos acontece dentro da base (acento, marca pequena, serifa de display, fotografia, número-herói, modo). Estilo fora da base só com pedido do usuário.
-- Proibidas fontes manuscritas (Caveat e afins): o usuário achou ilegível a nota manuscrita do Salles Squad v2. `slop_check.py` dá FAIL nelas e avisa vidro em conteúdo ou navegação sem vidro.
+### v2.3 (2026-11-23) — default visual base: native minimal with glass
+- New `references/estilo-base.md`: the default of every package, in the line of Claude's new app (Nov 2026), Revolut, Flighty and iOS 26. Cool gray, almost white background, Inter/Geist in the interface, serif only in display, glass required in the floating chrome (top, tab bar, bottom bar, sheets, menus) and forbidden in the content, lists without a card per row, a hero number per screen, primary action in ink.
+- Section 4 rewritten: the variation between products happens inside the base (accent, small mark, display serif, photography, hero number, mode). A style outside the base only on the user's request.
+- Handwritten fonts forbidden (Caveat and the like): the user found the handwritten note of Salles Squad v2 unreadable. `slop_check.py` gives FAIL on them and warns about glass in content or navigation without glass.
 
-### v2.2 (2026-11-22) — passe anti-slop
-- `references/anti-slop.md`: contrato de design (um acento, uma família de cinzas, escala de raios, um conjunto de ícones, um rótulo por ação, exceção só com porquê), catálogo do que é slop, regras de copy e de interface, metas e portão de 6 perguntas.
-- `scripts/slop_check.py`: contagens objetivas nos `.dc.html` (matizes, violeta, gradiente de lavagem, vidro, raios, emoji, rótulos, `...`, aspas, `transition: all`, foco, zoom, `img`, botão de ícone, campo sem rótulo, `onclick` em div, fade no scroll, palavras e frases de slop em EN/PT/DE, resíduo).
-- Seção 9 ganha o passe 4 (anti-slop) entre pior caso e auto-revisão; contrato no `design_brief.py`; `DESIGN.md`/`CLAUDE.md` do handoff levam o contrato e a revisão Vercel para o código.
-- Fontes: uizze anti-ui-slop (Apache-2.0), ThinkUI (só a ideia, reescrita), Taste Skill (MIT), Vercel Web Interface Guidelines (MIT), Emil Kowalski (MIT, já integrado).
-- Testado no Salles Squad v2: 193 artboards, 1 FAIL real ("Unlocks" no doc EN), corrigido; 7 WARN legítimos (shimmer do carregando e fundos das screenshots de loja).
+### v2.2 (2026-11-22) — anti-slop pass
+- `references/anti-slop.md`: design contract (one accent, one family of grays, a scale of radii, one set of icons, one label per action, an exception only with a reason), catalog of what slop is, rules of copy and of interface, targets and a gate of 6 questions.
+- `scripts/slop_check.py`: objective counts in the `.dc.html` files (hues, violet, wash gradient, glass, radii, emoji, labels, `...`, quotes, `transition: all`, focus, zoom, `img`, icon button, field without a label, `onclick` on a div, fade on scroll, slop words and phrases in EN/PT/DE, residue).
+- Section 9 gets pass 4 (anti-slop) between worst case and self-review; the contract in `design_brief.py`; the `DESIGN.md`/`CLAUDE.md` of the handoff carry the contract and the Vercel review for the code.
+- Sources: uizze anti-ui-slop (Apache-2.0), ThinkUI (only the idea, rewritten), Taste Skill (MIT), Vercel Web Interface Guidelines (MIT), Emil Kowalski (MIT, already integrated).
+- Tested on Salles Squad v2: 193 artboards, 1 real FAIL ("Unlocks" in the EN doc), fixed; 7 legitimate WARN (the shimmer of loading and the backgrounds of the store screenshots).
 
-### v2.1.1 (2026-11-22) — aprendido no Salles Squad v2
-- Imagens do Codex publicadas como assets do canvas (`/_blob/<id>`), com o mapa em `build/img_blobs.json`. Imagem solta em `project/img/` não aparece.
-- Nomes das ferramentas de artifact do servidor `claude-artifacts` (`create_from_type`, `publish_files` em modo patch, `upload_asset`).
-- O Codex do Mac do usuário está sempre autorizado. O `device_bash` remoto é uma VM Linux e não chega nele: use device-auth na nuvem.
-- Nota de layout: rótulos com `nowrap` em tabelas de 390 px.
+### v2.1.1 (2026-11-22) — learned in Salles Squad v2
+- Codex images published as assets of the canvas (`/_blob/<id>`), with the map in `build/img_blobs.json`. A loose image in `project/img/` does not show up.
+- Names of the artifact tools of the `claude-artifacts` server (`create_from_type`, `publish_files` in patch mode, `upload_asset`).
+- The Codex on the user's Mac is always authorized. The remote `device_bash` is a Linux VM and does not reach it: use device-auth in the cloud.
+- Layout note: labels with `nowrap` in 390 px tables.
 
 ## v2.1 (2026-11-22)
 
-- **Imagens com o Codex CLI** (seção 4.6): fotos, cenas e modelos 3D gerados com a geração de imagem do Codex do usuário, no lugar de silhuetas e placeholders. Script `scripts/gen_images.py` e `references/imagens-codex.md` com rotas (Mac, nuvem com `codex login --device-auth`, espaço reservado), prompts e regras.
+- **Images with the Codex CLI** (section 4.6): photos, scenes and 3D models generated with the image generation of the user's Codex, in place of silhouettes and placeholders. Script `scripts/gen_images.py` and `references/imagens-codex.md` with routes (Mac, cloud with `codex login --device-auth`, placeholder), prompts and rules.
 
 ## v2 (2026-11-22)
 
-A v2 parte da v1 e acrescenta etapas antes das telas (produto e nome), durante (direções e estados) e depois (qualidade, lançamento e handoff). Nada da v1 foi removido.
+v2 starts from v1 and adds stages before the screens (product and name), during (directions and states) and after (quality, launch and handoff). Nothing from v1 was removed.
 
-**Antes das telas**
+**Before the screens**
 
-- **0.1 Produto**: skill `produto` em modo rápido. Dor com evidência, ICP, aha e evento de ativação, preço, retenção, canal, hipótese mais arriscada e veredito Construir, Ajustar ou Parar.
-- **0.2 Nome**: skill `nome` em modo rápido. Torneio, checagem em PT/DE/EN e sinal de disponibilidade; top 3 no overview.
-- **Checagem por outro agente**: um subagente confere cada afirmação de pesquisa na fonte antes do conteúdo.
+- **0.1 Product**: the `produto` skill in quick mode. Pain with evidence, ICP, aha and activation event, price, retention, channel, riskiest hypothesis and the verdict Build, Adjust or Stop.
+- **0.2 Name**: the `nome` skill in quick mode. Tournament, check in PT/DE/EN and availability signal; top 3 in the overview.
+- **Check by another agent**: a subagent verifies each research claim at the source before the content.
 
 **Design**
 
-- `design_brief.py` (formato DESIGN.md do craft) junto da direção de arte.
-- **4.5 Três direções da tela-chave** em eixos de estrutura, com protótipo e seletor (prototype do Emil Kowalski) e parada para escolha.
-- Coreografia de motion: papéis, escalonamento que encolhe, uma entrada por contêiner, saídas mais curtas.
-- Base mobile-native no kit de CSS.
+- `design_brief.py` (the DESIGN.md format of craft) together with the art direction.
+- **4.5 Three directions of the key screen** on axes of structure, with a prototype and a picker (Emil Kowalski's prototype) and a stop for the choice.
+- Motion choreography: roles, a stagger that shrinks, one entrance per container, shorter exits.
+- Mobile-native base in the CSS kit.
 
-**Telas**
+**Screens**
 
-- Tela 6 vira **onboarding ativo** e tela 7 vira **upgrade no limite**.
-- **Página Estados** com catálogo por tela e **pior caso** da lista.
+- Screen 6 becomes **active onboarding** and screen 7 becomes **upgrade at the limit**.
+- **States page** with a catalog per screen and the **worst case** of the list.
 
-**Conteúdo**
+**Content**
 
-- Taxa de ativação nos objetivos do PRD; canal principal e 10 primeiros pagantes no PRD e no slide 8.
-- Opção de stack Expo + Expo UI para app de consumo mobile-first.
-- Evento de ativação e de upgrade no ARD.
+- Activation rate in the goals of the PRD; main channel and first 10 paying customers in the PRD and on slide 8.
+- Stack option Expo + Expo UI for a mobile-first consumer app.
+- Activation and upgrade events in the ARD.
 
-**Verificação**
+**Verification**
 
-- Passes em ordem: simplificar, gridlines, pior caso, auto-revisão por grupos.
+- Passes in order: simplify, gridlines, worst case, self-review by groups.
 
-**Depois dos portões**
+**After the gates**
 
-- **Página Lançamento**: 6 screenshots de App Store e storyboard do teaser (`teaser.json` para a skill `ads-video`).
-- **Handoff**: `DESIGN.md`, `PRD.md` e `CLAUDE.md` para o Claude Code.
-- Regras novas a partir das correções do usuário, propostas como edição da skill.
+- **Launch page**: 6 App Store screenshots and the storyboard of the teaser (`teaser.json` for the `ads-video` skill).
+- **Handoff**: `DESIGN.md`, `PRD.md` and `CLAUDE.md` for Claude Code.
+- New rules from the user's corrections, proposed as an edit of the skill.
 
-**Arquivos novos**: `references/estados-e-qualidade.md`, `references/lancamento-e-handoff.md`.
+**New files**: `references/estados-e-qualidade.md`, `references/lancamento-e-handoff.md`.
 
-**Fontes**: [craft](https://github.com/diego3g/craft), [emilkowalski/skills](https://github.com/emilkowalski/skills), [gridlines](https://github.com/pritamux/gridlines), [impeccable](https://github.com/pbakaus/impeccable), [revenue-centric-design](https://github.com/heliocosta-dev/revenue-centric-design) e o [levantamento dos salvos do X](../referencias/2026-11-skills-salvas-no-x.md).
+**Sources**: [craft](https://github.com/diego3g/craft), [emilkowalski/skills](https://github.com/emilkowalski/skills), [gridlines](https://github.com/pritamux/gridlines), [impeccable](https://github.com/pbakaus/impeccable), [revenue-centric-design](https://github.com/heliocosta-dev/revenue-centric-design) and the [survey of the X bookmarks](../referencias/2026-11-skills-salvas-no-x.md) (in Portuguese).
 
 ## v1 (2026-10-20)
 
-A Forja que gerou mais de 30 pacotes: pesquisa, 9 + 9 telas com motion, doc A4 em 6 seções, pitch de 14 slides, EN · PT · DE, direção de arte própria por produto, subagente por produto, portão do pitch e atualização no mesmo link. Congelada em `skills/design/forja-v1/` e na commit `64941bb`.
+The Forja that generated more than 30 packages: research, 9 + 9 screens with motion, A4 doc in 6 sections, 14-slide pitch, EN · PT · DE, its own art direction per product, a subagent per product, the pitch gate and updating at the same link. Frozen in `skills/design/forja-v1/` (in Portuguese) and at commit `64941bb`.
 
-## Snapshot do claude.ai
+## Snapshot from claude.ai
 
-A cópia da Forja que estava salva na conta do claude.ai antes da v2 (mais simples que a v1 do repositório, com as edições de 22/11 vindas de craft, emilkowalski/skills e gridlines) está em [`snapshots/forja-claude-ai-2026-11-22.SKILL.md`](./snapshots/forja-claude-ai-2026-11-22.SKILL.md).
+The copy of Forja that was saved in the claude.ai account before v2 (simpler than the v1 of the repository, with the edits of Nov 22 coming from craft, emilkowalski/skills and gridlines) is in [`snapshots/forja-claude-ai-2026-11-22.SKILL.md`](./snapshots/forja-claude-ai-2026-11-22.SKILL.md) (in Portuguese, kept as it was).
 
-## Como voltar para a v1
+## How to go back to v1
 
-- **No chat**: diga "usa a Forja v1". A skill `forja-v1` existe ao lado da `forja`.
-- **No claude.ai**: a skill `forja-v1` fica salva na sua conta junto da `forja`. Para voltar de vez, troque o conteúdo da `forja` pelo SKILL.md de `skills/design/forja-v1/`.
-- **No repositório**: `git checkout 64941bb -- skills/design/forja` restaura a pasta da v1 no lugar da v2. Para ter uma tag: `git tag forja-v1.0 64941bb && git push origin forja-v1.0`.
-- **Instalação via skills.sh**: `npx skills@latest add CarlosZiegler/zietec-skills --skill forja-v1`.
+- **In the chat**: say "use Forja v1". The `forja-v1` skill exists next to `forja`.
+- **On claude.ai**: the `forja-v1` skill stays saved in your account next to `forja`. To go back for good, replace the content of `forja` with the SKILL.md of `skills/design/forja-v1/`.
+- **In the repository**: `git checkout 64941bb -- skills/design/forja` restores the v1 folder in place of v2. To have a tag: `git tag forja-v1.0 64941bb && git push origin forja-v1.0`.
+- **Install via skills.sh**: `npx skills@latest add CarlosZiegler/zietec-skills --skill forja-v1`.
