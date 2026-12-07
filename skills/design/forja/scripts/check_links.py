@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Forja · checa links, seletor de idioma, <html lang> e sobras de idioma num project/ com vários idiomas.
 # uso: python3 check_links.py <pasta project> [--langs en,pt,de] [--screen-base en] [--doc-base pt]
-#                                             [--doc-pages build/doc_pages.json] [--estrito 1]
+#                                             [--doc-pages build/doc_pages.json] [--strict 1]
 # --langs       os idiomas do pacote, na ordem do seletor (padrão en,pt,de). Qualquer conjunto: pt,en,es · en,fr …
 # --screen-base idioma das telas sem sufixo (padrão: o primeiro de --langs)
 # --doc-base    idioma do doc e do pitch sem sufixo (padrão: pt se estiver em --langs, senão o primeiro)
@@ -13,10 +13,10 @@
 # doc tem contagem de páginas diferente por idioma (o seletor leva ao início da mesma seção, não à mesma página).
 # Prefixos reservados: Main, M- e D- (telas-amostra mobile e desktop) existem em TODOS os idiomas do pacote e levam o
 # seletor. Uma prancha de um idioma só não usa esses prefixos (tema escuro: E-Escuro-…, não D-…); se precisar usar,
-# leva data-um-idioma na raiz e fica só com os links conferidos.
+# leva data-single-language na raiz e fica só com os links conferidos.
 # Pranchas fora da convenção (app completo, flows, estados) têm os links conferidos; a que traz o seletor de idioma
 # tem o seletor conferido também (um atual, e cada idioma levando a <nome>-<IDIOMA>.dc.html), desde a v2.17. As que
-# existem num idioma só são contadas à parte; com --estrito 1 viram falha.
+# existem num idioma só são contadas à parte; com --strict 1 viram falha.
 # O resumo separa: "na convenção" (nome reservado), "fora da convenção com seletor" e "um idioma só".
 # Antes da v2.16 os idiomas eram fixos em EN · PT · DE e todo pacote com outro conjunto precisava de uma cópia local.
 import os, re, sys, json
@@ -27,7 +27,7 @@ opt = dict(zip(args[1::2], args[2::2])) if len(args) > 1 else {}
 LANGS = [x.strip().lower() for x in opt.get("--langs", "en,pt,de").split(",") if x.strip()]
 SB = opt.get("--screen-base", LANGS[0]).lower()
 DB = opt.get("--doc-base", "pt" if "pt" in LANGS else LANGS[0]).lower()
-ESTRITO = opt.get("--estrito", "0") == "1"
+ESTRITO = opt.get("--strict", "0") == "1"
 docp = json.load(open(opt["--doc-pages"])) if "--doc-pages" in opt else None
 for b, nome in ((SB, "--screen-base"), (DB, "--doc-base")):
     if b not in LANGS:
@@ -100,7 +100,7 @@ for f in files:
         if h not in FS:
             problems.append((f, "link quebrado → " + h))
     nav = NAV.search(s)
-    if kind == "screen" and not nav and "data-um-idioma" in s:
+    if kind == "screen" and not nav and "data-single-language" in s:
         kind = None   # prancha de um idioma só com nome reservado, declarada
     if not kind and nav and len(LANGS) > 1:
         # fora da convenção de nomes, mas com seletor: vale a mesma regra de nome (<base>[-IDIOMA].dc.html)
@@ -121,7 +121,7 @@ for f in files:
         if len(LANGS) > 1:   # pacote de um idioma só não tem seletor
             problems.append((f, "sem seletor " + " · ".join(x.upper() for x in LANGS)
                              + " (Main, M- e D- são nomes reservados para telas que existem em todos os idiomas: "
-                               "prancha de um idioma só usa outro prefixo ou leva data-um-idioma na raiz)"))
+                               "prancha de um idioma só usa outro prefixo ou leva data-single-language na raiz)"))
     else:
         if nav.group(1).count('aria-current="true"') != 1:
             problems.append((f, "seletor sem exatamente 1 aria-current"))

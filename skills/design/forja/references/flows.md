@@ -6,9 +6,9 @@ Também vale **sempre que o usuário trouxer uma feature nova** num pacote exist
 
 ## 1. Inventário de telas (antes de desenhar)
 
-O inventário segue as **superfícies escolhidas no pré-voo** (app completo mobile + web, só web, só mobile; `preflight-e-escopo.md` §3). Superfície fora do escopo aparece no inventário como "não se aplica, por escolha do usuário".
+O inventário segue as **superfícies escolhidas no pré-voo** (app completo mobile + web, só web, só mobile; `preflight-and-scope.md` §3). Superfície fora do escopo aparece no inventário como "não se aplica, por escolha do usuário".
 
-Gere `build/inventario.py` a partir do PRD (user stories + RF), uma linha por tela:
+Gere `build/inventory.py` a partir do PRD (user stories + RF), uma linha por tela:
 
 ```python
 TELAS = [
@@ -37,16 +37,16 @@ FLOWS = [
 
 ## 1b. Pesquisa de flow no Mobbin e no Appllama (obrigatória antes de desenhar cada flow)
 
-O visual vem do `estilo-base.md`; a **estrutura** do flow (quantos passos, onde ficam os ramos, como erra e como desfaz) vem de apps reais. Para cada flow do inventário que tenha um equivalente conhecido (entrar, criar conta, onboarding, conversa, checkout, assinatura, filtro, editar perfil, enviar arquivo, compartilhar, convidar…):
+O visual vem do `base-style.md`; a **estrutura** do flow (quantos passos, onde ficam os ramos, como erra e como desfaz) vem de apps reais. Para cada flow do inventário que tenha um equivalente conhecido (entrar, criar conta, onboarding, conversa, checkout, assinatura, filtro, editar perfil, enviar arquivo, compartilhar, convidar…):
 
-1. **Mobbin, no Chrome do usuário**, só se o pré-voo marcou `mobbin=ok` (`preflight-e-escopo.md`; senão, a alternativa que o usuário escolheu, ou pule se ele mandou pular). **Quem pesquisa é o orquestrador**, antes de delegar: o subagente não tem o Chrome do usuário (no Empore a pesquisa ficou por fazer por isso). Use o menu *Flows* ou a busca de flows, em iOS e, se houver painel, Web. URL que funciona: `https://mobbin.com/search/apps/ios?content_type=flows&sort=trending&filter=flowActions.<Ação>`, com a ação escrita como no menu (ex.: `Chatting+%26+Sending+Messages`, `Creating+Account`, `Filtering+%26+Sorting`, `Editing+Profile`). Cada resultado mostra a sequência de telas e o número de passos.
+1. **Mobbin, no Chrome do usuário**, só se o pré-voo marcou `mobbin=ok` (`preflight-and-scope.md`; senão, a alternativa que o usuário escolheu, ou pule se ele mandou pular). **Quem pesquisa é o orquestrador**, antes de delegar: o subagente não tem o Chrome do usuário (no Empore a pesquisa ficou por fazer por isso). Use o menu *Flows* ou a busca de flows, em iOS e, se houver painel, Web. URL que funciona: `https://mobbin.com/search/apps/ios?content_type=flows&sort=trending&filter=flowActions.<Ação>`, com a ação escrita como no menu (ex.: `Chatting+%26+Sending+Messages`, `Creating+Account`, `Filtering+%26+Sorting`, `Editing+Profile`). Cada resultado mostra a sequência de telas e o número de passos.
 2. Escolha **3 a 5 flows**: 1–2 da mesma categoria do produto e 2–3 de referência de qualidade (Revolut, Airbnb, Flighty, Linear, o app do Claude…).
 3. **Appllama**, quando o MCP estiver conectado: 20–30 telas da categoria para os estados (vazio, erro, carregando) que o Mobbin mostra pouco.
-4. Anote em `build/referencias_flows.py`, por flow: `app · nº de passos · onde está a ação principal · como trata erro e vazio · como desfaz/confirma · o que pegar · o que evitar`. Só o padrão: **não** copie pixels, textos, marcas nem coloque capturas de outros apps no canvas.
+4. Anote em `build/flow_references.py`, por flow: `app · nº de passos · onde está a ação principal · como trata erro e vazio · como desfaz/confirma · o que pegar · o que evitar`. Só o padrão: **não** copie pixels, textos, marcas nem coloque capturas de outros apps no canvas.
 5. Na página do flow, o primeiro sticky da linha principal diz em 2–3 linhas "Referências: <app> faz em N passos, com X; pegamos Y; evitamos Z".
 6. Compare: se o nosso flow tem o dobro de passos das referências, corte; se elas têm um ramo que o nosso não tem (desfazer, rascunho, offline), acrescente.
 
-Sem Chrome nem Appllama, ou com a pesquisa pulada pelo usuário, diga isso numa linha no relatório e siga com os padrões do `estilo-base.md` §6 e do `padroes-ui.md`. A pesquisa nunca some em silêncio.
+Sem Chrome nem Appllama, ou com a pesquisa pulada pelo usuário, diga isso numa linha no relatório e siga com os padrões do `base-style.md` §6 e do `ui-patterns.md`. A pesquisa nunca some em silêncio.
 
 ## 2. Páginas no canvas
 
@@ -66,7 +66,7 @@ As 9 telas em EN · PT · DE continuam nas páginas Mobile/Desktop do pacote. As
   2. **Ramos e estados** (erro, vazio, offline, limite do plano, permissão negada, confiança baixa da IA…);
   3. **Caminhos alternativos** (outra entrada, desfazer, editar depois, outro papel).
 - **Cada passo é uma tela inteira** (390×844 ou 1440×…), com o elemento tocado em destaque sutil (anel de 2 px no acento + selo numerado "1" no canto do alvo) e título de board `✓ F3·P4 · Registrar série`.
-- **Embaixo de cada tela, um sticky** (`w` igual à tela, ≥ 160 px abaixo) com: **ação** → **resultado**; regra de negócio (RN/RF do PRD) e a **lei** que vale ali, se houver (L-03); o que acontece se falhar; tempo esperado. Em toda ação assíncrona (salvar, enviar, pagar, sincronizar), o padrão escolhido com o nome do glossário e a verificação ("Optimistic UI: marca na hora; se o servidor recusar, volta e avisa", `glossario-craft.md`). As **notas de dev** do passo vêm das lentes da feature: `lentes.py "<o que o passo faz>" --formato nota` (right-word), uma linha por lente que vale ali (ex.: "Idempotency: Idempotency-Key por tentativa"). Frases curtas.
+- **Embaixo de cada tela, um sticky** (`w` igual à tela, ≥ 160 px abaixo) com: **ação** → **resultado**; regra de negócio (RN/RF do PRD) e a **lei** que vale ali, se houver (L-03); o que acontece se falhar; tempo esperado. Em toda ação assíncrona (salvar, enviar, pagar, sincronizar), o padrão escolhido com o nome do glossário e a verificação ("Optimistic UI: marca na hora; se o servidor recusar, volta e avisa", `craft-glossary.md`). As **notas de dev** do passo vêm das lentes da feature: `lentes.py "<o que o passo faz>" --formato nota` (right-word), uma linha por lente que vale ali (ex.: "Idempotency: Idempotency-Key por tentativa"). Frases curtas.
 - **Setas entre passos**: nota `kind: arrow` não é sua; use a ordem + o selo e, nas telas, **links de protótipo** (`<a href="F3-P5.dc.html">`) no elemento tocado, para que `#play-F3-P1` toque o flow inteiro.
 - **Sheets, teclados, permissões do sistema e toasts** viram passos próprios (o estado com a folha aberta), não uma nota.
 - **No fim da linha principal**, um sticky "Perguntas para você" com as decisões em aberto do flow.

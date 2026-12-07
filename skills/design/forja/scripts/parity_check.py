@@ -12,13 +12,13 @@
 #   obrigatório, decisão do usuário ou registrada) · fora do canvas · em aberto (pergunta para o usuário) · faltando.
 # O mapa vira página "Paridade <antiga> → <nova>" no canvas Produto (tabela com link de cada prancha) e resumo no deck.
 #
-# --comparadas (v3.1): a prancha ter destino não prova que ela continua boa. Com esta opção, toda prancha "mantida",
+# --compared (v3.1): a prancha ter destino não prova que ela continua boa. Com esta opção, toda prancha "mantida",
 #    "trazida de volta" ou "equivalente" precisa do campo `comparada` no mapa, com o resultado da comparação 1:1 do print
-#    antigo com o novo (versoes-e-paridade.md §3): "igual", "pedida: <qual pedido>", "melhoria: <porquê>" ou
+#    antigo com o novo (versions-and-parity.md §3): "igual", "pedida: <qual pedido>", "melhoria: <porquê>" ou
 #    "perda corrigida: <o que voltou>"; "fora da amostra" para as que não foram comparadas num pacote grande (o gate
 #    conta quantas). Campo vazio, "perda" sem "corrigida" ou resultado sem porquê é FAIL.
 #
-# Uso: python3 scripts/parity_check.py --old <proj_v2> <proj_v3> ... --new <proj_v4> ... --map state/paridade.json [--comparadas]
+# Uso: python3 scripts/parity_check.py --old <proj_v2> <proj_v3> ... --new <proj_v4> ... --map state/parity.json [--compared]
 import os, re, sys, json
 
 OK = ["mantida", "trazida de volta", "equivalente", "incorporada na doc", "mudou de canvas", "descontinuada",
@@ -52,9 +52,9 @@ def norm(n):
 
 def main():
     a = sys.argv[1:]
-    comparadas = "--comparadas" in a
+    comparadas = "--compared" in a
     if comparadas:
-        a.remove("--comparadas")
+        a.remove("--compared")
     def take(flag):
         if flag not in a:
             return []
@@ -62,7 +62,7 @@ def main():
         while j < len(a) and not a[j].startswith("--"):
             j += 1
         v = a[i + 1:j]; del a[i:j]; return v
-    old, new, mp = take("--old"), take("--new"), (take("--map") or ["state/paridade.json"])[0]
+    old, new, mp = take("--old"), take("--new"), (take("--map") or ["state/parity.json"])[0]
     O, N = boards(old), boards(new)
     nfiles = {v["arquivo"] for v in N.values()}
     nnorm = {norm(v["arquivo"]): v["arquivo"] for v in N.values()}

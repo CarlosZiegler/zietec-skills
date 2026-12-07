@@ -5,7 +5,7 @@
 #   cover corta      imagem com object-fit: cover cuja proporção (caixa de conteúdo, sem borda) difere > 3 % da imagem:
 #                    corta as laterais ou o topo da tela fotografada. Ajuste a altura da caixa à proporção do print.
 #   cortada          imagem recortada por um ancestral com overflow ≠ visible
-#   sobrepõe         duas imagens que se cruzam (celulares encavalados). Se a sobreposição for de propósito, data-sobrepoe.
+#   sobrepõe         duas imagens que se cruzam (celulares encavalados). Se a sobreposição for de propósito, data-overlays.
 #   saindo do slide  imagem fora de 1920×1080
 # E grava um PNG por slide em --shots para olhar (o gate não substitui olhar cada slide).
 # Uso: python3 scripts/deck_check.py <pasta com project/deck.json> [--blobs blobs.json (id→arquivo local)] [--shots /tmp/deck] [ids...]
@@ -20,7 +20,7 @@ JS = r"""() => { const out = []; const ims = [...document.querySelectorAll('sect
      if (a.left < r.left - 1 || a.right > r.right + 1 || a.top < r.top - 1 || a.bottom > r.bottom + 1) { out.push('cortada: ' + n); break; } } }
    if (cs.objectFit == 'cover' && e.naturalWidth) { const bw = parseFloat(cs.borderLeftWidth) * 2, bh = parseFloat(cs.borderTopWidth) * 2;
      const rn = e.naturalWidth / e.naturalHeight, rb = (a.width - bw) / (a.height - bh); if (Math.abs(rn / rb - 1) > 0.03) out.push('cover corta: ' + n + ' ' + rn.toFixed(2) + ' vs ' + rb.toFixed(2)); }
-   for (let j = i + 1; j < ims.length; j++) { const [f, b] = ims[j]; if (e.closest('[data-sobrepoe]') || f.closest('[data-sobrepoe]')) continue;
+   for (let j = i + 1; j < ims.length; j++) { const [f, b] = ims[j]; if (e.closest('[data-overlays]') || f.closest('[data-overlays]')) continue;
      const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
      if (ox > 4 && oy > 4) out.push('sobrepõe: ' + n + ' × ' + (f.alt || f.src.slice(-12))); } }
  return [...new Set(out)]; }"""

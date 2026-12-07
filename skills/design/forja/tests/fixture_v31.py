@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Forja · produtos de teste da v3.1, cada um na sua pasta:
 
-  gosto/         build/gosto.md com 5 blocos bons; um com um defeito de cada tipo; um opcoes.py com o bloco numa string
+  gosto/         build/taste.md com 5 blocos bons; um com um defeito de cada tipo; um options.py com o bloco numa string
   mesa/          5 opções de design em HTML, uma delas mais alta, para o seletor com mesa
   par31/         duas versões de um canvas e o mapa de paridade, para a comparação 1:1
   terceiros/     uma origem git local com um commit fora e outro dentro do caminho vigiado, e o registro
@@ -55,7 +55,7 @@ Rules:  - Primária #FF5A3C só em blocos; texto em #101418
 Swaps:  nenhuma
 Avoid:  tudo
 """)
-w("gosto/opcoes.py", '''OPCOES = [
+w("gosto/options.py", '''OPCOES = [
     dict(nome="Coral e tinta", familia="vibrante", gosto="""
         Feels:  quente e direto; coral em blocos
         Rules:  - Primária #FF5A3C só em blocos; texto em #101418
@@ -87,16 +87,16 @@ linhas[2]["comparada"] = "perda corrigida: a foto do hero voltou"
 w("par31/state/bom.json", json.dumps(linhas, ensure_ascii=False, indent=1))
 
 # opções em peças: duas opções com um defeito de cada tipo (v3.2)
-S = lambda pid, nome, corpo: f'<section data-peca="{pid}" data-peca-nome="{nome}">{corpo}</section>'
+S = lambda pid, nome, corpo: f'<section data-piece="{pid}" data-piece-name="{nome}">{corpo}</section>'
 OKP = lambda pid, nome: S(pid, nome, "<div><b>Jiboia</b><small>Sala, a cada 7 dias</small><span>250 ml</span></div>")
 RUIM = "".join([
     OKP("tela", "Tela-chave · Hoje, com as regas do dia"),
     S("paleta", "paleta", "<div><i></i><i></i><span>#157A43 ação primária</span></div>"),
     S("tipo", "Fontes e escala · do número ao apoio", "<b>Aa</b>"),
-    S("acoes", "Botões · regar e adiar", '<div><button data-estado="repouso">Button</button><button>Regar agora</button><span>Adiar para amanhã</span></div>'),
-    S("campos", "Campos · nome e quantidade", '<div data-estado="vazio"><span>Nome da planta</span></div><div data-estado="foco"><span>Jiboia da sala</span></div><div data-estado="erro"><span>Informe ao menos 20 ml</span></div>'),
-    S("selecao", "Seleção · período e cômodo", '<div><button data-estado="selecionado">Hoje</button><button data-estado="repouso">Semana</button><span>Mês</span></div>'),
-    S("lista", "Lista · planta a regar e regada", '<div data-estado="repouso"><b>Jiboia</b><small>Sala</small></div><div data-estado="concluido"><b>Costela-de-adão</b><small>Regada</small></div>'),
+    S("acoes", "Botões · regar e adiar", '<div><button data-state="repouso">Button</button><button>Regar agora</button><span>Adiar para amanhã</span></div>'),
+    S("campos", "Campos · nome e quantidade", '<div data-state="vazio"><span>Nome da planta</span></div><div data-state="foco"><span>Jiboia da sala</span></div><div data-state="erro"><span>Informe ao menos 20 ml</span></div>'),
+    S("selecao", "Seleção · período e cômodo", '<div><button data-state="selecionado">Hoje</button><button data-state="repouso">Semana</button><span>Mês</span></div>'),
+    S("lista", "Lista · planta a regar e regada", '<div data-state="repouso"><b>Jiboia</b><small>Sala</small></div><div data-state="concluido"><b>Costela-de-adão</b><small>Regada</small></div>'),
     S("cartao", "Cartão de dado · regas de hoje", '<div><b>3</b><small>regas de hoje</small><img src="https://placehold.co/80x80"></div>'),
     S("navegacao", "Navegação · topo e barra de abas", '<nav><a href="#hoje">Hoje</a><a href="#plantas">Plantas</a><a href="#ajustes">Ajustes</a></nav>'),
 ])

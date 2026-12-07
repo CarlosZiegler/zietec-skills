@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Forja · produto de teste para os gates. Gera um project/ pequeno com pranchas boas e pranchas com defeitos
-plantados, e um build/leis.py com uma lei boa e uma ruim. tests/rodar.sh roda os gates e confere que cada
+plantados, e um build/laws.py com uma lei boa e uma ruim. tests/rodar.sh roda os gates e confere que cada
 defeito plantado aparece e que as pranchas boas passam.
 
 Uso: python3 tests/fixture.py <pasta>   (cria <pasta>/project e <pasta>/build)
@@ -192,9 +192,9 @@ def main(out):
         CANVAS["order"].append(name)
         x[pg] += w + 80
     json.dump(CANVAS, open(os.path.join(proj, "canvas.json"), "w"), ensure_ascii=False, indent=1)
-    open(os.path.join(out, "build", "leis.py"), "w", encoding="utf-8").write(LEIS)
+    open(os.path.join(out, "build", "laws.py"), "w", encoding="utf-8").write(LEIS)
     os.makedirs(os.path.join(out, "state"), exist_ok=True)
-    open(os.path.join(out, "state", "nao_traduzir.txt"), "w", encoding="utf-8").write("# não se traduz\nChurchDesk\nDSGVO\nMaria Fernanda de Albuquerque\n")
+    open(os.path.join(out, "state", "do_not_translate.txt"), "w", encoding="utf-8").write("# não se traduz\nChurchDesk\nDSGVO\nMaria Fernanda de Albuquerque\n")
     print("fixture em", out)
 
 

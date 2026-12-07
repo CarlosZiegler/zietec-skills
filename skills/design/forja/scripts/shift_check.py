@@ -26,12 +26,12 @@ Sai com código 1 se houver FAIL.
 """
 import argparse, json, os, re, sys
 _S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _S)
-import prototipo as PR
+import prototype as PR
 import preview as P
 sys.path.remove(_S); sys.path.append(_S)   # a pasta da skill volta para o fim do caminho de importação
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LAYER = '[role="dialog"],[role="menu"],[role="listbox"],[role="tooltip"],[role="alertdialog"],.sheet,.dlg,.sysdlg,.toast,.menu,.popover,.drawer,.scrim,[data-camada]'
+LAYER = '[role="dialog"],[role="menu"],[role="listbox"],[role="tooltip"],[role="alertdialog"],.sheet,.dlg,.sysdlg,.toast,.menu,.popover,.drawer,.scrim,[data-layer]'
 
 BOOT = r"""
 window.__errs = []; window.__shifts = []; window.__nav = null;
@@ -110,12 +110,12 @@ def main():
     ap.add_argument("--wait", type=int, default=3000)
     ap.add_argument("--max-controls", type=int, default=30)
     ap.add_argument("--json", default="")
-    ap.add_argument("--parte", default="", help="i/n: mede só a fatia i de n (rode as n fatias em paralelo; 400 pranchas levam mais de 8 min numa só)")
+    ap.add_argument("--part", default="", help="i/n: mede só a fatia i de n (rode as n fatias em paralelo; 400 pranchas levam mais de 8 min numa só)")
     a = ap.parse_args()
     boards, _, order = PR.load(a.projects, a.only, "", "")
     total = len(order)
-    if a.parte:
-        i, n = (int(x) for x in a.parte.split("/"))
+    if a.part:
+        i, n = (int(x) for x in a.part.split("/"))
         order = order[i - 1::n]
         print(f"shift_check · parte {i}/{n}: {len(order)} de {total} pranchas (o gate só vale com as {n} partes rodadas)")
     fams, vistos = None, {}
@@ -126,7 +126,7 @@ def main():
     fonts = PR.fonts_css(a.fonts) if a.fonts else ""
     runtime = open(os.path.join(HERE, "forja_runtime.js"), encoding="utf-8").read()
     finds = []
-    tmp = f"/tmp/forja_shift_{os.getpid()}.html"   # um por processo: as fatias de --parte rodam em paralelo
+    tmp = f"/tmp/forja_shift_{os.getpid()}.html"   # um por processo: as fatias de --part rodam em paralelo
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         exe = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None

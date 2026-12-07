@@ -2,7 +2,7 @@
 """Gera as imagens de um pacote Forja com o Codex CLI do usuário (geração de imagem nativa do Codex).
 
 Uso:
-    python3 gen_images.py build/imagens/prompts.json build/imagens [--only hero,onboarding] [--max-width 1600]
+    python3 gen_images.py build/images/prompts.json build/images [--only hero,onboarding] [--max-width 1600]
 
 prompts.json:
 {

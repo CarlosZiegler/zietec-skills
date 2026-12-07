@@ -7,13 +7,13 @@
 # Uso: python3 scripts/prints.py <canvas>=<pasta project> [...] [--out prints] [--fonts build/fonts] [--blobs blobmap.json] [--only regex]
 #      ex.: prints.py app=app/project painel=painel/project --out prints
 #
-# --fluxos build/cenarios.py (v2.17): o material da avaliação às cegas. Em vez de todas as pranchas, fotografa os passos
-# de cada fluxo de FLUXOS, na ordem, em <out>/<id do fluxo>/01.png … NN.png, com um TAREFA.md por fluxo (quem é e a
-# tarefa, sem nome de botão) e um README.md com a tabela. É a MESMA lista que o coerencia_check.py confere: avaliação e
+# --flows build/scenarios.py (v2.17): o material da avaliação às cegas. Em vez de todas as pranchas, fotografa os passos
+# de cada fluxo de FLUXOS, na ordem, em <out>/<id do fluxo>/01.png … NN.png, com um TASK.md por fluxo (quem é e a
+# tarefa, sem nome de botão) e um README.md com a tabela. É a MESMA lista que o coherence_check.py confere: avaliação e
 # gate leem a mesma coisa. Todos os passos viram print (não há corte por quantidade). Só as pastas de fluxo são
-# refeitas: o AVALIACAO.md de quem avaliou fica onde está. --antes guarda os prints anteriores em <out>/antes/ (para
+# refeitas: o EVALUATION.md de quem avaliou fica onde está. --before guarda os prints anteriores em <out>/antes/ (para
 # o antes e depois da correção); --so <id,id> refaz só alguns fluxos.
-#      ex.: prints.py app=app/project --fluxos build/cenarios.py --out out/avaliacao-app --fonts build/fonts
+#      ex.: prints.py app=app/project --flows build/scenarios.py --out out/evaluation-app --fonts build/fonts
 import os, re, sys, json, tempfile, unicodedata
 _S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _S)
 import _common as C
@@ -33,9 +33,9 @@ def slug(t):
 
 
 def fluxos(pairs, opt, out, cen, so, antes):
-    """Prints dos fluxos de cenarios.FLUXOS, um por passo, mais TAREFA.md por fluxo e README.md."""
+    """Prints dos fluxos de cenarios.FLUXOS, um por passo, mais TASK.md por fluxo e README.md."""
     import shutil
-    import coerencia_check as K
+    import coherence_check as K
     CN = K.carrega(cen, "cenarios")
     pes = getattr(CN, "PESSOAS", {})
     projs = dict(pairs); tmp = os.path.join(tempfile.gettempdir(), "forja_print_%d.html" % os.getpid())
@@ -53,7 +53,7 @@ def fluxos(pairs, opt, out, cen, so, antes):
             if cv not in projs or (so and fid not in so):
                 continue
             d = os.path.join(out, fid); os.makedirs(d, exist_ok=True)
-            velhos = [f for f in os.listdir(d) if re.fullmatch(r"\d\d\.png|TAREFA\.md", f)]
+            velhos = [f for f in os.listdir(d) if re.fullmatch(r"\d\d\.png|TASK\.md", f)]
             if antes and any(f.endswith(".png") for f in velhos):
                 os.makedirs(os.path.join(out, "antes", fid), exist_ok=True)
             for f in velhos:   # só o que este script escreve; o relatório de quem avaliou não é tocado
@@ -65,7 +65,7 @@ def fluxos(pairs, opt, out, cen, so, antes):
             for st in fx.get("passos", []):
                 nome = st.get("prancha") or st.get("id"); path = os.path.join(projs[cv], nome + ".dc.html")
                 if not os.path.exists(path):
-                    print("FALTA", fid, nome, "(o coerencia_check.py acusa como fluxo-sem-prancha)"); continue
+                    print("FALTA", fid, nome, "(o coherence_check.py acusa como fluxo-sem-prancha)"); continue
                 w, h = O.size_of(open(path).read()); larg.add(w); n += 1
                 open(tmp, "w").write(C.html_of(path, opt))
                 ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, reduced_motion="reduce"); pg = ctx.new_page()
@@ -74,7 +74,7 @@ def fluxos(pairs, opt, out, cen, so, antes):
                     vistos[path] = P.fontes_no_navegador(pg, fams)
                 pg.screenshot(path=os.path.join(d, f"{n:02d}.png"), clip={"x": 0, "y": 0, "width": w, "height": h}); ctx.close()
             quem = fx.get("quem") or (pes.get(fx.get("pessoa"), {}).get("nome", "") if isinstance(pes.get(fx.get("pessoa")), dict) else "") or fx.get("papel") or ""
-            open(os.path.join(d, "TAREFA.md"), "w", encoding="utf-8").write(
+            open(os.path.join(d, "TASK.md"), "w", encoding="utf-8").write(
                 f"# {quem or fid}\n\n{fx.get('tarefa', '(sem tarefa declarada em cenarios.FLUXOS)')}\n\nPrints: 01.png a {n:02d}.png, na ordem em que as telas aparecem.\n")
             linhas.append(f"| {len(linhas) + 1} | `{fid}/` | {quem} | {fx.get('tarefa', '')} | {' e '.join(str(x) for x in sorted(larg))} | {n} |")
             total += n; print(fid, "·", n, "prints")
@@ -82,9 +82,9 @@ def fluxos(pairs, opt, out, cen, so, antes):
     if fams is not None:
         P.relata_fontes(vistos, opt["fonts"])
     open(os.path.join(out, "README.md"), "w", encoding="utf-8").write(
-        "# Avaliação às cegas: material\n\nUma pasta por fluxo, com a tarefa (`TAREFA.md`) e os prints na ordem. Os fluxos, os passos e as tarefas saem de "
-        "`build/cenarios.py` (FLUXOS): é a mesma lista que o gate de coerência confere. Quem avalia não viu a construção e recebe só estas pastas; "
-        "o pedido está em `references/avaliacao-as-cegas.md` da Forja. O relatório dela vai em `AVALIACAO.md`, nesta pasta.\n\n"
+        "# Avaliação às cegas: material\n\nUma pasta por fluxo, com a tarefa (`TASK.md`) e os prints na ordem. Os fluxos, os passos e as tarefas saem de "
+        "`build/scenarios.py` (FLUXOS): é a mesma lista que o gate de coerência confere. Quem avalia não viu a construção e recebe só estas pastas; "
+        "o pedido está em `references/blind-evaluation.md` da Forja. O relatório dela vai em `EVALUATION.md`, nesta pasta.\n\n"
         "| # | Pasta | Quem é | Tarefa | Largura | Prints |\n|---|---|---|---|---|---|\n" + "\n".join(linhas) + f"\n\n{len(linhas)} fluxos, {total} prints, estado final de cada tela.\n")
     print("fluxos:", len(linhas), "· prints:", total, "·", out)
 
@@ -95,12 +95,12 @@ def main():
     if "--out" in a:
         i = a.index("--out"); out = a[i + 1]; del a[i:i + 2]
     cen = so = None
-    if "--fluxos" in a:
-        i = a.index("--fluxos"); cen = a[i + 1]; del a[i:i + 2]
+    if "--flows" in a:
+        i = a.index("--flows"); cen = a[i + 1]; del a[i:i + 2]
     if "--so" in a:
         i = a.index("--so"); so = set(a[i + 1].split(",")); del a[i:i + 2]
-    antes = "--antes" in a
-    a = [x for x in a if x != "--antes"]
+    antes = "--before" in a
+    a = [x for x in a if x != "--before"]
     pairs = [x.split("=", 1) for x in a if "=" in x and not x.startswith("--")]
     _, opt = C.parse([x for x in a if "=" not in x])
     if cen:

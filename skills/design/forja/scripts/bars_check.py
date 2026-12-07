@@ -5,7 +5,7 @@
 #   cortado embaixo    elemento de conteúdo cortado pela borda de baixo do que se vê (fim da <main> rolável ou da prancha)
 #   cortado na lateral (desktop) elemento cortado pela borda direita da prancha
 # Elemento de conteúdo = linha de texto, imagem/vídeo, controle (botão, campo, chip, selo) ou caixa com fundo/borda de até 200 px.
-# Exceções: camadas (dialog, sheet, scrim, alert, status, [data-sobrepoe]), listas com data-rolagem="intencional" + data-fade
+# Exceções: camadas (dialog, sheet, scrim, alert, status, [data-overlays]), listas com data-scroll="intencional" + data-fade
 # e o conteúdo de <details> fechado (v2.17).
 # Correção certa (não esconder): a barra ocupa espaço no fluxo; a rolagem termina 8 px acima dela e da área segura (34 px);
 # o último item visível termina inteiro (o resto começa abaixo da dobra) e não fica título/autor órfão no fim.
@@ -21,7 +21,7 @@ JS = r"""() => {
  const out = []; const T = 1.5;
  const vis = e => { for (let a = e; a && a !== root; a = a.parentElement) { const cs = getComputedStyle(a); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false;
      const d = a.parentElement; if (d && d.tagName === 'DETAILS' && !d.open && a.tagName !== 'SUMMARY') return false; } return true; };   // <details> fechado: o navegador guarda as caixas do conteúdo, mas ninguém o vê
- const isOverlay = e => !!e.closest('[role="dialog"],.sheet,.scrim,[role="alert"],[role="status"],[data-sobrepoe]');
+ const isOverlay = e => !!e.closest('[role="dialog"],.sheet,.scrim,[role="alert"],[role="status"],[data-overlays]');
  // barras
  const bars = [];
  for (const e of root.querySelectorAll('*')) {
@@ -39,7 +39,7 @@ JS = r"""() => {
        if (/(auto|scroll)/.test(cs.overflowY) || /(hidden|clip)/.test(cs.overflowY)) { if (r.bottom < Bt) { Bt = r.bottom; edge = a.matches('main') ? 'fim da rolagem' : /(auto|scroll)/.test(cs.overflowY) ? 'rolagem' : 'recorte'; } if (r.top > Tp) Tp = r.top; }
        if (/(auto|scroll|hidden|clip)/.test(cs.overflowX)) { if (r.right < Rt) Rt = r.right; if (r.left > L) L = r.left; } } }
    return {L, Rt, Tp, Bt, edge}; };
- const intencional = e => { const l = e.closest('[data-rolagem="intencional"]'); return !!(l && (l.hasAttribute('data-fade') || l.querySelector('[data-fade]'))); };
+ const intencional = e => { const l = e.closest('[data-scroll="intencional"]'); return !!(l && (l.hasAttribute('data-fade') || l.querySelector('[data-fade]'))); };
  const rectsOf = n => { if (n.nodeType === 3) { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()].filter(b => b.width > 1 && b.height > 1); } const r = n.getBoundingClientRect(); return r.width && r.height ? [r] : []; };
  const label = n => (n.nodeType === 3 ? n.textContent : (n.getAttribute('alt') || n.getAttribute('aria-label') || n.textContent || n.tagName)).trim().replace(/\s+/g, ' ').slice(0, 50);
  // conteúdo

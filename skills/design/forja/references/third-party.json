@@ -1,0 +1,330 @@
+{
+ "revisado_em": "2026-12-06",
+ "como_ler": "Uma linha por origem de terceiros que a Forja usa. `commit` é o da origem no dia em que a Forja foi conferida contra ela (`revisado`). `uso`: `copia` (arquivos copiados para a skill, com a licença), `destilada` (regras reescritas nas nossas palavras, nada copiado) ou `citada` (só recomendada: quem roda é o agente de código ou o usuário). `caminhos` são as pastas da origem que importam: commit fora delas não pede revisão. `vigiar: false` tira a origem do aviso. Conferir: `python3 scripts/third_party_check.py` (rápido) ou `--deep` (diz se os caminhos mudaram). Depois de reler a origem e ajustar a Forja: `--mark <id>`.",
+ "origens": [
+  {
+   "id": "ibelick-skills",
+   "repo": "ibelick/skills",
+   "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "destilada",
+   "caminhos": [
+    "skills"
+   ],
+   "o_que": "extract-taste (medir concorrentes e pacotes próprios; formato Feels/Rules/Swaps/Avoid; comparação 1:1; as opções em peças reais com nome, estados lado a lado, assinatura e aplicação), create-canvas (convenções da mesa do seletor), photographing-software, device-frames, filming-software, create-design-md, improve-ui, component-canvas, fixing-*, baseline-ui",
+   "onde": [
+    "references/design-options.md",
+    "references/option-pieces.md",
+    "scripts/options_template.py",
+    "scripts/pieces_check.py",
+    "scripts/taste_check.py",
+    "scripts/picker.py",
+    "references/versions-and-parity.md §3",
+    "references/launch-and-handoff.md",
+    "references/updating-a-product.md §0c"
+   ]
+  },
+  {
+   "id": "glossario",
+   "repo": "Learnmore-smart/software-craft-glossary",
+   "commit": "c2de6c28d3e2eafcc8226e74880d3a00e22ff4ba",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "copia",
+   "caminhos": [
+    "terms"
+   ],
+   "o_que": "18 arquivos de terms/ (sem game-craft, graphics e netcode)",
+   "onde": [
+    "references/glossary/",
+    "references/craft-glossary.md"
+   ]
+  },
+  {
+   "id": "anti-ui-slop",
+   "repo": "uizze/uizze",
+   "commit": "63e3b0903250dcbefbd13dbcd212afadafc52850",
+   "revisado": "2026-12-06",
+   "licenca": "Apache-2.0",
+   "uso": "destilada",
+   "caminhos": [
+    "skills/anti-ui-slop"
+   ],
+   "o_que": "v14 (plugin 1.4.0): contrato com o padrão da categoria e o oposto previsível, contagens do acabamento, crítica em outro contexto com no máximo 3 rodadas",
+   "onde": [
+    "references/anti-slop.md"
+   ]
+  },
+  {
+   "id": "impeccable",
+   "repo": "pbakaus/impeccable",
+   "commit": "2c8eadfe116fd49e53ac8bc7e0b90495758335e5",
+   "revisado": "2026-12-06",
+   "licenca": "Apache-2.0",
+   "uso": "destilada",
+   "caminhos": [
+    "skill/reference/critique.md",
+    "skill/reference/critique-rubric.md",
+    "skill/reference/craft-floor.md",
+    "skill/reference/distill.md"
+   ],
+   "o_que": "catálogo anti-slop, piso de craft e rubrica de crítica (um achado por defeito, o próximo ponto de cada heurística, conferência desde a última rodada); `npx impeccable detect` no CI do produto",
+   "onde": [
+    "references/anti-slop.md",
+    "references/blind-evaluation.md",
+    "references/launch-and-handoff.md"
+   ]
+  },
+  {
+   "id": "emil",
+   "repo": "emilkowalski/skills",
+   "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "destilada",
+   "caminhos": [],
+   "o_que": "prototype, mobile-native, choreograph, break-ui, fix-layout-shift, review-animations, learn-taste, emil-design-eng",
+   "onde": [
+    "references/base-style.md",
+    "references/states-and-quality.md",
+    "scripts/shift_check.py",
+    "references/launch-and-handoff.md"
+   ]
+  },
+  {
+   "id": "craft",
+   "repo": "diego3g/craft",
+   "commit": "a61231f83f6c299663858a25369681643aa14a6e",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "destilada",
+   "caminhos": [],
+   "o_que": "craft-system (design system em camadas), brief DESIGN.md, catálogo de estados, eixos de divergência",
+   "onde": [
+    "references/design-system.md",
+    "references/launch-and-handoff.md"
+   ]
+  },
+  {
+   "id": "gridlines",
+   "repo": "pritamux/gridlines",
+   "commit": "ae393199f0adcc1e09fec3f916444b03bf721d15",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "destilada",
+   "caminhos": [],
+   "o_que": "passe de alinhamento medido (probe.js)",
+   "onde": [
+    "references/states-and-quality.md"
+   ]
+  },
+  {
+   "id": "stageshow",
+   "repo": "benjitaylor/skills",
+   "commit": "299140fafd08df55a9c234e610c3f64af3f45531",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "destilada",
+   "caminhos": [],
+   "o_que": "vitrine de UI para marketing; a regra de riqueza das peças das opções (parece produto real, 3 a 7 palavras reais, um número grande)",
+   "onde": [
+    "references/showcase-stageshow.md",
+    "references/option-pieces.md"
+   ]
+  },
+  {
+   "id": "appllama",
+   "repo": "Appllama/appllama-skills",
+   "commit": "7682d2c38224e35366029dfac57e22d64d17f9f8",
+   "revisado": "2026-12-06",
+   "licenca": "MIT (nome e marca não)",
+   "uso": "destilada",
+   "caminhos": [],
+   "o_que": "leis anti-slop, fidelidade nativa e navegação; MCP pago opcional",
+   "onde": [
+    "references/anti-slop.md",
+    "references/flows.md"
+   ]
+  },
+  {
+   "id": "oracles",
+   "repo": "TanStack/oracles",
+   "commit": "345938c6cff8d5cebfd529b0530119b7f55dcde7",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "citada",
+   "caminhos": [],
+   "o_que": "o agente de código prova as leis do LAWS.md",
+   "onde": [
+    "references/product-laws.md",
+    "references/launch-and-handoff.md"
+   ]
+  },
+  {
+   "id": "taste-skill",
+   "repo": "Leonxlnx/taste-skill",
+   "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "destilada",
+   "caminhos": [
+    "skills"
+   ],
+   "o_que": "palavras e frases de slop, regras de copy",
+   "onde": [
+    "references/anti-slop.md",
+    "scripts/slop_check.py"
+   ]
+  },
+  {
+   "id": "vercel-guidelines",
+   "repo": "vercel-labs/agent-skills",
+   "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "destilada",
+   "caminhos": [
+    "skills/web-design-guidelines"
+   ],
+   "o_que": "regras de interface (foco, formulários, imagens, animação, copy)",
+   "onde": [
+    "references/anti-slop.md §4"
+   ]
+  },
+  {
+   "id": "interface-skills",
+   "repo": "Mihirmodi27/interface-skills",
+   "commit": "038b54e29330f856d1f238799566ff27fc060bc3",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "destilada",
+   "caminhos": [],
+   "o_que": "glass-package: vidro como material e a escada de durações",
+   "onde": [
+    "references/base-style.md"
+   ]
+  },
+  {
+   "id": "mengto",
+   "repo": "MengTo/skills",
+   "commit": "2f8cb46167bec49ee3c4a6ca37972fc065b6b47e",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "destilada",
+   "caminhos": [
+    "agent-skills/ui/design-first-ui-prompting",
+    "agent-skills/workflow/workflow-score-to-target",
+    "agent-skills/codex/audit-reference-originality"
+   ],
+   "o_que": "ordem dos prompts de imagem, pontuar até a meta, auditoria de originalidade",
+   "onde": [
+    "references/codex-images.md",
+    "references/anti-slop.md §5"
+   ]
+  },
+  {
+   "id": "solid-glass",
+   "repo": "deeplethe/solid-glass",
+   "commit": "6e8903e494a15491ceda38fafea5056c95a74d44",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "destilada",
+   "caminhos": [],
+   "o_que": "espessura do vidro em 3 níveis",
+   "onde": [
+    "references/base-style.md"
+   ]
+  },
+  {
+   "id": "revenue-centric-design",
+   "repo": "heliocosta-dev/revenue-centric-design",
+   "commit": "1942760c2242f609bf63ce2c97204f5a1791bd68",
+   "revisado": "2026-12-06",
+   "licenca": "própria",
+   "uso": "destilada",
+   "caminhos": [],
+   "o_que": "base da skill `produto` (veredito, ICP, ativação)",
+   "onde": [
+    "skills/product/produto"
+   ]
+  },
+  {
+   "id": "diagram-design",
+   "repo": "cathrynlavery/diagram-design",
+   "commit": "d493a68c765801dc4dd656f023d30534df41f51a",
+   "revisado": "2026-12-06",
+   "licenca": "MIT",
+   "uso": "destilada",
+   "caminhos": [
+    "skills/diagram-design/references/type-steps.md",
+    "skills/diagram-design/references/type-loop.md",
+    "skills/diagram-design/references/style-guide.md",
+    "skills/diagram-design/references/primitive-icons.md"
+   ],
+   "o_que": "os dois diagramas do guia: tipo Steps (as sete etapas) e tipo Loop (o ciclo de prova), papéis de cor, grade de 4 px e os ícones (Tabler, MIT)",
+   "onde": [
+    "scripts/guide.py",
+    "guide.html"
+   ]
+  },
+  {
+   "id": "open-design",
+   "repo": "nexu-io/open-design",
+   "commit": "de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf",
+   "revisado": "2026-12-06",
+   "licenca": "Apache-2.0",
+   "uso": "citada",
+   "caminhos": [],
+   "vigiar": false,
+   "o_que": "estúdio local, só citado como alternativa para explorar direções",
+   "onde": [
+    "SKILL.md (Referências de design)"
+   ]
+  }
+ ],
+ "sem_versao": [
+  {
+   "nome": "skills citadas só pelo link do ui-skills.com ou do skills.sh",
+   "itens": [
+    "frontend-design",
+    "apple-design",
+    "beautiful-shadows",
+    "accessibility",
+    "design-review",
+    "shadcn",
+    "adapt",
+    "better-interface",
+    "interaction-design",
+    "minimalist-ui",
+    "brandkit",
+    "critique",
+    "seo-audit",
+    "ai-seo"
+   ],
+   "nota": "a Forja não anotou de qual commit cada uma foi lida; na próxima releitura, registre o repositório e o commit aqui em `origens`"
+  },
+  {
+   "nome": "sites e artigos",
+   "itens": [
+    "aiforui.dev",
+    "transitions.dev",
+    "ui-sdk.dev",
+    "thinkui.xyz/skills",
+    "contralabs.com/research/frontier-design-benchmark",
+    "impeccable.style/slop",
+    "bibliotecas de componentes do ui-patterns.md"
+   ],
+   "nota": "sem repositório para comparar; releia quando a etapa que depende deles der resultado estranho"
+  },
+  {
+   "nome": "serviços",
+   "itens": [
+    "Mobbin",
+    "Appllama (MCP)",
+    "Codex CLI"
+   ],
+   "nota": "não têm versão a registrar; o pré-voo checa se estão logados"
+  }
+ ]
+}

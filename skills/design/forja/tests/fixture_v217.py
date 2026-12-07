@@ -88,7 +88,7 @@ def links(out):
     grava(proj, "Main.dc.html", tela("Entrada", nav("pt", "Main.dc.html", "Main-EN.dc.html")))
     grava(proj, "Main-EN.dc.html", tela("Start", nav("en", "Main.dc.html", "Main-EN.dc.html"), "en"))
     grava(proj, "D-Escuro.dc.html", tela("Painel escuro", "<p>Tema escuro, um idioma só, com o prefixo reservado.</p>"))
-    grava(proj, "D-Tema.dc.html", raiz(tela("Painel no tema do plano", "<p>Um idioma só, declarado.</p>"), "data-um-idioma"))
+    grava(proj, "D-Tema.dc.html", raiz(tela("Painel no tema do plano", "<p>Um idioma só, declarado.</p>"), "data-single-language"))
     grava(proj, "EB-001.dc.html", tela("Código", nav("pt", "EB-001.dc.html", "EB-001-EN.dc.html")))
     grava(proj, "EB-001-EN.dc.html", tela("Code", nav("en", "EB-002.dc.html", "EB-001-EN.dc.html"), "en"))   # PT leva à tela errada
     grava(proj, "EB-002.dc.html", tela("Ganhos", "<p>Um idioma só.</p>"))
@@ -117,19 +117,19 @@ def estado(out):
         grava(os.path.join(f, "app", "project"), f"AP-{i}.dc.html", board("App", img, VAZIA))
     figs = [dict(id=f"fig-{i}", tipo="pessoa", pranchas=[f"AP-{i}"], olhada="ok: mãos e rosto certos") for i in range(1, 9)]
     figs += [dict(id=f"fig-p{i}", tipo="pessoa", pranchas=[f"PL-{i}"], olhada="ok") for i in range(1, 3)]
-    grava(os.path.join(f, "state"), "figuras.json", json.dumps({"figuras": figs}, ensure_ascii=False))
+    grava(os.path.join(f, "state"), "figures.json", json.dumps({"figuras": figs}, ensure_ascii=False))
     grava(os.path.join(f, "state"), "preflight.json", json.dumps({"agente": {"codex": "ok"}}))
 
     s = os.path.join(out, "fstate")
     grava(os.path.join(s, "state"), "prova.md", "# Extração\n" + "linha de requisito lida da fonte\n" * 20)
-    grava(os.path.join(s, "state"), "fontes.json", json.dumps({"fontes": [dict(id="f01", tipo="arquivo", titulo="Briefing", status="lida", prova="state/prova.md", itens=12)]}))
+    grava(os.path.join(s, "state"), "sources.json", json.dumps({"fontes": [dict(id="f01", tipo="arquivo", titulo="Briefing", status="lida", prova="state/proof.md", itens=12)]}))
     grava(os.path.join(s, "state"), "features.json", json.dumps({"features": [
         dict(id="F-01", nome="Comprar", superficie="app", origem=["f01"], status="v1", telas=["AP-1"], flows=["01"]),
         dict(id="F-02", nome="Fila da recepção", superficie="painel", origem=["f01"], status="v1", telas=["PL-9"], flows=["02"])]}))
-    grava(os.path.join(s, "state"), "guardados.json", json.dumps({"guardados": [
+    grava(os.path.join(s, "state"), "keepers.json", json.dumps({"guardados": [
         dict(id="g1", arquivo="AP-1", frase="essa tela ficou ótima"),
         dict(id="g2", arquivo="secao-depoimentos", status="fora", frase="")]}, ensure_ascii=False))
-    grava(os.path.join(s, "state"), "ficou-de-fora.json", json.dumps({"itens": [
+    grava(os.path.join(s, "state"), "left-out.json", json.dumps({"itens": [
         dict(id="x1", o_que="Segundo depoimento da landing no celular", motivo="a prancha passava do limite de altura; fica na página Depoimentos", origem="M-Landing"),
         dict(id="x2", o_que="Lista acima do print")]}, ensure_ascii=False))
     grava(os.path.join(s, "app", "project"), "AP-1.dc.html", board("App", "<h1>Comprar</h1>", VAZIA))
@@ -137,7 +137,7 @@ def estado(out):
     e = os.path.join(out, "entrega")
     grava(os.path.join(e, "state"), "preflight.json", "{}")
     grava(os.path.join(e, "state"), "forja-log.md", "# Diário\n| 1 | hoje | início | — | — | — | — | — |\n")
-    grava(os.path.join(e, "build"), "leis.py", "LEIS = []\n")
+    grava(os.path.join(e, "build"), "laws.py", "LEIS = []\n")
     main_ = board("Entrada", "".join(f'<section data-sec="{x}"><h2 style="margin: 0">{x}</h2></section>' for x in ("hero", "prova", "planos")), VAZIA)
     grava(os.path.join(e, "project"), "Main.dc.html", main_)
     shutil.copy(os.path.join(out, "extras", "project", "X-Alta.dc.html"), os.path.join(e, "project", "X-Alta.dc.html"))
@@ -198,8 +198,8 @@ def coer(out, ruim):
     R = lambda bom, mau: mau if ruim else bom
     cen = CENARIOS.replace("__EXTRA1__", R("", ',\n                 dict(prancha="A-Recibo", vem="Ver o recibo", tem=["Recibo"])'))
     cen = cen.replace("__EXTRA2__", R("", '\n    dict(id="03-sem-depois", canvas="app", pessoa="ana", tarefa="Pague o pacote.",\n         passos=[dict(prancha="A-Pagar"), dict(prancha="A-Pago", vem="Pagar")]),'))
-    grava(os.path.join(ws, "build"), "cenarios.py", cen)
-    grava(os.path.join(ws, "build", "gates"), "coerencia_regras.py", REGRAS)
+    grava(os.path.join(ws, "build"), "scenarios.py", cen)
+    grava(os.path.join(ws, "build", "gates"), "coherence_rules.py", REGRAS)
     T = lambda titulo, corpo, **k: board(titulo, corpo, VAZIA, **k)
     grava(app, "A-Planos.dc.html", T("Planos", f"""<h1 style="margin: 0; font-size: 28px">Pacote de 4 consultas</h1>
 <p class="tn" style="margin: 0">R$ 1.200 · ou 6x de R$ {R('200,00', '215,00')}</p>
@@ -209,20 +209,20 @@ def coer(out, ruim):
 <p class="tn" style="margin: 0">Pacote de 4 consultas: R$ {R('1.200', '1.300')} · 6x de R$ 200,00</p>
 <p style="margin: 0">Taxa de agendamento: R$ 25,00 por mês. Total do período: R$ 1.500,00.</p>
 <p style="margin: 0">Indicação: 10% de R$ 1.200 = R$ {R('120,00', '130,00')}</p>
-<a class="btn" href="A-Pago.dc.html">{R('Pagar R$ 1.200', 'Continuar')}</a>"""), 'data-cenario="ana"'))
+<a class="btn" href="A-Pago.dc.html">{R('Pagar R$ 1.200', 'Continuar')}</a>"""), 'data-scenario="ana"'))
     grava(app, "A-Pago.dc.html", raiz(T("Pago", f"""<h1 style="margin: 0; font-size: 28px">Pagamento confirmado</h1>
 <p class="tn" style="margin: 0">{R('Ana Souza', 'Bia Lima')} · pago em qua, 10 mar 2027 · R$ 1.200</p>
-<p style="margin: 0">Primeira consulta até {R('seg', 'ter')}, 15 mar. Válido até 10 mar 2028.</p>"""), f'data-cenario="{R("ana", "bia")}"'))
+<p style="margin: 0">Primeira consulta até {R('seg', 'ter')}, 15 mar. Válido até 10 mar 2028.</p>"""), f'data-scenario="{R("ana", "bia")}"'))
     grava(app, "N-Aviso.dc.html", raiz(T("Notificação", f"""<p style="margin: 0">{R('Você tem 1 mensagem da clínica.', 'Ana Souza: o laudo do seu diagnóstico chegou.')}</p>"""),
-                                       'data-tipo="notificacao"'))
+                                       'data-kind="notificacao"'))
     if ruim:
-        grava(app, "A-Extra.dc.html", raiz(T("Extra", "<p>Carla Dias</p>"), 'data-cenario="carla"'))
-    P = lambda titulo, corpo, cen_, papel="Recepção", w=1440: raiz(T(titulo, corpo, w=w, h=900), f'data-cenario="{cen_}" data-papel="{papel}"')
-    grava(painel, "P-Fila.dc.html", P("Fila", f"""<h1 style="margin: 0; font-size: 28px" data-conta="fila">{R('2', '3')} na fila</h1>
-{R('', '<p style="margin: 0" data-conta="fila">Hoje: 4 na fila</p>')}
+        grava(app, "A-Extra.dc.html", raiz(T("Extra", "<p>Carla Dias</p>"), 'data-scenario="carla"'))
+    P = lambda titulo, corpo, cen_, papel="Recepção", w=1440: raiz(T(titulo, corpo, w=w, h=900), f'data-scenario="{cen_}" data-viewer-role="{papel}"')
+    grava(painel, "P-Fila.dc.html", P("Fila", f"""<h1 style="margin: 0; font-size: 28px" data-count="fila">{R('2', '3')} na fila</h1>
+{R('', '<p style="margin: 0" data-count="fila">Hoje: 4 na fila</p>')}
 <a data-item="fila" href="P-Ficha.dc.html" style="min-height: 44px">Ana Souza · pagamento</a>
 <div data-item="fila">Bia Lima · acesso</div>
-<p class="tn" style="margin: 0">Vendido hoje: <b data-soma="dia">R$ {R('1.980', '2.080')}</b> (<span data-parcela="dia">R$ 1.200</span> + <span data-parcela="dia">R$ 780</span>)</p>
+<p class="tn" style="margin: 0">Vendido hoje: <b data-sum="dia">R$ {R('1.980', '2.080')}</b> (<span data-installment="dia">R$ 1.200</span> + <span data-installment="dia">R$ 780</span>)</p>
 <p style="margin: 0">A Recepção não vê laudo nem diagnóstico.</p>""", "equipe"))
     grava(painel, "P-Ficha.dc.html", P("Ficha", f"""<h1 style="margin: 0; font-size: 28px">Ana Souza</h1>
 <p class="tn" style="margin: 0">Pago em {R('10', '11')} mar · R$ 1.200 · Pacote de 4</p>

@@ -9,7 +9,7 @@ description: "Transforma uma ideia de app ou micro-SaaS num pacote completo no C
 >
 > Se os arquivos de apoio (`references/`, `scripts/`) não estiverem nesta pasta, por exemplo numa skill salva só com o SKILL.md, clone https://github.com/CarlosZiegler/zietec-skills e use `skills/design/forja/`.
 
-Uma ideia entra. Antes de tudo, a Forja confere as ferramentas e tira as dúvidas de escopo numa pergunta só (seção 0.0). Sai **um canvas do Claude Design por ideia** (fora do Claude, as mesmas pranchas saem como um site estático: `references/fora-do-claude.md`), com estas partes:
+Uma ideia entra. Antes de tudo, a Forja confere as ferramentas e tira as dúvidas de escopo numa pergunta só (seção 0.0). Sai **um canvas do Claude Design por ideia** (fora do Claude, as mesmas pranchas saem como um site estático: `references/outside-claude.md`), com estas partes:
 
 1. **Direções**: brief de design, **5 opções de design** (estilo e cor: 2 vibrantes, 2 elegantes, 1 da casa) e 3 direções de estrutura da tela-chave, com as escolhidas marcadas.
 1b. **Design system** (craft-system): fundamentos por papel, regras de interação, componentes com matriz de estados e índice, publicado como artifact do tipo Design System, instalado no canvas e com páginas próprias (`references/design-system.md`).
@@ -21,11 +21,11 @@ Uma ideia entra. Antes de tudo, a Forja confere as ferramentas e tira as dúvida
 6. **Documentação de Produto**: A4 paginado, cabeçalho e rodapé em toda página, 6 seções.
 7. **Lançamento**: screenshots de App Store e roteiro do teaser em vídeo.
 
-Fora do canvas, saem também os **arquivos de handoff** para o agente de código: `DESIGN.md`, `PRD.md`, `LEIS.md` (as leis do produto, para provar com o TanStack Oracles) e `CLAUDE.md`, com a cópia `AGENTS.md` para agentes que não são o Claude Code (seção 10).
+Fora do canvas, saem também os **arquivos de handoff** para o agente de código: `DESIGN.md`, `PRD.md`, `LAWS.md` (as leis do produto, para provar com o TanStack Oracles) e `CLAUDE.md`, com a cópia `AGENTS.md` para agentes que não são o Claude Code (seção 10).
 
 **No fim, só se o usuário pedir**: o **protótipo navegável**, um HTML fiel às telas para percorrer o app e checar a navegação (seção 12). É o último passo porque ainda pode haver ajustes, e montá-lo leva tempo.
 
-**Ajuste não cria versão nova.** Mudança, correção, feature nova ou pivô editam os mesmos artifacts, no mesmo link, sem perder nenhuma tela (`references/atualizar-produto.md`). Versão nova (V2, V3…) só quando o usuário pede com essas palavras, e mesmo assim confirme uma vez (`references/versoes-e-paridade.md`).
+**Ajuste não cria versão nova.** Mudança, correção, feature nova ou pivô editam os mesmos artifacts, no mesmo link, sem perder nenhuma tela (`references/updating-a-product.md`). Versão nova (V2, V3…) só quando o usuário pede com essas palavras, e mesmo assim confirme uma vez (`references/versions-and-parity.md`).
 
 Tudo sai em **três idiomas, EN · PT · DE**, com seletor de idioma em cada tela, slide e página (seção 8). Direções, Estados, App completo, Flows e Lançamento saem só no idioma-base.
 
@@ -40,7 +40,7 @@ Tudo sai em **três idiomas, EN · PT · DE**, com seletor de idioma em cada tel
 | `extract-taste` (ibelick/skills, com o ok do usuário) | 4.2: concorrentes e referências medidos com número; 10: o canvas `taste/<produto>/` no repositório do produto |
 | `filming-software` (ibelick/skills, com o ok do usuário) | 10: filme do produto (o app "filmado", com câmera e cortes), se o usuário pedir o vídeo pronto |
 | Codex CLI (do usuário) | 4.6: fotos, cenas e modelos 3D gerados com a geração de imagem do Codex |
-| TanStack Oracles (`@tanstack/oracles`, no repositório do produto) | 10: o agente de código prova as leis do `LEIS.md` com `oracles-design` (`references/leis-do-produto.md`) |
+| TanStack Oracles (`@tanstack/oracles`, no repositório do produto) | 10: o agente de código prova as leis do `LAWS.md` com `oracles-design` (`references/product-laws.md`) |
 | Emil Kowalski (`break-ui`, `fix-layout-shift`, `mobile-native`, `review-animations`, `emil-design-eng`) | 9: pior caso e saltos (`shift_check.py`); 10: a sequência de polimento no `CLAUDE.md` |
 | Anti-slop (uizze, ThinkUI, Taste, Vercel, Emil; destilado em `references/anti-slop.md`) | 4: contrato de design; 9: contagens + portão de 6 perguntas |
 
@@ -50,48 +50,48 @@ Arquivos de apoio (leia quando a etapa pedir):
 
 | Arquivo | Quando ler |
 |---|---|
-| `GUIA.md`, `guia.html`, `references/guia.json`, `scripts/guia.py` | Quando o usuário pede para explicar a skill ou o modo explicado: o guia das sete etapas, com o que cada uma faz, pede, entrega e prova, as skills de terceiros e os scripts |
-| `references/fora-do-claude.md`, `scripts/site.py` | Quando o agente não tem os tipos Design e Design System (Codex, Antigravity com o Gemini, Gemini CLI…): como instalar, o que troca em cada passo, o pacote como site estático e como dar um link |
-| `references/preflight-e-escopo.md` | **Sempre, antes de tudo**: checar ferramentas (Mobbin, Codex, Chrome, subagentes…) e tirar as dúvidas de escopo (mobile + web, só web, só mobile) numa pergunta só |
-| `references/fluxo-de-trabalho.md` | Sempre: como a Forja roda na prática (overview, delegação, lotes, progresso e retomada, portões, entrega) |
-| `references/coerencia.md` | **Antes de qualquer canvas de telas** e a cada lote: a verdade única (`build/cenarios.py`: pessoas, fatos, fluxos, matriz papel × dado), o que cada prancha declara e o gate `coerencia_check.py`; as três famílias de erro que os gates por prancha não veem |
-| `references/avaliacao-as-cegas.md` | Antes da entrega de cada canvas: o pedido pronto para quem avalia (telas; doc e pitch com perguntas sem gabarito), P0 a P3, as dez heurísticas e a regra de correção |
-| `references/retomada-e-publicacao.md` | Antes de publicar o primeiro lote e sempre que a sessão voltar de uma queda: os quatro registros, `lote.py`, como retomar e como corrigir uma prancha já publicada |
-| `references/opcoes-de-design.md` | Depois da pesquisa e antes de qualquer tela: concorrentes, as 5 opções de design, piso de refinamento, seletor e escolha |
-| `references/pecas-das-opcoes.md` | Ao construir as 5 opções: o conjunto padrão de peças reais (tela-chave, paleta, tipo, botões, campos, seleção, lista, cartão, navegação, assinatura…), o que torna a peça real, o molde, a comparação por peça e o gate `pecas_check.py` |
-| `references/leis-do-produto.md` | Depois do PRD: as leis que provam que cada feature funciona, aprovação, anexo do doc e `LEIS.md` para o TanStack Oracles |
+| `GUIDE.md`, `guide.html`, `references/guide.json`, `scripts/guide.py` | Quando o usuário pede para explicar a skill ou o modo explicado: o guia das sete etapas, com o que cada uma faz, pede, entrega e prova, as skills de terceiros e os scripts |
+| `references/outside-claude.md`, `scripts/site.py` | Quando o agente não tem os tipos Design e Design System (Codex, Antigravity com o Gemini, Gemini CLI…): como instalar, o que troca em cada passo, o pacote como site estático e como dar um link |
+| `references/preflight-and-scope.md` | **Sempre, antes de tudo**: checar ferramentas (Mobbin, Codex, Chrome, subagentes…) e tirar as dúvidas de escopo (mobile + web, só web, só mobile) numa pergunta só |
+| `references/workflow.md` | Sempre: como a Forja roda na prática (overview, delegação, lotes, progresso e retomada, portões, entrega) |
+| `references/coherence.md` | **Antes de qualquer canvas de telas** e a cada lote: a verdade única (`build/scenarios.py`: pessoas, fatos, fluxos, matriz papel × dado), o que cada prancha declara e o gate `coherence_check.py`; as três famílias de erro que os gates por prancha não veem |
+| `references/blind-evaluation.md` | Antes da entrega de cada canvas: o pedido pronto para quem avalia (telas; doc e pitch com perguntas sem gabarito), P0 a P3, as dez heurísticas e a regra de correção |
+| `references/resuming-and-publishing.md` | Antes de publicar o primeiro lote e sempre que a sessão voltar de uma queda: os quatro registros, `batch.py`, como retomar e como corrigir uma prancha já publicada |
+| `references/design-options.md` | Depois da pesquisa e antes de qualquer tela: concorrentes, as 5 opções de design, piso de refinamento, seletor e escolha |
+| `references/option-pieces.md` | Ao construir as 5 opções: o conjunto padrão de peças reais (tela-chave, paleta, tipo, botões, campos, seleção, lista, cartão, navegação, assinatura…), o que torna a peça real, o molde, a comparação por peça e o gate `pieces_check.py` |
+| `references/product-laws.md` | Depois do PRD: as leis que provam que cada feature funciona, aprovação, anexo do doc e `LAWS.md` para o TanStack Oracles |
 | ui-craft (`skills/design/ui-craft`): `references/regras.md`, `scripts/tokens.py`, `scripts/auditar.py` | Na direção de arte (tokens a partir da marca, com contraste checado) e na verificação (§9): as regras visuais com número e a auditoria com o id da regra |
-| right-word (`skills/product/right-word`): `scripts/lentes.py`, `references/lentes.md` | Depois do PRD e a cada ajuste de feature: as lentes de cada épico (decisão padrão + Verify) para flows, estados, ADRs e critérios; sem rodada de perguntas |
-| `references/glossario-craft.md` e `references/glossario/` (incl. `forja-extra.md`) | Ao escrever estados, notas de flow, leis e o handoff: o nome preciso de cada garantia e como verificá-la |
-| `references/figuras-e-imagens.md` | Ao listar as imagens e antes de desenhar qualquer figura grande: Codex por padrão, figura híbrida (imagem + estados em HTML), padrão mínimo de qualidade, superfícies obrigatórias |
-| `references/prototipo-navegavel.md` | Só no fim e só se o usuário pedir: protótipo HTML navegável, checagem da navegação e publicação |
-| `references/brief-novo-produto.md` | Ao delegar a construção de um produto novo a um subagente |
-| `references/atualizar-produto.md` | Ajuste, pivô, feature nova, novos links/referências ou retrofit de idiomas num pacote já publicado (sempre no mesmo link, sem versão nova) |
-| `references/build-e-publicacao.md` | Motor local, verificação e publicação no tipo Design; notas aprendidas |
-| `references/estados-e-qualidade.md` | Ao desenhar as telas e na verificação: estados, pior caso, mobile-native, coreografia, alinhamento, auto-revisão |
-| `references/lancamento-e-handoff.md` | Depois dos portões: página Lançamento e arquivos de handoff para código |
-| `references/imagens-codex.md` | Ao decidir as imagens: quando gerar, rotas para rodar o Codex, prompts, otimização e espaço reservado |
-| `references/estilo-base.md` | **Antes de qualquer tela**: a base visual padrão (minimal nativo com vidro, legibilidade, componentes, o que varia por produto) |
+| right-word (`skills/product/right-word`): `scripts/lentes.py`, `references/lenses.md` | Depois do PRD e a cada ajuste de feature: as lentes de cada épico (decisão padrão + Verify) para flows, estados, ADRs e critérios; sem rodada de perguntas |
+| `references/craft-glossary.md` e `references/glossary/` (incl. `forja-extra.md`) | Ao escrever estados, notas de flow, leis e o handoff: o nome preciso de cada garantia e como verificá-la |
+| `references/figures-and-images.md` | Ao listar as imagens e antes de desenhar qualquer figura grande: Codex por padrão, figura híbrida (imagem + estados em HTML), padrão mínimo de qualidade, superfícies obrigatórias |
+| `references/navigable-prototype.md` | Só no fim e só se o usuário pedir: protótipo HTML navegável, checagem da navegação e publicação |
+| `references/new-product-brief.md` | Ao delegar a construção de um produto novo a um subagente |
+| `references/updating-a-product.md` | Ajuste, pivô, feature nova, novos links/referências ou retrofit de idiomas num pacote já publicado (sempre no mesmo link, sem versão nova) |
+| `references/build-and-publishing.md` | Motor local, verificação e publicação no tipo Design; notas aprendidas |
+| `references/states-and-quality.md` | Ao desenhar as telas e na verificação: estados, pior caso, mobile-native, coreografia, alinhamento, auto-revisão |
+| `references/launch-and-handoff.md` | Depois dos portões: página Lançamento e arquivos de handoff para código |
+| `references/codex-images.md` | Ao decidir as imagens: quando gerar, rotas para rodar o Codex, prompts, otimização e espaço reservado |
+| `references/base-style.md` | **Antes de qualquer tela**: a base visual padrão (minimal nativo com vidro, legibilidade, componentes, o que varia por produto) |
 | `references/design-system.md` | Logo depois da direção de arte e antes das telas: camadas do design system (craft-system), regras firmes, onde ele mora (artifact Design System + instalado no canvas + páginas + tokens no código) e a auditoria antes da entrega |
-| `references/vitrine-stageshow.md` | Ao montar qualquer vitrine do produto fora do app: capa e slides do pitch, hero e features da landing, bento, cards de lançamento, screenshots de loja e teaser (enquadramento, 3–7 palavras reais, satélites, bento, loop de 10–16 s) |
-| `references/padroes-ui.md` | Ao precisar de um componente além do básico: régua numérica, gráficos (linha de base pessoal, heatmap, anel com parciais), quadro de fila, estados de IA, anatomia de componente; o que não trazer das bibliotecas |
+| `references/showcase-stageshow.md` | Ao montar qualquer vitrine do produto fora do app: capa e slides do pitch, hero e features da landing, bento, cards de lançamento, screenshots de loja e teaser (enquadramento, 3–7 palavras reais, satélites, bento, loop de 10–16 s) |
+| `references/ui-patterns.md` | Ao precisar de um componente além do básico: régua numérica, gráficos (linha de base pessoal, heatmap, anel com parciais), quadro de fila, estados de IA, anatomia de componente; o que não trazer das bibliotecas |
 | `references/flows.md` | Depois das 9 telas e dos Estados: inventário do app, página por flow (caminho principal, ramos, alternativos), notas por passo, protótipo tocável; e para toda feature nova pedida depois |
 | `references/anti-slop.md` | Ao fechar a direção de arte (contrato) e no passe anti-slop da seção 9: o que conta como slop, regras de copy e de interface, contagens e as 6 perguntas |
-| `references/versoes-e-paridade.md` | Quando o usuário pede **com essas palavras** uma **versão nova** (V3, V4…) de um pacote, e para a paridade antes → depois de toda rodada de ajuste: alinhar entregáveis, inventário e paridade (nenhuma prancha some), artifacts organizados e índice de entregas, barras fixas e dobra, prints com id estável, deck a partir dos prints, diagramas medidos, marca com pessoa real, tema por plano |
-| `references/terceiros.json` e `scripts/terceiros_check.py` | **Só para quem mantém a skill**: o registro das origens de fora (commit conferido, licença, o que entrou, onde) e a checagem que diz qual andou. Num produto, aparece como uma linha de aviso no pré-voo e não pede nada ao usuário |
+| `references/versions-and-parity.md` | Quando o usuário pede **com essas palavras** uma **versão nova** (V3, V4…) de um pacote, e para a paridade antes → depois de toda rodada de ajuste: alinhar entregáveis, inventário e paridade (nenhuma prancha some), artifacts organizados e índice de entregas, barras fixas e dobra, prints com id estável, deck a partir dos prints, diagramas medidos, marca com pessoa real, tema por plano |
+| `references/third-party.json` e `scripts/third_party_check.py` | **Só para quem mantém a skill**: o registro das origens de fora (commit conferido, licença, o que entrou, onde) e a checagem que diz qual andou. Num produto, aparece como uma linha de aviso no pré-voo e não pede nada ao usuário |
 | `scripts/` | Ferramentas reutilizáveis do motor (pré-voo, fontes, preview, overflow, lógica, links/idioma, contraste, i18n, seletor de variantes com mesa, runtime das pranchas, protótipo, lotes de publicação, registro de terceiros) e os gates (holes, idioma, tradução, sobreposição, barras e dobra, truncamento, saltos de layout, coerência entre telas, paridade com comparação 1:1, bloco de gosto, leis, prints, deck). Rode sempre os da skill; cópia em `build/` envelhece |
-| `tests/` | `python3 tests/rodar.py`: produto de teste com defeitos plantados; rode depois de mexer em qualquer script |
+| `tests/` | `python3 tests/run.py`: produto de teste com defeitos plantados; rode depois de mexer em qualquer script |
 
 ---
 
 ## Explicar a skill (modo de explicação)
 
-O guia da skill é gerado, não escrito à mão: `GUIA.md` (para ler aqui) e `guia.html` (para abrir no navegador, com o diagrama das sete etapas e o do ciclo de prova), nesta pasta. Os dados estão em `references/guia.json` e `references/terceiros.json`; depois de mudar a skill, rode `python3 scripts/guia.py`.
+O guia da skill é gerado, não escrito à mão: `GUIDE.md` (para ler aqui) e `guide.html` (para abrir no navegador, com o diagrama das sete etapas e o do ciclo de prova), nesta pasta. Os dados estão em `references/guide.json` e `references/third-party.json`; depois de mudar a skill, rode `python3 scripts/guide.py`.
 
-- **"Forja, explica"**, "como funciona?", "o que essa skill faz?", "quais skills de fora ela usa?": **não construa nada**. Leia o `GUIA.md`, envie o `guia.html` (SendUserFile, `display: render`; fora do Claude, diga o caminho do arquivo) e responda em poucas linhas, no idioma de quem perguntou: as sete etapas em uma linha cada, onde a pessoa vai decidir (a etapa 3 e as perguntas do começo e do fim) e, se ela já mandou uma ideia, **o caminho deste pedido**: o que o pré-voo achou, o que vai ser perguntado e o que sai. Pergunta sobre uma etapa só: responda com o bloco dela (o que faz, por que existe, o que pede, o que sai, o que prova).
-- **"Forja, modo explicado"** (ou "vai me explicando"): rode normalmente e abra **cada etapa** com três linhas curtas, mandadas ao usuário (SendUserMessage): **o que vou fazer**, **por quê** e **o que sai** (com o nome do arquivo ou da página). Ao fechar a etapa, uma linha com o que os gates mediram ("coerência: 214 pranchas, 9 fluxos, 0 FAIL"). Nada de narrar comando por comando: três linhas na entrada, uma na saída. Grave `--agente modo=explicado` no pré-voo, para valer a sessão inteira e depois de uma retomada.
+- **"Forja, explica"**, "como funciona?", "o que essa skill faz?", "quais skills de fora ela usa?": **não construa nada**. Leia o `GUIDE.md`, envie o `guide.html` (SendUserFile, `display: render`; fora do Claude, diga o caminho do arquivo) e responda em poucas linhas, no idioma de quem perguntou: as sete etapas em uma linha cada, onde a pessoa vai decidir (a etapa 3 e as perguntas do começo e do fim) e, se ela já mandou uma ideia, **o caminho deste pedido**: o que o pré-voo achou, o que vai ser perguntado e o que sai. Pergunta sobre uma etapa só: responda com o bloco dela (o que faz, por que existe, o que pede, o que sai, o que prova).
+- **"Forja, modo explicado"** (ou "vai me explicando"): rode normalmente e abra **cada etapa** com três linhas curtas, mandadas ao usuário (SendUserMessage): **o que vou fazer**, **por quê** e **o que sai** (com o nome do arquivo ou da página). Ao fechar a etapa, uma linha com o que os gates mediram ("coerência: 214 pranchas, 9 fluxos, 0 FAIL"). Nada de narrar comando por comando: três linhas na entrada, uma na saída. Grave `--agent modo=explicado` no pré-voo, para valer a sessão inteira e depois de uma retomada.
 - Sem um desses pedidos, o comportamento é o de sempre: uma frase no começo, a pergunta única, as paradas da etapa 3 e a mensagem de entrega.
-- A entrega, em qualquer modo, pode apontar para o guia: "o que cada etapa fez está no guia.html".
+- A entrega, em qualquer modo, pode apontar para o guia: "o que cada etapa fez está no guide.html".
 
 ---
 
@@ -99,13 +99,13 @@ O guia da skill é gerado, não escrito à mão: `GUIA.md` (para ler aqui) e `gu
 
 ### 0.0 Ferramentas e escopo (antes de tudo, em toda sessão)
 
-Detalhe em `references/preflight-e-escopo.md` e `references/fontes-e-legado.md`. Antes da pesquisa e de qualquer artifact:
+Detalhe em `references/preflight-and-scope.md` e `references/sources-and-legacy.md`. Antes da pesquisa e de qualquer artifact:
 
-0. **Fontes e história (antes de tudo)**: procure o cliente e o produto por **todos os nomes** nos artifacts, nas conversas anteriores e na memória. Achou qualquer coisa: é **produto com história**, mesmo que o pedido diga "refazer" ou traga nome novo. Liste **toda** fonte em `state/fontes.json` (cada arquivo enviado, cada conversa, cada artifact de todas as gerações, cada página do site buscada nesta rodada) e leia cada uma, com a extração gravada; resumo não substitui a fonte. Com história: mande a lista ao usuário, com o que foi lido e o que falta, e **só construa depois do "ok" dele**; inventarie as pranchas antigas (`state/legado/`), dê destino a cada uma (`state/paridade.json`) e monte o mapa de features (`state/features.json`), que passa a ser o escopo. O que o usuário elogiar entra em `state/guardados.json` na hora; o que sair do pacote de propósito (seção cortada, tela adiada) entra em `state/ficou-de-fora.json`, com o motivo. Gate: `python3 scripts/fontes_check.py --state state --so-fontes --uploads <envios>` com 0 FAIL antes do build. (Caso de origem: 40 artifacts, 5 áudios e 4 PDFs sem ler, e o dono do produto dizendo "sempre que cria uma nova versão algo se perde".)
+0. **Fontes e história (antes de tudo)**: procure o cliente e o produto por **todos os nomes** nos artifacts, nas conversas anteriores e na memória. Achou qualquer coisa: é **produto com história**, mesmo que o pedido diga "refazer" ou traga nome novo. Liste **toda** fonte em `state/sources.json` (cada arquivo enviado, cada conversa, cada artifact de todas as gerações, cada página do site buscada nesta rodada) e leia cada uma, com a extração gravada; resumo não substitui a fonte. Com história: mande a lista ao usuário, com o que foi lido e o que falta, e **só construa depois do "ok" dele**; inventarie as pranchas antigas (`state/legacy/`), dê destino a cada uma (`state/parity.json`) e monte o mapa de features (`state/features.json`), que passa a ser o escopo. O que o usuário elogiar entra em `state/keepers.json` na hora; o que sair do pacote de propósito (seção cortada, tela adiada) entra em `state/left-out.json`, com o motivo. Gate: `python3 scripts/sources_check.py --state state --sources-only --uploads <envios>` com 0 FAIL antes do build. (Caso de origem: 40 artifacts, 5 áudios e 4 PDFs sem ler, e o dono do produto dizendo "sempre que cria uma nova versão algo se perde".)
 0b. **Diário do processo** (`state/forja-log.md`, do primeiro minuto ao fim): uma linha **numerada** para cada passo que desviou do que esta skill manda, e para cada passo novo que funcionou. Campos: nº, quando, etapa, esperado, aconteceu, custo, causa, correção; quando o desvio é num script da skill, cole o trecho e a linha. **Quem escreve é quem executa a etapa**, na hora: o subagente que constrói um canvas escreve as linhas dele (o brief manda), e o orquestrador registra também o que **ele mesmo conferiu** (o que abriu, o que rodou, o que só leu no relatório do subagente). Serve para retomar depois de uma parada e é o dado com que a skill é corrigida; na entrega, mande o arquivo. Com história, leia **primeiro** as páginas "Paridade" e "Mapa de features" do último pacote: elas já dizem para onde foi cada prancha antiga.
-0c. **O que vale para o produto inteiro vem primeiro.** Pesquisa, referências visuais dos concorrentes, brief de design, leis, lentes e a **verdade única** (`build/cenarios.py`: pessoas, fatos e fluxos) pertencem à primeira etapa. Num pacote em vários canvases, essa etapa é a do canvas Produto, **antes de qualquer canvas de telas**; os canvases seguintes leem esses registros do workspace e não repetem nada. Gate: `python3 scripts/entrega_check.py --ws . --fase inicio` com 0 FAIL antes da primeira tela. Deixada para o fim, a pesquisa vira o mesmo FAIL em toda etapa, e um FAIL que se repete deixa de ser lido.
-1. **Cheque o que existe e se está logado**: `python3 scripts/preflight.py --out <WS>/state/preflight.json` para a máquina do build, e as próprias ferramentas para o resto: tipos Design e Design System, subagentes, Chrome respondendo, **Mobbin logado** (abra a busca de flows numa aba nova e leia), MCP do Appllama, **Codex logado** (`codex login status`). Instalado sem login = falta. Grave com `--agente chave=ok|sem-login|falta`. O script diz também se a máquina aguenta a `extract-taste` no modo site (`extract_taste_site`) e o vídeo (`ffmpeg_x264`), e traz uma linha de **aviso** sobre as origens de terceiros (`terceiros`), que não vira pergunta.
-1b. **Login no começo, nunca no fim**: o que está sem login se resolve agora, com o usuário presente. O Codex na nuvem roda `codex login --device-auth` no pré-voo, e o link e o código (válido por 15 min) vão junto da pergunta. **A ponte não alcançar o Mac do usuário não é "Codex inacessível"**: se o `preflight.py` disser `codex_nuvem: rota 2 disponível`, instale e faça o login aqui antes de pensar em ChatGPT no Chrome (num produto real a rota foi pulada e 24 imagens saíram à mão). O processo do login precisa **continuar vivo** até o usuário digitar o código: rode em segundo plano de verdade (não `nohup … &` dentro de um comando que termina) e confira `codex login status` antes da primeira imagem. Trocar de rota é escolha do usuário, gravada com `--agente codex_escolha=…`. As imagens são geradas logo depois da opção de design escolhida (no Heimo o login foi pedido no fim e as figuras ficaram em CSS).
+0c. **O que vale para o produto inteiro vem primeiro.** Pesquisa, referências visuais dos concorrentes, brief de design, leis, lentes e a **verdade única** (`build/scenarios.py`: pessoas, fatos e fluxos) pertencem à primeira etapa. Num pacote em vários canvases, essa etapa é a do canvas Produto, **antes de qualquer canvas de telas**; os canvases seguintes leem esses registros do workspace e não repetem nada. Gate: `python3 scripts/delivery_check.py --ws . --phase inicio` com 0 FAIL antes da primeira tela. Deixada para o fim, a pesquisa vira o mesmo FAIL em toda etapa, e um FAIL que se repete deixa de ser lido.
+1. **Cheque o que existe e se está logado**: `python3 scripts/preflight.py --out <WS>/state/preflight.json` para a máquina do build, e as próprias ferramentas para o resto: tipos Design e Design System, subagentes, Chrome respondendo, **Mobbin logado** (abra a busca de flows numa aba nova e leia), MCP do Appllama, **Codex logado** (`codex login status`). Instalado sem login = falta. Grave com `--agent chave=ok|sem-login|falta`. O script diz também se a máquina aguenta a `extract-taste` no modo site (`extract_taste_site`) e o vídeo (`ffmpeg_x264`), e traz uma linha de **aviso** sobre as origens de terceiros (`terceiros`), que não vira pergunta.
+1b. **Login no começo, nunca no fim**: o que está sem login se resolve agora, com o usuário presente. O Codex na nuvem roda `codex login --device-auth` no pré-voo, e o link e o código (válido por 15 min) vão junto da pergunta. **A ponte não alcançar o Mac do usuário não é "Codex inacessível"**: se o `preflight.py` disser `codex_nuvem: rota 2 disponível`, instale e faça o login aqui antes de pensar em ChatGPT no Chrome (num produto real a rota foi pulada e 24 imagens saíram à mão). O processo do login precisa **continuar vivo** até o usuário digitar o código: rode em segundo plano de verdade (não `nohup … &` dentro de um comando que termina) e confira `codex login status` antes da primeira imagem. Trocar de rota é escolha do usuário, gravada com `--agent codex_escolha=…`. As imagens são geradas logo depois da opção de design escolhida (no Heimo o login foi pedido no fim e as figuras ficaram em CSS).
 2. **Pergunte uma vez só**, num único AskUserQuestion, o que o pedido não respondeu:
    - **superfícies**: app completo mobile + web (padrão), só web, ou só app mobile;
    - papéis extras;
@@ -116,7 +116,7 @@ Detalhe em `references/preflight-e-escopo.md` e `references/fontes-e-legado.md`.
 
 "Todo o app" é o padrão: o pacote cobre todas as telas e flows do v1 nas superfícies escolhidas, não só as 9 telas-amostra.
 
-Na prática o usuário costuma mandar a ideia já com contexto (texto colado, link de um produto parecido, PDF, prints). Nesse caso **não pergunte**: pesquise, mande um overview curto com as correções que a pesquisa trouxe (`SendUserMessage`) e comece a construir. Se ele pedir "antes me manda um overview", pare no overview e espere o "ok". Detalhes em `references/fluxo-de-trabalho.md`.
+Na prática o usuário costuma mandar a ideia já com contexto (texto colado, link de um produto parecido, PDF, prints). Nesse caso **não pergunte**: pesquise, mande um overview curto com as correções que a pesquisa trouxe (`SendUserMessage`) e comece a construir. Se ele pedir "antes me manda um overview", pare no overview e espere o "ok". Detalhes em `references/workflow.md`.
 
 Quando faltar algo essencial, junte na mesma pergunta da 0.0 (AskUserQuestion uma vez, com uma opção recomendada em cada pergunta):
 
@@ -130,7 +130,7 @@ Sessão sem ninguém para responder: use os padrões e diga quais assumiu.
 
 ### 0.1 Produto: vale construir?
 
-Antes das telas, rode a skill `produto` em modo rápido e grave o resultado em `produto_brief.py`. Sem a skill, faça o mínimo:
+Antes das telas, rode a skill `produto` em modo rápido e grave o resultado em `product_brief.py`. Sem a skill, faça o mínimo:
 
 - **Dor com evidência**: 5 sinais reais com fonte (reviews de concorrentes, fóruns, grupos).
 - **ICP estreito**: quem paga e quem usa, separados.
@@ -160,7 +160,7 @@ Pesquise antes de criar qualquer artifact:
   - Procure também quem já faz exatamente a ideia. Várias vezes a ideia "nova" já existia (GigU/StopClub, TestGerman, Estudaqui, conectores MCP open source, Wizuh para "foto da lição → revisão", BILT para instruções 3D de montagem). Aí reposicione o diferencial e diga isso ao usuário.
   - Quando a ideia vem de um produto de outro país ("versão alemã do X"), pesquise o gancho local (lei, prazo, hábito) e adapte; não traduza o produto original.
 - **Propriedade intelectual e dados**: marcas, manuais, catálogos e conteúdo de terceiros só com licença. Use marcas fictícias (`.example`) nas telas e cite a inspiração com crédito. Confira cópia privada, AI Act (transparência e alto risco) e dados de crianças quando o produto tocar nisso.
-- **Preços de alternativas** e exemplos de receita, só com fonte. Cada preço registrado em `state/fatos_conferidos.md` diz **com ou sem imposto** (brutto/netto, com/sem IVA ou ICMS), a periodicidade (mês, ano, cobrança anual) e o tamanho do plano. A matriz compara tudo na mesma base e diz qual numa nota (lição do Empore: um preço com imposto ao lado de três sem).
+- **Preços de alternativas** e exemplos de receita, só com fonte. Cada preço registrado em `state/verified_facts.md` diz **com ou sem imposto** (brutto/netto, com/sem IVA ou ICMS), a periodicidade (mês, ano, cobrança anual) e o tamanho do plano. A matriz compara tudo na mesma base e diz qual numa nota (lição do Empore: um preço com imposto ao lado de três sem).
 - **Números**: nunca invente.
   - Metas e preços próprios vão marcados como hipótese.
   - Lacunas viram `[A DEFINIR]` ou `[medir no beta]`.
@@ -173,7 +173,7 @@ Pesquise antes de criar qualquer artifact:
 
 Escreva o conteúdo em módulos (`content_a.py`, `content_b.py`, `content_c.py`). Verifique contagens e somas com `assert`: total de pontos, histórias por sprint, cada história em exatamente um sprint, MoSCoW, entidades. Não faça essas contas de cabeça.
 
-O conteúdo parte de `produto_brief.py` (etapa 0.1): ICP, aha, evento de ativação, preço, retenção, canal e hipóteses são os mesmos no doc, nas telas e no pitch.
+O conteúdo parte de `product_brief.py` (etapa 0.1): ICP, aha, evento de ativação, preço, retenção, canal e hipóteses são os mesmos no doc, nas telas e no pitch.
 
 ### 01 · Product Vision Board (Pichler estendido)
 
@@ -235,20 +235,20 @@ O conteúdo parte de `produto_brief.py` (etapa 0.1): ICP, aha, evento de ativaç
 
 ### Leis do produto (anexo, depois do PRD)
 
-As regras de negócio viram **leis**: uma frase sobre todo o domínio, com a autoridade do PRD, o que se observa, quando vale, um modelo independente e o defeito que ela precisa pegar. É o que prova que a feature funciona, e é a entrada do TanStack Oracles no agente de código. Critério Dado / Quando / Então continua nas histórias como exemplo, mas não substitui a lei. Escreva em `build/leis.py`, rode `python3 scripts/leis_check.py build/leis.py --ids state/ids.json` com 0 FAIL e leve a lista curta ao usuário para aprovar. Detalhes em `references/leis-do-produto.md`; termos em `references/glossario-craft.md`.
+As regras de negócio viram **leis**: uma frase sobre todo o domínio, com a autoridade do PRD, o que se observa, quando vale, um modelo independente e o defeito que ela precisa pegar. É o que prova que a feature funciona, e é a entrada do TanStack Oracles no agente de código. Critério Dado / Quando / Então continua nas histórias como exemplo, mas não substitui a lei. Escreva em `build/laws.py`, rode `python3 scripts/laws_check.py build/laws.py --ids state/ids.json` com 0 FAIL e leve a lista curta ao usuário para aprovar. Detalhes em `references/product-laws.md`; termos em `references/craft-glossary.md`.
 
 ### Lentes das features (depois do PRD, antes dos flows e do ARD)
 
 Cada feature passa pelas lentes da skill right-word (`skills/product/right-word`, no mesmo clone): ela reconhece o que a feature envolve (pagamento, reserva, offline, lista, exclusão, colaboração, integração, job, regra de cálculo…) e devolve as decisões padrão com o Verify de cada uma. **Sem rodada de perguntas**: decida pelo padrão, registre e siga; só o que sair em "Em aberto" vai para "Perguntas para você", já com o padrão adotado.
 
-- Rode `python3 <zietec-skills>/skills/product/right-word/scripts/lentes.py "<RF ou épico do PRD>" --formato plano` para cada épico e junte em `build/lentes.md` (uma seção por épico).
+- Rode `python3 <zietec-skills>/skills/product/right-word/scripts/lentes.py "<RF ou épico do PRD>" --formato plano` para cada épico e junte em `build/lenses.md` (uma seção por épico).
 - As decisões entram em quatro lugares:
   - nas **notas de flow** (`--formato nota`, uma linha por lente no sticky do passo);
   - nos **estados** das telas (Offline, Sincronizando, Pendente, Desfazer, Vazio de primeiro uso);
   - nos **ADRs** do ARD (`--formato adr`);
   - nos **critérios de aceite** das histórias (`--formato criterios`).
 - Pagamento nunca recebe optimistic UI, só estado pendente explícito. Ação frequente e reversível recebe optimistic UI com rollback. Exclusão recebe undo over confirm. O `lentes.py` já decide assim. Não inverta sem um motivo escrito em Decisões.
-- Ajuste de feature num pacote publicado (§0b de `atualizar-produto.md`): rode com `--antes <texto anterior>`, aplique as lentes que entram e revise as que saem.
+- Ajuste de feature num pacote publicado (§0b de `updating-a-product.md`): rode com `--before <texto anterior>`, aplique as lentes que entram e revise as que saem.
 
 ### Consistência
 
@@ -270,15 +270,15 @@ Cada feature passa pelas lentes da skill right-word (`skills/product/right-word`
    - `lancamento`: screenshots de loja e storyboard do teaser (idioma-base).
    - Abertura: `{"view":"canvas","page":"mobile"}`.
 
-2a. **Canvas sem landing** (App, Plataforma, Produto num pacote dividido): o `Main` é um índice e leva `data-indice` na raiz; os gates de landing e de imagem pulam essa prancha.
+2a. **Canvas sem landing** (App, Plataforma, Produto num pacote dividido): o `Main` é um índice e leva `data-index-page` na raiz; os gates de landing e de imagem pulam essa prancha.
 
-2b. **Pacote grande = um canvas por superfície**: passou de 150 pranchas, divida em App, Plataforma, Site e checkout e Produto (doc, flows, pitch, mapa de features, paridade), mais o Design System e um índice com os links (`references/fontes-e-legado.md` §7). Um canvas de 400 pranchas esconde o que falta. A ordem é a da seção 0.0, item 0c: o que vale para o produto inteiro antes do primeiro canvas de telas.
+2b. **Pacote grande = um canvas por superfície**: passou de 150 pranchas, divida em App, Plataforma, Site e checkout e Produto (doc, flows, pitch, mapa de features, paridade), mais o Design System e um índice com os links (`references/sources-and-legacy.md` §7). Um canvas de 400 pranchas esconde o que falta. A ordem é a da seção 0.0, item 0c: o que vale para o produto inteiro antes do primeiro canvas de telas.
 
 3. **Nomes de arquivo**: ASCII, sem espaço.
    - `Main.dc.html` é a landing mobile (a entrada); depois `M-*`, `D-*`, `Dir-*`, `E-*`, `L-*`, `Pitch-NN`, `Doc-NN`.
    - Os outros idiomas levam sufixo: `Main-EN.dc.html`, `D-Hoje-DE.dc.html`, `Pitch-EN-01.dc.html`, `Doc-DE-01.dc.html`.
    - **Prefixos reservados**: `Main`, `M-` e `D-` são telas que existem em todos os idiomas, com seletor (o `check_links.py` cobra); `N-` é aviso fora do app (notificação, tela de bloqueio, widget). Prancha de um idioma só usa outro prefixo (tema escuro: `E-Escuro-…`).
-   - **Altura**: o tipo Design aceita prancha de até 8.000 px. Passou disso, **divida em duas pranchas** (parte 1 e parte 2, com a costura dita na nota), em vez de cortar conteúdo para caber; o `entrega_check.py` reprova a prancha alta demais.
+   - **Altura**: o tipo Design aceita prancha de até 8.000 px. Passou disso, **divida em duas pranchas** (parte 1 e parte 2, com a costura dita na nota), em vez de cortar conteúdo para caber; o `delivery_check.py` reprova a prancha alta demais.
 
 4. **Layout no canvas**:
 
@@ -302,12 +302,12 @@ Cada feature passa pelas lentes da skill right-word (`skills/product/right-word`
    - arquivo antigo sai com `null`.
    - Se o tipo pedir `canvas.json` + `Main.dc.html` primeiro, publique em duas chamadas (essas duas, depois o resto).
    - Depois, `action=list scope=files` para confirmar que tudo está sob `project/` e nada ficou solto na raiz.
-   - **Publique cedo, em lotes pequenos, com o registro em disco** (`references/retomada-e-publicacao.md`). A sessão cai; o que salva é o disco dizer o que está feito e o que está no ar:
-     - a seção da etapa no `state/progresso.md` é escrita **antes** de começar (o que entra, feito, falta);
-     - `python3 scripts/lote.py <canvas> <lote>` monta cada lote (15 pranchas por padrão) com um `canvas.json` que **nunca aponta para prancha que ainda não subiu**;
-     - logo depois de cada publicação, `lote.py … --marcar <versão>` grava `state/publicado.json` (canvas, lote, versão, arquivos, sha) e uma linha com a hora vai para o changelog do projeto;
-     - a retomada começa por esses arquivos e por `lote.py --estado`, nunca por refazer.
-   - **Correção de uma prancha já publicada**: reconstrua só ela, `lote.py <canvas> --conferir --copia <cópia anterior>` (só ela mudou?), `lote.py <canvas> <lote> --ids <prancha>` e patch com o caminho do registro. Não liste o canvas inteiro para trocar um arquivo.
+   - **Publique cedo, em lotes pequenos, com o registro em disco** (`references/resuming-and-publishing.md`). A sessão cai; o que salva é o disco dizer o que está feito e o que está no ar:
+     - a seção da etapa no `state/progress.md` é escrita **antes** de começar (o que entra, feito, falta);
+     - `python3 scripts/batch.py <canvas> <lote>` monta cada lote (15 pranchas por padrão) com um `canvas.json` que **nunca aponta para prancha que ainda não subiu**;
+     - logo depois de cada publicação, `batch.py … --mark <versão>` grava `state/published.json` (canvas, lote, versão, arquivos, sha) e uma linha com a hora vai para o changelog do projeto;
+     - a retomada começa por esses arquivos e por `batch.py --status`, nunca por refazer.
+   - **Correção de uma prancha já publicada**: reconstrua só ela, `batch.py <canvas> --verify --copy <cópia anterior>` (só ela mudou?), `batch.py <canvas> <lote> --ids <prancha>` e patch com o caminho do registro. Não liste o canvas inteiro para trocar um arquivo.
 
 6. **Revisar um canvas existente**:
    - Leia `project/canvas.json` publicado logo antes de publicar.
@@ -329,7 +329,7 @@ Cada feature passa pelas lentes da skill right-word (`skills/product/right-word`
 
 ## 4. Direção de arte: base minimal nativa, identidade própria por produto
 
-**Piso de qualidade de todo pacote: `references/estilo-base.md`** (minimal nativo com vidro, na linha do app novo do Claude, Revolut e Flighty). Leia antes de qualquer tela. A base é uma das 5 opções de design (a "da casa"); as outras 4 variam estilo e cor de verdade (4.2), mas todas cumprem a legibilidade, o anti-slop e os detalhes do `estilo-base.md`.
+**Piso de qualidade de todo pacote: `references/base-style.md`** (minimal nativo com vidro, na linha do app novo do Claude, Revolut e Flighty). Leia antes de qualquer tela. A base é uma das 5 opções de design (a "da casa"); as outras 4 variam estilo e cor de verdade (4.2), mas todas cumprem a legibilidade, o anti-slop e os detalhes do `base-style.md`.
 
 Grave a direção em `brand.py` (tokens) e num parágrafo "Direção de arte" no doc (seção 01 ou anexo). Para partir de uma base com contraste já checado, gere as escalas com a ui-craft (`python3 <zietec-skills>/skills/design/ui-craft/scripts/tokens.py --marca "<hex>" --personalidade <formal|neutra|amigavel> --formato json`) e copie para o `brand.py` os tons e papéis que a direção usa.
 
@@ -356,13 +356,13 @@ Grave também um `design_brief.py`, que vira a nota do topo da página Direçõe
 
 ### 4.2 Cinco opções de design (estilo e cor), olhando os concorrentes
 
-Detalhe em `references/opcoes-de-design.md`. Antes de qualquer tela:
+Detalhe em `references/design-options.md`. Antes de qualquer tela:
 
-1. **Concorrentes primeiro**: a linguagem visual de 3 a 5 concorrentes (Mobbin se estiver ok, sites, App Store) em `build/referencias_visuais.py`, com "o que a categoria repete" e "onde há espaço". Nos que mais pesam, **valores medidos** (paleta com fatias, fontes, escala de tipo, raios, ease) com a `extract-taste`, se o usuário aprovar rodá-la; sem ela, os prints e o CSS lidos a olho, com `≈`. Cada referência medida fecha num **bloco de gosto** (Feels / Rules / Swaps / Avoid: 3 a 6 regras de uma linha, cada uma com número). **Os pacotes anteriores que o dono elogiou também se medem**, pelo código deles (`brand.py`, tokens): é daí que parte a opção da casa.
-2. **A tabela das 5** em `build/opcoes.py`: nome descritivo, família, clima, posição frente aos concorrentes, paleta por papel, fontes, forma, superfície, densidade, motion, custo. São **2 vibrantes** (cor saturada como identidade, em blocos e no número-herói, nunca em gradiente de lavagem), **2 elegantes** (contenção, neutros profundos, acento discreto, serifa editorial) e **1 da casa** (a base com a primária do produto). Cada par difere em 3 ou mais eixos; a primária não repete pacotes anteriores (`docs/forja/paletas-usadas.md`). **Cada opção tem o seu bloco de gosto** em `build/gosto.md`, escrito antes de desenhar e conferido com `python3 scripts/gosto_check.py build/gosto.md --min 5`: é o contrato que a tela-chave obedece e o que impede a opção de derivar para a base da casa.
-3. **Piso de refinamento** nas 5: contraste medido, legibilidade, contrato anti-slop e os detalhes do `estilo-base.md` §5.
-4. **Uma folha de peças reais por opção** (`references/pecas-das-opcoes.md`): a tela-chave em tamanho real e com motion e, ao lado, os componentes do produto naquele estilo, ricos em detalhe e com os estados lado a lado (paleta com fatias, fontes e escala, botões, campos, seleção, lista, cartão do número-herói, navegação, momento assinatura; com web no escopo, a tela em 1440). Mesmas peças e mesmos dados nas 5, a partir do molde `scripts/opcoes_molde.py`, conferidas com `scripts/pecas_check.py`. Juntas com `scripts/seletor.py` em `out/opcoes.html`. O arquivo abre na **mesa**, com as 5 lado a lado (zoom, pan, clique no nome para copiar) e uma pílula para **comparar por peça** (os botões das 5, os campos das 5…), que é como a pessoa escolhe; duplo clique ou a tecla do número abre a opção sozinha, em tamanho real e com o motion, que é onde a escolha se confirma. Envie (SendUserFile, `display: render`) e pergunte (AskUserQuestion, a recomendada primeiro). Mistura vale ("paleta da 2 com a fonte da 4").
-5. A escolhida vira `brand.py` e o Design System, e o bloco de gosto dela vai para o `design_brief.py` e para o `DESIGN.md`; registre em Decisões e em `paletas-usadas.md`.
+1. **Concorrentes primeiro**: a linguagem visual de 3 a 5 concorrentes (Mobbin se estiver ok, sites, App Store) em `build/visual_references.py`, com "o que a categoria repete" e "onde há espaço". Nos que mais pesam, **valores medidos** (paleta com fatias, fontes, escala de tipo, raios, ease) com a `extract-taste`, se o usuário aprovar rodá-la; sem ela, os prints e o CSS lidos a olho, com `≈`. Cada referência medida fecha num **bloco de gosto** (Feels / Rules / Swaps / Avoid: 3 a 6 regras de uma linha, cada uma com número). **Os pacotes anteriores que o dono elogiou também se medem**, pelo código deles (`brand.py`, tokens): é daí que parte a opção da casa.
+2. **A tabela das 5** em `build/options.py`: nome descritivo, família, clima, posição frente aos concorrentes, paleta por papel, fontes, forma, superfície, densidade, motion, custo. São **2 vibrantes** (cor saturada como identidade, em blocos e no número-herói, nunca em gradiente de lavagem), **2 elegantes** (contenção, neutros profundos, acento discreto, serifa editorial) e **1 da casa** (a base com a primária do produto). Cada par difere em 3 ou mais eixos; a primária não repete pacotes anteriores (`docs/forja/used-palettes.md`). **Cada opção tem o seu bloco de gosto** em `build/taste.md`, escrito antes de desenhar e conferido com `python3 scripts/taste_check.py build/taste.md --min 5`: é o contrato que a tela-chave obedece e o que impede a opção de derivar para a base da casa.
+3. **Piso de refinamento** nas 5: contraste medido, legibilidade, contrato anti-slop e os detalhes do `base-style.md` §5.
+4. **Uma folha de peças reais por opção** (`references/option-pieces.md`): a tela-chave em tamanho real e com motion e, ao lado, os componentes do produto naquele estilo, ricos em detalhe e com os estados lado a lado (paleta com fatias, fontes e escala, botões, campos, seleção, lista, cartão do número-herói, navegação, momento assinatura; com web no escopo, a tela em 1440). Mesmas peças e mesmos dados nas 5, a partir do molde `scripts/options_template.py`, conferidas com `scripts/pieces_check.py`. Juntas com `scripts/picker.py` em `out/options.html`. O arquivo abre na **mesa**, com as 5 lado a lado (zoom, pan, clique no nome para copiar) e uma pílula para **comparar por peça** (os botões das 5, os campos das 5…), que é como a pessoa escolhe; duplo clique ou a tecla do número abre a opção sozinha, em tamanho real e com o motion, que é onde a escolha se confirma. Envie (SendUserFile, `display: render`) e pergunte (AskUserQuestion, a recomendada primeiro). Mistura vale ("paleta da 2 com a fonte da 4").
+5. A escolhida vira `brand.py` e o Design System, e o bloco de gosto dela vai para o `design_brief.py` e para o `DESIGN.md`; registre em Decisões e em `used-palettes.md`.
 
 Sem ninguém para responder: siga a recomendada e diga na entrega.
 
@@ -425,7 +425,7 @@ button,[role="button"],[role="tab"],[role="switch"],.chip{user-select:none;-webk
 
 Vêm depois da opção de design escolhida (4.2), já no estilo dela. Se o usuário pedir menos paradas ("constrói direto"), pule esta parada e siga a estrutura recomendada; as 5 opções não se pulam com o usuário presente.
 
-**Antes**, estude telas reais do mesmo tipo no Mobbin (o usuário está logado no Chrome dele) ou no Appllama (`estilo-base.md` §8) e anote os padrões em Referências. Depois de construir, aplique os detalhes do `estilo-base.md` §5 e confira as capturas em 2×.
+**Antes**, estude telas reais do mesmo tipo no Mobbin (o usuário está logado no Chrome dele) ou no Appllama (`base-style.md` §8) e anote os padrões em Referências. Depois de construir, aplique os detalhes do `base-style.md` §5 e confira as capturas em 2×.
 
 A opção de design (4.2) fixa a marca. As direções testam a **estrutura**. Pegue a tela que mais vende o produto (normalmente Primeiro valor ou Visão geral) e desenhe 3 direções que diferem num eixo:
 
@@ -442,7 +442,7 @@ A opção de design (4.2) fixa a marca. As direções testam a **estrutura**. Pe
 - Uma direção é deliberadamente mais ousada. Nenhuma é espantalho.
 - Mesmos dados realistas, mesmo tamanho, mesma fidelidade, motion incluído.
 
-**Protótipo com seletor**: um `direcoes.html` local e autocontido (`scripts/seletor.py`, o mesmo das 5 opções) que mostra uma direção por vez em tamanho real:
+**Protótipo com seletor**: um `directions.html` local e autocontido (`scripts/picker.py`, o mesmo das 5 opções) que mostra uma direção por vez em tamanho real:
 
 - pílula escura de vidro fixa no rodapé, centralizada (`rgba(10,10,10,.82)`, blur 12px, fonte do sistema 13 px, ativo com fundo `rgba(255,255,255,.12)`);
 - um `<button>` numerado por direção, teclas 1–3 e R para repetir a entrada;
@@ -450,7 +450,7 @@ A opção de design (4.2) fixa a marca. As direções testam a **estrutura**. Pe
 
 **Parada** (só com o usuário presente e fora de lote):
 
-- Envie o `direcoes.html` com SendUserFile (`display: render`) e pergunte com AskUserQuestion qual seguir, a recomendada primeiro, com o porquê. Dá para combinar.
+- Envie o `directions.html` com SendUserFile (`display: render`) e pergunte com AskUserQuestion qual seguir, a recomendada primeiro, com o porquê. Dá para combinar.
 - Com subagente: ele constrói as direções, devolve o arquivo e espera. O orquestrador pergunta e retoma o mesmo subagente com a escolha (`SendMessage`).
 - Rejeitou as três: reescreva o problema com o motivo dado e diverja de novo, nunca ajuste as mesmas.
 - Sem ninguém para responder, em lote ou se o usuário pediu "constrói direto": siga a recomendada e diga isso na entrega.
@@ -459,25 +459,25 @@ Registre a escolha em Decisões. A página Direções guarda as 3 variantes, com
 
 ### 4.6 Imagens geradas com o Codex CLI (por padrão) e figuras de qualidade
 
-**Sempre que o Codex estiver acessível, as figuras grandes são imagens geradas** (`references/figuras-e-imagens.md`). Interface, ícones, gráficos e dados ficam em HTML/CSS/SVG; pessoa, produto em uso, ambiente, o objeto central do produto (prédio, carro, corpo, peça), ilustração de boas-vindas e de estado vazio, a capa do pitch e os fundos da loja são **imagens do Codex CLI do usuário**, que usa a assinatura dele. Objeto com dados em cima (unidades de um prédio, partes de um carro) é **figura híbrida**: a imagem é o fundo, e os estados são botões HTML em pontos medidos. Sem Codex, a figura segue o padrão mínimo de SVG refinado; **nunca clipart** (casa de triângulo com chaminé, boneco de bolinha, contorno grosso em forma simples). Foi o que puxou o Heimo para baixo: 0 imagens, e todas as figuras com cara de livro infantil. O teste: "isto parece um app premium de 2026 ou um desenho infantil?". Gate: `scripts/imagens_check.py` (seção 9).
+**Sempre que o Codex estiver acessível, as figuras grandes são imagens geradas** (`references/figures-and-images.md`). Interface, ícones, gráficos e dados ficam em HTML/CSS/SVG; pessoa, produto em uso, ambiente, o objeto central do produto (prédio, carro, corpo, peça), ilustração de boas-vindas e de estado vazio, a capa do pitch e os fundos da loja são **imagens do Codex CLI do usuário**, que usa a assinatura dele. Objeto com dados em cima (unidades de um prédio, partes de um carro) é **figura híbrida**: a imagem é o fundo, e os estados são botões HTML em pontos medidos. Sem Codex, a figura segue o padrão mínimo de SVG refinado; **nunca clipart** (casa de triângulo com chaminé, boneco de bolinha, contorno grosso em forma simples). Foi o que puxou o Heimo para baixo: 0 imagens, e todas as figuras com cara de livro infantil. O teste: "isto parece um app premium de 2026 ou um desenho infantil?". Gate: `scripts/images_check.py` (seção 9).
 
-- **Logo depois da direção de arte**, liste as imagens do pacote (10 a 16, com as superfícies obrigatórias de `figuras-e-imagens.md` §4) em `build/imagens/prompts.json`: um prefixo `estilo` que amarra todas à direção de arte, a descrição de cada uma, o formato e o `alt` em PT, EN e DE.
+- **Logo depois da direção de arte**, liste as imagens do pacote (10 a 16, com as superfícies obrigatórias de `figures-and-images.md` §4) em `build/images/prompts.json`: um prefixo `estilo` que amarra todas à direção de arte, a descrição de cada uma, o formato e o `alt` em PT, EN e DE.
 - **Gere** com `scripts/gen_images.py` (chama `codex exec` com a geração de imagem nativa e converte para WebP). Rotas: shell no Mac do usuário; na nuvem, `npm i -g @openai/codex` + `codex login --device-auth`, com o link e o código enviados ao usuário; sem Codex, espaço reservado e `prompts.json` pronto para depois.
 - **Comece cedo** (o pré-voo já disse se o Codex está ok; se faltou, a recomendação na pergunta é **dar acesso**) e siga construindo enquanto as imagens são geradas; elas só precisam estar prontas antes das telas finais.
 - **Olhe cada imagem** antes de usar (mãos, rosto, texto inventado, anatomia) e regere só a que falhar. Quem julga é você: imagem musculosa demais para o público, academia que não parece real ou figura com cara de banco de imagens volta para o Codex com o prompt corrigido.
-- **Nenhum boneco desenhado**: corpo, silhueta ou pessoa em SVG não entra em tela nenhuma, nem como miniatura de foto ("confira as fotos" mostra fotos geradas, não quatro contornos). A única exceção é a moldura de enquadramento da câmera, que é interface e leva `data-figura="guia-de-camera"`.
-- **Grupo muscular, peça ou parte destacada**: a figura é o corpo (ou o objeto) gerado em render neutro, com a parte trabalhada **destacada sobre ele** em pontos medidos (`data-destaque`, `build/imagens/pontos.json`). Um chip com o nome do músculo ao lado de uma foto não explica onde o exercício pega. Antes de gerar, veja como os bons apps da categoria mostram isso (pesquisa de referência) e descreva o padrão no prompt.
-- **Inventário de figuras** (`state/figuras.json`): toda superfície com pessoa, corpo ou objeto central, o tipo (`pessoa`, `anatomia`, `objeto`), as pranchas e o veredito de quem olhou (`olhada`). Gate: `imagens_check.py … --figuras state/figuras.json`.
+- **Nenhum boneco desenhado**: corpo, silhueta ou pessoa em SVG não entra em tela nenhuma, nem como miniatura de foto ("confira as fotos" mostra fotos geradas, não quatro contornos). A única exceção é a moldura de enquadramento da câmera, que é interface e leva `data-figure="guia-de-camera"`.
+- **Grupo muscular, peça ou parte destacada**: a figura é o corpo (ou o objeto) gerado em render neutro, com a parte trabalhada **destacada sobre ele** em pontos medidos (`data-highlight`, `build/images/points.json`). Um chip com o nome do músculo ao lado de uma foto não explica onde o exercício pega. Antes de gerar, veja como os bons apps da categoria mostram isso (pesquisa de referência) e descreva o padrão no prompt.
+- **Inventário de figuras** (`state/figures.json`): toda superfície com pessoa, corpo ou objeto central, o tipo (`pessoa`, `anatomia`, `objeto`), as pranchas e o veredito de quem olhou (`olhada`). Gate: `images_check.py … --figures state/figures.json`.
 - **Nunca**: pessoa real identificável (o cliente, o fundador), logos ou marcas, texto dentro da imagem, antes/depois de corpo como promessa.
 - **Publicação das imagens**: o tipo Design não serve imagem solta em `project/`. Suba cada `.webp` como asset do canvas (`upload_asset`, ou `asset: true` no Artifact) e use a url `/_blob/<id>` no `<img src>`. Guarde o mapa id → url em `build/img_blobs.json` e aplique-o no fim do build, para que um rebuild não volte aos caminhos locais. As mesmas imagens servem aos 3 idiomas, aos slides e às screenshots de loja; só o `alt` muda.
 
-Detalhes em `references/imagens-codex.md`.
+Detalhes em `references/codex-images.md`.
 
 ---
 
 ## 5. Telas
 
-As superfícies seguem o escopo da 0.0 (tabela em `references/preflight-e-escopo.md` §3): app completo mobile + web (padrão), só web (1440 e 390 como web responsiva) ou só app mobile. Depois das 9 telas-amostra e dos Estados vem o **app inteiro** nas superfícies escolhidas (`references/flows.md`).
+As superfícies seguem o escopo da 0.0 (tabela em `references/preflight-and-scope.md` §3): app completo mobile + web (padrão), só web (1440 e 390 como web responsiva) ou só app mobile. Depois das 9 telas-amostra e dos Estados vem o **app inteiro** nas superfícies escolhidas (`references/flows.md`).
 
 ### Mobile (390 px)
 
@@ -494,29 +494,29 @@ As superfícies seguem o escopo da 0.0 (tabela em `references/preflight-e-escopo
 
 ### Conjunto padrão (9 telas; os papéis são fixos, a forma varia)
 
-1. **Landing**: promessa, prova (fatos com fonte), como funciona, diferencial, preços com toggle interativo, perguntas frequentes, bloco de canal/agência, CTA final, rodapé. Cada seção leva `data-sec` (`hero`, `prova`, `como-funciona`, `diferencial`, `planos`, `faq`, `cta-final`) e todo item do menu aponta para uma seção que existe; o `entrega_check.py` cobra. Os planos e preços são **todos** os do catálogo do cliente, conferidos no site dele nesta rodada.
+1. **Landing**: promessa, prova (fatos com fonte), como funciona, diferencial, preços com toggle interativo, perguntas frequentes, bloco de canal/agência, CTA final, rodapé. Cada seção leva `data-sec` (`hero`, `prova`, `como-funciona`, `diferencial`, `planos`, `faq`, `cta-final`) e todo item do menu aponta para uma seção que existe; o `delivery_check.py` cobra. Os planos e preços são **todos** os do catálogo do cliente, conferidos no site dele nesta rodada.
 2. **Primeiro valor**: o "aha" em menos de 1 minuto, com animação. O resultado entra depois do progresso, com um atraso de cerca de 2,5 s. Entrega o resultado prometido antes de pedir cadastro ou ensinar mecânica.
 3. **Visão geral**: a métrica principal, blocos de contagem, próximo passo, alertas. Nunca vazia: dado de exemplo ou primeiro passo guiado.
 4. **Lista com filtro**: filtro interativo, `sc-for` sobre dados JSON na lógica.
 5. **Detalhe**: ação principal que abre um sheet (`sc-if`) com progresso e depois sucesso. No desktop vira diálogo centralizado. O scrim é um `<button tabindex="-1" aria-label>` e o sheet tem botão X.
-6. **Entrada + onboarding ativo**: antes, o fluxo de entrada do `estilo-base.md` §6 (boas-vindas com "Criar conta"/"Entrar", entrar com Apple/Google/e-mail, código de 6 dígitos) como artboards 6a–6c; depois, no máximo 3 passos que levam ao evento de ativação, com progresso visível e celebração quando ele acontece. Atrito declarativo (que qualifica) fica; atrito administrativo sai.
+6. **Entrada + onboarding ativo**: antes, o fluxo de entrada do `base-style.md` §6 (boas-vindas com "Criar conta"/"Entrar", entrar com Apple/Google/e-mail, código de 6 dígitos) como artboards 6a–6c; depois, no máximo 3 passos que levam ao evento de ativação, com progresso visível e celebração quando ele acontece. Atrito declarativo (que qualifica) fica; atrito administrativo sai.
 7. **Upgrade no limite**: o momento em que a pessoa bate no limite do plano, enquadrado como o que ela perde, com os 3 planos (o do meio em destaque). Nunca um paywall que interrompe sem motivo.
 8. **Recurso secundário**, conforme o produto.
 9. **Visão do canal** (agência, escritório, clínica, time) com white-label.
 
-**Verdade única antes das telas, e um gate que confere** (`references/coerencia.md`). Os gates por prancha dizem se cada tela está bem feita; nenhum diz se as telas contam a mesma história.
+**Verdade única antes das telas, e um gate que confere** (`references/coherence.md`). Os gates por prancha dizem se cada tela está bem feita; nenhum diz se as telas contam a mesma história.
 
-- **Antes de qualquer tela**, `build/cenarios.py` declara as pessoas e os fatos de cada uma (`PESSOAS`), o que vale em toda tela (`FATOS`) e os **fluxos** (`FLUXOS`: pessoa, papel, pranchas na ordem, estado esperado em cada passo, tarefa); com mais de um papel, a matriz de quem vê o quê (`MATRIZ`, `SENSIVEIS`). As telas leem dali, nunca digitam o valor; o que é derivado é calculado ali, com `assert`.
-- Cada prancha diz de quem são os dados (`data-cenario`), quem está olhando (`data-papel`) e o que conta o quê (`data-conta`, `data-item`, `data-soma`).
-- Gate: `python3 scripts/coerencia_check.py --ws . --project <todas as pastas project> --json state/coerencia.json` com 0 FAIL, a cada lote e antes da avaliação às cegas. Confere as três famílias que mais falham: **continuidade de fluxo** (a pessoa, o papel e o aparelho não mudam; o estado segue do clique; a tela do depois existe), **agregados que não fecham** (valor e data fora dos fatos, parcela × n, percentual × base, dia da semana, contadores e somas da mesma tela) e **papel × dado** (inclusive aviso, tela de bloqueio e widget). As regras do domínio ficam em `build/gates/coerencia_regras.py`.
+- **Antes de qualquer tela**, `build/scenarios.py` declara as pessoas e os fatos de cada uma (`PESSOAS`), o que vale em toda tela (`FATOS`) e os **fluxos** (`FLUXOS`: pessoa, papel, pranchas na ordem, estado esperado em cada passo, tarefa); com mais de um papel, a matriz de quem vê o quê (`MATRIZ`, `SENSIVEIS`). As telas leem dali, nunca digitam o valor; o que é derivado é calculado ali, com `assert`.
+- Cada prancha diz de quem são os dados (`data-scenario`), quem está olhando (`data-viewer-role`) e o que conta o quê (`data-count`, `data-item`, `data-sum`).
+- Gate: `python3 scripts/coherence_check.py --ws . --project <todas as pastas project> --json state/coherence.json` com 0 FAIL, a cada lote e antes da avaliação às cegas. Confere as três famílias que mais falham: **continuidade de fluxo** (a pessoa, o papel e o aparelho não mudam; o estado segue do clique; a tela do depois existe), **agregados que não fecham** (valor e data fora dos fatos, parcela × n, percentual × base, dia da semana, contadores e somas da mesma tela) e **papel × dado** (inclusive aviso, tela de bloqueio e widget). As regras do domínio ficam em `build/gates/coherence_rules.py`.
 
-**Uma história só na amostra**: as telas-amostra do app mostram a mesma pessoa, no mesmo dia, com os mesmos números (saldo, semana, plano). Cada uma leva `data-cenario="<id>"`; a que precisar de outra pessoa (ex.: checkout de quem mora fora) mostra isso na tela e leva `data-cenario-nota`. Título que conta ("8 status") bate com o que a tela mostra.
+**Uma história só na amostra**: as telas-amostra do app mostram a mesma pessoa, no mesmo dia, com os mesmos números (saldo, semana, plano). Cada uma leva `data-scenario="<id>"`; a que precisar de outra pessoa (ex.: checkout de quem mora fora) mostra isso na tela e leva `data-scenario-note`. Título que conta ("8 status") bate com o que a tela mostra.
 
 O mínimo são **3 interações reais**: toggle, filtro e sheet. A lógica usa `class Component extends DCLogic` com `this.state` e `setState`.
 
 ### Estados (página Estados)
 
-Antes de desenhar, liste os estados de cada tela em `content_*.py`, marcando cada item como **vale**, **não vale** (com o porquê) ou **em aberto**. Ao lado de cada `vale` que não é óbvio, o termo do glossário e a verificação ("Carregando · Skeleton screen: mesma geometria; `shift_check` sem salto"; `references/glossario-craft.md`). Catálogo, regras e o fixture de pior caso estão em `references/estados-e-qualidade.md`. Resumo:
+Antes de desenhar, liste os estados de cada tela em `content_*.py`, marcando cada item como **vale**, **não vale** (com o porquê) ou **em aberto**. Ao lado de cada `vale` que não é óbvio, o termo do glossário e a verificação ("Carregando · Skeleton screen: mesma geometria; `shift_check` sem salto"; `references/craft-glossary.md`). Catálogo, regras e o fixture de pior caso estão em `references/states-and-quality.md`. Resumo:
 
 - **Dados**: vazio na primeira vez, vazio por filtro, um item, muitos, texto muito longo, campos opcionais faltando.
 - **Sistema**: carregando (skeleton no layout final), não carregou, offline, falha parcial, lento, mudou enquanto via, já feito por outra pessoa, expirado.
@@ -553,7 +553,7 @@ A documentação usa a direção de arte do produto: fonte, cor de marca, estilo
 
 ## 7. Pitch (14 slides de 1920×1080, por idioma)
 
-**Vitrine:** toda tela do produto mostrada no pitch, na landing e no Lançamento segue `references/vitrine-stageshow.md`: um herói grande saindo pela borda com no máximo um ou dois satélites de tipos diferentes, 3–7 palavras reais, nada de celular inteiro flutuando com ar nos quatro lados; a seção de features da landing é um bento planejado em tabela. Sem rótulo (eyebrow) acima dos títulos dos slides; o número do slide no rodapé basta.
+**Vitrine:** toda tela do produto mostrada no pitch, na landing e no Lançamento segue `references/showcase-stageshow.md`: um herói grande saindo pela borda com no máximo um ou dois satélites de tipos diferentes, 3–7 palavras reais, nada de celular inteiro flutuando com ar nos quatro lados; a seção de features da landing é um bento planejado em tabela. Sem rótulo (eyebrow) acima dos títulos dos slides; o número do slide no rodapé basta.
 
 **Moldura** (no estilo do produto):
 
@@ -648,11 +648,11 @@ Renderize e **olhe** os 42 slides (14 × 3 idiomas), não só uma amostra. Só p
 
 ## 9. Verificação local antes de publicar
 
-As ferramentas estão em `scripts/` (veja o cabeçalho de cada uma): `preflight.py`, `fontes_check.py`, `entrega_check.py`, `fetch_fonts.py`, `preview.py`, `verify_pages.py`, `checklogic.js`, `check_links.py`, `contrast.py`, `i18n.py`, `i18n_check.py`, `traducao_check.py`, `holes_check.py`, `overlap_check.py`, `bars_check.py`, `trunc_check.py`, `shift_check.py`, `imagens_check.py`, `coerencia_check.py`, `parity_check.py`, `leis_check.py`, `prints.py`, `lote.py`, `deck_check.py`, `seletor.py`, `forja_runtime.js` e `prototipo.py` (os gates por prancha usam a base `_common.py`; `shift_check` e `prototipo` rodam as pranchas com a lógica delas pelo `forja_runtime.js`). Depois de mexer em qualquer script, rode `python3 tests/rodar.py`.
+As ferramentas estão em `scripts/` (veja o cabeçalho de cada uma): `preflight.py`, `sources_check.py`, `delivery_check.py`, `fetch_fonts.py`, `preview.py`, `verify_pages.py`, `checklogic.js`, `check_links.py`, `contrast.py`, `i18n.py`, `i18n_check.py`, `translation_check.py`, `holes_check.py`, `overlap_check.py`, `bars_check.py`, `trunc_check.py`, `shift_check.py`, `images_check.py`, `coherence_check.py`, `parity_check.py`, `laws_check.py`, `prints.py`, `batch.py`, `deck_check.py`, `picker.py`, `forja_runtime.js` e `prototype.py` (os gates por prancha usam a base `_common.py`; `shift_check` e `prototipo` rodam as pranchas com a lógica delas pelo `forja_runtime.js`). Depois de mexer em qualquer script, rode `python3 tests/run.py`.
 
 **Fontes nos gates de layout**: `bars_check`, `trunc_check`, `overlap_check`, `shift_check` e `prints` medem com as fontes do produto (`--fonts build/fonts` ou `FORJA_FONTS`; caminho relativo ou absoluto). Se a pasta não existe, falta um arquivo ou uma fonte declarada não carrega no navegador, o gate **para com a mensagem** (linhas `FONTES`, código 2): medida feita com a fonte de reserva muda largura, quebra de linha e altura, e não vale. A linha `fontes  …: carregadas nas N pranchas` faz parte do resultado.
 
-- **Auditoria visual (ui-craft)**: renderize as telas-chave com `preview.py` (ou o `prototipo.py`) e rode `python3 <zietec-skills>/skills/design/ui-craft/scripts/auditar.py <html> --mobile` e `--tema dark`. Zere os FAIL (contraste, rótulos, fonte de input) e corrija os WARN com o id da regra (D1 tamanhos de fonte, C2 grade de espaço, I1 um primário por área, D8 tracking em caixa alta, G1 borda + sombra…). Detalhes em `skills/design/ui-craft/references/regras.md`.
+- **Auditoria visual (ui-craft)**: renderize as telas-chave com `preview.py` (ou o `prototype.py`) e rode `python3 <zietec-skills>/skills/design/ui-craft/scripts/auditar.py <html> --mobile` e `--tema dark`. Zere os FAIL (contraste, rótulos, fonte de input) e corrija os WARN com o id da regra (D1 tamanhos de fonte, C2 grade de espaço, I1 um primário por área, D8 tracking em caixa alta, G1 borda + sombra…). Detalhes em `skills/design/ui-craft/references/regras.md`.
 - **Fontes**: `curl` com user-agent de Chrome em `fonts.googleapis.com/css2?...`, depois baixe os woff2 e gere um `local.css` (`scripts/fetch_fonts.py`). Nunca desligue TLS.
 - **Pré-visualização**: um renderizador mínimo que preenche `{{hole}}`, `sc-for` e `sc-if` com o estado padrão e remove `support.js` e o bloco de lógica. Use-o para medir a altura natural e fazer screenshots.
 - **Checagens**:
@@ -663,32 +663,32 @@ As ferramentas estão em `scripts/` (veja o cabeçalho de cada uma): `preflight.
   - **hole é texto**: o runtime escapa todo `{{ }}`, então HTML num valor (um `<svg>` de ícone, um `<b>`) aparece como código na tela. Ícone por item vai no template, escolhido por classe (`class="mi ic-{{ x.c }}"` + CSS) ou `sc-if`. Gate: `python3 scripts/holes_check.py project/*.dc.html` com 0 FAIL;
   - **idioma congelado**: lista com `T()` no topo do módulo é avaliada uma vez, no idioma da importação, e EN/DE saem em PT. Gate: `python3 scripts/i18n_check.py build/*.py` com 0 FAIL;
   - **sobreposição**: nada de texto sobre texto, controle sobre texto, nem elemento `position:absolute` com tabela ou lista cobrindo o resto da tela. Causa mais comum: classe da tela com o mesmo nome de uma classe global (ex.: `.pm`, marcador de progresso absoluto, numa `<table>`). Use nomes com prefixo da tela e procure colisões com o CSS base antes de criar classe. Exceções já previstas: badge, knob do switch, celular do pitch, camadas (sheet, dialog, menu, toast, dock, barra de abas, painel lateral) e texto cortado por overflow. Gate: `FORJA_FONTS=build/fonts python3 scripts/overlap_check.py project/*.dc.html` com 0 FAIL, em todos os canvases. Classe própria de um canvas leva prefixo (`sk-`, `pl-`); `slop_check.py --base-css <CSS-base do kit>` avisa quando o CSS de uma prancha reusa um nome do kit;
-  - **barras e dobra**: tab bar, dock, composer e CTA fixo ocupam espaço no fluxo; nada de texto ou imagem atrás deles ou do home indicator, e nenhum elemento cortado pela borda de baixo do print padrão (o último visível termina inteiro). Gate: `python3 scripts/bars_check.py project --fonts build/fonts` com 0 falhas, em todos os canvases (detalhes em `references/versoes-e-paridade.md` §4);
+  - **barras e dobra**: tab bar, dock, composer e CTA fixo ocupam espaço no fluxo; nada de texto ou imagem atrás deles ou do home indicator, e nenhum elemento cortado pela borda de baixo do print padrão (o último visível termina inteiro). Gate: `python3 scripts/bars_check.py project --fonts build/fonts` com 0 falhas, em todos os canvases (detalhes em `references/versions-and-parity.md` §4);
   - **truncamento**: nenhum texto cortado por largura, reticências ou recorte de cartão/pílula/nó. Gate: `python3 scripts/trunc_check.py project --fonts build/fonts` com 0;
-  - **saltos de layout** (base: `fix-layout-shift`, Emil Kowalski): nada pula ao carregar (skeleton com a geometria do conteúdo, imagem com dimensão) nem depois de um toque ("Salvar" → "Salvando…" não muda a largura; mensagem de erro não empurra o botão; nada acima do controle se mexe). As pranchas rodam com a lógica delas. Gate: `python3 scripts/shift_check.py project --fonts build/fonts` com 0 FAIL, em todos os canvases de telas (acima de 150 pranchas, rode em fatias paralelas com `--parte 1/4` … `--parte 4/4`; amostra não é gate); exceção só com `data-shift="intencional"` e o porquê no `design_brief.py` (vale para o toque e para o salto ao carregar);
-  - **tradução**: nenhum trecho de outro idioma nas versões EN · PT · DE (nomes de módulo, itens de paridade, dados vindos de fonte estrangeira). Gate: `python3 scripts/traducao_check.py project --screen-base <base> --doc-base <base> --keep state/nao_traduzir.txt` com 0 FAIL; o que não se traduz (marcas, termos legais, personas) vai no `--keep`;
-  - **leis**: `python3 scripts/leis_check.py build/leis.py --ids state/ids.json` com 0 FAIL (toda regra de negócio com lei ou motivo; nenhuma lei-exemplo);
-  - **coerência entre telas**: `python3 scripts/coerencia_check.py --ws . --project <todas as pastas project> --json state/coerencia.json` com 0 FAIL (seção 5 e `references/coerencia.md`); roda antes da avaliação às cegas;
-  - **imagens**: `python3 scripts/imagens_check.py <todas as pastas project> --preflight state/preflight.json --figuras state/figuras.json` com 0 FAIL (o inventário de figuras é do pacote inteiro; landing, boas-vindas, estado vazio, capa do pitch e loja com imagem gerada quando o Codex estava ok; nada com caminho local; nenhum corpo desenhado em SVG; anatomia com o grupo destacado; Codex faltando só com a escolha do usuário gravada);
-  - **paridade** (versão nova de pacote **ou produto com história**, com qualquer nome): `python3 scripts/parity_check.py --old … --new … --map state/paridade.json` com 0 problemas; feature pedida sem tela também é falha (Mapa de features);
+  - **saltos de layout** (base: `fix-layout-shift`, Emil Kowalski): nada pula ao carregar (skeleton com a geometria do conteúdo, imagem com dimensão) nem depois de um toque ("Salvar" → "Salvando…" não muda a largura; mensagem de erro não empurra o botão; nada acima do controle se mexe). As pranchas rodam com a lógica delas. Gate: `python3 scripts/shift_check.py project --fonts build/fonts` com 0 FAIL, em todos os canvases de telas (acima de 150 pranchas, rode em fatias paralelas com `--part 1/4` … `--part 4/4`; amostra não é gate); exceção só com `data-shift="intencional"` e o porquê no `design_brief.py` (vale para o toque e para o salto ao carregar);
+  - **tradução**: nenhum trecho de outro idioma nas versões EN · PT · DE (nomes de módulo, itens de paridade, dados vindos de fonte estrangeira). Gate: `python3 scripts/translation_check.py project --screen-base <base> --doc-base <base> --keep state/do_not_translate.txt` com 0 FAIL; o que não se traduz (marcas, termos legais, personas) vai no `--keep`;
+  - **leis**: `python3 scripts/laws_check.py build/laws.py --ids state/ids.json` com 0 FAIL (toda regra de negócio com lei ou motivo; nenhuma lei-exemplo);
+  - **coerência entre telas**: `python3 scripts/coherence_check.py --ws . --project <todas as pastas project> --json state/coherence.json` com 0 FAIL (seção 5 e `references/coherence.md`); roda antes da avaliação às cegas;
+  - **imagens**: `python3 scripts/images_check.py <todas as pastas project> --preflight state/preflight.json --figures state/figures.json` com 0 FAIL (o inventário de figuras é do pacote inteiro; landing, boas-vindas, estado vazio, capa do pitch e loja com imagem gerada quando o Codex estava ok; nada com caminho local; nenhum corpo desenhado em SVG; anatomia com o grupo destacado; Codex faltando só com a escolha do usuário gravada);
+  - **paridade** (versão nova de pacote **ou produto com história**, com qualquer nome): `python3 scripts/parity_check.py --old … --new … --map state/parity.json` com 0 problemas; feature pedida sem tela também é falha (Mapa de features);
   - **deck**: `python3 scripts/deck_check.py <pasta do deck> --blobs <id→arquivo>` com 0 (área segura, cover que corta, imagem cortada ou encavalada) e olhar os PNGs;
   - **links**: todo `href="*.dc.html"` existe em `project/`, e o seletor de cada arquivo aponta para o equivalente certo e marca o atual. Gate: `python3 scripts/check_links.py project --langs <idiomas do pacote> [--screen-base …] [--doc-pages build/doc_pages.json]` com 0 problemas (qualquer conjunto de idiomas; `--doc-pages` é obrigatório quando o doc tem contagem diferente por idioma). O script diz quantas pranchas existem num idioma só: repita na entrega;
-  - **fontes, legado e features**: `python3 scripts/fontes_check.py --state state --project <pastas> --uploads <envios>` com 0 FAIL (toda fonte lida com prova, toda prancha antiga com destino, toda feature do v1 com tela e flow, nenhum guardado sumido, o que ficou de fora com motivo). Na etapa de um canvas, `--superficie <nome>` conta só o que é dela; o gate do pacote é a rodada final, sem a opção;
-  - **workflow**: `python3 scripts/entrega_check.py --ws . --project project --render [--historico] [--canvas <nome>]` com 0 FAIL antes de publicar (cada passo deixou seu arquivo: referências visuais, verdade única, simplificar com contagens, gridlines fechado, anti-slop, coerência, avaliação às cegas; landing com todas as seções; amostra com uma história só; nenhuma prancha acima de 8.000 px; nenhuma frase de bastidor na tela; nenhuma página de doc quase vazia). `--fase inicio` roda antes do primeiro canvas de telas e `--fase final`, uma vez por workspace, antes da mensagem de entrega;
+  - **fontes, legado e features**: `python3 scripts/sources_check.py --state state --project <pastas> --uploads <envios>` com 0 FAIL (toda fonte lida com prova, toda prancha antiga com destino, toda feature do v1 com tela e flow, nenhum guardado sumido, o que ficou de fora com motivo). Na etapa de um canvas, `--surface <nome>` conta só o que é dela; o gate do pacote é a rodada final, sem a opção;
+  - **workflow**: `python3 scripts/delivery_check.py --ws . --project project --render [--history] [--canvas <nome>]` com 0 FAIL antes de publicar (cada passo deixou seu arquivo: referências visuais, verdade única, simplificar com contagens, gridlines fechado, anti-slop, coerência, avaliação às cegas; landing com todas as seções; amostra com uma história só; nenhuma prancha acima de 8.000 px; nenhuma frase de bastidor na tela; nenhuma página de doc quase vazia). `--phase inicio` roda antes do primeiro canvas de telas e `--phase final`, uma vez por workspace, antes da mensagem de entrega;
   - **idioma**: procure sobras do idioma errado em cada conjunto;
   - **diferença de design**: a checagem de 4.2.
 - **Falsos positivos conhecidos**: carrossel horizontal, conteúdo cortado dentro dos celulares do pitch, animação de entrada medida no meio.
 - **"0 FAIL" só vale se mediu algo** (vacuamente verdadeiro): cada gate imprime quantas pranchas, controles, trechos ou leis mediu; na entrega, diga as contagens. Gate que mediu 0 itens não conta como aprovado.
 - **Screenshots**: em modo reduced-motion (estado final) e alguns no meio da animação. Inclua Main nos 3 idiomas, telas em DE (o mais longo), slides 1/6/7 e a capa, o sumário e páginas densas do doc em cada idioma. Olhe todos.
-- **Passes de qualidade**, nesta ordem (detalhes em `references/estados-e-qualidade.md`):
-  1. **Simplificar**: skill `simplificar-design` em modo autocheck nas telas 1–3 e 6–7. Conte elementos, ações primárias, cores e tamanhos antes e depois; corte o que não ganha seu lugar sem perder estados nem acessibilidade. Grave as contagens em `state/simplificar.md`. **Simplificar a tela não é cortar feature**: o que sai da tela vai para um nível abaixo (aba, sheet, passo), e o mapa de features continua inteiro.
+- **Passes de qualidade**, nesta ordem (detalhes em `references/states-and-quality.md`):
+  1. **Simplificar**: skill `simplificar-design` em modo autocheck nas telas 1–3 e 6–7. Conte elementos, ações primárias, cores e tamanhos antes e depois; corte o que não ganha seu lugar sem perder estados nem acessibilidade. Grave as contagens em `state/simplify.md`. **Simplificar a tela não é cortar feature**: o que sai da tela vai para um nível abaixo (aba, sheet, passo), e o mapa de features continua inteiro.
   2. **Alinhamento (gridlines)**: `probe.js` de `pritamux/gridlines` (MIT) no preview local, a 390 e 1440 px, com sheets abertos. Cada contêiner com linha de texto, linha de caixa e linha final; corrija no padding do contêiner. Aprovado: todo item a no máximo 1 px da sua linha. Em tela de cartões aninhados o probe mede a tinta e junta itens de cartões diferentes: meça também por caixa (a coluna da tela e o centro de cada linha), e justifique os desvios de tinta por categoria. Grave `state/gridlines.json` (`desvios` e, se sobrar algum, `justificados` com o porquê de cada um).
   3. **Pior caso**: renderize a lista com o fixture de pior caso e corrija o que quebrar.
   4. **Anti-slop**: `python3 scripts/slop_check.py project --radii <escala>` (o da skill, não uma cópia em `build/`) até zerar os FAIL (cada WARN corrigido ou com porquê no `design_brief.py`); depois responda as 6 perguntas (específico, evidência, estados, conteúdo, hierarquia, limites honestos) em `build/anti_slop.md`. Regras de copy e de interface e as metas em `references/anti-slop.md`.
   - **Imagens**: toda imagem foi olhada; nenhuma pessoa real, logo ou texto embutido; `alt` nos 3 idiomas; `width`/`height` fixos.
-  5. **Auto-revisão de design**: renderize e olhe. O que vejo primeiro, é o mais importante, qual é a próxima ação? Depois hierarquia, espaço, estabilidade (nada muda de tamanho ao carregar, trocar rótulo ou alternar Mensal/Anual), interação, contraste medido, texto (`text-wrap: balance` em títulos), consistência e motion. Também alvos, estados e os testes "parece feito por IA?", "parece com o produto anterior?" e, em cada figura grande, **"app premium de 2026 ou desenho infantil?"** (padrão mínimo em `references/figuras-e-imagens.md` §3).
+  5. **Auto-revisão de design**: renderize e olhe. O que vejo primeiro, é o mais importante, qual é a próxima ação? Depois hierarquia, espaço, estabilidade (nada muda de tamanho ao carregar, trocar rótulo ou alternar Mensal/Anual), interação, contraste medido, texto (`text-wrap: balance` em títulos), consistência e motion. Também alvos, estados e os testes "parece feito por IA?", "parece com o produto anterior?" e, em cada figura grande, **"app premium de 2026 ou desenho infantil?"** (padrão mínimo em `references/figures-and-images.md` §3).
   - Classifique os achados (bloqueia > atrasa > parece descuidado), corrija dentro do escopo, renderize de novo e guarde a lista do que mudou para a entrega.
-  6. **Avaliador às cegas** (quem construiu não avalia; pedidos prontos em `references/avaliacao-as-cegas.md`): um subagente novo, que não viu a construção, recebe só os prints dos fluxos e uma tarefa por fluxo, escrita como a pessoa falaria. O material sai de `python3 scripts/prints.py <canvas>=<pasta> --fluxos build/cenarios.py --out out/avaliacao[-<canvas>]`, a **mesma lista** que o gate de coerência confere, com todos os passos. Ele refaz contas e datas, confere coerência, privacidade, clareza, figuras e celular, dá nota de 0 a 4 às dez heurísticas e classifica: **P0** impede ou engana, **P1** atrasa ou confunde (os dois se corrigem antes da entrega), **P2** parece descuidado, **P3** gosto. Doc e pitch levam perguntas de leitura, com o gabarito num arquivo que quem avalia não abre. **Correção, nesta ordem**: verdade única, depois o gate (a família do erro, não o caso), só então as pranchas; o que a regra nova pegar em outro canvas corrige lá também; prints refeitos; cada achado registrado em `state/avaliacao.md`. Sem subagente, diga na entrega que a avaliação foi feita por quem construiu.
+  6. **Avaliador às cegas** (quem construiu não avalia; pedidos prontos em `references/blind-evaluation.md`): um subagente novo, que não viu a construção, recebe só os prints dos fluxos e uma tarefa por fluxo, escrita como a pessoa falaria. O material sai de `python3 scripts/prints.py <canvas>=<pasta> --flows build/scenarios.py --out out/evaluation[-<canvas>]`, a **mesma lista** que o gate de coerência confere, com todos os passos. Ele refaz contas e datas, confere coerência, privacidade, clareza, figuras e celular, dá nota de 0 a 4 às dez heurísticas e classifica: **P0** impede ou engana, **P1** atrasa ou confunde (os dois se corrigem antes da entrega), **P2** parece descuidado, **P3** gosto. Doc e pitch levam perguntas de leitura, com o gabarito num arquivo que quem avalia não abre. **Correção, nesta ordem**: verdade única, depois o gate (a família do erro, não o caso), só então as pranchas; o que a regra nova pegar em outro canvas corrige lá também; prints refeitos; cada achado registrado em `state/evaluation.md`. Sem subagente, diga na entrega que a avaliação foi feita por quem construiu.
 
 O tipo Design pede para não verificar depois de publicar sem o usuário pedir. Toda verificação acontece localmente, antes.
 
@@ -696,7 +696,7 @@ O tipo Design pede para não verificar depois de publicar sem o usuário pedir. 
 
 ## 10. Lançamento e handoff
 
-Depois dos portões. Detalhes, tamanhos e modelos dos arquivos em `references/lancamento-e-handoff.md`.
+Depois dos portões. Detalhes, tamanhos e modelos dos arquivos em `references/launch-and-handoff.md`.
 
 **Página Lançamento** (idioma-base):
 
@@ -705,10 +705,10 @@ Depois dos portões. Detalhes, tamanhos e modelos dos arquivos em `references/la
 
 **Arquivos de handoff** (enviados com SendUserFile, fora do canvas):
 
-- `DESIGN.md`: o `design_brief.py`, o **bloco de gosto** da opção escolhida (passa no `gosto_check.py --min 1`), os tokens do `brand.py`, componentes, motion, estados e a direção escolhida.
+- `DESIGN.md`: o `design_brief.py`, o **bloco de gosto** da opção escolhida (passa no `taste_check.py --min 1`), os tokens do `brand.py`, componentes, motion, estados e a direção escolhida.
 - `PRD.md`: o PRD e as user stories do doc, em markdown, no idioma-base.
-- `LEIS.md`: as leis do produto, geradas por `scripts/leis_check.py --md` a partir do `build/leis.py`, com status (proposta ou aprovada), autoridade, domínio, observação, modelo, defeito a pegar e prova (oracle, e2e, só no app real). É a entrada do `oracles-design` do TanStack Oracles (`references/leis-do-produto.md`).
-- `LENTES.md`: o `build/lentes.md`, as lentes de cada épico com decisão e Verify. No repo do produto, é o registro que os agentes atualizam quando uma feature muda (`lentes.py --antes`).
+- `LAWS.md`: as leis do produto, geradas por `scripts/laws_check.py --md` a partir do `build/laws.py`, com status (proposta ou aprovada), autoridade, domínio, observação, modelo, defeito a pegar e prova (oracle, e2e, só no app real). É a entrada do `oracles-design` do TanStack Oracles (`references/product-laws.md`).
+- `LENSES.md`: o `build/lenses.md`, as lentes de cada épico com decisão e Verify. No repo do produto, é o registro que os agentes atualizam quando uma feature muda (`lentes.py --before`).
 - `CLAUDE.md`: stack (web ou Expo), comandos, regras de qualidade, como verificar o próprio trabalho de ponta a ponta, a seção **Provar que funciona** (leis com o Oracles, e2e dos flows, a sequência de polimento do Emil: `break-ui` → `fix-layout-shift` → `mobile-native` → `review-animations` → `emil-design-eng`, e `learn-taste` no fim de cada sessão) e as skills recomendadas para a implementação. Inclui a seção **Canvas de componentes** (o link da skill `component-canvas`, como instalar e como usar; cada componente está pronto quando mostra ali todos os estados da matriz do `DESIGN.md`), a linha do `taste/<produto>/` quando o repositório tiver esse canvas, o bloco **Lentes (right-word)**, e a instrução de instalar a skill no repo com `python3 <zietec-skills>/skills/product/right-word/scripts/instalar.py <repo>` (copia para `.claude/skills/right-word`).
 
 ---
@@ -732,12 +732,12 @@ Resposta curta, no idioma do usuário:
 - qualquer correção de afirmação anterior ou da própria ideia, como concorrente que já faz o mesmo ou regra legal diferente;
 - aviso de que o link é privado até ser compartilhado;
 - **Fontes** com links;
-- as contagens do `fontes_check.py` (fontes lidas, pranchas antigas por destino, features por status, guardados) e o que ficou em aberto;
-- as contagens do `coerencia_check.py` (pranchas, fluxos, passos, fatos medidos) e o placar da avaliação por gravidade, com o que ficou em parte ou em aberto;
-- o que ficou de fora do pacote de propósito (`state/ficou-de-fora.json`), com o motivo de cada item;
+- as contagens do `sources_check.py` (fontes lidas, pranchas antigas por destino, features por status, guardados) e o que ficou em aberto;
+- as contagens do `coherence_check.py` (pranchas, fluxos, passos, fatos medidos) e o placar da avaliação por gravidade, com o que ficou em parte ou em aberto;
+- o que ficou de fora do pacote de propósito (`state/left-out.json`), com o motivo de cada item;
 - onde o build foi guardado.
 
-Antes de escrever a mensagem, `entrega_check.py --fase final` com 0 FAIL: handoff **enviado** (não só gerado; a cópia confirmada para a pasta do usuário vale), lista de produtos, Fontes, pergunta do protótipo e o lugar onde o build ficou, marcados em `state/entrega.json`. A fase final roda uma vez por workspace, mesmo com vários canvases.
+Antes de escrever a mensagem, `delivery_check.py --phase final` com 0 FAIL: handoff **enviado** (não só gerado; a cópia confirmada para a pasta do usuário vale), lista de produtos, Fontes, pergunta do protótipo e o lugar onde o build ficou, marcados em `state/delivery.json`. A fase final roda uma vez por workspace, mesmo com vários canvases.
 
 **Sempre no fim** (pedido do usuário): uma lista com **todos** os produtos Forja já criados, não só o novo. Cada item leva:
 
@@ -750,7 +750,7 @@ Ofereça o próximo passo, como replicar em outra ideia, trocar o público do pi
 
 **Por último, pergunte do protótipo navegável** (AskUserQuestion, uma vez): **Depois dos ajustes (recomendado)** · **Agora** · **Não precisa**, com o motivo numa linha: ainda pode haver ajustes, e montar e checar o protótipo leva tempo. Só monte quando ele pedir (seção 12).
 
-**Ajustes depois da entrega** editam o mesmo pacote: mesmos artifacts, mesmo link, nenhuma tela perdida (paridade antes → depois), sem "V2" no título. Versão nova só a pedido explícito (`references/atualizar-produto.md` §0b).
+**Ajustes depois da entrega** editam o mesmo pacote: mesmos artifacts, mesmo link, nenhuma tela perdida (paridade antes → depois), sem "V2" no título. Versão nova só a pedido explícito (`references/updating-a-product.md` §0b).
 
 **Aprender com as correções**: se o usuário corrigiu algo de design durante o run (pediu, editou ou rejeitou), transforme cada correção que valeria para outro produto numa regra com o porquê. Use o porquê dele; se for inferido, confirme antes. Proponha as regras como edição desta skill. Nenhuma regra que ele não expressou.
 
@@ -758,11 +758,11 @@ Ofereça o próximo passo, como replicar em outra ideia, trocar o público do pi
 
 ## 12. Protótipo navegável (último passo, só se pedido)
 
-Detalhe em `references/prototipo-navegavel.md`. Um HTML só, fiel às telas, em que cada prancha roda com a lógica dela (toques, sheets, filtros, campos) e os links levam de uma tela à outra, com lateral de telas, voltar/avançar e "leva para / vem de".
+Detalhe em `references/navigable-prototype.md`. Um HTML só, fiel às telas, em que cada prancha roda com a lógica dela (toques, sheets, filtros, campos) e os links levam de uma tela à outra, com lateral de telas, voltar/avançar e "leva para / vem de".
 
 ```sh
-python3 scripts/prototipo.py <superfície>/project [...] --out out/prototipo.html --title "<Produto> · protótipo navegável" \
-        --fonts build/fonts --blobs build/blob_files.json --lang <base> --check --clicks --json state/prototipo_check.json
+python3 scripts/prototype.py <superfície>/project [...] --out out/prototype.html --title "<Produto> · protótipo navegável" \
+        --fonts build/fonts --blobs build/blob_files.json --lang <base> --check --clicks --json state/prototype_check.json
 ```
 
 - Portão: 0 link quebrado, 0 erro de runtime (com todos os controles tocados); telas que a entrada não alcança e telas sem saída explicadas uma a uma.
@@ -792,22 +792,22 @@ Se houver rede, releia estas páginas para atualizar valores e buscar ideias de 
 - Para a landing: seo-audit (https://skills.sh/coreyhaines31/marketingskills/seo-audit) e ai-seo (https://skills.sh/coreyhaines31/marketingskills/ai-seo)
 - craft (https://github.com/diego3g/craft, MIT): brief DESIGN.md, catálogo de estados, eixos de divergência, regras de crítica
 - emilkowalski/skills (https://github.com/emilkowalski/skills, MIT): prototype, mobile-native, choreograph, break-ui, learn-taste; animate-expo na implementação em Expo
-- Stageshow (github.com/benjitaylor/skills, MIT): vitrine de UI para marketing, destilado em `references/vitrine-stageshow.md`; na implementação React, instale a skill
+- Stageshow (github.com/benjitaylor/skills, MIT): vitrine de UI para marketing, destilado em `references/showcase-stageshow.md`; na implementação React, instale a skill
 - Impeccable (impeccable.style, Apache-2.0): catálogo anti-slop e rubrica de crítica, destilados em `references/anti-slop.md`; relidos em 06/12/2026 (piso de craft, um achado por defeito, o próximo ponto de cada nota, conferência desde a última rodada); o detector roda em CI no repositório do produto (`npx impeccable detect src/`)
 - aiforui.dev (Emil Kowalski): animation-vocabulary, gestures, review/find/improve/remove-animations, animation-performance, break-ui, learn-taste
 - MengTo/skills (MIT): design-first-ui-prompting (ordem objetivo → formato → layout → tipo → cor → restrições, variantes em vez de rerolar, negativos como guarda; vale para os prompts do Codex), workflow-score-to-target, audit-reference-originality, estilos de ilustração com paleta medida
-- Solid Glass (deeplethe/solid-glass, MIT): espessura do vidro em 3 níveis e estado único, em `references/estilo-base.md`
+- Solid Glass (deeplethe/solid-glass, MIT): espessura do vidro em 3 níveis e estado único, em `references/base-style.md`
 - Open Design (nexu-io/open-design, Apache-2.0): estúdio local com 151 design systems em DESIGN.md; alternativa local para explorar direções, compatível com o nosso DESIGN.md
-- Bibliotecas de componentes (padrões em `references/padroes-ui.md`): bencho.dev, uiarc.dev, boardui.com, pro.beui.dev, kobra.systems, affectui.com, libraries.dev, ui.watermelon.sh
+- Bibliotecas de componentes (padrões em `references/ui-patterns.md`): bencho.dev, uiarc.dev, boardui.com, pro.beui.dev, kobra.systems, affectui.com, libraries.dev, ui.watermelon.sh
 - Flows reais: Mobbin (https://mobbin.com, logado no Chrome do usuário; menu Flows) e Appllama (MCP, skills MIT em github.com/Appllama/appllama-skills)
 - gridlines (https://github.com/pritamux/gridlines, MIT): passe de alinhamento com `probe.js`
 - emilkowalski/skills, novas de dez/2026: `fix-layout-shift` (destilado em `scripts/shift_check.py`), `break-ui`, `mobile-native`, `review-animations`, `learn-taste`, `write-swift`; a sequência de polimento vai no `CLAUDE.md`
-- TanStack Oracles (https://github.com/TanStack/oracles, MIT): leis aprovadas → oracle com modelo independente e mutantes; a Forja entrega as leis (`references/leis-do-produto.md`), o agente de código roda o Oracles
-- software-craft-glossary (https://github.com/Learnmore-smart/software-craft-glossary, MIT): copiado em `references/glossario/`, uso em `references/glossario-craft.md`
-- right-word (`skills/product/right-word`): gera `references/glossario/forja-extra.md` (57 palavras + cards dumb→smart; fontes em `right-word/references/fontes.md`)
+- TanStack Oracles (https://github.com/TanStack/oracles, MIT): leis aprovadas → oracle com modelo independente e mutantes; a Forja entrega as leis (`references/product-laws.md`), o agente de código roda o Oracles
+- software-craft-glossary (https://github.com/Learnmore-smart/software-craft-glossary, MIT): copiado em `references/glossary/`, uso em `references/craft-glossary.md`
+- right-word (`skills/product/right-word`): gera `references/glossary/forja-extra.md` (57 palavras + cards dumb→smart; fontes em `right-word/references/fontes.md`)
 - Frontier Design Benchmark (contralabs.com/research/frontier-design-benchmark): os sinais de página de IA que designers notam (rótulo pequeno acima do título, itálico no título, seções numeradas, setas em link) viraram regras do `slop_check.py`; o método das referências humanas (moodboard → construir → iterar) é o das 5 opções
-- interface-skills, glass-package (github.com/Mihirmodi27/interface-skills, MIT): vidro como material (blur pela incerteza do fundo, `saturate` obrigatório, tinta, aro, sombra em camadas) e a escada de durações, em `references/estilo-base.md`
-- ibelick/skills (https://github.com/ibelick/skills, MIT): `extract-taste` mede o "gosto" dos concorrentes e dos pacotes próprios para as 5 opções, dá o formato do bloco de gosto (`scripts/gosto_check.py`), a comparação 1:1 da paridade (`references/versoes-e-paridade.md` §3) e o canvas `taste/<produto>/` do handoff (`references/opcoes-de-design.md` §1); `create-canvas` dá as convenções da mesa do `seletor.py`; `filming-software` é o filme do produto e `component-canvas` o canvas de componentes do handoff (`references/lancamento-e-handoff.md`); `photographing-software` e `device-frames` para a foto do produto num aparelho (`references/lancamento-e-handoff.md`); `create-design-md` e `improve-ui` para produto que já existe em código (`references/atualizar-produto.md` §0c); `fixing-accessibility`, `fixing-motion-performance`, `fixing-metadata` e `baseline-ui` no `CLAUDE.md`. Código de terceiros: só roda com o ok do usuário
+- interface-skills, glass-package (github.com/Mihirmodi27/interface-skills, MIT): vidro como material (blur pela incerteza do fundo, `saturate` obrigatório, tinta, aro, sombra em camadas) e a escada de durações, em `references/base-style.md`
+- ibelick/skills (https://github.com/ibelick/skills, MIT): `extract-taste` mede o "gosto" dos concorrentes e dos pacotes próprios para as 5 opções, dá o formato do bloco de gosto (`scripts/taste_check.py`), a comparação 1:1 da paridade (`references/versions-and-parity.md` §3) e o canvas `taste/<produto>/` do handoff (`references/design-options.md` §1); `create-canvas` dá as convenções da mesa do `picker.py`; `filming-software` é o filme do produto e `component-canvas` o canvas de componentes do handoff (`references/launch-and-handoff.md`); `photographing-software` e `device-frames` para a foto do produto num aparelho (`references/launch-and-handoff.md`); `create-design-md` e `improve-ui` para produto que já existe em código (`references/updating-a-product.md` §0c); `fixing-accessibility`, `fixing-motion-performance`, `fixing-metadata` e `baseline-ui` no `CLAUDE.md`. Código de terceiros: só roda com o ok do usuário
 - transitions.dev (licença não declarada): catálogo de transições para nomear o motion de cada componente; só referência, nada de copiar código
 - ui-sdk.dev (Vercel Labs): comportamentos acessíveis (popup, seleção, foco, typeahead) para a implementação web; citado no `CLAUDE.md`
 - anti-ui-slop (https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop, Apache-2.0): contrato, contagens rápidas, craft e auditoria
@@ -824,7 +824,7 @@ Se houver rede, releia estas páginas para atualizar valores e buscar ideias de 
 - **craft**: o plugin instala um hook que roda no início de toda sessão. Use só as regras destiladas aqui.
 - **design-review**: manda um ping de uso para um servidor externo a cada revisão, e o modo Pro envia o design para fora.
 - **critique**: roda `npx impeccable` e injeta um script na página.
-- **Origens de terceiros andam.** O registro com o commit conferido de cada uma está em `references/terceiros.json`; `python3 scripts/terceiros_check.py --fundo` diz quais mudaram nos caminhos que a Forja usa. Quem mantém a skill relê, ajusta e marca (`--marcar <id>`); ninguém atualiza regra destilada de memória.
+- **Origens de terceiros andam.** O registro com o commit conferido de cada uma está em `references/third-party.json`; `python3 scripts/third_party_check.py --deep` diz quais mudaram nos caminhos que a Forja usa. Quem mantém a skill relê, ajusta e marca (`--mark <id>`); ninguém atualiza regra destilada de memória.
 - **claude-handoff**: aparece com auditoria "Warn" no skills.sh.
 - **taste-skill**: instala um hook `Stop` e um gate em Node + Chrome. **ThinkUI e uizze**: o MCP de referências é pago (opcional); sem ele, a etapa de evidência fica registrada como não feita.
 

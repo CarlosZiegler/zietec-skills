@@ -180,7 +180,7 @@ def main():
             ng += 1
         if ng and os.path.basename(f) not in a.allow_gradient:
             grad.append((f, ng))
-        # vidro: obrigatório no cromo flutuante, proibido em conteúdo (estilo-base.md §3)
+        # vidro: obrigatório no cromo flutuante, proibido em conteúdo (base-style.md §3)
         for m in re.finditer(r'class="([^"]*\b(card|row|item|cell|tile)[^"]*)"[^>]*style="[^"]*backdrop-filter', low):
             add('WARN', 'vidro-no-conteudo', f, f'backdrop-filter em .{m.group(2)}: vidro só no cromo flutuante')
         if re.search(r'<nav\b', low) and 'backdrop-filter' not in low:

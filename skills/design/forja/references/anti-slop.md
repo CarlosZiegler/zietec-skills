@@ -1,6 +1,6 @@
 # Anti-slop: contrato, contagens e portão
 
-Leia na seção 4, ao fechar a direção de arte, e na seção 9, antes da auto-revisão. A base visual padrão está em `references/estilo-base.md`; este arquivo diz o que não pode aparecer nela. Objetivo: nenhuma tela parecer "feita por IA" nem servir, sem mudança, para um concorrente.
+Leia na seção 4, ao fechar a direção de arte, e na seção 9, antes da auto-revisão. A base visual padrão está em `references/base-style.md`; este arquivo diz o que não pode aparecer nela. Objetivo: nenhuma tela parecer "feita por IA" nem servir, sem mudança, para um concorrente.
 
 Fontes destiladas (regras reescritas, nada copiado; consulte o original se precisar):
 
@@ -10,7 +10,7 @@ Fontes destiladas (regras reescritas, nada copiado; consulte o original se preci
 | ThinkUI `thinkui-anti-slop` (thinkui.xyz/skills) | não declarada | Só a ideia do portão de 6 perguntas, em palavras nossas |
 | Taste Skill (github.com/Leonxlnx/taste-skill) | MIT | Lista de palavras e frases prontas, regras de copy, "um sistema", nada de fade no scroll, sem violeta |
 | Vercel Web Interface Guidelines (vercel-labs/agent-skills) | MIT | Tipografia, foco, formulários, imagens, animação e copy de interface |
-| Emil Kowalski (emilkowalski/skills) | MIT | prototype, mobile-native, choreograph, break-ui, learn-taste; **emil-design-eng, apple-design e ui-cheatsheet** destilados em `estilo-base.md` §3 e §5 |
+| Emil Kowalski (emilkowalski/skills) | MIT | prototype, mobile-native, choreograph, break-ui, learn-taste; **emil-design-eng, apple-design e ui-cheatsheet** destilados em `base-style.md` §3 e §5 |
 | Frontier Design Benchmark (contralabs.com/research/frontier-design-benchmark, Contra Labs + BenchFlow, 2026) | artigo de pesquisa | Os sinais de página de IA que 35 designers notaram em 4.311 votos, e a rubrica de 34 dimensões (seção 2b) |
 | Appllama (github.com/Appllama/appllama-skills) | MIT (nome e marca não) | Leis anti-slop e de fidelidade nativa, navegação (portas de mão única), estudar telas reais antes; MCP pago opcional |
 
@@ -28,7 +28,7 @@ Escreva, antes da primeira tela, seis linhas que o resto do pacote obedece:
 4. **Um conjunto de ícones** (SVG de traço próprio ou um set nomeado). Emoji nunca é ícone.
 5. **Um rótulo por ação**: "Fazer minha anamnese" é sempre esse texto, em todo lugar. Navegação à parte.
 
-6. **O padrão da categoria e o oposto previsível** (uizze v14): escreva em uma linha como é a tela padrão desta categoria e, em outra, o oposto óbvio dela (todos escuros e densos → claro e arejado). **Escolher o oposto ainda é trilho.** A terceira linha diz o que este produto faz que nem um nem outro mostra, e é ela que a primeira tela prova sem um clique. Sai da linha "onde há espaço" das referências visuais (`opcoes-de-design.md` §1) e vale para as 5 opções.
+6. **O padrão da categoria e o oposto previsível** (uizze v14): escreva em uma linha como é a tela padrão desta categoria e, em outra, o oposto óbvio dela (todos escuros e densos → claro e arejado). **Escolher o oposto ainda é trilho.** A terceira linha diz o que este produto faz que nem um nem outro mostra, e é ela que a primeira tela prova sem um clique. Sai da linha "onde há espaço" das referências visuais (`design-options.md` §1) e vale para as 5 opções.
 
 Exceção, que vale para tudo neste arquivo: uma escolha deliberada de marca fica, **se alguém consegue explicar por que o produto a usa**. Escreva o porquê no `design_brief.py`; sem porquê, sai.
 
@@ -37,9 +37,9 @@ Exceção, que vale para tudo neste arquivo: uma escolha deliberada de marca fic
 **Visual**
 - Gradiente de lavagem (roxo, índigo, malha) e brilho em botão. Padrões desenhados com gradiente, como régua, pauta ou máscara, não contam.
 - Índigo, violeta ou lavanda sem motivo de marca.
-- Vidro em cartão de conteúdo, linha de lista ou fundo inteiro. Na base da Forja o vidro é **obrigatório** no cromo flutuante (botões de topo, tab bar, barra de baixo, sheets, menus) e proibido no conteúdo (`references/estilo-base.md`).
+- Vidro em cartão de conteúdo, linha de lista ou fundo inteiro. Na base da Forja o vidro é **obrigatório** no cromo flutuante (botões de topo, tab bar, barra de baixo, sheets, menus) e proibido no conteúdo (`references/base-style.md`).
 - Fonte manuscrita ou script em qualquer texto de interface (Caveat e afins): é ruim de ler.
-- Figura com cara de clipart: casa de triângulo com chaminé, boneco de bolinha, nuvem de três círculos, contorno grosso e escuro em formas simples, cor de marca chapada em janelas e portas. Com o Codex acessível, figura grande é imagem gerada; sem ele, SVG no padrão de `figuras-e-imagens.md` §3.
+- Figura com cara de clipart: casa de triângulo com chaminé, boneco de bolinha, nuvem de três círculos, contorno grosso e escuro em formas simples, cor de marca chapada em janelas e portas. Com o Codex acessível, figura grande é imagem gerada; sem ele, SVG no padrão de `figures-and-images.md` §3.
 - Vários acentos espalhados pelas telas.
 - Cinzas quentes e frios misturados.
 - Raios aleatórios.
@@ -107,7 +107,7 @@ Designers profissionais compararam sites e apps feitos por modelos com os de des
 - Voz ativa, segunda pessoa, números em algarismos ("8 dias úteis").
 - `…` e não `...`; "Carregando…"; aspas tipográficas (“ ” em PT/EN, „ “ em DE).
 - Leia em voz alta: se a frase serve para o concorrente sem mudar nada, reescreva com um fato do brief.
-- **Frase de bastidor na tela conta como rascunho.** "Valor de exemplo", "a confirmar com o jurídico", "o site ainda não publica isso" são recados de quem construiu para quem aprova; quem usa o produto não os lê. O valor de exemplo aparece na tela como valor, e o aviso vai na nota da prancha, fora da tela (o `entrega_check.py` acusa como `rascunho-na-tela`).
+- **Frase de bastidor na tela conta como rascunho.** "Valor de exemplo", "a confirmar com o jurídico", "o site ainda não publica isso" são recados de quem construiu para quem aprova; quem usa o produto não os lê. O valor de exemplo aparece na tela como valor, e o aviso vai na nota da prancha, fora da tela (o `delivery_check.py` acusa como `rascunho-na-tela`).
 
 ## 4. Regras de interface (Vercel, adaptadas ao `.dc.html`)
 
@@ -134,7 +134,7 @@ Designers profissionais compararam sites e apps feitos por modelos com os de des
 
    Rode o script **da skill**, nunca uma cópia em `build/`: a cópia envelhece e volta a dar, prancha por prancha, o aviso que a skill já junta num só (o gradiente do CSS do kit sai como um `gradiente-no-kit`). Com `--base-css`, o CSS de uma prancha que reusa um nome de classe do kit sai como `classe-colide-com-o-kit`.
 
-   Metas: matizes saturados ≤ 4 (acento + apoio + erro + ok), **0** raio fora da escala, **0** emoji em navegação, botão ou título, **0** gradiente de lavagem sem motivo escrito, **0** palavra ou frase de slop, **0** FAIL de interface. Duas contagens a mais (uizze v14), feitas à mão nas telas-chave: **0** controle inerte (botão, link ou aba que não leva a lugar nenhum nem muda nada; quando o protótipo navegável existe, o `prototipo.py` lista o erro ao tocar e a tela sem saída) e **toda** vista de dados com carregando, vazio e erro na página Estados. Contagem que falha é conserto, não questão de opinião. Corrija todo FAIL. Para cada WARN, corrija ou escreva o porquê no `design_brief.py`. Os INFO de rótulos diferentes para o mesmo destino você confere à mão: a navegação pode ter nome curto, a ação primária não pode mudar de nome.
+   Metas: matizes saturados ≤ 4 (acento + apoio + erro + ok), **0** raio fora da escala, **0** emoji em navegação, botão ou título, **0** gradiente de lavagem sem motivo escrito, **0** palavra ou frase de slop, **0** FAIL de interface. Duas contagens a mais (uizze v14), feitas à mão nas telas-chave: **0** controle inerte (botão, link ou aba que não leva a lugar nenhum nem muda nada; quando o protótipo navegável existe, o `prototype.py` lista o erro ao tocar e a tela sem saída) e **toda** vista de dados com carregando, vazio e erro na página Estados. Contagem que falha é conserto, não questão de opinião. Corrija todo FAIL. Para cada WARN, corrija ou escreva o porquê no `design_brief.py`. Os INFO de rótulos diferentes para o mesmo destino você confere à mão: a navegação pode ter nome curto, a ação primária não pode mudar de nome.
 
 2. **Portão de 6 perguntas**, uma linha de resposta cada, gravadas em `build/anti_slop.md`:
    - **Específico**: esta tela funcionaria sem mudança para um concorrente? Se sim, o que muda nela?
@@ -148,15 +148,15 @@ Designers profissionais compararam sites e apps feitos por modelos com os de des
 
    **Crítica com rubrica** (do `critique` do Impeccable), gravada no mesmo arquivo para as telas-chave:
    - **Carga cognitiva**, 8 itens: foco único, grupos de ≤ 4, agrupamento visível, hierarquia, uma decisão por vez, ≤ 4 opções visíveis num ponto de decisão, nada para decorar de uma tela para outra, revelação progressiva. 0–1 falha = ok; 2–3 = corrigir; 4+ = crítico.
-   - **As dez heurísticas de uso** de 0 a 4 cada (4 é excelente de verdade; lista em `avaliacao-as-cegas.md` §5), e cada problema com severidade **P0–P3** (P0 bloqueia a tarefa).
+   - **As dez heurísticas de uso** de 0 a 4 cada (4 é excelente de verdade; lista em `blind-evaluation.md` §5), e cada problema com severidade **P0–P3** (P0 bloqueia a tarefa).
    - **Revisão de movimento** (Emil, `review-animations`): liste cada animação com a causa; aprove ou bloqueie; o que não ajuda a entender sai (`remove-animations`); 60 fps; overshoot só em celebração.
    - **Originalidade** (MengTo, `audit-reference-originality`): compare as telas com as referências do Mobbin/Appllama usadas; se alguma tela parece cópia de uma referência (layout, texto e ordem iguais), refaça.
 
 3. **Feche o ciclo**: corrija em lote, renderize de novo as telas e tamanhos afetados (390 e 1440, DE incluso), olhe as capturas e rode o `slop_check.py` outra vez. Pare quando passar; não invente trabalho. Se algo não se resolve no escopo, vai para "problemas conhecidos" da entrega.
 
-4. **Na tela-chave, a crítica é de outro contexto e tem fim** (uizze v14): quem desenhou não dá nota ao próprio print. Um subagente (ou um segundo modelo) recebe o contrato, o bloco de gosto, o print e a referência de comparação, e nomeia **uma** diferença, a de maior efeito. Corrija só ela, renderize de novo, no máximo **três rodadas**, e fique com o **melhor** candidato, que nem sempre é o último: guarde o print de cada rodada. É o mesmo princípio da avaliação às cegas (`avaliacao-as-cegas.md`), aplicado cedo e a uma tela; a avaliação completa continua no fim de cada canvas.
+4. **Na tela-chave, a crítica é de outro contexto e tem fim** (uizze v14): quem desenhou não dá nota ao próprio print. Um subagente (ou um segundo modelo) recebe o contrato, o bloco de gosto, o print e a referência de comparação, e nomeia **uma** diferença, a de maior efeito. Corrija só ela, renderize de novo, no máximo **três rodadas**, e fique com o **melhor** candidato, que nem sempre é o último: guarde o print de cada rodada. É o mesmo princípio da avaliação às cegas (`blind-evaluation.md`), aplicado cedo e a uma tela; a avaliação completa continua no fim de cada canvas.
 
-**O que da v14 não entrou, e por quê.** "Imagem primeiro, depois implementar" (gerar com um modelo de imagem o alvo da interface e copiar 1:1): na Forja o alvo é a opção de design escolhida, desenhada em HTML com os dados reais; imagem gerada é para foto, cena e objeto (`imagens-codex.md`), nunca para tela. O recibo de verificação com hashes: o `state/publicado.json` do `lote.py` já guarda versão e sha de cada arquivo publicado.
+**O que da v14 não entrou, e por quê.** "Imagem primeiro, depois implementar" (gerar com um modelo de imagem o alvo da interface e copiar 1:1): na Forja o alvo é a opção de design escolhida, desenhada em HTML com os dados reais; imagem gerada é para foto, cena e objeto (`codex-images.md`), nunca para tela. O recibo de verificação com hashes: o `state/published.json` do `batch.py` já guarda versão e sha de cada arquivo publicado.
 
 ## 6. Na entrega e no handoff
 

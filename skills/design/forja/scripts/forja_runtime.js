@@ -4,7 +4,7 @@
  * holes {{ a.b }}, <sc-for list as>, <sc-if value>, atributos com valor cru (função, booleano), eventos JSX
  * (onClick, onInput, onChange, onSubmit, onKeyDown…), setState / forceUpdate, componentDidMount / DidUpdate,
  * ref, <dc-import> de outra prancha e links entre pranchas (href="X.dc.html").
- * É usado pelo protótipo navegável (prototipo.py) e pelo gate de saltos de layout (shift_check.py).
+ * É usado pelo protótipo navegável (prototype.py) e pelo gate de saltos de layout (shift_check.py).
  * Não é o runtime do canvas: serve para navegar e medir. O que só o canvas faz (editor, tweaks) fica de fora.
  *
  * Uso (dentro da página da prancha):

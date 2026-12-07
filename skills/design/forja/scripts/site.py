@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Forja · site.py: o pacote como site estático, para rodar a Forja fora do Claude (references/fora-do-claude.md).
+"""Forja · site.py: o pacote como site estático, para rodar a Forja fora do Claude (references/outside-claude.md).
 
 No Claude, o pacote é publicado no canvas do Claude Design. Em outro agente (Codex, Antigravity com o Gemini, Gemini
 CLI, opencode…) não existe canvas: as mesmas pranchas saem numa pasta HTML que abre em qualquer navegador e sobe em
@@ -7,18 +7,18 @@ qualquer hospedagem estática.
 
 O que monta, em <out>/ (padrão: site/):
   index.html           o índice do pacote: um cartão por canvas, as opções de design, o handoff e o guia
-  <canvas>.html        um visualizador por canvas, feito pelo prototipo.py: todas as pranchas, com a lógica de cada uma,
+  <canvas>.html        um visualizador por canvas, feito pelo prototype.py: todas as pranchas, com a lógica de cada uma,
                        a lateral por página, busca, voltar e avançar (telas, estados, flows, documento e pitch)
-  opcoes.html          a mesa das 5 opções (cópia de out/opcoes.html, se existir)
-  handoff/             DESIGN.md, PRD.md, LEIS.md, LENTES.md, CLAUDE.md e AGENTS.md (cópias de build/handoff/)
-  guia.html            o guia da skill
+  options.html          a mesa das 5 opções (cópia de out/options.html, se existir)
+  handoff/             DESIGN.md, PRD.md, LAWS.md, LENSES.md, CLAUDE.md e AGENTS.md (cópias de build/handoff/)
+  guide.html            o guia da skill
 e grava state/site.json com o que foi gerado, para o portão de entrega e para a retomada.
 
 Uso: python3 scripts/site.py --ws . --title "Produto"                      # acha project/ e */project/ sozinho
      python3 scripts/site.py --ws . --canvas app=app/project painel=painel/project --title "Produto"
      [--out site] [--fonts build/fonts] [--blobs build/blob_files.json] [--lang de] [--check]
 
---check repassa ao prototipo.py a checagem de navegação de cada canvas (link quebrado e erro de runtime falham).
+--check repassa ao prototype.py a checagem de navegação de cada canvas (link quebrado e erro de runtime falham).
 Imagens: fora do Claude não há upload de asset. Use /_blob/<md5 do arquivo> nas pranchas e o mesmo id em
 build/blob_files.json ({"<md5>": "caminho/local.webp"}): os gates e este script leem dali.
 """
@@ -90,7 +90,7 @@ def main():
         pranchas = sorted(os.path.basename(p) for p in glob.glob(os.path.join(proj, "*.dc.html")))
         if not pranchas:
             print(f"aviso · {nome}: {rel} sem pranchas, pulado"); continue
-        cmd = [sys.executable, os.path.join(AQUI, "prototipo.py"), proj, "--out", os.path.join(out, nome + ".html"), "--title", f"{a.title} · {nome}"]
+        cmd = [sys.executable, os.path.join(AQUI, "prototype.py"), proj, "--out", os.path.join(out, nome + ".html"), "--title", f"{a.title} · {nome}"]
         if "Main.dc.html" not in pranchas:
             cmd += ["--start", pranchas[0]]
         for k in ("fonts", "blobs", "lang"):
@@ -109,17 +109,17 @@ def main():
         if os.path.exists(os.path.join(out, nome + ".html")):
             feitos.append(dict(nome=nome, arquivo=nome + ".html", pranchas=len(pranchas), origem=rel))
     extras = []
-    op = os.path.join(ws, "out", "opcoes.html")
+    op = os.path.join(ws, "out", "options.html")
     if os.path.exists(op):
-        shutil.copyfile(op, os.path.join(out, "opcoes.html")); extras.append(("opcoes.html", "As 5 opções de design", "a mesa com as opções lado a lado e a comparação por peça"))
+        shutil.copyfile(op, os.path.join(out, "options.html")); extras.append(("options.html", "As 5 opções de design", "a mesa com as opções lado a lado e a comparação por peça"))
     ho = sorted(glob.glob(os.path.join(ws, "build", "handoff", "*.md")))
     if ho:
         os.makedirs(os.path.join(out, "handoff"), exist_ok=True)
         for f in ho:
             shutil.copyfile(f, os.path.join(out, "handoff", os.path.basename(f)))
-    guia = os.path.join(AQUI, "..", "guia.html")
+    guia = os.path.join(AQUI, "..", "guide.html")
     if os.path.exists(guia):
-        shutil.copyfile(guia, os.path.join(out, "guia.html")); extras.append(("guia.html", "Guia da Forja", "o que cada etapa fez, pede e prova"))
+        shutil.copyfile(guia, os.path.join(out, "guide.html")); extras.append(("guide.html", "Guia da Forja", "o que cada etapa fez, pede e prova"))
 
     blocos = ['<section><h2>O pacote</h2><div class="grade">' + "".join(
         f'<a class="cartao" href="{e(c["arquivo"])}"><b>{e(c["nome"].capitalize())}</b><span>{c["pranchas"]} pranchas · telas, estados, flows, documento e pitch deste canvas</span></a>' for c in feitos) + "</div></section>"]
@@ -137,7 +137,7 @@ def main():
               open(os.path.join(ws, "state", "site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"\nsite em {os.path.relpath(out, ws)}/index.html · {len(feitos)} canvas(es) · {sum(c['pranchas'] for c in feitos)} pranchas"
           + (f" · handoff: {len(ho)} arquivos" if ho else "") + " · registro em state/site.json")
-    print("abrir: o index.html no navegador. publicar: a pasta inteira, numa hospedagem estática, só com o ok do usuário (references/fora-do-claude.md §4).")
+    print("abrir: o index.html no navegador. publicar: a pasta inteira, numa hospedagem estática, só com o ok do usuário (references/outside-claude.md §4).")
     sys.exit(1 if falhou or not feitos else 0)
 
 

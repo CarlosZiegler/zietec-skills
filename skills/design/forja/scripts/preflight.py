@@ -4,13 +4,13 @@
 Checa o que dá para checar por script, na máquina onde o build roda: Python e Playwright, um Chromium que abre,
 Node, git, Pillow, a rede para Google Fonts e GitHub, o Codex CLI local, o que a `extract-taste` e o filme do
 produto precisam (Node 18+ com Chromium; ffmpeg com libx264) e, como aviso, se as origens de terceiros andaram
-desde a última conferência (`terceiros_check.py`; --sem-terceiros pula). Grava state/preflight.json com o
+desde a última conferência (`third_party_check.py`; --no-third-party pula). Grava state/preflight.json com o
 resultado, o que cada falta afeta e a alternativa. O que só o agente vê (ferramenta de artifacts e seus tipos,
 Chrome do usuário com o Mobbin logado, MCP do Appllama, computador ligado com o Codex, subagentes) ele acrescenta
-no mesmo arquivo com --agente (ver SKILL.md §0.0).
+no mesmo arquivo com --agent (ver SKILL.md §0.0).
 
 Uso: python3 scripts/preflight.py [--out state/preflight.json]
-     python3 scripts/preflight.py --out state/preflight.json --agente mobbin=ok appllama=falta codex_remoto=ok …
+     python3 scripts/preflight.py --out state/preflight.json --agent mobbin=ok appllama=falta codex_remoto=ok …
 Sai com código 1 se faltar algo ESSENCIAL (sem isso o pacote não sai); o resto vira pergunta ou alternativa.
 """
 import argparse, importlib.util, json, os, shutil, subprocess, sys, urllib.request
@@ -54,10 +54,10 @@ def chromium():
 
 
 def terceiros():
-    """Um `git ls-remote` por origem do references/terceiros.json. Devolve (tudo em dia?, resumo de uma linha)."""
+    """Um `git ls-remote` por origem do references/third-party.json. Devolve (tudo em dia?, resumo de uma linha)."""
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import terceiros_check as T
+        import third_party_check as T
         reg = json.load(open(T.REGISTRO, encoding="utf-8"))
         res = T.confere(reg, argparse.Namespace(timeout=10, fundo=False))
         c = T.resumo(res)
@@ -70,8 +70,8 @@ def terceiros():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="state/preflight.json")
-    ap.add_argument("--sem-terceiros", action="store_true", help="não confere as origens de terceiros (16 chamadas de rede, alguns segundos)")
-    ap.add_argument("--agente", nargs="*", default=[], help="chave=ok|falta|pulado|alternativa:<qual> vindas do agente")
+    ap.add_argument("--no-third-party", action="store_true", help="não confere as origens de terceiros (16 chamadas de rede, alguns segundos)")
+    ap.add_argument("--agent", nargs="*", default=[], help="chave=ok|falta|pulado|alternativa:<qual> vindas do agente")
     a = ap.parse_args()
     itens = []
 
@@ -126,13 +126,13 @@ def main():
     okf, det = sh("ffmpeg -hide_banner -encoders 2>/dev/null | grep -c libx264")
     add("ffmpeg_x264", okf and det and det[0].strip() not in ("", "0"), OPCIONAL, "filme do produto e teaser em vídeo (10), só se o usuário pedir o vídeo",
         "fica o storyboard (L-07) e o teaser.json; o vídeo sai depois, numa máquina com ffmpeg", "libx264 ok" if okf else "ffmpeg sem libx264 ou não instalado")
-    if not a.sem_terceiros:
+    if not a.no_third_party:
         okt, det = terceiros()
         add("terceiros", okt, AVISO, "regras destiladas de skills de fora podem estar atrás da origem",
-            "siga com o que está na skill; quem mantém a Forja roda `terceiros_check.py --fundo`, relê e marca", det)
+            "siga com o que está na skill; quem mantém a Forja roda `third_party_check.py --deep`, relê e marca", det)
 
     agente = {}
-    for kv in a.agente:
+    for kv in a.agent:
         if "=" in kv:
             k, v = kv.split("=", 1); agente[k.strip()] = v.strip()
     prev = {}
