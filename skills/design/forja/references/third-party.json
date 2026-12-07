@@ -246,7 +246,7 @@
    "paths": [],
    "what": "base of the `product` skill (verdict, ICP, activation)",
    "where": [
-    "skills/product/produto"
+    "skills/product/product"
    ]
   },
   {

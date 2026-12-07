@@ -10,7 +10,7 @@ npx skills@latest add CarlosZiegler/zietec-skills
 
 ## Buckets
 
-**Product** (`skills/product/`): deciding what to build and what to call it (`produto`, `nome`).
+**Product** (`skills/product/`): deciding what to build and what to call it (`product`, `naming`).
 
 **Design** (`skills/design/`): product and design orchestration (`design-maestro`, `product-studio`, `forja`, `forja-v1`, `tempera`), interface simplification (`simplificar-design`) plus Apple Human Interface Guidelines skills (`apple-design-*`).
 

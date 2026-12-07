@@ -23,13 +23,13 @@
     "naming"
   ],
   "skills": [
-    "./skills/product/produto",
-    "./skills/product/nome",
+    "./skills/product/product",
+    "./skills/product/naming",
     "./skills/design/design-maestro",
     "./skills/design/product-studio",
     "./skills/design/forja",
     "./skills/design/forja-v1",
-    "./skills/design/simplificar-design",
+    "./skills/design/simplify-design",
     "./skills/design/tempera",
     "./skills/design/apple-design-principles",
     "./skills/design/apple-design-ios",

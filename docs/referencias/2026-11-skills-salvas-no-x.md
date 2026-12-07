@@ -20,7 +20,7 @@ Varredura:
 - **Licença**: própria. Exige atribuição e proíbe uso em apostas e cassino.
 - **Instalar**: `npx skills add heliocosta-dev/revenue-centric-design`
 
-A skill [`produto`](../../skills/product/produto/SKILL.md) usa essa como consulta, sem copiar o texto. Outras bibliotecas de PM achadas na web: [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) e [phuryn/pm-skills](https://github.com/phuryn/pm-skills).
+A skill [`produto`](../../skills/product/product/SKILL.md) usa essa como consulta, sem copiar o texto. Outras bibliotecas de PM achadas na web: [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) e [phuryn/pm-skills](https://github.com/phuryn/pm-skills).
 
 ## Design e UI
 
