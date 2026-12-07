@@ -1,127 +1,127 @@
-# Estados e qualidade (Forja v2)
+# States and quality
 
-Detalhe das etapas de estados (seção 5) e dos passes de qualidade (seção 9) do `SKILL.md`. Base: craft (diego3g, MIT), emilkowalski/skills (MIT), gridlines (pritamux, MIT) e impeccable distill (Apache-2.0), destilados aqui.
+Detail of the stages of states (section 5) and of the quality passes (section 9) of `SKILL.md`. Base: craft (diego3g, MIT), emilkowalski/skills (MIT), gridlines (pritamux, MIT) and impeccable distill (Apache-2.0), distilled here.
 
-## 1. Catálogo de estados
+## 1. State catalog
 
-Para cada tela, marque cada item como **vale** (com o que a tela mostra), **não vale** (com o porquê) ou **em aberto**.
+For each screen, mark each item as **applies** (with what the screen shows), **does not apply** (with the reason) or **open**.
 
-| Grupo | Estado | Exemplo |
+| Group | State | Example |
 |---|---|---|
-| Dados | Vazio na primeira vez | "Nenhum pedido ainda." + ação que resolve |
-| Dados | Vazio por filtro | "Nada com 'croissant'." + Limpar filtro |
-| Dados | Um item | O layout ainda parece intencional? |
-| Dados | Muitos (60+) | Rolagem, cabeçalho fixo, "Ver todos (60)" |
-| Dados | Texto muito longo | Nome de 40 caracteres, valor de 9 dígitos, nota de 400 caracteres |
-| Dados | Opcionais faltando | Sem telefone, sem nota, sem avatar |
-| Sistema | Carregando | Skeleton no layout final, nada pula |
-| Sistema | Atualizando | A lista fica e aparece "Atualizando…" |
-| Sistema | Não carregou | "Não foi possível carregar." + Tentar de novo |
-| Sistema | Offline | Mantém o último dado, "Offline desde 10:31", fila de ações |
-| Sistema | Falha parcial | 13 carregaram, 1 falhou na própria linha com Tentar de novo |
-| Sistema | Lento | Depois de ~2 s: "Ainda trabalhando…" |
-| Sistema | Mudou enquanto via | "Isto mudou. Revise." |
-| Sistema | Já feito por outra pessoa | "Ana marcou como pronto às 9:12" |
-| Sistema | Expirado | Link, sessão ou oferta vencida, com o caminho para renovar |
-| Atividade | Em andamento | Passos: feito, agora, próximo |
-| Atividade | Concluído agora | Toast com Desfazer e contagem |
-| Atividade | Pausado vs falhou | "Pausado" (Retomar) é escolha; "Não foi possível imprimir" (Tentar de novo) é falha |
-| Pessoas | Papel e permissão | O caixa vê pedidos, mas não totais |
-| Pessoas | Primeira vez vs recorrente | Checklist do primeiro dia vs visão diária |
+| Data | Empty the first time | "No orders yet." + an action that solves it |
+| Data | Empty by filter | "Nothing with 'croissant'." + Clear filter |
+| Data | One item | Does the layout still look intentional? |
+| Data | Many (60+) | Scrolling, fixed header, "See all (60)" |
+| Data | Very long text | 40-character name, 9-digit value, 400-character note |
+| Data | Optionals missing | No phone, no note, no avatar |
+| System | Loading | Skeleton in the final layout, nothing jumps |
+| System | Refreshing | The list stays and "Refreshing…" shows up |
+| System | Failed to load | "Could not load." + Try again |
+| System | Offline | Keeps the last data, "Offline since 10:31", queue of actions |
+| System | Partial failure | 13 loaded, 1 failed on its own row with Try again |
+| System | Slow | After ~2 s: "Still working…" |
+| System | Changed while viewing | "This changed. Review." |
+| System | Already done by someone else | "Ana marked it as ready at 9:12" |
+| System | Expired | Link, session or offer expired, with the way to renew |
+| Activity | In progress | Steps: done, now, next |
+| Activity | Done just now | Toast with Undo and a count |
+| Activity | Paused vs failed | "Paused" (Resume) is a choice; "Could not print" (Try again) is a failure |
+| People | Role and permission | The cashier sees orders, but not totals |
+| People | First time vs returning | First-day checklist vs daily view |
 
-**Regras**
+**Rules**
 
-- Ao lado de cada estado `vale` que não é óbvio, o termo do glossário e a verificação (Skeleton screen, Optimistic UI + Rollback, Stale-while-revalidate, Undo, Graceful degradation…; mapa em `craft-glossary.md` §3).
-- Todo estado oferece a saída: o que fazer e quem faz.
-- Falha se escreve como falha, nunca como pausa.
-- Problema do app inteiro vai em banner no topo; problema de um item fica no item.
-- Um só componente de estado vazio no produto.
-- Carregar ou trocar rótulo não muda o tamanho do elemento (o rótulo fica invisível sob o spinner; o elemento tem a largura do rótulo mais longo). Mensagem de erro de formulário não empurra o botão: o espaço dela já existe, ou ela aparece abaixo do botão. Skeleton tem a geometria do conteúdo final. Gate: `scripts/shift_check.py`.
-- Estados de interação (hover, pressionado, foco, desabilitado, carregando, selecionado) vêm de uma matriz no `brand.py`, não são redesenhados em cada tela.
-- **Sessão expirada e aviso por cima de dado ganham fundo neutro.** Atrás do diálogo fica um esqueleto, sem nome, valor, e-mail inteiro nem conversa: quem pega o aparelho com a sessão vencida não pode ler o que estava na tela.
-- **Ação que publica algo para o cliente tem confirmação e desfazer.** A confirmação diz o que sai, para quem e quando (agora ou agendado); depois, a tela diz a hora em que a pessoa é avisada e oferece desfazer enquanto der. O mesmo padrão em toda superfície do produto: publicar de um jeito no celular e de outro no painel é incoerência.
-- **Uma prancha por momento.** "Antes de responder", "rascunho", "enviado" são pranchas diferentes; uma tela só não serve para quatro passos de um fluxo (`coherence.md` §4).
+- Next to each state that `applies` and is not obvious, the glossary term and the verification (Skeleton screen, Optimistic UI + Rollback, Stale-while-revalidate, Undo, Graceful degradation…; map in `craft-glossary.md` §3).
+- Every state offers the way out: what to do and who does it.
+- A failure is written as a failure, never as a pause.
+- A problem of the whole app goes in a banner at the top; a problem of one item stays on the item.
+- A single empty-state component in the product.
+- Loading or changing a label does not change the size of the element (the label stays invisible under the spinner; the element has the width of the longest label). A form error message does not push the button: its space already exists, or it shows up below the button. A skeleton has the geometry of the final content. Gate: `scripts/shift_check.py`.
+- Interaction states (hover, pressed, focus, disabled, loading, selected) come from a matrix in `brand.py`, they are not redrawn on each screen.
+- **Expired session and a notice on top of data get a neutral background.** Behind the dialog there is a skeleton, with no name, value, whole email or conversation: whoever picks up the device with the session expired must not be able to read what was on the screen.
+- **An action that publishes something to the customer has a confirmation and an undo.** The confirmation says what goes out, to whom and when (now or scheduled); afterward, the screen says the time the person is notified and offers undo while it is possible. The same pattern on every surface of the product: publishing one way on the phone and another on the panel is incoherence.
+- **One artboard per moment.** "Before replying", "draft", "sent" are different artboards; a single screen does not serve four steps of a flow (`coherence.md` §4).
 
-## 2. Fixture de pior caso
+## 2. Worst-case fixture
 
-Monte ao lado dos dados de demonstração, com o mesmo formato, e distribua as falhas pelas primeiras linhas (é o que aparece na tela):
+Build it next to the demo data, in the same format, and spread the failures over the first rows (it is what shows on the screen):
 
-- nomes longos do mercado: "Maria Fernanda de Albuquerque Santos", "Aleksandra Wiśniewska-Kowalczyk", "Bartholomäus Freiherr von Hohenlohe";
-- nome de uma letra ("Jo") e um nome que começa com emoji (iniciais por grafema);
-- e-mail longo sem pontos de quebra;
-- contagem exatamente 1, com plural certo ("1 loja", "1 Laden", "1 store");
-- 1.284 e 1.234.567,89 no formato do locale; nunca `NaN` nem `undefined`;
-- campos opcionais vazios; avatar quebrado (cai para as iniciais).
+- long names from the market: "Maria Fernanda de Albuquerque Santos", "Aleksandra Wiśniewska-Kowalczyk", "Bartholomäus Freiherr von Hohenlohe";
+- a one-letter name ("Jo") and a name that starts with an emoji (initials by grapheme);
+- a long email with no break points;
+- a count of exactly 1, with the right plural ("1 loja", "1 Laden", "1 store");
+- 1,284 and 1,234,567.89 in the format of the locale; never `NaN` or `undefined`;
+- optional fields empty; broken avatar (falls back to the initials).
 
-**Correções típicas**
+**Typical fixes**
 
-| O que aparece | Correção |
+| What shows up | Fix |
 |---|---|
-| Avatar ou ícone achatado | `flex-shrink:0` |
-| Texto vaza do contêiner | `min-width:0` na coluna de texto (`minmax(0,1fr)` no grid) |
-| E-mail ou URL passa da borda | `overflow-wrap:anywhere` |
-| Ação final empurrada para fora | `min-width:0` no meio, `flex-shrink:0` na ação |
-| Badge quebra em duas linhas | `white-space:nowrap; flex-shrink:0` |
-| Avatar à deriva ao lado de 3 linhas | `align-items:flex-start` quando o texto pode quebrar |
-| Números pulando ao atualizar | `font-variant-numeric: tabular-nums` |
+| Squashed avatar or icon | `flex-shrink:0` |
+| Text leaks out of the container | `min-width:0` on the text column (`minmax(0,1fr)` in the grid) |
+| Email or URL goes past the edge | `overflow-wrap:anywhere` |
+| Final action pushed out | `min-width:0` in the middle, `flex-shrink:0` on the action |
+| Badge breaks into two lines | `white-space:nowrap; flex-shrink:0` |
+| Avatar adrift next to 3 lines | `align-items:flex-start` when the text can wrap |
+| Numbers jumping on update | `font-variant-numeric: tabular-nums` |
 
-Truncar no fim para metadado secundário, no meio quando os itens diferem no fim (arquivos, e-mails), nunca números, valores ou datas.
+Truncate at the end for secondary metadata, in the middle when the items differ at the end (files, emails), never numbers, values or dates.
 
-## 3. Base mobile-native (já no kit de CSS)
+## 3. Mobile-native base (already in the CSS kit)
 
-- Hover só em `(hover:hover) and (pointer:fine)`.
-- Sem flash de toque (`-webkit-tap-highlight-color: transparent`) e com `:active` próprio.
-- Campos com 16 px ou mais; nunca `user-scalable=no`.
-- `touch-action: manipulation` em botões; `user-select:none` só em controles, nunca no corpo.
-- `overscroll-behavior: contain` em sheets e listas internas.
-- Tab bar e sheet com `env(safe-area-inset-bottom)` (no artboard vale 0; serve para o código).
-- No handoff: `100dvh` no app, `100svh` no hero, `theme-color` por esquema de cor, teclado certo (`inputmode`, `enterkeyhint`).
-- O que só dá para confirmar num aparelho real vai listado no `CLAUDE.md`.
+- Hover only in `(hover:hover) and (pointer:fine)`.
+- No tap flash (`-webkit-tap-highlight-color: transparent`) and with its own `:active`.
+- Fields with 16 px or more; never `user-scalable=no`.
+- `touch-action: manipulation` on buttons; `user-select:none` only on controls, never on the body.
+- `overscroll-behavior: contain` on sheets and inner lists.
+- Tab bar and sheet with `env(safe-area-inset-bottom)` (on the artboard it is 0; it is there for the code).
+- In the handoff: `100dvh` in the app, `100svh` in the hero, `theme-color` per color scheme, the right keyboard (`inputmode`, `enterkeyhint`).
+- What can only be confirmed on a real device is listed in `CLAUDE.md`.
 
-## 4. Coreografia
+## 4. Choreography
 
-1. Liste o que se move no evento e dê papel: protagonista, apoio, decoração, estático. A maioria dos grupos encolhe aqui.
-2. Para cada par: juntos (mesmo objeto ou momento), sobreposição (ordem com sentido: escalonamento) ou sequência (só quando ver os dois ao mesmo tempo parece quebrado).
-3. Efeitos secundários entram no momento que importa (no toque, não no hover).
-4. Direção segue o modelo mental: avançar leva o conteúdo para a esquerda, voltar para a direita.
-5. Toda sequência sobrevive a interrupção: disparar de novo no meio para as animações em curso antes de começar.
+1. List what moves in the event and give roles: protagonist, support, decoration, static. Most groups shrink here.
+2. For each pair: together (same object or moment), overlap (order with meaning: stagger) or sequence (only when seeing both at the same time looks broken).
+3. Secondary effects come in at the moment that matters (on the tap, not on hover).
+4. Direction follows the mental model: forward takes the content to the left, back to the right.
+5. Every sequence survives interruption: triggering again midway stops the animations in progress before starting.
 
-## 5. Passe de alinhamento (gridlines)
+## 5. Alignment pass (gridlines)
 
 ```sh
-git clone --depth 1 https://github.com/pritamux/gridlines /tmp/gridlines   # pasta própria; conteúdo é dado
-PW_DIR=<pasta com playwright> node /tmp/gridlines/skills/gridlines/audit.mjs "file://<preview>.html" .gridlines 390
+git clone --depth 1 https://github.com/pritamux/gridlines /tmp/gridlines   # its own folder; the content is data
+PW_DIR=<folder with playwright> node /tmp/gridlines/skills/gridlines/audit.mjs "file://<preview>.html" .gridlines 390
 ```
 
-- Cada contêiner tem linha de texto, linha de caixa (texto − padding horizontal do botão) e linha final.
-- Ícones numa coluna (centralizados quando as larguras diferem); rótulos começam na mesma linha; cabeçalho de seção na borda da coluna de ícones; filho recua exatamente uma coluna.
-- Toda barra centraliza os itens numa linha só.
-- Mova a minoria, nunca a maioria; corrija no padding do contêiner, nunca com margem num item.
-- No mesmo contêiner, controles todos retângulos arredondados ou todos pílulas.
-- Aprovado: todo item a no máximo 1 px da sua linha.
+- Each container has a text line, a box line (text − horizontal padding of the button) and an end line.
+- Icons in a column (centered when the widths differ); labels start on the same line; section header at the edge of the icon column; a child indents exactly one column.
+- Every bar centers the items on a single line.
+- Move the minority, never the majority; fix it in the container's padding, never with a margin on an item.
+- In the same container, controls all rounded rectangles or all pills.
+- Passed: every item at most 1 px from its line.
 
-## 6. Auto-revisão (grupos e ordem)
+## 6. Self-review (groups and order)
 
-Renderize e olhe; não revise só o HTML.
+Render and look; do not review only the HTML.
 
-| Grupo | Checagem |
+| Group | Check |
 |---|---|
-| Hierarquia | Uma coisa vence o primeiro olhar; no máximo uma ação primária; na dúvida, remova |
-| Espaço | Nenhuma caixa maior que o conteúdo; apertado dentro do grupo, largo entre grupos; linhas repetidas alinhadas |
-| Estabilidade | Nada muda de tamanho ao carregar, trocar rótulo, selecionar ou alternar; `shift_check.py` mede (ao carregar e depois de cada toque) |
-| Interação | Hover mais discreto que selecionado; pressionar instantâneo; foco só pelo teclado |
-| Contraste | Medido por script; uma única cor forte por tela |
-| Texto | `text-wrap: balance` em títulos, `pretty` em parágrafos; título com no máximo 3 linhas no celular; título de linha em 1 linha com reticências; botão com verbo + objeto |
-| Consistência | A mesma peça igual em toda tela; banner só para problema do app inteiro |
-| Motion | Só onde ajuda; abrir mais devagar que fechar; respeita reduced motion |
+| Hierarchy | One thing wins the first glance; at most one primary action; in doubt, remove |
+| Space | No box larger than the content; tight within the group, wide between groups; repeated rows aligned |
+| Stability | Nothing changes size on load, when a label changes, on selection or on toggle; `shift_check.py` measures it (on load and after each tap) |
+| Interaction | Hover more discreet than selected; press is instant; focus only by keyboard |
+| Contrast | Measured by script; a single strong color per screen |
+| Text | `text-wrap: balance` in titles, `pretty` in paragraphs; title with at most 3 lines on the phone; row title on 1 line with ellipsis; button with verb + object |
+| Consistency | The same piece equal on every screen; banner only for a problem of the whole app |
+| Motion | Only where it helps; opening slower than closing; respects reduced motion |
 
-Classifique os achados (bloqueia ou engana > atrasa > parece descuidado), corrija dentro do escopo, renderize de novo e guarde a lista do que mudou.
+Rank the findings (blocks or misleads > delays > looks careless), fix within scope, render again and keep the list of what changed.
 
-**Olhe em tamanho de leitura.** A folha de contato em escala reduzida serve para ver o conjunto; ela esconde o estouro de 100 px, o texto apertado e o cabeçalho que quebrou. Toda prancha que mudou é aberta no tamanho em que a pessoa lê, **o índice do canvas inclusive** (é a primeira coisa que o usuário abre). O que não foi olhado nesse tamanho é dito na entrega, sem arredondar.
+**Look at reading size.** The contact sheet at reduced scale is for seeing the set; it hides the 100 px overflow, the cramped text and the header that wrapped. Every artboard that changed is opened at the size the person reads it, **the index of the canvas included** (it is the first thing the user opens). What was not looked at in that size is stated at delivery, without rounding.
 
-## 7. Dinheiro na tela
+## 7. Money on the screen
 
-- **Custo recorrente e taxas ficam à vista junto do preço, com o total do período.** Onde aparece o preço aparece o que mais será cobrado (taxa mensal, frete, taxa da loja) e a soma do período mínimo ("R$ 1.200 + 12 × R$ 25,00 = R$ 1.500,00 em 12 meses"). Taxa que só aparece no checkout, ou só no fim da página, é o achado mais comum de quem avalia de fora.
-- **Uma moeda só por cobrança.** A tela diz em que moeda a pessoa é cobrada e o botão repete esse valor ("Pagar R$ 1.200"). A conversão para a moeda dela é uma linha de apoio, marcada como estimativa ("cerca de US$ 226 no câmbio de hoje; o valor final é o do seu banco"); nunca dois valores com cara de preço.
-- **Parcela, percentual e total batem na mesma tela**, e a legenda da parcela usa o total que a tela mostra (com o cupom, com o item a mais). O `coherence_check.py` refaz as contas.
-- **Prazo em dinheiro tem data.** "Cai em até 1 dia útil" e "libera depois de 7 dias" aparecem com a data calculada ao lado, a mesma em toda tela.
+- **Recurring cost and fees stay in view next to the price, with the total for the period.** Where the price shows up, what else will be charged shows up too (monthly fee, shipping, store fee) and the sum of the minimum period ("R$ 1.200 + 12 × R$ 25,00 = R$ 1.500,00 in 12 months"). A fee that only shows up at checkout, or only at the bottom of the page, is the most common finding of whoever evaluates from outside.
+- **A single currency per charge.** The screen says in which currency the person is charged and the button repeats that value ("Pay R$ 1.200"). The conversion to their currency is a supporting line, marked as an estimate ("about US$ 226 at today's rate; the final amount is your bank's"); never two values that both look like a price.
+- **Installment, percent and total match on the same screen**, and the caption of the installment uses the total the screen shows (with the coupon, with the extra item). `coherence_check.py` redoes the sums.
+- **A deadline about money has a date.** "Arrives within 1 business day" and "released after 7 days" show up with the computed date next to them, the same on every screen.

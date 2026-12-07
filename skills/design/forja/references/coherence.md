@@ -1,130 +1,132 @@
-# Coerência entre telas: a verdade única e o gate (v2.17)
+# Coherence across screens: the single source of truth and the gate (since v2.17)
 
-Os gates por prancha (links, barras, truncamento, saltos, slop) dizem se **cada tela** está bem feita. Nenhum deles diz se as telas contam **a mesma história**. É aí que um pacote com 0 FAIL em tudo ainda engana: o fluxo segue uma pessoa e termina na ficha de outra, o total do mês não é a soma das linhas, o papel que não vê saúde aparece lendo um relato de dor. Quem pega isso é quem olha de fora, tarde e caro.
+The per-artboard gates (links, bars, truncation, shifts, slop) say whether **each screen** is well made. None of them says whether the screens tell **the same story**. That is where a package with 0 FAIL everywhere still misleads: the flow follows one person and ends on the record of another, the total of the month is not the sum of the rows, the role that does not see health data shows up reading a report of pain. Whoever catches that is the one looking from outside, late and at a high cost.
 
-A regra tem duas partes: **uma verdade única antes de qualquer tela** e **um gate que confere as telas contra ela**, rodado antes da avaliação às cegas.
+The rule has two parts: **a single source of truth before any screen** and **a gate that checks the screens against it**, run before the blind evaluation.
 
 ```sh
-python3 scripts/coherence_check.py --ws . --project app/project plataforma/project --json state/coherence.json
+python3 scripts/coherence_check.py --ws . --project app/project platform/project --json state/coherence.json
 ```
 
-Num pacote em vários canvases, passe **todas** as pastas `project` juntas: a pessoa e os fatos são os mesmos em todos.
+In a package with several canvases, pass **all** the `project` folders together: the person and the facts are the same in all of them.
 
-## 1. O que o projeto declara (`build/scenarios.py`)
+## 1. What the project declares (`build/scenarios.py`)
 
-É um módulo Python comum. As telas leem dele; nenhum valor é digitado na tela. O que é derivado (total do período, data de validade, soma do mês) é **calculado ali**, com `assert` no próprio arquivo, e entra nos fatos.
+It is an ordinary Python module. The screens read from it; no value is typed on the screen. What is derived (total for the period, expiry date, sum of the month) is **computed there**, with `assert` in the file itself, and goes into the facts.
 
 ```python
-HOJE = (10, 3, 2027)                     # o dia em que a história acontece (dia, mês, ano)
-TAXA, PACOTE = 25.00, 1200.00
+TODAY = (10, 3, 2027)                    # the day the story happens (day, month, year)
+FEE, PACKAGE = 25.00, 1200.00
 
-PESSOAS = {                              # quem aparece nas telas; a chave é o data-scenario das pranchas
-    "ana": dict(nome="Ana Souza", total=PACOTE, periodo=round(PACOTE + 12 * TAXA, 2),
-                pago_em=(10, 3, 2027), consulta=(15, 3, 2027)),
-    "equipe": dict(nome=""),             # telas do time sem uma pessoa em foco
+PEOPLE = {                               # who shows up on the screens; the key is the data-scenario of the artboards
+    "ana": dict(name="Ana Souza", total=PACKAGE, period=round(PACKAGE + 12 * FEE, 2),
+                paid_on=(10, 3, 2027), appointment=(15, 3, 2027)),
+    "team": dict(name=""),               # team screens with no person in focus
 }
-FATOS = dict(catalogo=[PACOTE, 780.00], taxa=TAXA, vendido_hoje=PACOTE + 780.00)   # vale em qualquer tela
+FACTS = dict(catalog=[PACKAGE, 780.00], fee=FEE, sold_today=PACKAGE + 780.00)   # holds on any screen
 
-FLUXOS = [
-    dict(id="01-comprar", canvas="app", pessoa="ana", papel=None,
-         tarefa="Você quer o pacote de 4 consultas. Compre e diga até quando a primeira consulta acontece.",
-         passos=[dict(prancha="A-Planos", pessoa="", tem=["R$ 1.200"]),
-                 dict(prancha="A-Pagar", vem="Comprar o pacote", tem=["6x de R$ 200,00"]),
-                 dict(prancha="A-Pago", vem="Pagar R$ 1.200", tem=["Pagamento confirmado"], nao=["Pagar R$"])]),
+FLOWS = [
+    dict(id="01-buy", canvas="app", person="ana", role=None,
+         task="You want the package of 4 appointments. Buy it and say by when the first appointment happens.",
+         steps=[dict(artboard="A-Plans", person="", has=["R$ 1.200"]),
+                dict(artboard="A-Pay", via="Comprar o pacote", has=["6x de R$ 200,00"]),
+                dict(artboard="A-Paid", via="Pagar R$ 1.200", has=["Pagamento confirmado"], lacks=["Pagar R$"])]),
 ]
 
-# opcionais (podem morar em build/privacy.py)
-MATRIZ = {"Recepção": dict(saude=False, pagamentos=True, documentos="só com motivo registrado")}   # papel × dado
-SENSIVEIS = dict(saude=[r"diagn[oó]stico", r"\blaudo\b"], documentos=[r"foto do documento"])       # como o dado aparece no texto
+# optional (they can live in build/privacy.py)
+MATRIX = {"Recepção": dict(health=False, payments=True, documents="only with a recorded reason")}   # role × data
+SENSITIVE = dict(health=[r"diagn[oó]stico", r"\blaudo\b"], documents=[r"foto do documento"])          # how the data shows up in the text
 ```
 
-| Nome | O que é | Como o gate lê |
+The names of the structure are in English; the values (names of people, labels, texts in `has`/`lacks`/`via`) are in the base language of the product, exactly as the screens show them (the example is a Portuguese product).
+
+| Name | What it is | How the gate reads it |
 |---|---|---|
-| `PESSOAS[id]` | uma pessoa e tudo o que é verdade sobre ela | todo número e toda data dentro do dicionário, em qualquer nível, é um **fato** dela; `nome` é o nome que aparece na tela |
-| `FATOS` | o que vale para todos (catálogo, taxas, totais do período) | mesma leitura; `HOJE` entra sozinho |
-| data | tupla `(dia, mês, ano)`, `datetime.date` ou texto `"AAAA-MM-DD"` | a tela pode mostrar "10 mar", "10 de março de 2027", "10/03/2027", "Mar 10, 2027" |
-| `FLUXOS[i]` | `id`, `canvas` (se houver mais de um), `pessoa`, `papel`, `tarefa`, `passos` | ver a seção 3 |
-| passo | `prancha`; `tem` e `nao` (textos que a tela tem de ter, ou ainda não pode ter); `vem` (rótulo da ação, na tela anterior, que traz até aqui) ou `salto` (motivo, quando não há clique: chegou um aviso, passou um dia); `pessoa` e `papel` só quando mudam de propósito | `pessoa=""` = tela sem dado de pessoa (entrada, página pública) |
-| `MATRIZ[papel][dado]` | `True` vê, `False` não vê, texto = vê com condição | o papel é o `data-viewer-role` da prancha |
-| `SENSIVEIS[dado]` | expressões que denunciam o dado no texto | frase que nega ("a Recepção não vê laudo") não conta |
+| `PEOPLE[id]` | a person and everything that is true about them | every number and every date inside the dictionary, at any level, is a **fact** of theirs; `name` is the name that shows on the screen |
+| `FACTS` | what holds for everyone (catalog, fees, totals for the period) | same reading; `TODAY` goes in by itself |
+| date | tuple `(day, month, year)`, `datetime.date` or text `"YYYY-MM-DD"` | the screen may show "10 mar", "10 de março de 2027", "10/03/2027", "Mar 10, 2027" |
+| `FLOWS[i]` | `id`, `canvas` (if there is more than one), `person`, `role`, `task`, `steps` | see section 3 |
+| step | `artboard`; `has` and `lacks` (texts the screen must have, or must not have yet); `via` (label of the action, on the previous screen, that leads here) or `jump` (reason, when there is no click: a notice arrived, a day went by); `person` and `role` only when they change on purpose | `person=""` = a screen with no data of a person (entry, public page) |
+| `MATRIX[role][data]` | `True` sees it, `False` does not, text = sees it on a condition | the role is the `data-viewer-role` of the artboard |
+| `SENSITIVE[data]` | expressions that give the data away in the text | a sentence that denies it ("the Front desk does not see reports") does not count |
 
-## 2. O que cada prancha declara (atributos na raiz)
+## 2. What each artboard declares (attributes on the root)
 
-| Atributo | Quando | Para quê |
+| Attribute | When | What for |
 |---|---|---|
-| `data-scenario="<id>"` | toda tela com dado de uma pessoa | de quem são os dados; liga a prancha aos fatos |
-| `data-viewer-role="<papel>"` | produto com mais de um papel | quem está olhando (o papel que o topo da tela mostra) |
-| `data-kind="notificacao"` \| `"bloqueio"` \| `"widget"` | avisos fora do app (ou nome de arquivo `N-…`) | regra do aviso discreto |
-| `data-condition="<dado>"` | o papel vê o dado só com condição e esta é a tela do caso | a condição também aparece escrita na tela |
-| `data-coherence="livre"` | pior caso, tela de exemplo de outro mundo | sai da conferência de fatos; diga o porquê na nota da prancha |
-| `data-coherence="fora"` num elemento | calendário, eixo de gráfico, histórico longo | o trecho não entra no texto conferido |
+| `data-scenario="<id>"` | every screen with data of a person | whose data it is; it links the artboard to the facts |
+| `data-viewer-role="<role>"` | a product with more than one role | who is looking (the role the top of the screen shows) |
+| `data-kind="notification"` \| `"lock-screen"` \| `"widget"` \| `"push"` | notices outside the app (or a file name `N-…`) | the rule of the discreet notice |
+| `data-condition="<data>"` | the role sees the data only on a condition and this is the screen of that case | the condition also shows up written on the screen |
+| `data-coherence="free"` | worst case, sample screen from another world | it leaves the fact check; say why in the note of the artboard |
+| `data-coherence="skip"` on an element | calendar, chart axis, long history | the passage does not go into the text checked |
 
-Contadores e somas da **mesma tela** são declarados onde aparecem, porque só quem desenhou sabe o que conta o quê:
+Counters and sums of the **same screen** are declared where they show up, because only whoever drew it knows what counts what:
 
 ```html
-<h1 data-count="fila">2 na fila</h1>            <!-- todo data-count="fila" da tela diz o mesmo número -->
-<a data-item="fila" …>Ana Souza</a>             <!-- e a tela lista esse tanto de itens (ou diz "mostrando 5 de 18") -->
-<b data-sum="dia">R$ 1.980</b> = <span data-installment="dia">R$ 1.200</span> + <span data-installment="dia">R$ 780</span>
+<h1 data-count="queue">2 in the queue</h1>       <!-- every data-count="queue" of the screen says the same number -->
+<a data-item="queue" …>Ana Souza</a>             <!-- and the screen lists that many items (or says "showing 5 of 18") -->
+<b data-sum="day">R$ 1.980</b> = <span data-installment="day">R$ 1.200</span> + <span data-installment="day">R$ 780</span>
 ```
 
-## 3. O que o gate confere
+## 3. What the gate checks
 
-| Regra | O que reprova |
+| Rule | What it fails |
 |---|---|
-| `fluxo-sem-prancha` | um passo aponta para uma prancha que não existe |
-| `fluxo-pessoa` | a prancha de um passo é de outra pessoa (ou não diz de quem é) |
-| `fluxo-papel` | o papel da prancha não é o do fluxo |
-| `fluxo-estado` | falta um `tem`, ou um `nao` já está na tela |
-| `fluxo-clique` | a tela anterior não tem a ação `vem` levando a esta |
-| `fluxo-aparelho` | o fluxo mistura larguras (a pessoa usa um aparelho só) |
-| `fluxo-sem-depois` | o último passo não diz o que a pessoa vê depois da última ação |
-| `valor-fora-dos-fatos`, `data-outside-facts` | numa prancha com `data-scenario`, um valor em dinheiro ou uma data que não está nos fatos da pessoa nem em `FATOS` |
-| `parcela-x-total` | "6x de R$ 215,00" numa tela cujo total é R$ 1.200 |
-| `percentual-x-base` | "10% de R$ 1.200 = R$ 130,00" |
-| `dia-da-semana` | "ter, 15 mar" num dia que é segunda |
-| `contadores`, `soma` | dois `data-count` iguais com números diferentes; número diferente da quantidade de `data-item`; partes que não somam o total |
-| `aviso-indiscreto` | notificação, tela de bloqueio ou widget com nome de pessoa junto de dado sensível |
-| `papel-x-dado` | nome (ou tela de uma pessoa) + dado sensível numa tela de um papel que a matriz nega, ou sem a condição declarada |
-| `cenario-desconhecido`, `sem-pessoas`, `sem-fluxos` | o contrato está pela metade |
+| `flow-missing-artboard` | a step points to an artboard that does not exist |
+| `flow-person` | the artboard of a step belongs to another person (or does not say whose it is) |
+| `flow-role` | the role of the artboard is not that of the flow |
+| `flow-state` | a `has` is missing, or a `lacks` is already on the screen |
+| `flow-click` | the previous screen does not have the `via` action leading to this one |
+| `flow-device` | the flow mixes widths (the person uses a single device) |
+| `flow-no-after` | the last step does not say what the person sees after the last action |
+| `value-outside-facts`, `date-outside-facts` | on an artboard with `data-scenario`, a money value or a date that is not in the person's facts or in `FACTS` |
+| `installment-x-total` | "6x de R$ 215,00" on a screen whose total is R$ 1.200 |
+| `percent-x-base` | "10% de R$ 1.200 = R$ 130,00" |
+| `weekday` | "ter, 15 mar" (Tue, Mar 15) on a day that is a Monday |
+| `counters`, `sum` | two equal `data-count` with different numbers; a number different from the quantity of `data-item`; parts that do not add up to the total |
+| `indiscreet-notice` | notification, lock screen or widget with the name of a person next to sensitive data |
+| `role-x-data` | name (or a person's screen) + sensitive data on a screen of a role the matrix denies, or without the declared condition |
+| `unknown-scenario`, `no-people`, `no-flows`, `no-single-source` | the contract is half done |
 
-Avisos (WARN): `fluxo-sem-clique` (passo sem `vem` nem `salto`), `contadores-texto` ("nenhum atrasado" e "1 atrasado" na mesma tela, sem marca), `sem-sensiveis`, `papel-desconhecido`.
+Warnings (WARN): `flow-no-click` (step without `via` or `jump`), `counters-text` ("none late" and "1 late" on the same screen, with no mark), `no-sensitive`, `unknown-role`.
 
-O script lê o **estado inicial** de cada prancha, com os holes preenchidos pelo `renderVals()` dela, como os gates de layout. Imprime quantas pranchas, fluxos, passos e fatos mediu; 0 FAIL sem medir não vale. O `delivery_check.py` cobra o `state/coherence.json` com 0 FAIL.
+The script reads the **initial state** of each artboard, with the holes filled by its `renderVals()`, like the layout gates. It prints how many artboards, flows, steps and facts it measured; 0 FAIL without measuring does not count. `delivery_check.py` requires `state/coherence.json` with 0 FAIL.
 
-## 4. As três famílias que mais falham
+## 4. The three families that fail most
 
-São as três que a avaliação às cegas mais achou em pacotes com todos os gates por prancha em 0 FAIL. Escritas como regra **depois** das telas, pegam dezenas de pranchas já publicadas; escritas **antes**, pegam o erro na primeira rodada, e a avaliação fica com o que só uma pessoa vê.
+They are the three the blind evaluation found most in packages with every per-artboard gate at 0 FAIL. Written as a rule **after** the screens, they catch dozens of artboards already published; written **before**, they catch the error in the first round, and the evaluation is left with what only a person sees.
 
-**Continuidade de fluxo.** Cada tela é desenhada no seu lote, com o exemplo que estava à mão; no fluxo, a tarefa segue a Ana e o print final é o da Bia, o topo mostra outro papel, o item enviado some da fila de quem aprova. A forma mais comum é **faltar a tela do depois**: a ação existe ("Enviar para revisão", "Publicar", "Pagar") e ninguém desenhou o que a pessoa vê em seguida. Por isso todo fluxo é declarado com o estado de cada passo, e o último passo sempre diz o que se vê depois da última ação. Uma prancha só não serve para quatro momentos: o estado "já respondido" é outra prancha.
+**Flow continuity.** Each screen is drawn in its batch, with the example that was at hand; in the flow, the task follows Ana and the final screenshot is Bia's, the top shows another role, the item sent disappears from the queue of whoever approves. The most common form is **the screen that comes after is missing**: the action exists ("Send for review", "Publish", "Pay") and nobody drew what the person sees next. That is why every flow is declared with the state of each step, and the last step always says what is seen after the last action. A single artboard does not serve four moments: the state "already replied" is another artboard.
 
-**Agregados que não fecham.** O total do mês digitado numa tela e as linhas digitadas em outra; "Hoje 4" com três pedidos na lista; a parcela do cartão calculada sobre o preço sem o item que a pessoa acrescentou. O conserto não é acertar o número na tela: é fazer o agregado **sair das partes** em `scenarios.py` (uma lista de pedidos, e o total é a soma dela, com `assert`) e marcar na tela o que conta o quê (`data-count`, `data-sum`).
+**Aggregates that do not add up.** The total of the month typed on one screen and the rows typed on another; "Today 4" with three orders in the list; the card installment computed on the price without the item the person added. The fix is not to get the number right on the screen: it is to make the aggregate **come from the parts** in `scenarios.py` (a list of orders, and the total is its sum, with `assert`) and to mark on the screen what counts what (`data-count`, `data-sum`).
 
-**Papel × dado.** A matriz de quem vê o quê é desenhada numa página e esquecida nas outras: quem atende comenta um dado de saúde que o papel dela não vê, o administrador abre o menu completo, o aviso na tela de bloqueio traz o nome e o assunto. A matriz mora num lugar só (`MATRIZ`), toda prancha diz o papel de quem olha, e o que é dito de um jeito numa tela ("só você e a sua médica veem") é a mesma frase, vinda do mesmo arquivo, em todas.
+**Role × data.** The matrix of who sees what is drawn on one page and forgotten on the others: whoever attends comments on health data their role does not see, the administrator opens the full menu, the notice on the lock screen brings the name and the subject. The matrix lives in a single place (`MATRIX`), every artboard says the role of whoever is looking, and what is said one way on one screen ("only you and your doctor see this") is the same sentence, coming from the same file, on all of them.
 
-## 5. Regras do produto
+## 5. Product rules
 
-O que é do domínio não entra no script da skill. Fica em `build/gates/coherence_rules.py`, que o gate carrega se existir:
+What belongs to the domain does not go into the skill's script. It stays in `build/gates/coherence_rules.py`, which the gate loads if it exists:
 
 ```python
 import re
 
-def regras(pranchas, cenarios, F, W):
-    """pranchas[nome] = dict(texto, blocos, src, cenario, papel, tipo, largura, lang, links, canvas…). Devolve quantos fatos mediu."""
+def rules(artboards, scenarios, F, W):
+    """artboards[name] = dict(text, blocks, src, scenario, role, kind, width, lang, links, canvas…). Returns how many facts it measured."""
     n = 0
-    for nome, b in pranchas.items():
-        for m in re.finditer(r"Taxa de agendamento:? R\$ [\d.,]+(.{0,12})", b["texto"]):
+    for name, b in artboards.items():
+        for m in re.finditer(r"Taxa de agendamento:? R\$ [\d.,]+(.{0,12})", b["text"]):
             n += 1
             if "por mês" not in m.group(1):
-                F("taxa-sem-periodo", nome, "a taxa aparece sem “por mês”")
+                F("rate-without-period", name, "the booking fee shows without “por mês”")
     return n
 ```
 
-Com mais de um canvas, a chave é `canvas/nome`. Exemplos do que costuma morar aqui: o preço de cada canal, a frase única de uma regra de prazo, o que cada plano dá, o nome de um papel.
+With more than one canvas, the key is `canvas/name`. Examples of what usually lives here: the price of each channel, the single sentence of a deadline rule, what each plan gives, the name of a role.
 
-## 6. Como usar ao longo do build
+## 6. How to use it throughout the build
 
-1. **Antes de qualquer canvas de telas**: `scenarios.py` com as pessoas, os fatos e os fluxos (o `delivery_check.py --phase inicio` cobra). Os fluxos saem dos flows do PRD; as tarefas são as que a avaliação vai usar.
-2. **A cada lote de telas**: rode o gate. Uma regra que falha em 40 pranchas é uma correção em `scenarios.py` ou no kit, não 40 edições.
-3. **Regra nova** (do produto, ou depois de um achado da avaliação): rode primeiro contra o que já está publicado, acerte os falsos positivos da regra, e só então mexa em prancha. Regra larga demais ensina a ignorar o gate.
-4. **Regra nova que pega outro canvas já publicado**: corrija lá também, na mesma rodada (`batch.py <canvas> <lote> --ids …`), ou liste como pendência com o motivo. Nunca fica só no canvas da vez.
-5. **Antes da avaliação às cegas**: 0 FAIL, e os prints saem da mesma lista de fluxos (`screenshots.py --flows`, em `blind-evaluation.md`).
+1. **Before any canvas of screens**: `scenarios.py` with the people, the facts and the flows (`delivery_check.py --phase start` requires it). The flows come from the flows of the PRD; the tasks are the ones the evaluation will use.
+2. **At each batch of screens**: run the gate. A rule that fails on 40 artboards is one fix in `scenarios.py` or in the kit, not 40 edits.
+3. **New rule** (of the product, or after a finding of the evaluation): run it first against what is already published, sort out the false positives of the rule, and only then touch an artboard. A rule that is too broad teaches people to ignore the gate.
+4. **New rule that catches another canvas already published**: fix it there too, in the same round (`batch.py <canvas> <batch> --ids …`), or list it as pending with the reason. It never stays only on the canvas at hand.
+5. **Before the blind evaluation**: 0 FAIL, and the screenshots come from the same list of flows (`screenshots.py --flows`, in `blind-evaluation.md`).
