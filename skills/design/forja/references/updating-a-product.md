@@ -1,80 +1,80 @@
-# Atualizar um pacote já publicado
+# Updating a package already published
 
-Vale para ajustes de ideia, pivôs, features novas, correções, novos links e referências, e retrofit de idiomas. A regra de ouro é **mesmo artifact, mesmo link**: o usuário já compartilhou ou guardou a URL.
+It holds for adjustments to the idea, pivots, new features, fixes, new links and references, and language retrofit. The golden rule is **same artifact, same link**: the user has already shared or saved the URL.
 
-## 0b. Ajuste não cria versão nova (v2.15.3)
+## 0b. An adjustment does not create a new version (since v2.15.3)
 
-Pedido do usuário: "ajustes não criam versão nova do produto". Num produto real, cada rodada de mudança virou uma versão (5 versões em 10 dias, 21 canvases, 4 design systems) e telas se perderam no caminho. Agora:
+The user's request: "adjustments do not create a new version of the product". In a real product, each round of change became a version (5 versions in 10 days, 21 canvases, 4 design systems) and screens were lost along the way. Now:
 
-- **Todo pedido de mudança edita o que existe**: ajuste, correção, feature nova, pivô, nova referência, troca de cor. Mesmos artifacts, mesmo link, `publish_files` em modo patch. O histórico de versões do próprio artifact guarda o antes.
-- **Nada de "V2", "V3", "v1.1" no título** nem em artifacts novos por causa de um ajuste. Feature nova entra como página "<Feature> (aprovar)" no mesmo canvas (`flows.md` §5) e depois vira parte das páginas normais.
-- **Nenhuma tela se perde**: antes de mexer, copie `project/` para `state/before-<data>/` e, depois, rode `python3 scripts/parity_check.py --old state/before-<data> --new project --map state/parity-<data>.json` com 0 problemas (a tabela de status está em `versions-and-parity.md` §3). Tela removida só com "descontinuada" e o motivo dado pelo usuário. **Tela que ficou também se confere** (v3.1): cada prancha tocada no ajuste é comparada 1:1 com o print de antes, na ordem do `versions-and-parity.md` §3, e toda diferença tem dono (pedida, melhoria ou perda corrigida); rode o gate com `--compared`.
-- **Versão nova só a pedido explícito** ("faz uma V3", "versão nova", "congela esta e começa outra"). Mesmo assim, confirme uma vez com AskUserQuestion: **Ajustar no mesmo link (recomendado)** ou **Versão nova** (artifacts novos, os atuais congelados). Só então siga `versions-and-parity.md`.
-- **Rodada grande** (muitas telas mudando): diga antes, numa linha, o que vai mudar e o que fica ("mudam 12 telas e 2 flows; o resto fica igual"). É o "orçamento" da rodada, e a entrega confere contra ele.
+- **Every change request edits what exists**: adjustment, fix, new feature, pivot, new reference, change of color. Same artifacts, same link, `publish_files` in patch mode. The version history of the artifact itself keeps the before.
+- **No "V2", "V3", "v1.1" in the title** or in new artifacts because of an adjustment. A new feature comes in as a "<Feature> (to approve)" page on the same canvas (`flows.md` §5) and then becomes part of the normal pages.
+- **No screen is lost**: before touching anything, copy `project/` to `state/before-<date>/` and, afterward, run `python3 scripts/parity_check.py --old state/before-<date> --new project --map state/parity-<date>.json` with 0 problems (the status table is in `versions-and-parity.md` §3). A screen removed only with "discontinued" and the reason given by the user. **A screen that stayed is also checked** (since v3.1): each artboard touched in the adjustment is compared 1:1 with the screenshot from before, in the order of `versions-and-parity.md` §3, and every difference has an owner (requested, improvement or loss fixed); run the gate with `--compared`.
+- **A new version only on explicit request** ("make a V3", "new version", "freeze this one and start another"). Even so, confirm once with AskUserQuestion: **Adjust at the same link (recommended)** or **New version** (new artifacts, the current ones frozen). Only then follow `versions-and-parity.md`.
+- **Large round** (many screens changing): say beforehand, in one line, what will change and what stays ("12 screens and 2 flows change; the rest stays the same"). It is the "budget" of the round, and the delivery is checked against it.
 
-## 0. Sempre antes de mudar
+## 0. Always before changing
 
-1. `Artifact action=list scope=files url=<URL>` e `action=read path=project/canvas.json`. Parta **dessa** versão.
-2. Compare os tamanhos dos `.dc.html` publicados com os locais. Se o usuário editou um arquivo, preserve a edição (aplique no gerador ou não regenere aquele arquivo) e diga isso no retorno.
-3. O editor re-salva o `canvas.json`: reordena chaves, põe `w: 240` nos títulos e tira `fill`. Isso não é edição do usuário.
-4. Se o build local não existir mais (sessão nova), baixe os arquivos publicados e edite os `.dc.html` com cuidado, ou reconstrua o gerador a partir deles.
-5. Faça uma cópia de segurança de `build/` e `project/` antes de começar.
+1. `Artifact action=list scope=files url=<URL>` and `action=read path=project/canvas.json`. Start from **that** version.
+2. Compare the sizes of the published `.dc.html` files with the local ones. If the user edited a file, preserve the edit (apply it in the generator or do not regenerate that file) and say so in the reply.
+3. The editor re-saves `canvas.json`: it reorders keys, puts `w: 240` on the titles and removes `fill`. That is not an edit by the user.
+4. If the local build no longer exists (new session), download the published files and edit the `.dc.html` files carefully, or rebuild the generator from them.
+5. Make a backup copy of `build/` and `project/` before starting.
 
-## 0c. Produto que já existe em código (ex.: Vilonio)
+## 0c. A product that already exists in code (e.g. Vilonio)
 
-Quando o pacote é de um produto que já tem código no ar, as telas da Forja precisam partir do que existe, não de um app imaginado:
-- Leia o `DESIGN.md` do repositório, se houver. Se não houver, a skill `create-design-md` (ibelick/skills, MIT) reconstrói um a partir do repositório ou do site público. Os tokens que ela registra viram o ponto de partida do `brand.py`; nesse caso, as 5 opções são variações sobre a marca existente, a não ser que o usuário peça um redesenho.
-- Para listar o que está quebrado antes de redesenhar, a `improve-ui` (mesma autora) audita uma superfície contra o próprio design e só aceita achados com contrato, caminho de runtime e correção provados. Os achados entram como pedidos no Mapa de features, com a origem "auditoria".
-- As duas só rodam com o ok do usuário, no repositório dele; nenhuma mexe em código de produção.
+When the package is for a product that already has code live, Forja's screens have to start from what exists, not from an imagined app:
+- Read the `DESIGN.md` of the repository, if there is one. If there is not, the `create-design-md` skill (ibelick/skills, MIT) rebuilds one from the repository or from the public site. The tokens it records become the starting point of `brand.py`; in that case, the 5 options are variations on the existing brand, unless the user asks for a redesign.
+- To list what is broken before redesigning, `improve-ui` (same author) audits a surface against its own design and only accepts findings with contract, runtime path and fix proven. The findings come in as requests in the Feature map, with the origin "audit".
+- Both only run with the user's ok, in their repository; neither touches production code.
 
-## 1. Ajuste de ideia + "referencie os links que te passei"
+## 1. Adjustment to the idea + "reference the links I sent you"
 
-Exemplo real: o usuário mandou um concorrente (site) e o próprio repositório antigo dele.
+Real example: the user sent a competitor (site) and their own old repository.
 
-- Leia os dois (WebFetch; repositório privado → `gh api` ou o navegador do usuário).
-- Responda primeiro no chat com um comparativo (tabela) e uma recomendação de posicionamento.
-- No pacote, quando ele pedir:
-  - **Vision Board**: mantenha a matriz e o concorrente real; acrescente um bloco "Vizinhos, não concorrentes" quando o produto citado for complementar.
-  - **PRD**: um fato novo no contexto (com fonte); ajuste um risco existente (mantenha 8).
-  - **ARD**: alinhe a stack ao que já existe (ex.: o repositório vira base técnica) e acrescente um ADR ("Partir do X em vez de começar do zero"). Atualize asserts e textos que citam contagens ("Sete decisões" → "Oito").
-  - **Cronograma**: o sprint 1 passa a "herdar o X"; folga marcada como hipótese, sem número inventado.
-  - **Nova seção final "Referências e links"** (EN "References and links", DE "Referenzen und Links"), com entrada no sumário: os links do usuário em destaque, com 1 linha de descrição cada, depois as fontes já citadas. Use `<a href>` com a URL visível (para impressão) e nunca invente URL; fonte sem URL no build é citada pelo nome.
-  - **Pitch**: o slide de concorrência e o de plano recebem o bloco novo; o slide de riscos fica alinhado ao PRD.
-- Traduções novas nos 3 idiomas. Nas tabelas de tradução chaveadas por hash do texto PT, todo texto PT novo ou alterado precisa de uma entrada EN e DE.
+- Read both (WebFetch; private repository → `gh api` or the user's browser).
+- Answer first in the chat with a comparison (table) and a positioning recommendation.
+- In the package, when they ask:
+  - **Vision Board**: keep the matrix and the real competitor; add a block "Neighbors, not competitors" when the product mentioned is complementary.
+  - **PRD**: a new fact in the context (with a source); adjust an existing risk (keep 8).
+  - **ARD**: align the stack with what already exists (e.g. the repository becomes the technical base) and add an ADR ("Start from X instead of starting from zero"). Update asserts and texts that cite counts ("Seven decisions" → "Eight").
+  - **Timeline**: sprint 1 now "inherits X"; slack marked as a hypothesis, with no invented number.
+  - **New final section "References and links"** (PT "Referências e links", DE "Referenzen und Links"), with an entry in the table of contents: the user's links highlighted, with 1 line of description each, then the sources already cited. Use `<a href>` with the URL visible (for printing) and never invent a URL; a source without a URL in the build is cited by name.
+  - **Pitch**: the competition slide and the plan slide get the new block; the risks slide stays aligned with the PRD.
+- New translations in the 3 languages. In translation tables keyed by a hash of the base-language text, every new or changed base text needs an entry in each other language.
 
-## 2. Pivô ("não, o que eu queria era…")
+## 2. Pivot ("no, what I wanted was…")
 
-Exemplo real: um manual 3D B2B (para marcas) virou B2C ("o usuário fotografa o manual e a IA cria o guia").
+Real example: a B2B 3D manual (for brands) became B2C ("the user photographs the manual and the AI creates the guide").
 
-- Confirme no chat, em 1–3 linhas, o novo entendimento e os cuidados que entram no produto (ex.: guia privado por causa de direito autoral; 3D honesto com nível de confiança e foto original quando a IA não tem certeza).
-- **Retome o mesmo subagente** (`SendMessage`), porque ele tem o build. Mantenha a direção de arte se ela continuar servindo.
-- Refaça pesquisa, modelo de negócio, telas (troque as que não servem mais), doc e pitch nos 3 idiomas.
-- Remova os arquivos que ficaram sem uso com `null` na publicação.
-- Atualize o título do artifact se o publish permitir; senão, avise o usuário que pode renomear pelo menu.
-- Repita **todos** os portões, inclusive olhar os 42 slides.
+- Confirm in the chat, in 1–3 lines, the new understanding and the cautions that come into the product (e.g. private guide because of copyright; honest 3D with a confidence level and the original photo when the AI is not sure).
+- **Resume the same subagent** (`SendMessage`), because it has the build. Keep the art direction if it still fits.
+- Redo research, business model, screens (swap the ones that no longer fit), doc and pitch in the 3 languages.
+- Remove the files that are no longer used with `null` in the publish.
+- Update the title of the artifact if the publish allows it; otherwise, tell the user they can rename it from the menu.
+- Repeat **all** the gates, including looking at the 42 slides.
 
-## 3. Retrofit de idiomas (pacote antigo só em 1 idioma)
+## 3. Language retrofit (old package in only 1 language)
 
-O mecanismo é por **variantes estáticas**: cada artboard tem o próprio state, então o seletor é um conjunto de links, não um toggle.
+The mechanism is **static variants**: each artboard has its own state, so the switcher is a set of links, not a toggle.
 
-- **Nomes**: o idioma-base mantém os nomes atuais (não renomeie). Os outros idiomas levam sufixo antes de `.dc.html`: `Main-EN`, `M-Hoje-DE`, `Pitch-EN-01`, `Doc-DE-01`. A contagem de páginas do doc pode diferir por idioma.
-- **Seletor**: componente único, na ordem EN · PT · DE. O idioma atual é `<span aria-current="true">`; os outros são `<a href hreflang lang title="English|Português|Deutsch">`, dentro de `<nav aria-label="Language · Idioma · Sprache">`. Altura de 32–36 px.
-- **Posição**: landing no nav; app na barra do topo ou numa linha acima do título grande; desktop no topo do main; pitch na moldura do topo; doc no cabeçalho, compacto, levando ao **início da mesma seção** no outro idioma.
-- **Tradução**: PT-BR com "você"; EN natural com grafia americana; DE com "Sie" para B2B e "du" para consumidor. Termos legais ficam no original, explicados na 1ª ocorrência. Use números, datas e moeda no formato do idioma, mas a moeda continua a do mercado. Mantenha personas, números e contagens iguais. `[A DEFINIR]` vira `[TBD]` e `[offen]`.
+- **Names**: the base language keeps the current names (do not rename). The other languages carry a suffix before `.dc.html`: `Main-EN`, `M-Today-DE`, `Pitch-EN-01`, `Doc-DE-01`. The page count of the doc may differ per language.
+- **Switcher**: a single component, in the order EN · PT · DE. The current language is `<span aria-current="true">`; the others are `<a href hreflang lang title="English|Português|Deutsch">`, inside `<nav aria-label="Language · Idioma · Sprache">`. Height of 32–36 px.
+- **Position**: landing in the nav; app in the top bar or on a row above the large title; desktop at the top of the main; pitch in the top frame; doc in the header, compact, leading to the **start of the same section** in the other language.
+- **Translation**: PT-BR with "você"; natural EN with American spelling; DE with "Sie" for B2B and "du" for consumers. Legal terms stay in the original, explained at the 1st occurrence. Use numbers, dates and currency in the format of the language, but the currency stays that of the market. Keep personas, numbers and counts equal. `[TBD]` becomes `[A DEFINIR]` and `[offen]`.
 - **Canvas**:
-  - `mobile` com 3 linhas, uma por idioma, com um `title1` acima de cada linha;
-  - `desktop` com 3 blocos empilhados (folga ≥ 600 px);
-  - `pitch`/`pitch-en`/`pitch-de` e `doc`/`doc-en`/`doc-de`, para o Export PDF gerar um PDF por idioma;
-  - `is_interactive: true` em todo artboard com o seletor.
-- **Pitch**: os celulares do slide de produto mostram as telas no idioma do pitch, sem `href` dentro.
-- **Verificação extra**:
-  - links: todo `href="*.dc.html"` existe, e o seletor aponta para o equivalente certo;
-  - idioma: sobras do idioma errado em cada conjunto (`scripts/check_links.py`);
-  - alemão ~30% mais longo: olhe as telas DE.
+  - `mobile` with 3 rows, one per language, with a `title1` above each row;
+  - `desktop` with 3 stacked blocks (gap ≥ 600 px);
+  - `pitch`/`pitch-en`/`pitch-de` and `doc`/`doc-en`/`doc-de`, for Export PDF to generate one PDF per language;
+  - `is_interactive: true` on every artboard with the switcher.
+- **Pitch**: the phones of the product slide show the screens in the language of the pitch, with no `href` inside.
+- **Extra verification**:
+  - links: every `href="*.dc.html"` exists, and the switcher points to the right equivalent;
+  - language: leftovers of the wrong language in each set (`scripts/check_links.py`);
+  - German ~30% longer: look at the DE screens.
 
-## 4. Publicação de atualização
+## 4. Publishing an update
 
-- Uma chamada com `url` = o mesmo, `root` = a pasta-mãe de `project/` e `files` só com os arquivos novos ou regerados + `canvas.json`. Órfãos saem com `null`. Sem `icon`. Nunca `force`.
-- Se houver conflito, a resposta traz a versão atual: faça o merge do `canvas.json` e publique de novo.
-- Depois, `action=list scope=files`.
-- Retorno: o que mudou por seção, as contagens (antes → agora), onde estão os links novos e os problemas conhecidos. Atualize a linha do produto na lista de todos os apps.
+- One call with `url` = the same one, `root` = the parent folder of `project/` and `files` with only the new or regenerated files + `canvas.json`. Orphans leave with `null`. No `icon`. Never `force`.
+- If there is a conflict, the answer brings the current version: merge `canvas.json` and publish again.
+- Then, `action=list scope=files`.
+- Reply: what changed per section, the counts (before → now), where the new links are and the known problems. Update the product's line in the list of all the apps.

@@ -1,85 +1,85 @@
-# As opções em peças reais (Forja v3.2)
+# The options in real pieces (since Forja v3.2)
 
-Detalhe da seção 4.2 do `SKILL.md`, depois do `design-options.md`. Vale para as 5 opções de design e, no estilo escolhido, para as 3 direções de estrutura.
+Detail of section 4.2 of `SKILL.md`, after `design-options.md`. It holds for the 5 design options and, in the chosen style, for the 3 structure directions.
 
-**Ninguém escolhe um estilo olhando uma paleta.** Escolhe vendo os componentes do próprio produto naquele estilo: o botão que ele vai apertar todo dia, o campo com erro, a linha da lista, o número grande. Uma tela só esconde quase tudo isso. Por isso cada opção é mostrada como uma **folha de peças**: a tela-chave e, ao lado, os elementos reais, ricos em detalhe, com os estados lado a lado, do jeito de um canvas da `extract-taste` (ibelick/skills, MIT).
+**Nobody chooses a style by looking at a palette.** They choose by seeing the components of their own product in that style: the button they will press every day, the field with an error, the list row, the large number. A single screen hides almost all of that. That is why each option is shown as a **sheet of pieces**: the key screen and, next to it, the real elements, rich in detail, with the states side by side, in the manner of an `extract-taste` canvas (ibelick/skills, MIT).
 
-Três fontes, destiladas aqui (nada copiado):
-- **`extract-taste`**: peça com nome "Tipo · o que mostra", estados lado a lado, valor em legenda só na paleta e no tipo, um momento assinatura e uma peça de aplicação;
-- **Stageshow** (`showcase-stageshow.md`): parece produto real, simplificado ao que quem olha precisa; 3 a 7 palavras reais por peça onde o olho pousa; um número grande; ícones de um conjunto só; nada de logo inventado nem cromo de sistema de cabeça;
-- **bibliotecas de componentes** (`ui-patterns.md`; bencho.dev como checklist de gesto): cada peça responde ao gesto dela (press, drag, type, select, loading).
+Three sources, distilled here (nothing copied):
+- **`extract-taste`**: a piece named "Kind · what it shows", states side by side, value in a caption only in the palette and the type, one signature moment and one application piece;
+- **Stageshow** (`showcase-stageshow.md`): it looks like a real product, simplified to what the viewer needs; 3 to 7 real words per piece where the eye lands; one large number; icons from a single set; no invented logo or system chrome from memory;
+- **component libraries** (`ui-patterns.md`; bencho.dev as a gesture checklist): each piece responds to its gesture (press, drag, type, select, loading).
 
-## 1. O conjunto padrão
+## 1. The standard set
 
-Um `<section data-piece="<id>" data-piece-name="Tipo · o que mostra">` por peça, nesta ordem. As dez primeiras são obrigatórias num app mobile; com web no escopo, `web` também.
+One `<section data-piece="<id>" data-piece-name="Kind · what it shows">` per piece, in this order. The first ten are mandatory in a mobile app; with web in scope, `web` too.
 
-| id | Peça | O que mostra | Mínimo |
+| id | Piece | What it shows | Minimum |
 |---|---|---|---|
-| `tela` | Tela-chave | a tela que mais vende o produto, em 390, com os dados da verdade única e o motion | a tela inteira, sem barra de status desenhada |
-| `paleta` | Paleta | uma faixa com cada cor na largura da fatia que ela ocupa na tela-chave; embaixo, hex, papel e fatia | todas as cores que a tela usa, nenhuma a mais |
-| `tipo` | Fontes e escala | um "Aa" por família, com para que ela serve; depois cada estilo de texto em uso, do maior ao menor, numa linha de texto real, com `papel · peso · tamanho/linha · tracking` | todos os estilos da tela-chave |
-| `acoes` | Botões | a ação primária e a secundária do produto, com o rótulo de verdade, em repouso, pressionado, foco e carregando ou desabilitado; mais a ação quieta e a destrutiva | 4 estados (`data-state`), `<button>` de verdade |
-| `campos` | Campos | um campo vazio, um em foco preenchido, um com erro e a mensagem, busca e seletor | 3 estados, `<input>` ou `<select>` de verdade |
-| `selecao` | Seleção | controle segmentado, chips, e a troca (toggle) com o texto que a explica | 2 estados |
-| `lista` | Lista | a linha do produto em repouso, selecionada, concluída (com Desfazer) e o estado vazio | 2 estados |
-| `cartao` | Cartão de dado | o número-herói do produto e um dado com gráfico pequeno | o número é o da tela-chave |
-| `navegacao` | Navegação | topo e barra de abas (mobile); lateral e topo (web) | `<a>` ou `<button>`, o item atual marcado |
-| `assinatura` | Momento assinatura | o movimento que é desta opção, em loop calmo com pausa entre as voltas e um botão Pausar | `prefers-reduced-motion` mostra o fim parado |
-| `sheet` | Sheet ou diálogo | a confirmação da ação principal | recomendada |
-| `feedback` | Feedback | toast com Desfazer, aviso (offline), skeleton no formato do conteúdo, progresso | recomendada |
-| `aplicacao` | Aplicação | a opção em algo que a tela-chave não tem: notificação, widget, e-mail, estado vazio | recomendada |
-| `web` | Tela web | a mesma tela em 1440, tamanho real | obrigatória com web no escopo |
+| `screen` | Key screen | the screen that sells the product most, at 390, with the data of the single source of truth and the motion | the whole screen, with no drawn status bar |
+| `palette` | Palette | a strip with each color at the width of the share it takes on the key screen; below, hex, role and share | every color the screen uses, none extra |
+| `type` | Fonts and scale | one "Aa" per family, with what it is for; then each text style in use, from largest to smallest, on a line of real text, with `role · weight · size/line · tracking` | every style of the key screen |
+| `actions` | Buttons | the primary and the secondary action of the product, with the real label, at rest, pressed, focus and loading or disabled; plus the quiet action and the destructive one | 4 states (`data-state`), a real `<button>` |
+| `fields` | Fields | one empty field, one in focus and filled, one with an error and the message, search and select | 3 states, a real `<input>` or `<select>` |
+| `selection` | Selection | segmented control, chips, and the toggle with the text that explains it | 2 states |
+| `list` | List | the row of the product at rest, selected, done (with Undo) and the empty state | 2 states |
+| `card` | Data card | the hero number of the product and a datum with a small chart | the number is the one of the key screen |
+| `navigation` | Navigation | top and tab bar (mobile); side and top (web) | `<a>` or `<button>`, the current item marked |
+| `signature` | Signature moment | the movement that belongs to this option, in a calm loop with a pause between rounds and a Pause button | `prefers-reduced-motion` shows the end, still |
+| `sheet` | Sheet or dialog | the confirmation of the main action | recommended |
+| `feedback` | Feedback | toast with Undo, notice (offline), skeleton in the shape of the content, progress | recommended |
+| `application` | Application | the option on something the key screen does not have: notification, widget, email, empty state | recommended |
+| `web` | Web screen | the same screen at 1440, real size | mandatory with web in scope |
 
-Peça a mais é bem-vinda quando o produto pede (um mapa, um player, um gráfico de fila), desde que esteja nas 5.
+An extra piece is welcome when the product asks for it (a map, a player, a queue chart: `chart`, `empty`), as long as it is in all 5.
 
-**Só web**: `tela` é a tela em 1440; `navegacao` é a lateral e o topo; acrescente `tabela` se o produto vive em tabelas, e a `tela` em 390 entra como `mobile`.
+**Web only**: `screen` is the screen at 1440; `navigation` is the side and the top; add a table piece if the product lives in tables, and the screen at 390 goes in as an extra piece.
 
-## 2. O que torna a peça real
+## 2. What makes the piece real
 
-- **Conteúdo do produto.** Pessoas, valores e rótulos vêm de `build/scenarios.py`. O rótulo de uma ação é o mesmo em toda peça ("um rótulo por ação"). Nada de "Button", "Label", "Lorem ipsum" ou "Título".
-- **Os mesmos dados nas 5.** Mesma ordem, mesmo texto, mesmo número. Com dados diferentes, compara-se o conteúdo, não o estilo.
-- **Elementos de verdade.** `<button>`, `<input>`, `<select>`, `<a>`: hover, pressionado e foco funcionam de fato. Os estados que não se veem sem interagir aparecem também parados, lado a lado, cada um com `data-state` e uma legenda pequena.
-- **Rica, não cheia.** Cada peça mostra uma coisa. 3 a 7 palavras reais onde o olho pousa; um número grande por peça; o resto é apoio.
-- **Valor em legenda só na paleta e no tipo.** As outras peças mostram a coisa em si: nunca "opacidade 0 → 1" ou "#0A0A0A" no lugar do conteúdo.
-- **Nada de caixa cinza.** Figura é imagem gerada (`codex-images.md`), desenho no padrão de `figures-and-images.md`, ou não existe. Skeleton só na peça `feedback`, no formato do conteúdo.
-- **A opção muda a forma, não só a cor.** Raio, densidade, superfície, par de fontes, como o cartão se separa do fundo (borda, sombra, fio ou nada). O bloco de gosto (`taste_check.py`) diz o que muda; as peças mostram.
-- **Tamanho de uso.** Peças de 320 a 720 px de largura; a `tela` em 390; a `web` em 1440. Nada reduzido para caber.
-- **Piso da casa** em todas: contraste medido, alvo de toque de 44 px, foco visível, `tabular-nums`, um conjunto de ícones de traço, sem emoji.
+- **Content of the product.** People, values and labels come from `build/scenarios.py`. The label of an action is the same in every piece ("one label per action"). No "Button", "Label", "Lorem ipsum" or "Title".
+- **The same data in all 5.** Same order, same text, same number. With different data, you compare the content, not the style.
+- **Real elements.** `<button>`, `<input>`, `<select>`, `<a>`: hover, pressed and focus really work. The states that cannot be seen without interacting also show up still, side by side, each with `data-state` and a small caption.
+- **Rich, not full.** Each piece shows one thing. 3 to 7 real words where the eye lands; one large number per piece; the rest is support.
+- **Value in a caption only in the palette and the type.** The other pieces show the thing itself: never "opacity 0 → 1" or "#0A0A0A" in place of the content.
+- **No gray box.** A figure is a generated image (`codex-images.md`), a drawing by the standard of `figures-and-images.md`, or it does not exist. Skeleton only in the `feedback` piece, in the shape of the content.
+- **The option changes the form, not only the color.** Radius, density, surface, font pair, how the card separates from the background (border, shadow, hairline or nothing). The taste block (`taste_check.py`) says what changes; the pieces show it.
+- **Size of use.** Pieces from 320 to 720 px wide; `screen` at 390; `web` at 1440. Nothing shrunk to fit.
+- **House floor** in all of them: measured contrast, 44 px touch target, visible focus, `tabular-nums`, one set of stroke icons, no emoji.
 
-## 3. Como construir sem refazer cinco vezes
+## 3. How to build without redoing it five times
 
-O molde está em `scripts/options_template.py`. Copie para `build/options/pieces.py`:
+The template is in `scripts/options_template.py`. Copy it to `build/options/pieces.py`:
 
-1. Escreva o **conteúdo das peças uma vez**, com os dados do produto.
-2. Escreva as **5 opções** como tokens por papel (cores, fontes, raios, unidade de espaço, curva e duração) mais o CSS de estrutura de cada uma (o que ela faz diferente no cartão, na lista, na barra).
-3. Gere os 5 HTML e junte no seletor.
+1. Write the **content of the pieces once**, with the product's data.
+2. Write the **5 options** as tokens by role (colors, fonts, radii, spacing unit, curve and duration) plus the structure CSS of each one (what it does differently in the card, in the list, in the bar).
+3. Generate the 5 HTML files and join them in the picker.
 
 ```sh
 python3 build/options/pieces.py build/options
-python3 <forja>/scripts/pieces_check.py build/options/*.html            # com web no escopo: --web
+python3 <forja>/scripts/pieces_check.py build/options/*.html            # with web in scope: --web
 python3 <forja>/scripts/taste_check.py build/taste.md --min 5
-python3 <forja>/scripts/picker.py out/options.html build/options/1-….html:"Nome · família" … --recommended 3 --width 1380
+python3 <forja>/scripts/picker.py out/options.html build/options/1-….html:"Name · family" … --recommended 3 --width 1380
 ```
 
-Rodado direto, o molde gera as 5 opções de um produto fictício (Vaso, rega de plantas), que servem de régua de acabamento. **Não copie as cores, as fontes nem o conteúdo dele.**
+Run directly, the template generates the 5 options of a fictional product (Vaso, plant watering), which serve as the yardstick for finish. **Do not copy its colors, fonts or content.**
 
-## 4. Como a pessoa vê e escolhe
+## 4. How the person sees and chooses
 
-O `picker.py` abre na mesa com as 5 folhas lado a lado. Em cima, uma pílula com **Tudo** e um botão por peça:
+`picker.py` opens on the board with the 5 sheets side by side. At the top, a pill with **All** and one button per piece:
 
-- escolher **Botões** recorta cada opção nos botões dela e põe os cinco lado a lado. É aqui que a escolha acontece: o mesmo componente, cinco estilos, mesmo dado;
-- `[` e `]` passam para a peça anterior e a seguinte; `0` enquadra;
-- clicar no nome de uma opção copia o nome ("2 · Dois tons"), para a mistura ("os botões da 2 com a tipografia da 4");
-- duplo clique abre a opção sozinha, já rolada até a peça que estava em foco.
+- choosing **Buttons** crops each option to its buttons and puts the five side by side. This is where the choice happens: the same component, five styles, same data;
+- `[` and `]` move to the previous and the next piece; `0` fits everything;
+- clicking the name of an option copies the name ("2 · Two tones"), for the mix ("the buttons of 2 with the typography of 4");
+- a double click opens the option on its own, already scrolled to the piece that was in focus.
 
-Na pergunta (AskUserQuestion), convide a olhar por peça antes de escolher, e aceite mistura **por peça**: a sexta folha junta as peças escolhidas, o bloco de gosto é reescrito e os dois gates rodam de novo.
+In the question (AskUserQuestion), invite them to look piece by piece before choosing, and accept a mix **by piece**: the sixth sheet joins the chosen pieces, the taste block is rewritten and the two gates run again.
 
-## 5. O gate
+## 5. The gate
 
-`scripts/pieces_check.py` lê os HTML (sem navegador) e falha com: peça obrigatória faltando, opções com conjuntos ou ordens diferentes, peça sem nome no formato, peça vazia, estados de menos, controle que não é controle, texto genérico, imagem de reserva, e animação sem `prefers-reduced-motion`. Avisa quando a mesma peça tem textos diferentes entre opções.
+`scripts/pieces_check.py` reads the HTML files (with no browser) and fails with: mandatory piece missing, options with different sets or orders, piece without a name in the format, empty piece, too few states, control that is not a control, generic text, placeholder image, and animation without `prefers-reduced-motion`. It warns when the same piece has different texts across options.
 
-O `delivery_check.py` cobra o `state/pieces.json` (a saída `--json` do gate, com 0 FAIL) como passo da primeira etapa.
+`delivery_check.py` requires `state/pieces.json` (the `--json` output of the gate, with 0 FAIL) as a step of the first stage.
 
-## 6. Depois da escolha
+## 6. After the choice
 
-As peças da opção escolhida são o começo do Design System (`design-system.md`): cada uma vira um componente com anatomia e matriz de estados. As das descartadas ficam em `build/options/`, e a página **Direções** do canvas guarda a folha da escolhida e uma linha com as outras quatro.
+The pieces of the chosen option are the start of the Design System (`design-system.md`): each one becomes a component with anatomy and a state matrix. Those of the discarded ones stay in `build/options/`, and the **Directions** page of the canvas keeps the sheet of the chosen one and a row with the other four.

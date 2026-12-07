@@ -1,73 +1,73 @@
-# Vitrine: UI de mentira que parece produto (pitch, landing, bento, cards, teaser)
+# Showcase: fake UI that looks like a product (pitch, landing, bento, cards, teaser)
 
-Destilado do **Stageshow** de Benji Taylor (github.com/benjitaylor/skills, skill `stageshow`, MIT). Vale sempre que a Forja mostra o produto **fora do app**: capa e slides do pitch, hero e seção de features da landing (Main), cards da página Lançamento, screenshots de loja, o teaser e os bentos. As telas do app (canvas de app e flows) continuam inteiras; é a vitrine que muda. As regras de **acabamento** (respiros, alinhamento, ícones, números, movimento de texto) valem também dentro do app, mobile e web: estão no `base-style.md` §5b.
+Distilled from **Stageshow** by Benji Taylor (github.com/benjitaylor/skills, skill `stageshow`, MIT). It applies whenever Forja shows the product **outside the app**: cover and slides of the pitch, hero and features section of the landing (Main), cards of the Launch page, store screenshots, the teaser and the bentos. The screens of the app (app canvas and flows) stay whole; it is the showcase that changes. The **finish** rules (breathing room, alignment, icons, numbers, text motion) also hold inside the app, mobile and web: they are in `base-style.md` §5b.
 
-Na implementação em React, recomende no CLAUDE.md: `npx skills add benjitaylor/skills --skill stageshow` (tem o kit, os exemplos-ouro e o `film.mjs` que filma e reprova a animação). Aqui na Forja usamos as regras, não o código.
+In the React implementation, recommend in CLAUDE.md: `npx skills add benjitaylor/skills --skill stageshow` (it has the kit, the golden examples and `film.mjs`, which films and fails the animation). Here in Forja we use the rules, not the code.
 
-## A ideia
+## The idea
 
-**Parece um produto real, simplificado ao que quem olha precisa, enquadrado com intenção, e todo movimento tem causa.** Cinco jeitos de errar:
-- **Demais:** texto real em toda linha, número em todo lugar. Quanto mais detalhe, mais parece gerado.
-- **Wireframe:** dois blocos cinza e um botão.
-- **Encaixotado:** a tela inteira encolhida dentro de um cartão com margens iguais, flutuando com ar nos quatro lados (é o erro dos nossos slides com o celular inteiro no meio do branco).
-- **Chato:** tudo com o mesmo peso e a mesma borda; o olho não tem onde pousar.
-- **Sem graça:** uma janela cinza qualquer, quando o produto tem personagem (mascote, foto, cor).
+**It looks like a real product, simplified to what the viewer needs, framed with intention, and every movement has a cause.** Five ways to get it wrong:
+- **Too much:** real text on every line, a number everywhere. The more detail, the more it looks generated.
+- **Wireframe:** two gray blocks and a button.
+- **Boxed:** the whole screen shrunk inside a card with equal margins, floating with air on all four sides (it is the mistake of our slides with the whole phone in the middle of the white).
+- **Boring:** everything with the same weight and the same border; the eye has nowhere to land.
+- **Bland:** any gray window, when the product has character (mascot, photo, color).
 
-## Antes de desenhar, escreva o plano
+## Before drawing, write the plan
 
-Onde fica (slide, hero, tile), o **objeto-herói**, a ação, o resultado (payoff) e o que fica de fora. Uma vitrine conta **uma coisa**.
+Where it goes (slide, hero, tile), the **hero object**, the action, the result (payoff) and what is left out. A showcase tells **one thing**.
 
-## Enquadramento
+## Framing
 
-1. **Um herói, no máximo um ou dois satélites** (um recibo, um celular, um cartão de detalhe, uma notificação), de tipos e tamanhos diferentes; nunca dois cartões iguais empilhados.
-2. **O herói ocupa pelo menos 2/3 da largura e sai 10–40 % por uma borda** (pela direita e por baixo no hero ao lado do texto; por baixo num card ou tile). Só corta enchimento: ação, resultado e toda palavra real ficam inteiros; botão ou chip cortado pela borda é o erro mais comum.
-3. **Satélite atravessa a borda do herói, metade para fora**, sobre cromo ou margem, nunca sobre o conteúdo que explica.
-4. **Um respiro (gutter) só**, medido no recorte final, igual em todas as bordas; quase encostar (1–3 px ou menos de 24 px) é erro.
-5. **Sem placa:** a página é o chão. Nada de painel colorido atrás de uma janela inteira centralizada com ar nos quatro lados. Em fundo colorido, o herói fica recuado 8–20 % dos lados e sai por baixo.
-6. **Plano e frontal**; inclinação só se ganhar da versão reta no tamanho final (pilha de papéis: −6°, 4°, −2°).
-7. **Celular:** satélite com pelo menos 40 % da largura visível da janela (≥ 220 px), saindo por baixo em vez de encolher; corte de cima tira status bar e nav juntos; notificação no tamanho real do iOS.
-8. **Desenhe no tamanho em que será visto** (hero ao lado do texto ≈ 720×340; hero largo 900–1100; card 400×300; slide 1920×1080 com o objeto grande) e faça uma **versão compacta de verdade** para 358 px, não uma miniatura.
+1. **One hero, at most one or two satellites** (a receipt, a phone, a detail card, a notification), of different kinds and sizes; never two equal cards stacked.
+2. **The hero takes at least 2/3 of the width and bleeds 10–40% off one edge** (to the right and below in the hero next to the text; below in a card or tile). It only cuts filler: action, result and every real word stay whole; a button or chip cut by the edge is the most common mistake.
+3. **A satellite crosses the edge of the hero, half outside**, over chrome or margin, never over the content that explains.
+4. **A single gutter**, measured on the final crop, equal on all edges; almost touching (1–3 px or less than 24 px) is a mistake.
+5. **No plate:** the page is the floor. No colored panel behind a whole window centered with air on all four sides. On a colored background, the hero is inset 8–20% from the sides and bleeds off the bottom.
+6. **Flat and frontal**; tilt only if it beats the straight version at the final size (stack of papers: −6°, 4°, −2°).
+7. **Phone:** a satellite with at least 40% of the visible width of the window (≥ 220 px), bleeding off the bottom instead of shrinking; a cut at the top removes status bar and nav together; notification at the real iOS size.
+8. **Draw at the size it will be seen** (hero next to the text ≈ 720×340; wide hero 900–1100; card 400×300; slide 1920×1080 with the large object) and make a **real compact version** for 358 px, not a thumbnail.
 
-Layouts para escolher: *canto sangrado* (hero ao lado do texto), *preso por baixo* (card/tile), *dispositivo em par* (painel + celular contando o mesmo evento), *close-up* (um controle 1,3–1,6×), *painel sobre o produto* (ajuste e o que ele muda, ligados por uma linha), *janelas sobrepostas*, *cartões empilhados*, *chip no canto* (um fato ao vivo), *muitos de um* (grade da mesma coisa, uma em foco).
+Layouts to choose from: *bled corner* (hero next to the text), *pinned from below* (card/tile), *paired device* (panel + phone telling the same event), *close-up* (one control at 1.3–1.6×), *panel over the product* (a setting and what it changes, connected by a line), *overlapping windows*, *stacked cards*, *chip in the corner* (one live fact), *many of one* (grid of the same thing, one in focus).
 
-## Acabamento
+## Finish
 
-- **Conte as palavras reais: 3 a 7** (título, o que é acionado, o que se digita, o resultado). O resto vira barra de enchimento, nas bordas, nunca onde o olho pousa.
-- **Um número grande**; os outros são linhas. Larguras das barras variam (60, 45, 70, 52 %).
-- **Compor objetos, não um inventário de cartões:** hierarquia por proporção, espaço, material e chão.
-- Texto a ≥ 12 px de qualquer borda; linha de lista com 12 px de respiro; título e subtítulo a 4–6 px; nada a 1–3 px de outra borda.
-- Valor centralizado centra os dígitos; o símbolo da moeda fica pendurado à esquerda.
-- **Ícones de um conjunto só**, um traço, um tamanho (14–16 px); preenchidos quando pequenos. **IA sem brilhinho, varinha ou estrela, e sem roxo**: mostre o que a IA faz.
-- **Nada de logo inventado** (letra num quadrado colorido): marca real do produto ou wordmark em texto.
-- Barra de status, home indicator e cromo de sistema nunca desenhados de cabeça.
+- **Count the real words: 3 to 7** (title, what is triggered, what is typed, the result). The rest becomes filler bars, at the edges, never where the eye lands.
+- **One large number**; the others are lines. The widths of the bars vary (60, 45, 70, 52%).
+- **Compose objects, not an inventory of cards:** hierarchy by proportion, space, material and floor.
+- Text ≥ 12 px from any edge; list row with 12 px of breathing room; title and subtitle 4–6 px apart; nothing 1–3 px from another edge.
+- A centered value centers the digits; the currency symbol hangs to the left.
+- **Icons from a single set**, one stroke, one size (14–16 px); filled when small. **AI without sparkles, wand or star, and without purple**: show what the AI does.
+- **No invented logo** (a letter in a colored square): the product's real mark or a wordmark in text.
+- Status bar, home indicator and system chrome are never drawn from memory.
 
-## Bento (landing, página Lançamento, slide de features)
+## Bento (landing, Launch page, features slide)
 
-1. **Não é tudo UI:** um terço a metade dos tiles mostra produto; o resto é número grande, frase grande, objeto, diagrama, coleção ou foto real.
-2. **Um tile herói** (2 colunas ou 2 linhas). Cromo de janela aparece no máximo uma vez, no herói.
-3. **Tile de UI mostra um componente**, em tamanho real ou maior, recortado pelo tile, não uma janela inteira encolhida.
-4. **Vizinhos contrastam** como tabuleiro: imagem ao lado de número, denso ao lado de calmo.
-5. **Tile de número:** um número real a 48–72 px, uma linha de apoio, no máximo um glifo de cor; número e unidade numa linha só.
-6. **Texto curto e fora da figura:** título de 1–4 palavras ou uma frase, a 17–24 px; nunca parágrafo nem lista.
-7. **Uma moldura, conteúdos variados:** mesmo raio, gap, padding e posição do texto em todos os tiles.
-8. **Diga cada coisa uma vez no conjunto:** nenhuma frase, avatar ou cor repetida de tile para tile.
-9. **Um lugar lidera o movimento:** cada tile faz uma coisinha uma vez ao entrar (stagger 80–120 ms) ou no hover; nada de vários loops competindo.
-10. Planeje numa tabela antes: tile · tamanho · tipo · a única coisa · palavras.
+1. **It is not all UI:** a third to a half of the tiles shows the product; the rest is a large number, a large sentence, an object, a diagram, a collection or a real photo.
+2. **One hero tile** (2 columns or 2 rows). Window chrome shows up at most once, in the hero.
+3. **A UI tile shows one component**, at real size or larger, cropped by the tile, not a whole window shrunk.
+4. **Neighbors contrast** like a checkerboard: image next to number, dense next to calm.
+5. **Number tile:** one real number at 48–72 px, one supporting line, at most one color glyph; number and unit on a single line.
+6. **Short text and outside the figure:** a title of 1–4 words or one sentence, at 17–24 px; never a paragraph or a list.
+7. **One frame, varied contents:** same radius, gap, padding and text position in every tile.
+8. **Say each thing once in the set:** no sentence, avatar or color repeated from tile to tile.
+9. **One place leads the movement:** each tile does one small thing once on entering (stagger 80–120 ms) or on hover; no several loops competing.
+10. Plan it in a table first: tile · size · kind · the one thing · words.
 
-## Movimento (teaser e heros animados)
+## Motion (teaser and animated heroes)
 
-- **3 a 5 batidas até o resultado, loop de 10 a 16 s.** Abra numa tela pronta que funcione como foto; nenhum movimento de cursor sem motivo.
-- **O pôster é o quadro que a maioria vê** (miniatura, movimento reduzido, print): escolha a batida que conta a história sozinha, nunca no meio de uma troca.
-- O resultado segura 2 s; nada parado mais de 3 s; reset com causa visível ou invisível, nunca uma navegação tocada ao contrário; dados nunca voltam à vista.
-- **Curvas:** viagem `cubic-bezier(0.45, 0, 0.1, 1)`; chegada do nada `cubic-bezier(0.25, 0.8, 0.25, 1)` em 0,8–1 s. Feedback de UI na velocidade do produto real. Stagger 40–80 ms dentro da cena.
-- **Toda mudança se move:** número rola (último dígito primeiro), rótulo de botão muda no próprio botão, texto digitado vira chip no lugar.
+- **3 to 5 beats until the result, loop of 10 to 16 s.** Open on a finished screen that works as a photo; no cursor movement without a reason.
+- **The poster is the frame most people see** (thumbnail, reduced motion, screenshot): choose the beat that tells the story on its own, never in the middle of a switch.
+- The result holds for 2 s; nothing still for more than 3 s; reset with a visible cause or invisible, never a navigation played backwards; data never comes back into view.
+- **Curves:** travel `cubic-bezier(0.45, 0, 0.1, 1)`; arrival from nothing `cubic-bezier(0.25, 0.8, 0.25, 1)` in 0.8–1 s. UI feedback at the speed of the real product. Stagger 40–80 ms within the scene.
+- **Every change moves:** a number rolls (last digit first), a button label changes on the button itself, typed text becomes a chip in place.
 
-## Checagem antes de entregar (por vitrine)
+## Check before delivering (per showcase)
 
-- O olho pousa primeiro no resultado? Um objeto lidera claramente?
-- Alguma janela flutua inteira com ar nos quatro lados, ou tem placa atrás? Algum botão, chip ou sombra cortado pela borda?
-- Barras cinza onde o olho pousa? Mais de 7 palavras reais?
-- Satélite sobre conteúdo? Dois satélites do mesmo tipo?
-- A versão de 358 px foi redesenhada?
-- No bento: quantos tiles são UI? Algum vizinho do mesmo tipo? Alguma frase repetida?
-- Compare lado a lado com um exemplo-ouro do Stageshow (benji.org/stageshow) e corrija primeiro o que estiver mais vazio, mais chato ou mais encaixotado.
+- Does the eye land first on the result? Does one object clearly lead?
+- Does any window float whole with air on all four sides, or have a plate behind it? Is any button, chip or shadow cut by the edge?
+- Gray bars where the eye lands? More than 7 real words?
+- A satellite over content? Two satellites of the same kind?
+- Was the 358 px version redrawn?
+- In the bento: how many tiles are UI? Any neighbor of the same kind? Any repeated sentence?
+- Compare side by side with a golden example of Stageshow (benji.org/stageshow) and fix first whatever is emptiest, most boring or most boxed.

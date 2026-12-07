@@ -1,70 +1,70 @@
-# Imagens geradas com o Codex CLI (Forja v2)
+# Images generated with the Codex CLI
 
-Detalhe da seção 4.6 do `SKILL.md`. A interface continua sendo HTML/CSS/SVG; imagem gerada entra onde um desenho em CSS fica pobre: pessoas, produto em contexto, ambientes, objetos e modelos 3D realistas.
+Detail of section 4.6 of `SKILL.md`. The interface is still HTML/CSS/SVG; a generated image comes in where a CSS drawing looks poor: people, the product in context, environments, objects and realistic 3D models.
 
-## 1. Quando gerar (e quando não)
+## 1. When to generate (and when not to)
 
-| Gere | Não gere |
+| Generate | Do not generate |
 |---|---|
-| Foto de pessoa fictícia no hero, no onboarding e nos slides de público | Interface, ícones, gráficos e números (são HTML/SVG) |
-| Produto ou serviço em uso, no ambiente real (academia, casa, oficina) | Pessoa real identificável (o cliente, o fundador, celebridades) |
-| Modelo 3D realista de corpo, objeto ou peça, quando o CSS 3D não basta | Logos, marcas, embalagens ou telas de terceiros |
-| Fundo das screenshots de App Store e capa do doc | Antes/depois de corpo como promessa de resultado |
-| Ilustração de estado vazio, quando a direção de arte pede ilustração | Texto dentro da imagem (o texto fica no HTML, traduzível) |
+| Photo of a fictional person in the hero, in the onboarding and on the audience slides | Interface, icons, charts and numbers (they are HTML/SVG) |
+| Product or service in use, in the real environment (gym, home, workshop) | An identifiable real person (the client, the founder, celebrities) |
+| Realistic 3D model of a body, object or part, when CSS 3D is not enough | Third-party logos, brands, packaging or screens |
+| Background of the App Store screenshots and the doc cover | Before/after of a body as a promise of results |
+| Empty-state illustration, when the art direction asks for illustration | Text inside the image (the text stays in the HTML, translatable) |
 
-Regra de ouro: se o boneco, a silhueta ou o "placeholder" deixaria a tela com cara de rascunho, gere a imagem. Desde a v2.15.3, **com o Codex acessível, gerar é o padrão** para todas as superfícies de `figures-and-images.md` §4, inclusive o objeto central do produto (figura híbrida). Desenhar a figura em CSS só quando o Codex faltou, e mesmo assim no padrão mínimo daquele arquivo.
+Golden rule: if the stick figure, the silhouette or the "placeholder" would leave the screen looking like a draft, generate the image. Since v2.15.3, **with Codex reachable, generating is the default** for all the surfaces of `figures-and-images.md` §4, including the central object of the product (hybrid figure). Draw the figure in CSS only when Codex was missing, and even then by the minimum standard of that file.
 
-## 2. Rotas para rodar o Codex
+## 2. Routes to run Codex
 
-A rota sai do pré-voo (`preflight-and-scope.md`): se o Codex não estiver acessível, o usuário já escolheu entre dar acesso, usar outra coisa ou pular. Escolha a primeira que funcionar:
+The route comes from the preflight (`preflight-and-scope.md`): if Codex is not reachable, the user has already chosen between giving access, using something else or skipping. Choose the first one that works:
 
-1. **Shell no computador do usuário**: Claude Code ou Cowork local, ou o `device_bash` da ponte quando ele responde no computador dele. Confira com `uname -s` (Darwin = o Mac dele) e `which codex && codex login status`. O Carlos tem o Codex CLI instalado e logado e autorizou usá-lo sempre; outra pessoa pode não ter. Rode `scripts/gen_images.py` numa pasta conectada (peça a pasta cedo, com `device_request_folder_access`) e traga os `.webp` com `device_stage_files`. Em sessões antigas, o `device_bash` era uma VM Linux sem esse Codex; se `uname` não der Darwin, ou o `codex` não existir lá, use a rota 1b ou a 2.
-1b. **ChatGPT no Chrome do usuário** (ele logado; usado no HomeFolio e no Avista): gere cada imagem numa aba e junte todas do lado do cliente (desenhe num canvas, `toDataURL`, acumule num objeto da página). No fim, baixe **um** JSON com todas: o Chrome bloqueia vários downloads seguidos da mesma origem. Traga o arquivo de `~/Downloads` com `device_request_folder_access` + `device_stage_files` e converta para WebP.
-2. **Sessão na nuvem** (sem acesso ao Mac): instale e faça login com a conta do usuário:
+1. **Shell on the user's computer**: Claude Code or local Cowork, or the bridge's `device_bash` when it answers on their computer. Check with `uname -s` (Darwin = their Mac) and `which codex && codex login status`. Carlos has the Codex CLI installed and logged in and authorized using it always; someone else may not. Run `scripts/gen_images.py` in a connected folder (ask for the folder early, with `device_request_folder_access`) and bring the `.webp` files with `device_stage_files`. In some sessions, `device_bash` is a Linux VM without that Codex; if `uname` does not give Darwin, or `codex` does not exist there, use route 1b or 2.
+1b. **ChatGPT in the user's Chrome** (them logged in; used in HomeFolio and Avista): generate each image in a tab and gather them all on the client side (draw on a canvas, `toDataURL`, accumulate in an object of the page). At the end, download **one** JSON with all of them: Chrome blocks several downloads in a row from the same origin. Bring the file from `~/Downloads` with `device_request_folder_access` + `device_stage_files` and convert to WebP.
+2. **Session in the cloud** (no access to the Mac): install and log in with the user's account:
    ```sh
    npm i -g @openai/codex@latest
-   codex login --device-auth   # mostra um link e um código; o usuário entra e digita o código
+   codex login --device-auth   # shows a link and a code; the user signs in and types the code
    codex login status
    ```
-   O login fica esperando o código: rode o comando **em segundo plano de verdade** (a opção de segundo plano da ferramenta de shell). Com `nohup … &` dentro de um comando que termina, o processo morre, o usuário digita o código e o login não grava. Esta rota vem **antes** da 1b quando a ponte não alcança o computador dele.
-   Isso acontece **no pré-voo**, nunca no fim do build: o código vale 15 minutos e o usuário precisa estar presente (no Heimo o código foi pedido depois do pacote pronto e as figuras ficaram em CSS). Mande o link e o código com `SendUserMessage` junto da pergunta do pré-voo e siga com a pesquisa enquanto ele entra. Antes da primeira imagem, `codex login status`. O login vale para a sessão.
-3. **Sem Codex, ou o usuário mandou pular**: construa com espaços reservados (seção 5) e deixe `prompts.json` pronto. Diga na entrega quais imagens faltam e o comando para gerar. Outro gerador pago (ex.: Higgsfield) só com o OK do usuário.
+   The login waits for the code: run the command **truly in the background** (the background option of the shell tool). With `nohup … &` inside a command that ends, the process dies, the user types the code and the login is not saved. This route comes **before** 1b when the bridge does not reach their computer.
+   This happens **in the preflight**, never at the end of the build: the code is valid for 15 minutes and the user has to be present (in Heimo the code was requested after the package was ready and the figures stayed in CSS). Send the link and the code with `SendUserMessage` along with the preflight question, saying plainly that it is a login step and not an error, and go on with the research while they sign in. Before the first image, `codex login status`. The login holds for the session.
+3. **Without Codex, or the user said to skip**: build with reserved spaces (section 5) and leave `prompts.json` ready. Say at delivery which images are missing and the command to generate them. Another paid generator (e.g. Higgsfield) only with the user's OK.
 
-O terminal do Mac não aceita digitação por computer use; não tente por lá.
+The Mac terminal does not accept typing through computer use; do not try that way.
 
 ## 3. Prompts
 
-Grave em `build/images/prompts.json` (formato no cabeçalho de `scripts/gen_images.py`):
+Record them in `build/images/prompts.json` (format in the header of `scripts/gen_images.py`):
 
-- **`estilo`**: o prefixo comum que amarra todas as imagens à direção de arte (tipo de foto ou render, luz, paleta, lente, grão). Ex.: "fotografia editorial, luz natural lateral de fim de tarde, tons quentes de tijolo e cinza grafite, lente 50 mm, grão fino de filme".
-- **`evitar`**: "sem texto, sem logos, sem marcas d'água, sem distorção de mãos e rosto".
-- **Por imagem**: quem ou o quê, ação, enquadramento, fundo, formato (`1:1`, `4:5`, `9:16`, `16:9`…) e o `alt` em PT, EN e DE.
-- **Pessoas**: fictícias, adultas, diversas em idade, corpo e tom de pele, com roupa adequada ao contexto e pose natural. Nada sexualizado. Para um app de público definido (ex.: mulheres), mostre mulheres comuns, não só modelos.
-- **Consistência**: se a mesma pessoa aparece em mais de uma tela, descreva-a sempre igual (idade, cabelo, roupa) e use a primeira imagem como referência (`codex exec -i hero.png …`).
-- **3D**: diga material, iluminação de estúdio, fundo neutro ou transparente e ângulo; para corpo humano, um modelo anatômico estilizado e neutro, não uma pessoa real.
-- **Objeto central com dados em cima** (prédio com unidades, carro com peças): peça um ângulo que mostre cada parte que vai receber um ponto (isométrico ou elevação frontal), fundo transparente ou da cor da superfície, sem texto. Depois meça os pontos (`build/images/points.json`) e monte a figura híbrida (`figures-and-images.md` §2).
-- **Moderno e premium**: nomeie o estilo e a referência de qualidade no `estilo` ("render isométrico limpo, materiais foscos, luz suave de estúdio, como as ilustrações de produto da Apple"; "foto editorial, luz natural"). Ilustração plana de banco de imagens, cores primárias chapadas e traço infantil ficam no `evitar`.
+- **`style`**: the common prefix that ties all the images to the art direction (kind of photo or render, light, palette, lens, grain). E.g. "editorial photography, natural late-afternoon side light, warm brick tones and graphite gray, 50 mm lens, fine film grain".
+- **`avoid`**: "no text, no logos, no watermarks, no distortion of hands and face".
+- **Per image**: who or what, action, framing, background, format (`1:1`, `4:5`, `9:16`, `16:9`…) and the `alt` in each language of the package.
+- **People**: fictional, adult, diverse in age, body and skin tone, with clothes suited to the context and a natural pose. Nothing sexualized. For an app with a defined audience (e.g. women), show ordinary women, not only models.
+- **Consistency**: if the same person appears on more than one screen, always describe them the same way (age, hair, clothes) and use the first image as a reference (`codex exec -i hero.png …`).
+- **3D**: state material, studio lighting, neutral or transparent background and angle; for a human body, a stylized and neutral anatomical model, not a real person.
+- **Central object with data on top** (building with units, car with parts): ask for an angle that shows each part that will get a point (isometric or front elevation), transparent background or the color of the surface, no text. Then measure the points (`build/images/points.json`) and build the hybrid figure (`figures-and-images.md` §2).
+- **Modern and premium**: name the style and the quality reference in `style` ("clean isometric render, matte materials, soft studio light, like Apple's product illustrations"; "editorial photo, natural light"). Flat stock illustration, flat primary colors and a childish stroke go in `avoid`.
 
-Orçamento: de 10 a 16 imagens por pacote (as superfícies obrigatórias primeiro). Os 3 idiomas reaproveitam as mesmas imagens; só o `alt` muda.
+Budget: from 10 to 16 images per package (the mandatory surfaces first). The 3 languages reuse the same images; only the `alt` changes.
 
-## 4. Gerar, otimizar e usar
+## 4. Generating, optimizing and using
 
 ```sh
 python3 <forja>/scripts/gen_images.py build/images/prompts.json build/images
 ```
 
-- Saída: `<id>.webp` (até 1600 px de largura, qualidade 82) e `manifest.json` com prompt, formato e alt.
-- No build local, use `./img/<id>.webp` (o preview resolve). Para publicar, suba os `.webp` como assets do canvas (`upload_asset`, até 10 por chamada) e troque cada `./img/<id>.webp` pela url `/_blob/<id>` devolvida. O tipo Design não serve imagem solta em `project/`. Guarde o mapa em `build/img_blobs.json` e aplique-o como último passo do `build_all.sh`. Use `alt` no idioma do arquivo e `width`/`height` fixos para não haver salto de layout.
-- **Olhe cada imagem** (Read no arquivo) antes de usar: mãos, rosto, texto inventado, marca d'água, anatomia. Regere só a que falhar (`--only hero`).
-- Em fundo escuro ou com texto por cima, garanta contraste com um véu (gradiente local) e meça.
-- Nos slides e nas screenshots de loja, use as mesmas imagens em tamanho maior; não gere de novo.
+- Output: `<id>.webp` (up to 1600 px wide, quality 82) and `manifest.json` with prompt, format and alt.
+- In the local build, use `./img/<id>.webp` (the preview resolves it). To publish, upload the `.webp` files as assets of the canvas (`upload_asset`, up to 10 per call) and swap each `./img/<id>.webp` for the `/_blob/<id>` url returned. The Design type does not serve a loose image in `project/`. Keep the map in `build/img_blobs.json` and apply it as the last step of `build_all.sh`. Use `alt` in the language of the file and fixed `width`/`height` so there is no layout shift.
+- **Look at each image** (Read on the file) before using it: hands, face, invented text, watermark, anatomy. Regenerate only the one that fails (`--only hero`).
+- On a dark background or with text on top, guarantee contrast with a veil (local gradient) and measure.
+- On the slides and the store screenshots, use the same images at a larger size; do not generate again.
 
-## 5. Espaço reservado (quando a imagem ainda não existe)
+## 5. Reserved space (when the image does not exist yet)
 
-- Um bloco com a proporção certa, a cor de superfície do produto e uma legenda discreta "imagem: <id>".
-- Nunca um boneco, silhueta genérica ou foto de banco com marca d'água.
-- Quando a imagem chegar, troque só o `src`; o layout não muda.
+- A block with the right proportion, the product's surface color and a discreet caption "image: <id>".
+- Never a stick figure, a generic silhouette or a stock photo with a watermark.
+- When the image arrives, swap only the `src`; the layout does not change.
 
-## Limites conhecidos do Codex
+## Known limits of Codex
 
-- Render anatômico feminino **de frente** costuma ser bloqueado ou expirar. Prefira costas, vista 3/4 ou figura neutra estilizada sem detalhes; se falhar 2 vezes, reaproveite uma imagem anterior com a cor ajustada e registre em problemas conhecidos.
+- A female anatomical render **from the front** is usually blocked or times out. Prefer the back, a 3/4 view or a stylized neutral figure without details; if it fails twice, reuse an earlier image with the color adjusted and record it under known problems.

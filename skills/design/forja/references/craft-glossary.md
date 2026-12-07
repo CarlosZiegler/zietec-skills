@@ -1,77 +1,77 @@
-# Glossário de craft: nomes precisos para estados, flows e leis (Forja v2.15.3)
+# Craft glossary: precise names for states, flows and laws (since Forja v2.15.3)
 
-A pasta `glossary/` é a cópia do [software-craft-glossary](https://github.com/Learnmore-smart/software-craft-glossary) (MIT; fonte e commit em `glossary/SOURCE.md`). São 185 conceitos (cópia de 05/12/2026; eram cerca de 110) de UX, texto de interface, consistência visual, resiliência, concorrência, desempenho, medição, verificação e julgamento de produto. Cada um vem com **Meaning · Use · Ask · Moves · Verify · Adjacent**. O seed veio da lista de termos (coyote time, hitstop, optimistic UI, liveness…) que o Carlos trouxe.
+The `glossary/` folder is the copy of the [software-craft-glossary](https://github.com/Learnmore-smart/software-craft-glossary) (MIT; source and commit in `glossary/SOURCE.md`). It has 185 concepts (copy of 2026-12-05; there were about 110) of UX, interface text, visual consistency, resilience, concurrency, performance, measurement, verification and product judgment. Each one comes with **Meaning · Use · Ask · Moves · Verify · Adjacent**. The seed came from the list of terms (coyote time, hitstop, optimistic UI, liveness…) that Carlos brought.
 
-A Forja usa o glossário para **dar nome ao que cada estado e cada passo prometem** e para dizer **como verificar**. O jargão não vai para a tela. Fica nas notas de flow, no `DESIGN.md`, nas leis e no `CLAUDE.md`, onde o agente de código lê.
+Forja uses the glossary to **name what each state and each step promise** and to say **how to verify it**. The jargon does not go on the screen. It stays in the flow notes, in `DESIGN.md`, in the laws and in `CLAUDE.md`, where the coding agent reads it.
 
-## 1. Como ler
+## 1. How to read it
 
-- Leia **só o arquivo da seção** que o problema pede (a tabela de rotas está em `glossary/README.md`); nunca o glossário inteiro.
-- Use de 1 a 3 conceitos por ponto. Nomear dez termos numa nota é ruído.
-- Separe vizinhos que se confundem: latência percebida não é latência real; segurança não é liveness; degradação graciosa não é optimistic UI.
-- Converta em decisão: para cada termo usado, escreva a **ação** (Moves) e a **verificação** (Verify), não só o nome.
+- Read **only the file of the section** the problem asks for (the routing table is in `glossary/README.md`); never the whole glossary.
+- Use 1 to 3 concepts per point. Naming ten terms in a note is noise.
+- Separate neighbors that get confused: perceived latency is not real latency; safety is not liveness; graceful degradation is not optimistic UI.
+- Convert it into a decision: for each term used, write the **action** (Moves) and the **verification** (Verify), not just the name.
 
-## 2. Onde entra na Forja
+## 2. Where it comes into Forja
 
-| Onde | O que escrever | Exemplo |
+| Where | What to write | Example |
 |---|---|---|
-| Catálogo de estados (`content_*.py`, §5) | ao lado de cada estado `vale`, o termo e a verificação | "Carregando · Skeleton screen: mesma geometria do conteúdo; verificar: `shift_check` sem salto" |
-| Sticky de passo de flow (`flows.md` §3) | em toda ação assíncrona (salvar, enviar, pagar, sincronizar), o padrão escolhido | "Optimistic UI: o coração enche na hora; se falhar, volta e avisa (Rollback)" |
-| Leis (`product-laws.md`) | campo `termos` com a garantia | "Read-your-writes", "Linearizability" |
-| `DESIGN.md` → Estados de tela | o termo e o Verify de cada estado não óbvio | |
-| `CLAUDE.md` → Provar que funciona | o Verify de cada termo citado, como checklist | "testar rede lenta, envio duplicado, offline, rejeição do servidor" |
-| Revisão de design (§9) | o achado com o termo, quando ajuda a explicar | "Information scent fraco: 'Soluções' no menu não promete reembolso" |
+| State catalog (`content_*.py`, §5) | next to each state that `applies`, the term and the verification | "Loading · Skeleton screen: same geometry as the content; verify: `shift_check` with no shift" |
+| Flow step sticky (`flows.md` §3) | on every asynchronous action (save, send, pay, sync), the chosen pattern | "Optimistic UI: the heart fills at once; if it fails, it goes back and warns (Rollback)" |
+| Laws (`product-laws.md`) | the `terms` field with the guarantee | "Read-your-writes", "Linearizability" |
+| `DESIGN.md` → Screen states | the term and the Verify of each non-obvious state | |
+| `CLAUDE.md` → Proving it works | the Verify of each term cited, as a checklist | "test slow network, duplicate submission, offline, server rejection" |
+| Design review (§9) | the finding with the term, when it helps to explain | "Weak information scent: 'Solutions' in the menu does not promise a refund" |
 
-## 3. Mapa rápido: estado ou situação da Forja → termo
+## 3. Quick map: Forja state or situation → term
 
-| Na Forja | Termo(s) | Arquivo |
+| In Forja | Term(s) | File |
 |---|---|---|
-| Carregando, skeleton | Skeleton screen, Shimmer, Loading priority, Perceived latency | `ux/async-states-and-feedback.md`, `ux/perception-and-cognition.md` |
-| Atualizando, dado velho com refresh | Stale-while-revalidate, Visibility of system status | `ux/async-states-and-feedback.md`, `ux/perception-and-cognition.md` |
-| Ação que confia no sucesso (curtir, mover, marcar feito) | Optimistic UI, Rollback, Reconciliation | `ux/async-states-and-feedback.md` |
-| Em andamento, enviando | Pending state, Input buffering | `ux/async-states-and-feedback.md`, `ux/input-forgiveness-and-errors.md` |
-| Concluído com Desfazer, excluir | Undo, Destructive action protection, Confirmation | `ux/input-forgiveness-and-errors.md` |
-| Formulário, validação | Validation timing, Forgiving format, Constrained input, Typo tolerance | `ux/input-forgiveness-and-errors.md` |
-| Gesto que tolera atraso (soltar, arrastar perto da borda) | Coyote time, Direct manipulation, Interruptibility | `ux/input-forgiveness-and-errors.md`, `ux/interaction-and-motion.md` |
-| Momento de sucesso que precisa pesar (pagamento, meta) | Hitstop, Impact frame, Follow-through | `ux/interaction-and-motion.md` |
-| Nada pula ao carregar ou trocar rótulo | Layout shift, Reserved space, Content jumping, Late-injected UI | `ux/layout-stability.md` |
-| Falha parcial, serviço fora | Graceful degradation, Fault isolation, Timeout, Retry with backoff and jitter | `resilience/failure-design-and-flow-control.md` |
-| Offline e sincronização | Eventual consistency UX, Read-your-writes, Reconciliation | `ux/async-states-and-feedback.md`, `systems/consistency-and-distribution.md` |
-| Duas pessoas ou duas abas mexendo no mesmo item | Race condition, Atomicity, Linearizability | `systems/concurrency-and-progress.md`, `systems/consistency-and-distribution.md` |
-| Fila, processo que pode travar | Liveness, Deadlock freedom, Starvation freedom | `systems/concurrency-and-progress.md` |
-| Revelação progressiva, "Avançado" | Progressive disclosure, Cognitive load, Hick's law | `ux/navigation-and-information-architecture.md`, `ux/perception-and-cognition.md` |
-| Rótulos de menu, navegação | Information scent, Wayfinding, Deep linking | `ux/navigation-and-information-architecture.md` |
-| Alvos e acessibilidade | Hit target size, Accessible name, Focus visibility, Reduced motion, Color independence | `ux/accessibility-and-inclusion.md` |
-| Métricas do pitch e do PRD | Denominator blindness, Vacuously true, Goodhart's law, Survivorship bias | `logic-and-measurement/truth-evidence-and-metrics.md` |
-| "Todos os testes passaram", "0 falhas" de um gate | Vacuously true | `logic-and-measurement/truth-evidence-and-metrics.md` |
-| Rótulo de botão, texto de erro, de vazio e de confirmação | Microcopy, Verb-first labels, One verb per action, Front-loading, Localization | `ux/copy-and-content-clarity.md` |
-| Tokens, raios, alinhamento, densidade, o mesmo item igual em toda tela | Design tokens, Concentric radius, Optical alignment, Tabular numerals, Information density, Stable identity | `ux/visual-consistency-and-density.md` |
-| Paridade antes → depois, avaliação às cegas, prints de referência | Visual regression testing, Golden / snapshot tests, Blind review, A/B captures, Regression gates | `logic-and-measurement/verification-and-quality.md` |
-| Leis do produto e o que o gate prova | Invariants, Property-based testing | `logic-and-measurement/verification-and-quality.md` |
-| Ativação, primeiro valor, padrões e saídas do onboarding | Time to value / aha moment, Sensible defaults, Pit of success, Escape hatch, Friction log, Paper cuts, Peak-end rule | `product-and-evolution/product-judgment-and-adoption.md` |
+| Loading, skeleton | Skeleton screen, Shimmer, Loading priority, Perceived latency | `ux/async-states-and-feedback.md`, `ux/perception-and-cognition.md` |
+| Refreshing, stale data with refresh | Stale-while-revalidate, Visibility of system status | `ux/async-states-and-feedback.md`, `ux/perception-and-cognition.md` |
+| Action that trusts success (like, move, mark done) | Optimistic UI, Rollback, Reconciliation | `ux/async-states-and-feedback.md` |
+| In progress, sending | Pending state, Input buffering | `ux/async-states-and-feedback.md`, `ux/input-forgiveness-and-errors.md` |
+| Done with Undo, delete | Undo, Destructive action protection, Confirmation | `ux/input-forgiveness-and-errors.md` |
+| Form, validation | Validation timing, Forgiving format, Constrained input, Typo tolerance | `ux/input-forgiveness-and-errors.md` |
+| Gesture that tolerates delay (release, drag near the edge) | Coyote time, Direct manipulation, Interruptibility | `ux/input-forgiveness-and-errors.md`, `ux/interaction-and-motion.md` |
+| Moment of success that has to carry weight (payment, goal) | Hitstop, Impact frame, Follow-through | `ux/interaction-and-motion.md` |
+| Nothing jumps on load or when a label changes | Layout shift, Reserved space, Content jumping, Late-injected UI | `ux/layout-stability.md` |
+| Partial failure, service down | Graceful degradation, Fault isolation, Timeout, Retry with backoff and jitter | `resilience/failure-design-and-flow-control.md` |
+| Offline and sync | Eventual consistency UX, Read-your-writes, Reconciliation | `ux/async-states-and-feedback.md`, `systems/consistency-and-distribution.md` |
+| Two people or two tabs touching the same item | Race condition, Atomicity, Linearizability | `systems/concurrency-and-progress.md`, `systems/consistency-and-distribution.md` |
+| Queue, process that can get stuck | Liveness, Deadlock freedom, Starvation freedom | `systems/concurrency-and-progress.md` |
+| Progressive disclosure, "Advanced" | Progressive disclosure, Cognitive load, Hick's law | `ux/navigation-and-information-architecture.md`, `ux/perception-and-cognition.md` |
+| Menu labels, navigation | Information scent, Wayfinding, Deep linking | `ux/navigation-and-information-architecture.md` |
+| Targets and accessibility | Hit target size, Accessible name, Focus visibility, Reduced motion, Color independence | `ux/accessibility-and-inclusion.md` |
+| Metrics of the pitch and of the PRD | Denominator blindness, Vacuously true, Goodhart's law, Survivorship bias | `logic-and-measurement/truth-evidence-and-metrics.md` |
+| "All tests passed", "0 failures" from a gate | Vacuously true | `logic-and-measurement/truth-evidence-and-metrics.md` |
+| Button label, error, empty and confirmation text | Microcopy, Verb-first labels, One verb per action, Front-loading, Localization | `ux/copy-and-content-clarity.md` |
+| Tokens, radii, alignment, density, the same item equal on every screen | Design tokens, Concentric radius, Optical alignment, Tabular numerals, Information density, Stable identity | `ux/visual-consistency-and-density.md` |
+| Before → after parity, blind evaluation, reference screenshots | Visual regression testing, Golden / snapshot tests, Blind review, A/B captures, Regression gates | `logic-and-measurement/verification-and-quality.md` |
+| Product laws and what the gate proves | Invariants, Property-based testing | `logic-and-measurement/verification-and-quality.md` |
+| Activation, first value, defaults and exits of the onboarding | Time to value / aha moment, Sensible defaults, Pit of success, Escape hatch, Friction log, Paper cuts, Peak-end rule | `product-and-evolution/product-judgment-and-adoption.md` |
 
-## 3b. Termos extras (`glossary/forja-extra.md`)
+## 3b. Extra terms (`glossary/forja-extra.md`)
 
-> Desde a cópia de 05/12/2026, 37 destes termos também existem no glossário (Microcopy, Design tokens, Concentric radius, Time to value, Idempotency, Autosave…). Onde o termo está nos dois, **vale a entrada do glossário**, que tem Ask, Moves e Verify; a do `forja-extra.md` continua valendo pela linha "Na Forja". Tirar os repetidos é trabalho da `right-word` (`gerar.py --forja`), que é quem gera o arquivo.
+> Since the copy of 2026-12-05, 37 of these terms also exist in the glossary (Microcopy, Design tokens, Concentric radius, Time to value, Idempotency, Autosave…). Where the term is in both, **the glossary entry holds**, which has Ask, Moves and Verify; the one in `forja-extra.md` still holds for the "In Forja" line. Removing the repeated ones is the job of `right-word` (`generate.py --forja`), which is what generates the file.
 
-O glossário original não tinha 54 termos da lista de 57 palavras do @chenchengpro (a resposta ao post do @poteto) nem das duas séries de cards dumb→smart do @vineerpasam (engenharia e UI: whitespace, 8-point grid, type scale). Eles estão em `glossary/forja-extra.md`, cada um com **Meaning · Prompt · Verify · Adjacent · Na Forja**, gerados pela skill `right-word` (`skills/product/right-word`).
+The original glossary did not have 54 terms from @chenchengpro's list of 57 words (the reply to @poteto's post) or from @vineerpasam's two series of dumb→smart cards (engineering and UI: whitespace, 8-point grid, type scale). They are in `glossary/forja-extra.md`, each with **Meaning · Prompt · Verify · Adjacent · In Forja**, generated by the `right-word` skill (`skills/product/right-word`).
 
-| Na Forja | Termo(s) extra |
+| In Forja | Extra term(s) |
 |---|---|
-| Ação de dinheiro, estoque, envio duplicado | Idempotency, Invariant, Single source of truth |
-| Toda espera (qual indicador ela ganha) | Response time limits, Doherty threshold, Animate the result not the wait |
-| Salvar, rascunho, offline | Autosave, Local-first, Last-write-wins |
-| Busca, filtros, mapa | Debounce vs throttle, Prefetch on intent |
-| Duração e curva das animações | Frequency-gated motion, Ease-out vs ease-in, Transform-origin |
-| Tokens, raios, números, espaço e tipografia | Design tokens, Concentric radius, Tabular numerals, Optical alignment, 8-point grid, Type scale, Whitespace |
-| Vazio, erro, matriz de estados | Empty state, Complete state coverage, Error prevention and recovery, Undo over confirm, Poka-yoke |
-| Texto da interface | Microcopy, Verb-first labels, One verb per action, Front-loading |
-| Brief e onboarding | Job to be done, Time to value, Cold start, Sensible defaults, Pit of success |
-| Lançamento e build | Dogfooding, Tracer bullet, Feature flag, Blast radius, Seam, Deep module |
-| Leis → oráculo | Invariant, Property-based test, Golden test |
+| Action on money, stock, duplicate submission | Idempotency, Invariant, Single source of truth |
+| Every wait (which indicator it gets) | Response time limits, Doherty threshold, Animate the result not the wait |
+| Save, draft, offline | Autosave, Local-first, Last-write-wins |
+| Search, filters, map | Debounce vs throttle, Prefetch on intent |
+| Duration and curve of the animations | Frequency-gated motion, Ease-out vs ease-in, Transform-origin |
+| Tokens, radii, numbers, space and typography | Design tokens, Concentric radius, Tabular numerals, Optical alignment, 8-point grid, Type scale, Whitespace |
+| Empty, error, state matrix | Empty state, Complete state coverage, Error prevention and recovery, Undo over confirm, Poka-yoke |
+| Interface text | Microcopy, Verb-first labels, One verb per action, Front-loading |
+| Brief and onboarding | Job to be done, Time to value, Cold start, Sensible defaults, Pit of success |
+| Launch and build | Dogfooding, Tracer bullet, Feature flag, Blast radius, Seam, Deep module |
+| Laws → oracle | Invariant, Property-based test, Golden test |
 
-Na nota de flow, use o **Prompt** do termo como molde: termo, número ou regra, falha e verificação. Para não escolher termo por termo, rode as lentes da feature (`skills/product/right-word/scripts/lentes.py`): ela detecta os traços (pagamento, offline, lista, exclusão…) e devolve as lentes certas com a decisão padrão.
+In the flow note, use the **Prompt** of the term as a template: term, number or rule, failure and verification. So as not to choose term by term, run the lenses of the feature (`skills/product/right-word/scripts/lenses.py`): it detects the traits (payment, offline, list, deletion…) and returns the right lenses with the default decision.
 
-## 4. A regra do "vacuamente verdadeiro" vale para a própria Forja
+## 4. The "vacuously true" rule holds for Forja itself
 
-"0 FAIL" num gate só diz algo se o gate mediu alguma coisa. Na entrega, diga **quantas pranchas, controles, leis ou slides** cada gate mediu (os scripts imprimem a contagem). Um gate que mediu 0 itens não conta como aprovado.
+"0 FAIL" on a gate only says something if the gate measured something. At delivery, say **how many artboards, controls, laws or slides** each gate measured (the scripts print the count). A gate that measured 0 items does not count as passed.
