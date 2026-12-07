@@ -1,130 +1,130 @@
-# 5 opções de design (Forja v2.15.3; bloco de gosto, pacotes próprios medidos e mesa na v3.1)
+# 5 design options (since Forja v2.15.3; taste block, own packages measured and board since v3.1)
 
-Detalhe da seção 4.2 do `SKILL.md`. Substitui a escolha entre 4 paletas aplicadas numa mini tela (v2.10). O usuário escolhe entre **5 opções de design completas**: estilo e cor, não só o acento. Duas são mais vibrantes, duas mais elegantes e uma é a base da casa nas cores do produto. Todas são refinadas. "Vibrante" não quer dizer barulhenta, e "elegante" não quer dizer apagada.
+Detail of section 4.2 of `SKILL.md`. It replaces the choice between 4 palettes applied to a mini screen (v2.10). The user chooses between **5 complete design options**: style and color, not only the accent. Two are more vivid, two more elegant and one is the house base in the colors of the product. All are refined. "Vivid" does not mean loud, and "elegant" does not mean dull.
 
-Roda depois da pesquisa (seção 1) e do brief de design (4.1), antes das direções de estrutura (4.5) e de qualquer tela.
+It runs after the research (section 1) and the design brief (4.1), before the structure directions (4.5) and any screen.
 
-## 1. Olhar os concorrentes primeiro
+## 1. Look at the competitors first
 
-Antes de desenhar, olhe a linguagem visual de 3 a 5 concorrentes e de 1 ou 2 referências de qualidade fora da categoria. Fontes:
-- Mobbin, se estiver `ok` no pré-voo;
-- os sites e as screenshots da App Store e do Google Play;
-- vídeos de review.
+Before drawing, look at the visual language of 3 to 5 competitors and of 1 or 2 quality references outside the category. Sources:
+- Mobbin, if it is `ok` in the preflight;
+- the sites and the screenshots of the App Store and of Google Play;
+- review videos.
 
-Anote em `build/visual_references.py`, por concorrente:
-- paleta dominante;
-- família de fonte;
-- forma (raios, contorno ou preenchimento);
-- densidade;
-- tratamento de superfície (vidro, sólido, sombra);
-- clima;
-- o que pegar e o que evitar.
+Note in `build/visual_references.py`, per competitor:
+- dominant palette;
+- font family;
+- shape (radii, outline or fill);
+- density;
+- surface treatment (glass, solid, shadow);
+- mood;
+- what to take and what to avoid.
 
-Feche com duas linhas:
-- **O que a categoria repete**: por exemplo, "todos em azul-marinho com cartões brancos", ou "todos em verde-limão com fonte arredondada";
-- **Onde há espaço**: o que nenhum deles faz e combina com o produto.
+Close with two lines:
+- **What the category repeats**: for example, "all in navy with white cards", or "all in lime green with a rounded font";
+- **Where there is room**: what none of them does and that fits the product.
 
-Nada de copiar paleta, logo ou layout de concorrente: a anotação serve para posicionar, não para imitar.
+No copying of a competitor's palette, logo or layout: the note is for positioning, not for imitating.
 
-**Medir em vez de olhar: `extract-taste`** (ibelick/skills, MIT). A skill transforma um site, imagem ou vídeo num canvas do "gosto" dele, com números medidos:
-- valores por papel (`--taste-ground`, `--taste-ink`, `--taste-accent`, `--taste-sans`, `--taste-radius`, `--taste-ease`);
-- de 3 a 6 regras de uma linha com número ("títulos 500 em 44/46, tracking −0,025em");
-- paleta com a fatia de cada cor;
-- fontes e escala de tipo;
-- o "momento assinatura".
-Use-a nos 2 ou 3 concorrentes que mais pesam e numa referência de qualidade, e leve os valores e as regras para o `visual_references.py`. As 5 opções se posicionam frente a números, não a impressões ("todos usam tinta #0B1B2B e raio 6; a opção 2 foge com…").
-- **Quem roda**: é código de terceiros. Só com o ok do usuário, instalado do repositório oficial (`npx skills add ibelick/skills --skill extract-taste`), de preferência no computador dele (o modo site precisa de Node, Chrome e acesso aos sites; na nuvem o shell não alcança os sites). Na sessão, use o caminho "Without Chrome" da própria skill: os prints dos concorrentes (Chrome do usuário, Mobbin, App Store) lidos como imagem e o CSS público lido pelo WebFetch, com os valores medidos a olho marcados com `≈`.
-- **Fontes**: fonte paga da fonte vira a aberta mais próxima, anotada em "Swaps". Nunca se copiam os arquivos de fonte do concorrente.
-- **Imagens do concorrente**: aparecem só no canvas de referência (o `source.<ext>`, que não vai para o repositório nem para o pacote). Nenhuma peça do pacote usa nome, logo, texto ou foto deles.
+**Measure instead of looking: `extract-taste`** (ibelick/skills, MIT). The skill turns a site, image or video into a canvas of its "taste", with measured numbers:
+- values by role (`--taste-ground`, `--taste-ink`, `--taste-accent`, `--taste-sans`, `--taste-radius`, `--taste-ease`);
+- 3 to 6 one-line rules with a number ("titles 500 at 44/46, tracking −0.025em");
+- palette with the share of each color;
+- fonts and type scale;
+- the "signature moment".
+Use it on the 2 or 3 competitors that weigh most and on one quality reference, and take the values and the rules to `visual_references.py`. The 5 options position themselves against numbers, not impressions ("they all use ink #0B1B2B and radius 6; option 2 escapes with…").
+- **Who runs it**: it is third-party code. Only with the user's ok, installed from the official repository (`npx skills add ibelick/skills --skill extract-taste`), preferably on their computer (site mode needs Node, Chrome and access to the sites; in the cloud the shell does not reach the sites). In the session, use the skill's own "Without Chrome" path: the screenshots of the competitors (the user's Chrome, Mobbin, App Store) read as images and the public CSS read through WebFetch, with the values measured by eye marked with `≈`.
+- **Fonts**: a paid font of the source becomes the closest open one, noted in "Swaps". The competitor's font files are never copied.
+- **Images of the competitor**: they show up only on the reference canvas (the `source.<ext>`, which does not go to the repository or to the package). No piece of the package uses their name, logo, text or photo.
 
-**O que foi medido vira um bloco de gosto por referência** (v3.1). Em `build/visual_references.py`, cada concorrente medido e cada referência de qualidade leva, além dos campos acima, o bloco no formato do cabeçalho de um canvas da `extract-taste`:
+**What was measured becomes a taste block per reference** (since v3.1). In `build/visual_references.py`, each measured competitor and each quality reference carries, besides the fields above, the block in the format of the header of an `extract-taste` canvas:
 
 ```
-Feels:  denso e técnico; fundo escuro, quase sem cor; motion que mal se nota
-Rules:  - Tinta #ededed / #a1a1a1 / #6e6e6e sobre #0b0b0c; nunca texto branco puro
-        - Títulos 500 em 44/46, tracking -0.025em; corpo 15/24 em 400
-        - Uma coluna de texto ≈ 45% da largura, à esquerda; seções 3× o espaço interno
-Swaps:  nenhuma
-Avoid:  acento saturado fora de status, sombra em fundo escuro, peso acima de 500
+Feels:  dense and technical; dark background, almost no color; motion you barely notice
+Rules:  - Ink #ededed / #a1a1a1 / #6e6e6e on #0b0b0c; never pure white text
+        - Titles 500 at 44/46, tracking -0.025em; body 15/24 at 400
+        - One text column ≈ 45% of the width, on the left; sections 3× the inner space
+Swaps:  none
+Avoid:  saturated accent outside status, shadow on a dark background, weight above 500
 ```
 
-- De 3 a 6 regras, **uma linha cada** (até 130 caracteres), **cada uma com número**.
-- Uma regra só entra se um modelo capaz, ouvindo "faça parecido com isto", erraria sem ela: um peso estranho, um tracking, um cinza tingido no lugar do cinza puro.
-- Números exatos para tipo, cor, borda e tempo. **Layout em proporção e relação** ("coluna ≈ 45% da largura", "a imagem sangra na borda direita"), nunca em coordenada: a regra precisa caber numa página que a referência nunca teve.
-- Valor lido a olho leva `≈`.
+- 3 to 6 rules, **one line each** (up to 130 characters), **each with a number**.
+- A rule only goes in if a capable model, hearing "make it look like this", would get it wrong without it: an odd weight, a tracking, a tinted gray in place of pure gray.
+- Exact numbers for type, color, border and time. **Layout in proportion and relation** ("column ≈ 45% of the width", "the image bleeds off the right edge"), never in coordinates: the rule has to fit a page the reference never had.
+- A value read by eye carries `≈`.
 
-**Os seus pacotes também se medem** (v3.1). Antes da tabela das 5, leia os pacotes anteriores do mesmo dono que ele elogiou (`state/keepers.json`, quando o produto tem história, e o que ele disse nas conversas: "esse ficou 8", "gostei dessa tela"):
+**Your own packages are measured too** (since v3.1). Before the table of the 5, read the earlier packages of the same owner that they praised (`state/keepers.json`, when the product has a history, and what they said in the conversations: "this one is an 8", "I liked this screen"):
 
-- os valores vêm **do código, não do print**: o `brand.py` e o `tokens.json` do pacote dizem a tinta, a escala de tipo, os raios, as sombras e as curvas. Código que você tem vale mais que qualquer medição;
-- escreva um bloco de gosto para cada pacote elogiado em `visual_references.py`, com `origem: "proprio"`, e o que o dono disse dele em uma linha;
-- uso: a opção **da casa** parte desses números (o que ele já aprovou em tipo, densidade, raio e motion) e troca o que é do produto (primária, marca pequena, figura). As outras quatro dizem em `posição` como se afastam dela;
-- o que **não** se repete continua valendo: a primária e a marca pequena de um pacote anterior não voltam (`docs/forja/used-palettes.md`).
+- the values come **from the code, not from the screenshot**: the `brand.py` and the `tokens.json` of the package say the ink, the type scale, the radii, the shadows and the curves. Code you have is worth more than any measurement;
+- write a taste block for each praised package in `visual_references.py`, with `origin: "own"`, and what the owner said about it in one line;
+- use: the **house** option starts from those numbers (what they already approved in type, density, radius and motion) and swaps what belongs to the product (primary, small mark, figure). The other four say in `position` how they move away from it;
+- what is **not** repeated still holds: the primary and the small mark of an earlier package do not come back (`docs/forja/used-palettes.md`).
 
-Sem pacote anterior elogiado, a opção da casa parte do `base-style.md`, como antes.
+Without an earlier praised package, the house option starts from `base-style.md`, as before.
 
-## 2. A tabela das 5 (antes de desenhar)
+## 2. The table of the 5 (before drawing)
 
-Escreva em `build/options.py` uma linha por opção:
+Write in `build/options.py` one row per option:
 
-| Campo | O que vai |
+| Field | What goes in |
 |---|---|
-| nome | descritivo e curto ("Coral e tinta", "Editorial noturno"), nunca "A/B/C" |
-| família | `vibrante`, `elegante` ou `casa` |
-| clima | 2 a 3 palavras + "nunca parecer" |
-| posição | como ela se coloca frente aos concorrentes (segue a categoria, foge dela, ocupa o espaço vazio) |
-| paleta | fundo, superfície, texto, texto secundário, primária, acento, sucesso, erro; claro e, se fizer sentido, escuro |
-| fontes | interface + display (serifa, grotesca, mono) |
-| forma | escala de raios, contorno ou preenchimento, espessura de traço dos ícones |
-| superfície | vidro (onde), sólido, sombra; nunca vidro em conteúdo |
-| densidade | arejada, média ou densa |
-| motion | a assinatura (ex.: "número que conta", "sheet com mola curta", "corte seco") |
-| custo/risco | o que ela exige ou arrisca (ex.: "foto forte para funcionar", "contraste do coral no branco") |
-| gosto | o bloco **Feels / Rules / Swaps / Avoid** da opção (formato da seção 1), em `build/taste.md`: um título `## <n> · <nome>` e o bloco embaixo |
+| name | descriptive and short ("Coral and ink", "Night editorial"), never "A/B/C" |
+| family | `vivid`, `elegant` or `house` |
+| mood | 2 to 3 words + "never look like" |
+| position | how it places itself against the competitors (follows the category, escapes it, takes the empty space) |
+| palette | background, surface, text, secondary text, primary, accent, success, error; light and, if it makes sense, dark |
+| fonts | interface + display (serif, grotesque, mono) |
+| shape | radius scale, outline or fill, stroke thickness of the icons |
+| surface | glass (where), solid, shadow; never glass on content |
+| density | airy, medium or dense |
+| motion | the signature (e.g. "number that counts", "sheet with a short spring", "hard cut") |
+| cost/risk | what it requires or risks (e.g. "a strong photo to work", "contrast of the coral on white") |
+| taste | the **Feels / Rules / Swaps / Avoid** block of the option (format of section 1), in `build/taste.md`: a title `## <n> · <name>` and the block below |
 
-Regras da mistura:
-- **2 vibrantes**: cor saturada como identidade, em blocos, no número-herói, em superfícies inteiras, em duotons. Nunca em gradiente de lavagem, glow ou texto em gradiente. Exemplos de direção (não de valor): cor primária forte com tinta escura; dois tons complementares em blocos; fundo colorido com cartões brancos.
-- **2 elegantes**: contenção. Neutros profundos ou quentes, um acento discreto (metal, vinho, petróleo, oliva), serifa editorial no display, mais respiro, linhas finas. Exemplos: editorial claro; escuro de verdade (noturno, premium); monocromático com um acento.
-- **1 da casa**: a base do `base-style.md` (minimal nativo com vidro, Inter/Geist, cinza frio, estilo Claude, Revolut e Flighty) com a primária própria do produto.
-- **Diferença real**: cada par de opções difere em pelo menos 3 destes eixos: família de cor, par de fontes, forma, densidade, superfície e modo (claro ou escuro). Duas opções que só trocam a cor são uma opção só.
-- **Sem repetir produtos anteriores**: a primária e a marca pequena não repetem os pacotes recentes (`docs/forja/used-palettes.md` e o `brand.py` dos builds locais).
-- **Pedido do usuário manda**: se ele disse "cores vivas ligadas à igreja" ou "algo premium", as 5 continuam diferentes, mas todas respondem ao pedido; diga como cada uma responde.
+Rules of the mix:
+- **2 vivid**: saturated color as identity, in blocks, in the hero number, on whole surfaces, in duotones. Never in a wash gradient, glow or gradient text. Examples of direction (not of value): strong primary color with dark ink; two complementary tones in blocks; colored background with white cards.
+- **2 elegant**: restraint. Deep or warm neutrals, a discreet accent (metal, wine, petrol, olive), editorial serif in the display, more breathing room, thin lines. Examples: light editorial; truly dark (nocturnal, premium); monochrome with one accent.
+- **1 house**: the base of `base-style.md` (native minimal with glass, Inter/Geist, cool gray, in the style of Claude, Revolut and Flighty) with the product's own primary.
+- **Real difference**: each pair of options differs on at least 3 of these axes: color family, font pair, shape, density, surface and mode (light or dark). Two options that only swap the color are a single option.
+- **No repeating earlier products**: the primary and the small mark do not repeat the recent packages (`docs/forja/used-palettes.md` and the `brand.py` of the local builds).
+- **The user's request rules**: if they said "bright colors connected to the church" or "something premium", the 5 are still different, but all of them answer the request; say how each one answers it.
 
-**O bloco de gosto é o contrato da opção** (v3.1). A tabela descreve; o bloco é o que quem constrói obedece, e é ele que impede a opção de derivar para a base da casa na décima tela. Escreva os 5 em `build/taste.md` **antes** de desenhar e confira:
+**The taste block is the contract of the option** (since v3.1). The table describes; the block is what the builder obeys, and it is what keeps the option from drifting to the house base on the tenth screen. Write the 5 in `build/taste.md` **before** drawing and check:
 
 ```sh
 python3 <forja>/scripts/taste_check.py build/taste.md --min 5
 ```
 
-O gate falha com regra sem número, regra de mais de uma linha, coordenada no lugar de proporção, menos de 3 ou mais de 6 regras, bloco sem `Swaps` ou sem `Avoid`, e duas opções com as mesmas regras (são uma opção só). Regra que aparece nas 5 é piso da casa (seção 3), não o que diferencia: o gate avisa e ela sai do bloco. Cada tela-chave é construída **a partir do bloco**, não o contrário; se a tela pedir algo que o bloco proíbe, mude o bloco e diga por quê. O `delivery_check.py` cobra o `build/taste.md` como passo da primeira etapa.
+The gate fails on a rule without a number, a rule of more than one line, a coordinate in place of a proportion, fewer than 3 or more than 6 rules, a block without `Swaps` or without `Avoid`, and two options with the same rules (they are a single option). A rule that shows up in all 5 is the house floor (section 3), not what differentiates: the gate warns and it leaves the block. Each key screen is built **from the block**, not the other way around; if the screen asks for something the block forbids, change the block and say why. `delivery_check.py` requires `build/taste.md` as a step of the first stage.
 
-## 3. O piso de refinamento (vale para as 5)
+## 3. The refinement floor (it holds for all 5)
 
-- Contraste medido (`scripts/contrast.py`): texto ≥ 4,5:1, texto grande e UI ≥ 3:1, em cada paleta. Cor de marca clara nunca vira texto em branco; crie a variante escura.
-- Legibilidade da base: corpo ≥ 15 px (16–17 no mobile), nada manuscrito, `tabular-nums`, sem rótulo em caixa alta.
-- Contrato anti-slop (`anti-slop.md`): um acento por tela, uma família de cinzas, escala de raios, um conjunto de ícones de traço, sem emoji, sem eyebrow, sem palavra em itálico no título, sem seta no fim de link.
-- Detalhes do `base-style.md` §5 (os que separam 8 de 10) em todas, não só na da casa.
-- Vibrante bem-feita usa cor com intenção: um campo de cor, um número, uma superfície; o resto segura. Elegante bem-feita tem hierarquia por tamanho e peso, não por cor.
+- Measured contrast (`scripts/contrast.py`): text ≥ 4.5:1, large text and UI ≥ 3:1, in each palette. A light brand color never becomes text on white; create the dark variant.
+- Legibility of the base: body ≥ 15 px (16–17 on mobile), nothing handwritten, `tabular-nums`, no uppercase label.
+- Anti-slop contract (`anti-slop.md`): one accent per screen, one family of grays, radius scale, one set of stroke icons, no emoji, no eyebrow, no italic word in the title, no arrow at the end of a link.
+- Details of `base-style.md` §5 (the ones that separate an 8 from a 10) in all of them, not only in the house one.
+- A well-made vivid one uses color with intention: one field of color, one number, one surface; the rest holds back. A well-made elegant one has hierarchy by size and weight, not by color.
 
-## 4. Construir e mostrar
+## 4. Building and showing
 
-- **Uma folha de peças por opção, não uma tela só** (v3.2; `option-pieces.md`): a tela-chave (a que mais vende o produto: primeiro valor ou visão geral), em tamanho real e com motion, e ao lado os componentes reais do produto naquele estilo, com os estados lado a lado: paleta com a fatia de cada cor, fontes e escala de tipo, botões, campos, seleção, lista, cartão do número-herói, navegação e o momento assinatura (mais sheet, feedback e aplicação; com escopo web, a mesma tela em 1440). Mesmas peças, mesma ordem e mesmos dados nas 5. O molde é `scripts/options_template.py` e o gate, `scripts/pieces_check.py`.
-- Um HTML autocontido por opção (`build/options/<n>-<nome>.html`), juntos com o seletor:
+- **One sheet of pieces per option, not a single screen** (since v3.2; `option-pieces.md`): the key screen (the one that sells the product most: first value or overview), at real size and with motion, and next to it the real components of the product in that style, with the states side by side: palette with the share of each color, fonts and type scale, buttons, fields, selection, list, hero-number card, navigation and the signature moment (plus sheet, feedback and application; with web in scope, the same screen at 1440). Same pieces, same order and same data in all 5. The template is `scripts/options_template.py` and the gate, `scripts/pieces_check.py`.
+- One self-contained HTML per option (`build/options/<n>-<name>.html`), joined with the picker:
   ```sh
-  python3 <forja>/scripts/picker.py out/options.html build/options/1-coral.html:"Coral e tinta · vibrante" … --title "<Produto> · 5 opções" --recommended 3
+  python3 <forja>/scripts/picker.py out/options.html build/options/1-coral.html:"Coral and ink · vivid" … --title "<Product> · 5 options" --recommended 3
   ```
-- **O arquivo abre na mesa** (v3.1): as 5 lado a lado, cada uma com o nome em cima, com zoom (⌘/Ctrl + rolagem ou pinça) e pan (arrastar ou rolar). É onde se compara e se mistura: clicar no nome copia "2 · Dois tons" para colar na resposta. Duplo clique numa opção, ou a tecla do número, abre ela **sozinha**, em tamanho real e com o motion; `Esc` ou `M` volta para a mesa, `0` enquadra tudo. A mesa é para comparar; **a escolha se confirma olhando a opção sozinha**, porque reduzida ninguém julga tipo nem motion.
-  - `--width` e `--height` dão o tamanho de cada opção na mesa (padrão 1280 × 860; a altura cresce até o conteúdo). Só mobile: `--width 520`.
-  - **Por peça** (v3.2): a pílula de cima tem "Tudo" e um botão por peça. Escolher "Botões" recorta cada opção nos botões dela e põe as cinco lado a lado; `[` e `]` trocam de peça. Convide a pessoa a olhar por peça antes de responder, e aceite a mistura por peça ("os botões da 2 com a tipografia da 4").
-  - `--open sozinha` volta ao comportamento antigo (uma por vez). As 3 direções de estrutura (4.5) usam o mesmo seletor.
-- Rode `slop_check.py` e `contrast.py` nas 5 antes de mostrar, o `taste_check.py` no `build/taste.md` e o `pieces_check.py build/options/*.html --json state/pieces.json`.
-- **Parada** (usuário presente): envie `out/options.html` com SendUserFile (`display: render`) e pergunte com AskUserQuestion. A recomendada vai primeiro, com o porquê em 1 linha. Ele pode misturar ("paleta da 2 com a fonte da 4"): aplique a mistura numa sexta tela e confirme antes de seguir.
-- **Rejeitou as 5**: pergunte o que incomodou, reescreva a tabela com o motivo e diverja de novo. Não ajuste as mesmas.
-- **Ninguém para responder** ou lote: siga a recomendada e diga isso na entrega.
+- **The file opens on the board** (since v3.1): the 5 side by side, each with the name on top, with zoom (⌘/Ctrl + scroll or pinch) and pan (drag or scroll). It is where you compare and mix: clicking the name copies "2 · Two tones" to paste in the answer. A double click on an option, or the number key, opens it **on its own**, at real size and with the motion; `Esc` or `B` goes back to the board, `0` fits everything. The board is for comparing; **the choice is confirmed by looking at the option on its own**, because nobody judges type or motion when it is shrunk.
+  - `--width` and `--height` give the size of each option on the board (default 1280 × 860; the height grows to the content). Mobile only: `--width 520`.
+  - **By piece** (since v3.2): the pill at the top has "All" and one button per piece. Choosing "Buttons" crops each option to its buttons and puts the five side by side; `[` and `]` switch pieces. Invite the person to look piece by piece before answering, and accept the mix by piece ("the buttons of 2 with the typography of 4").
+  - `--open single` goes back to the old behavior (one at a time). The 3 structure directions (4.5) use the same picker.
+- Run `slop_check.py` and `contrast.py` on the 5 before showing, `taste_check.py` on `build/taste.md` and `pieces_check.py build/options/*.html --json state/pieces.json`.
+- **Stop** (user present): send `out/options.html` with SendUserFile (`display: render`) and ask with AskUserQuestion. The recommended one goes first, with the reason in 1 line. They can mix ("palette of 2 with the font of 4"): apply the mix on a sixth screen and confirm before going on.
+- **Rejected all 5**: ask what bothered them, rewrite the table with the reason and diverge again. Do not adjust the same ones.
+- **Nobody to answer** or a batch: follow the recommended one and say so at delivery.
 
-## 5. Depois da escolha
+## 5. After the choice
 
-- Os tokens da opção escolhida viram o `brand.py` (cores por papel, fontes, raios, sombras, motion) e o Design System (`design-system.md`).
-- O **bloco de gosto** da escolhida vai para o `design_brief.py` e, no handoff, para a seção "Gosto" do `DESIGN.md` (`launch-and-handoff.md`). Numa mistura ("paleta da 2 com a fonte da 4"), reescreva o bloco da sexta tela e passe o `taste_check.py` de novo. Os blocos das descartadas ficam em `build/taste.md`, com o motivo em Decisões.
-- Registre em `design_brief.py` → Decisões ("Opção 3 · Coral e tinta, escolhida em <data>; descartadas: …, porque …") e acrescente a primária em `docs/forja/used-palettes.md`.
-- No canvas, a página **Direções** guarda as 5 opções numa linha (a escolhida marcada na legenda) e, abaixo, as 3 direções de estrutura (4.5).
-- As 3 direções de estrutura são feitas já no estilo escolhido. Se o usuário pedir menos paradas ("constrói direto"), pule a parada das direções e siga a estrutura recomendada; as 5 opções nunca se pulam com o usuário presente.
+- The tokens of the chosen option become `brand.py` (colors by role, fonts, radii, shadows, motion) and the Design System (`design-system.md`).
+- The **taste block** of the chosen one goes to `design_brief.py` and, in the handoff, to the "Taste" section of `DESIGN.md` (`launch-and-handoff.md`). In a mix ("palette of 2 with the font of 4"), rewrite the block of the sixth screen and run `taste_check.py` again. The blocks of the discarded ones stay in `build/taste.md`, with the reason in Decisions.
+- Record in `design_brief.py` → Decisions ("Option 3 · Coral and ink, chosen on <date>; discarded: …, because …") and add the primary to `docs/forja/used-palettes.md`.
+- On the canvas, the **Directions** page keeps the 5 options on one row (the chosen one marked in the caption) and, below, the 3 structure directions (4.5).
+- The 3 structure directions are made already in the chosen style. If the user asks for fewer stops ("build it directly"), skip the stop at the directions and follow the recommended structure; the 5 options are never skipped with the user present.

@@ -1,171 +1,173 @@
-# Lançamento e handoff (Forja v2)
+# Launch and handoff
 
-Detalhe da seção 10 do `SKILL.md`. Roda depois dos portões, quando o pacote já está verificado.
+Detail of section 10 of `SKILL.md`. It runs after the gates, when the package is already verified.
 
-## 1. Página Lançamento
+## 1. Launch page
 
-### Screenshots de App Store
+### App Store screenshots
 
-- 6 artboards de **1290×2796** (iPhone 6,7"/6,9"), `L-01` a `L-06`, no idioma-base.
-- Cada um: título de benefício em cima (no máximo 2 linhas, 80–96 px), a tela real dentro de uma moldura de iPhone desenhada em CSS (raio externo, ilha, sombra em camadas), fundo na direção de arte do produto.
-- Use o HTML interno real da tela mobile, como nos celulares do pitch: sem `sc-if`, `onClick`, `id`, `for` e `href`.
-- História na ordem: 1 aha, 2 prova, 3 diferencial, 4 retenção, 5 canal/colaboração, 6 preço ou confiança.
-- Títulos falam do resultado, não da feature: "Pronto para a auditoria em 30 minutos", não "Relatórios automáticos".
-- Nada de dado pessoal real; marcas fictícias `.example`.
+- 6 artboards of **1290×2796** (iPhone 6.7"/6.9"), `L-01` to `L-06`, in the base language.
+- Each one: benefit title on top (at most 2 lines, 80–96 px), the real screen inside an iPhone frame drawn in CSS (outer radius, island, layered shadow), background in the product's art direction.
+- Use the real inner HTML of the mobile screen, as in the pitch phones: without `sc-if`, `onClick`, `id`, `for` and `href`.
+- Story in order: 1 aha, 2 proof, 3 differentiator, 4 retention, 5 channel/collaboration, 6 price or trust.
+- Titles talk about the result, not the feature: "Ready for the audit in 30 minutes", not "Automatic reports".
+- No real personal data; fictional `.example` brands.
 
-### Foto do produto num aparelho (opcional)
+### Photo of the product on a device (optional)
 
-Para a capa do pitch, o hero da landing e a primeira screenshot de loja, uma **foto realista** do app num aparelho (laptop, monitor, tablet, celular), com profundidade de campo, luz de ambiente e acabamento de filme, rende mais que a moldura em CSS. A base é a skill `photographing-software` (ibelick/skills, MIT), e a geometria dos aparelhos vem da `device-frames` (a mesma autora):
-- a captura da tela é feita no viewport real do aparelho, em 2×, emulando o dispositivo (não só redimensionando a janela);
-- o aparelho e a sala são renderizados em 3D (three.js num navegador headless), e o desfoque é feito pela profundidade;
-- o hardware é sem marca e não insinua parceria.
-Só com o ok do usuário para instalar o three.js no workspace; sem renderizador 3D, fica a moldura em CSS, e nada de falso desfoque sobre um mockup plano. O resultado é imagem: sobe como asset (`/_blob/<id>`), como as do Codex, e entra no `prompts.json`/`img_blobs.json` com `alt` nos 3 idiomas.
+For the pitch cover, the landing hero and the first store screenshot, a **realistic photo** of the app on a device (laptop, monitor, tablet, phone), with depth of field, ambient light and a film finish, does more than the CSS frame. The base is the `photographing-software` skill (ibelick/skills, MIT), and the geometry of the devices comes from `device-frames` (same author):
+- the capture of the screen is done at the real viewport of the device, at 2×, emulating the device (not just resizing the window);
+- the device and the room are rendered in 3D (three.js in a headless browser), and the blur is done by depth;
+- the hardware is unbranded and does not imply a partnership.
+Only with the user's ok to install three.js in the workspace; without a 3D renderer, the CSS frame stays, and no fake blur over a flat mockup. The result is an image: it goes up as an asset (`/_blob/<id>`), like the Codex ones, and goes into `prompts.json`/`img_blobs.json` with `alt` in the 3 languages.
 
-### Storyboard do teaser
+### Teaser storyboard
 
-- Um artboard `L-07` com 6–8 cenas em grade. Cada cena: miniatura da tela, frase de narração (até 12 palavras), duração e a ação na tela.
-- Total de 15–30 s, formato 9:16, primeira cena com o gancho em até 2 s, última com nome + CTA.
-- Grave o roteiro também como `teaser.json` no formato de configuração da skill `ads-video` (cenas, textos, durações, telas). Gerar o vídeo é um passo à parte, só a pedido do usuário.
+- One artboard `L-07` with 6–8 scenes in a grid. Each scene: thumbnail of the screen, narration line (up to 12 words), duration and the action on the screen.
+- Total of 15–30 s, 9:16 format, first scene with the hook within 2 s, last one with name + CTA.
+- Also write the script as `teaser.json` in the configuration format of the `ads-video` skill (scenes, texts, durations, screens). Generating the video is a separate step, only at the user's request.
 
-### Vídeo do produto (opcional, só a pedido): anúncio ou filme
+### Product video (optional, only on request): ad or film
 
-O storyboard e o `teaser.json` saem sempre. O vídeo pronto é outro passo, e há dois jeitos de fazê-lo; pergunte qual quando o usuário pedir "o vídeo":
+The storyboard and `teaser.json` always come out. The finished video is another step, and there are two ways to make it; ask which when the user asks for "the video":
 
 | | `ads-video` (zietec-skills) | `filming-software` (ibelick/skills, MIT) |
 |---|---|---|
-| O que sai | anúncio curto com narração, música e efeitos | **filme do produto**: o app "filmado" numa tela de verdade por uma lente, com movimentos de câmera e cortes secos, sem narração |
-| Serve para | anúncio em rede social, 15–30 s, 9:16 | vídeo de lançamento, trailer de feature, loop do hero da landing, capa do pitch |
-| Parte de | `teaser.json` | as mesmas cenas do `L-07` como lista de planos, com as telas reais do pacote |
-| Saída padrão | MP4 9:16 | MP4 1920 × 1080 a 30 fps (1080 × 1920 para social; 24 fps para um ar de cinema) |
+| What comes out | short ad with narration, music and effects | **product film**: the app "filmed" on a real screen through a lens, with camera moves and hard cuts, with no narration |
+| Good for | social media ad, 15–30 s, 9:16 | launch video, feature trailer, loop of the landing hero, pitch cover |
+| Starts from | `teaser.json` | the same scenes of `L-07` as a shot list, with the real screens of the package |
+| Default output | MP4 9:16 | MP4 1920 × 1080 at 30 fps (1080 × 1920 for social; 24 fps for a cinema feel) |
 
-Para o filme:
+For the film:
 
-- **Pré-voo**: `ffmpeg_x264` e `chromium` precisam estar `ok` no `preflight.json`. Sem eles, fica o storyboard e a entrega diz que o filme não foi gerado e por quê.
-- **É código de terceiros**: só com o ok do usuário, instalada do repositório oficial (`npx skills add ibelick/skills --skill filming-software`). Sem o ok, não instale nem reescreva a skill de memória.
-- **As telas são as do pacote**: cada plano filma uma prancha real (ou o protótipo navegável, se ele existe), com o texto e os dados da verdade única (`build/scenarios.py`). Nenhuma tela é redesenhada para o filme.
-- **Hardware sem marca**, como na foto do produto, e nada de pessoa real.
-- **Um filme curto antes do longo**: 3 planos, 6–8 s, em 1280 × 720, para o usuário aprovar ritmo e enquadramento. O render final vem depois do ok.
-- O resultado é arquivo: enviado com SendUserFile, com o caminho em `state/delivery.json`. No canvas entra só um quadro do filme como imagem (asset), com `alt` nos 3 idiomas.
+- **Preflight**: `ffmpeg_x264` and `chromium` have to be `ok` in `preflight.json`. Without them, the storyboard stays and the delivery says the film was not generated and why.
+- **It is third-party code**: only with the user's ok, installed from the official repository (`npx skills add ibelick/skills --skill filming-software`). Without the ok, do not install it or rewrite the skill from memory.
+- **The screens are those of the package**: each shot films a real artboard (or the navigable prototype, if it exists), with the text and the data of the single source of truth (`build/scenarios.py`). No screen is redrawn for the film.
+- **Unbranded hardware**, as in the photo of the product, and no real person.
+- **A short film before the long one**: 3 shots, 6–8 s, at 1280 × 720, for the user to approve rhythm and framing. The final render comes after the ok.
+- The result is a file: sent with SendUserFile, with the path in `state/delivery.json`. On the canvas only one frame of the film goes in as an image (asset), with `alt` in the 3 languages.
 
-## 2. Arquivos de handoff
+## 2. Handoff files
 
-Gere em `build/handoff/` (`DESIGN.md`, `PRD.md`, `LAWS.md`, `LENSES.md`, `CLAUDE.md`) e envie com SendUserFile. Não vão para o canvas.
+Generate them in `build/handoff/` (`DESIGN.md`, `PRD.md`, `LAWS.md`, `LENSES.md`, `CLAUDE.md`) and send them with SendUserFile. They do not go to the canvas.
 
-**Outros agentes de código** (v3.2): o `CLAUDE.md` é lido pelo Claude Code. Se quem vai implementar é o Codex, o Antigravity ou outro, grave o mesmo conteúdo também como `AGENTS.md` (e `GEMINI.md` para o Gemini CLI), trocando só os caminhos de skills (`.claude/skills/` por `.agents/skills/`). Sem saber qual agente será usado, envie os dois: `CLAUDE.md` e `AGENTS.md`.
+**Language of the handoff.** The templates below are in English. Write the files in the base language of the product unless the user asks otherwise; commands, ids, file names and glossary terms stay as they are.
 
-Antes de enviar, o bloco de gosto do `DESIGN.md` passa no gate: `python3 <forja>/scripts/taste_check.py build/handoff/DESIGN.md --min 1`.
+**Other coding agents** (since v3.2): `CLAUDE.md` is read by Claude Code. If the one implementing is Codex, Antigravity or another, also write the same content as `AGENTS.md` (and `GEMINI.md` for the Gemini CLI), changing only the skills paths (`.claude/skills/` to `.agents/skills/`). Without knowing which agent will be used, send both: `CLAUDE.md` and `AGENTS.md`.
+
+Before sending, the taste block of `DESIGN.md` passes the gate: `python3 <forja>/scripts/taste_check.py build/handoff/DESIGN.md --min 1`.
 
 ### `LENSES.md`
 
-Cópia do `build/lenses.md`: uma seção por épico com os traços detectados, as lentes, a decisão padrão (ajustada ao produto) e o Verify, mais os itens "Em aberto" com o padrão adotado. No repo, é o registro que o agente de código atualiza quando uma feature muda: `lentes.py -a <nova> --before <anterior>`, data, o que entrou e o que saiu.
+Copy of `build/lenses.md`: one section per epic with the traits detected, the lenses, the default decision (adjusted to the product) and the Verify, plus the "Open" items with the default adopted. In the repo, it is the record the coding agent updates when a feature changes: `lenses.py -a <new> --before <previous>`, date, what came in and what went out.
 
 ### `DESIGN.md`
 
 ```markdown
-# DESIGN.md · <Produto>
+# DESIGN.md · <Product>
 
-> Se este arquivo e o código discordarem, o código vence até o dono decidir. Anote o conflito em Perguntas em aberto.
+> If this file and the code disagree, the code wins until the owner decides. Note the conflict in Open questions.
 
-## Produto
-## Público e voz
-## Clima (palavras + nunca parecer)
-## Marca (cores com hex e papel, fontes, logo)
-## Gosto
-<o bloco Feels / Rules / Swaps / Avoid da opção escolhida, igual ao do build/taste.md: 3 a 6 regras de uma linha, cada uma com número, layout em proporção. É a primeira coisa que o agente de código lê antes de mexer em UI; os tokens abaixo dizem os valores, o bloco diz o que não pode derivar>
-## Referências (pegar / evitar)
-## Restrições (plataformas, WCAG, alvos, tema, ícones, motion)
-## Contrato anti-slop (um acento, uma família de cinzas, escala de raios, conjunto de ícones, um rótulo por ação, exceções de marca com o porquê; metas do slop_check)
+## Product
+## Audience and voice
+## Mood (words + never look like)
+## Brand (colors with hex and role, fonts, logo)
+## Taste
+<the Feels / Rules / Swaps / Avoid block of the chosen option, the same as in build/taste.md: 3 to 6 one-line rules, each with a number, layout in proportion. It is the first thing the coding agent reads before touching UI; the tokens below say the values, the block says what must not drift>
+## References (take / avoid)
+## Constraints (platforms, WCAG, targets, theme, icons, motion)
+## Anti-slop contract (one accent, one family of grays, radius scale, icon set, one label per action, brand exceptions with the reason; slop_check targets)
 ## Tokens
-<cores por papel: text, text-muted, surface, fill-1, border, primary, focus, status-*; escala de tipo; espaçamento; raios; sombras; durações e easing>
-## Componentes e matriz de estados
-## Estados de tela (do catálogo, por tela, com o termo do glossário e o Verify de cada um)
-## Direção escolhida (e as descartadas, com o porquê)
-## Decisões (data, decisão, porquê)
-## Perguntas em aberto
+<colors by role: text, text-muted, surface, fill-1, border, primary, focus, status-*; type scale; spacing; radii; shadows; durations and easing>
+## Components and state matrix
+## Screen states (from the catalog, per screen, with the glossary term and the Verify of each one)
+## Chosen direction (and the discarded ones, with the reason)
+## Decisions (date, decision, reason)
+## Open questions
 ```
 
-### `taste/<produto>/` no repositório do produto (opcional)
+### `taste/<product>/` in the product repository (optional)
 
-O `DESIGN.md` descreve o gosto em palavras e números. Um canvas da `extract-taste` mostra o mesmo gosto **em código que roda**: os valores em `:root`, as regras no cabeçalho e um template por peça (paleta, fontes, escala de tipo, o momento assinatura, botão e mais dois ou três elementos com os estados lado a lado, e uma peça de aplicação). É o que o agente de código consulta quando precisa de um componente que o pacote não desenhou.
+`DESIGN.md` describes the taste in words and numbers. An `extract-taste` canvas shows the same taste **in code that runs**: the values in `:root`, the rules in the header and one template per piece (palette, fonts, type scale, the signature moment, button and two or three more elements with the states side by side, and one application piece). It is what the coding agent consults when it needs a component the package did not draw.
 
-- **Quem gera**: o agente de código, no repositório do produto, se o dono aprovar instalar a skill (`npx skills add ibelick/skills --skill extract-taste`). A fonte é **código que ele tem**, não medição: os tokens do Design System (`ds/tokens.json`), o `DESIGN.md` e os prints das telas-chave que a Forja envia no handoff.
-- **Onde fica**: `taste/<produto>/index.html` + `canvas.js`. O `source.*` (os prints) não é versionado; o `.gitignore` que a skill cria cuida disso.
-- **Só o gosto do próprio produto vai para o repositório.** Os canvases dos concorrentes medidos na seção 4.2 ficam no build, fora do repositório e fora do pacote: têm imagem, nome e marca de terceiros.
-- **A linha no `CLAUDE.md`** (já está no molde abaixo): antes de mexer em UI, ler o `:root`, as regras do cabeçalho e as peças do tipo que o trabalho pede.
+- **Who generates it**: the coding agent, in the product repository, if the owner approves installing the skill (`npx skills add ibelick/skills --skill extract-taste`). The source is **code it has**, not measurement: the tokens of the Design System (`ds/tokens.json`), `DESIGN.md` and the screenshots of the key screens that Forja sends in the handoff.
+- **Where it lives**: `taste/<product>/index.html` + `canvas.js`. The `source.*` (the screenshots) is not versioned; the `.gitignore` the skill creates takes care of that.
+- **Only the taste of the product itself goes to the repository.** The canvases of the competitors measured in section 4.2 stay in the build, outside the repository and outside the package: they have third-party images, names and brands.
+- **The line in `CLAUDE.md`** (it is already in the template below): before touching UI, read the `:root`, the rules of the header and the pieces of the kind the work asks for.
 
-Sem a skill, o `DESIGN.md` com o bloco de gosto e os tokens cobre o essencial; o `CLAUDE.md` fica sem a linha do `taste/`.
+Without the skill, `DESIGN.md` with the taste block and the tokens covers the essentials; `CLAUDE.md` goes without the `taste/` line.
 
 ### `PRD.md`
 
-O PRD do doc em markdown, no idioma-base: contexto, hipótese central, objetivos (com a taxa de ativação), personas, escopo, requisitos MoSCoW, RNF, regras de negócio, riscos, user stories com critério de aceite e pontos, eventos (ativação e upgrade no limite) e o critério de aceite da v1. IDs iguais aos do doc.
+The PRD of the doc in markdown, in the base language: context, core hypothesis, goals (with the activation rate), personas, scope, MoSCoW requirements, NFR, business rules, risks, user stories with acceptance criterion and points, events (activation and upgrade at the limit) and the acceptance criterion of v1. IDs equal to those of the doc.
 
 ### `LAWS.md`
 
-Gerado, nunca escrito à mão: `python3 <forja>/scripts/laws_check.py build/laws.py --ids state/ids.json --md build/handoff/LAWS.md --lang <base> --product "<Nome>"` (com 0 FAIL). Uma seção por lei: a frase, autoridade, domínio, o que observar, checkpoint, modelo independente, histórias que importam, o defeito que a lei precisa pegar, a prova e o status. O texto de abertura diz ao agente de código como usar com o TanStack Oracles. Detalhes em `product-laws.md`.
+Generated, never written by hand: `python3 <forja>/scripts/laws_check.py build/laws.py --ids state/ids.json --md build/handoff/LAWS.md --lang <base> --product "<Name>"` (with 0 FAIL). One section per law: the sentence, authority, domain, what to observe, checkpoint, independent model, stories that matter, the defect the law has to catch, the proof and the status. The opening text tells the coding agent how to use it with TanStack Oracles. Details in `product-laws.md`.
 
 ### `CLAUDE.md`
 
 ```markdown
-# <Produto>
+# <Product>
 
-Antes de mexer em UI, leia DESIGN.md, a começar pelo bloco Gosto. Antes de mexer em escopo, leia PRD.md.
-<se o repositório tem taste/<produto>/: Antes de mexer em UI, leia também o canvas em taste/<produto>: os valores do :root, as regras do cabeçalho e as peças do tipo que o trabalho pede.>
+Before touching UI, read DESIGN.md, starting with the Taste block. Before touching scope, read PRD.md.
+<if the repository has taste/<product>/: Before touching UI, also read the canvas in taste/<product>: the values of :root, the rules of the header and the pieces of the kind the work asks for.>
 
 ## Stack
-<web: TanStack Start + React + TS, PostgreSQL + Drizzle, fila no Postgres>
-<ou app: Expo + Expo UI, mesmo backend>
+<web: TanStack Start + React + TS, PostgreSQL + Drizzle, queue in Postgres>
+<or app: Expo + Expo UI, same backend>
 
-## Comandos
+## Commands
 <dev, test, lint, typecheck, e2e>
 
-## Regras
-- Tokens só por papel; nenhum hex solto em componente.
-- Contrato anti-slop do DESIGN.md vale no código: nada de gradiente de lavagem, emoji como ícone, raio fora da escala, palavra de slop ou rótulo novo para uma ação existente.
-- Toda tela com os estados do DESIGN.md.
-- Interface em EN · PT · DE; nenhum texto fixo fora dos arquivos de tradução.
-- Mudou algo compartilhado: liste as telas afetadas antes.
-- Falhe alto: "pronto" só com a verificação abaixo passando.
+## Rules
+- Tokens only by role; no loose hex in a component.
+- The anti-slop contract of DESIGN.md holds in the code: no wash gradient, emoji as an icon, radius off the scale, slop word or new label for an existing action.
+- Every screen with the states of DESIGN.md.
+- Interface in EN · PT · DE; no fixed text outside the translation files.
+- Changed something shared: list the affected screens first.
+- Fail loudly: "done" only with the verification below passing.
 
-## Provar que funciona
-- **Leis do produto** (`LAWS.md`): para cada lei com prova `oracle`, use o TanStack Oracles (`@tanstack/oracles`; skill `oracles-design`, que parte destas leis aprovadas; para código que já existe, `oracles-explore`). Lei `aprovada` não se pergunta de novo; lei `proposta` precisa do ok do dono. Se o código e a lei discordarem, vale a lei até o dono decidir: nunca ajuste o modelo para bater com a produção. "Corrigido" só com um mutante (o defeito original) que o oracle pega.
-- Leis `e2e` e `so-app-real`: viram teste ponta a ponta ou tarefa de verificação no aparelho, listadas no PR.
-- Flows: implemente flow por flow (F1…Fn); cada um está pronto quando o e2e percorre o caminho principal e os ramos.
-- Estados: cada termo citado no DESIGN.md (Optimistic UI, Skeleton screen, Undo…) tem o seu Verify testado (rede lenta, envio duplicado, offline, rejeição do servidor).
-- Polimento, nesta ordem, antes de dizer pronto (skills do Emil Kowalski, `npx skills@latest add emilkowalski/skills`): `break-ui` (pior caso realista) → `fix-layout-shift` (rede lenta, cache frio, 390 e 1440) → `mobile-native` (hover preso, 100dvh, zoom do input, safe area; num aparelho real) → `review-animations` → `emil-design-eng`. No fim de cada sessão, `learn-taste` grava as correções do dono no DESIGN.md.
-- "0 falhas" só vale com a contagem do que foi medido (testes que rodaram, telas, leis): zero testes rodados não é aprovação.
+## Proving it works
+- **Product laws** (`LAWS.md`): for each law with proof `oracle`, use TanStack Oracles (`@tanstack/oracles`; skill `oracles-design`, which starts from these approved laws; for code that already exists, `oracles-explore`). An `approved` law is not asked about again; a `proposed` law needs the owner's ok. If the code and the law disagree, the law holds until the owner decides: never adjust the model to match production. "Fixed" only with a mutant (the original defect) that the oracle catches.
+- `e2e` and `real-app-only` laws: they become an end-to-end test or a verification task on the device, listed in the PR.
+- Flows: implement flow by flow (F1…Fn); each one is done when the e2e walks the main path and the branches.
+- States: each term cited in DESIGN.md (Optimistic UI, Skeleton screen, Undo…) has its Verify tested (slow network, duplicate submission, offline, server rejection).
+- Polish, in this order, before saying done (Emil Kowalski's skills, `npx skills@latest add emilkowalski/skills`): `break-ui` (realistic worst case) → `fix-layout-shift` (slow network, cold cache, 390 and 1440) → `mobile-native` (stuck hover, 100dvh, input zoom, safe area; on a real device) → `review-animations` → `emil-design-eng`. At the end of each session, `learn-taste` records the owner's corrections in DESIGN.md.
+- "0 failures" only counts with the count of what was measured (tests that ran, screens, laws): zero tests run is not a pass.
 
-## Canvas de componentes
+## Component canvas
 - Skill: `component-canvas` (ibelick/skills, MIT) · https://github.com/ibelick/skills/blob/main/skills/component-canvas/SKILL.md
-- Instalar, com o ok do dono: `npx skills add ibelick/skills --skill component-canvas`
-- Pedir: "use a component-canvas para montar o canvas dos componentes de <pasta dos componentes>". Ela cria uma rota (ou página) só para isso, com os componentes reais lado a lado, zoom e pan.
-- Como usar aqui:
-  1. Comece por um grupo e um componente, confirme que a rota abre, e só então acrescente os outros.
-  2. Mostre só as variantes que existem na API pública do componente; compare uma propriedade por vez (mesmo texto, mesmo dado, mesmo tema).
-  3. Dados de teste, sem chamada real; o canvas envolve os componentes e nunca muda o código deles.
-  4. Componente novo ou alterado está pronto quando o canvas mostra todos os estados da matriz do DESIGN.md (repouso, hover, pressionado, foco, desabilitado, carregando, selecionado) e eles batem com o Design System do pacote.
-- Diferença entre o canvas e o Design System é defeito do código, não do design, até o dono decidir o contrário.
+- Install, with the owner's ok: `npx skills add ibelick/skills --skill component-canvas`
+- Ask: "use component-canvas to build the canvas of the components in <components folder>". It creates a route (or page) just for that, with the real components side by side, zoom and pan.
+- How to use it here:
+  1. Start with one group and one component, confirm the route opens, and only then add the others.
+  2. Show only the variants that exist in the public API of the component; compare one property at a time (same text, same data, same theme).
+  3. Test data, with no real call; the canvas wraps the components and never changes their code.
+  4. A new or changed component is done when the canvas shows every state of the matrix in DESIGN.md (rest, hover, pressed, focus, disabled, loading, selected) and they match the Design System of the package.
+- A difference between the canvas and the Design System is a defect of the code, not of the design, until the owner decides otherwise.
 
-## Lentes (right-word)
-- A skill está em `.claude/skills/right-word` (instalada com `instalar.py`). O registro por feature é o `LENSES.md`.
-- Nova feature ou mudança de fluxo: `python3 .claude/skills/right-word/scripts/lentes.py -a <spec>` (mudança: `--before <versão anterior>`). Aplique as decisões padrão sem perguntar; "Em aberto" é decisão do dono, já com o padrão.
-- Mudou uma decisão: atualize o ADR, o `LENSES.md` e a nota do flow; rode os Verify das lentes que continuam.
-- UI no ar: `python3 .claude/skills/right-word/scripts/auditar.py <url> --mobile` antes do polimento do Emil.
+## Lenses (right-word)
+- The skill is in `.claude/skills/right-word` (installed with `install.py`). The record per feature is `LENSES.md`.
+- New feature or change of flow: `python3 .claude/skills/right-word/scripts/lenses.py -a <spec>` (change: `--before <previous version>`). Apply the default decisions without asking; "Open" is the owner's decision, already with the default.
+- Changed a decision: update the ADR, `LENSES.md` and the flow note; run the Verify of the lenses that stay.
+- UI live: `python3 .claude/skills/right-word/scripts/audit.py <url> --mobile` before Emil's polish.
 
-## Verificar o próprio trabalho
-- Teste e2e do fluxo de ativação (do primeiro acesso ao evento de ativação).
-- Screenshot antes e depois em toda mudança de UI.
-- Revisão de interface com o `web-design-guidelines` da Vercel (foco, rótulos, `alt`, `transition: all`, `…`, tabular-nums) antes de dizer pronto.
-- Itens que só um aparelho real confirma (hover preso, teclado, safe area): listar no PR.
+## Verifying your own work
+- e2e test of the activation flow (from first access to the activation event).
+- Screenshot before and after on every UI change.
+- Interface review with Vercel's `web-design-guidelines` (focus, labels, `alt`, `transition: all`, `…`, tabular-nums) before saying done.
+- Items only a real device confirms (stuck hover, keyboard, safe area): list them in the PR.
 
-## Skills recomendadas
-- web: emil-design-eng, fix-layout-shift, break-ui, gridlines, simplificar-design; ui-sdk.dev para comportamentos acessíveis (popup, seleção, foco, typeahead); de ibelick/skills: `fixing-accessibility`, `fixing-motion-performance`, `fixing-metadata` (títulos, canonical, Open Graph e cards da landing) e, se o projeto usa Tailwind, `baseline-ui`
-- gosto e componentes (ibelick/skills): `extract-taste` para o canvas em `taste/<produto>/`; `component-canvas` para o canvas de componentes; `create-canvas` para comparar variações de uma tela lado a lado antes de escolher
-- anti-slop no código: `npx impeccable detect src/` no CI (regras: `npx impeccable detect --list-rules`); em app nativo, os playbooks de controles, estado e desempenho e verificação nativa da `anti-ui-slop` v14 (uizze)
-- produto que já existe: `improve-ui` (ibelick/skills) audita a superfície contra o próprio design e escreve planos de correção sem tocar no código
+## Recommended skills
+- web: emil-design-eng, fix-layout-shift, break-ui, gridlines, simplify-design; ui-sdk.dev for accessible behaviors (popup, selection, focus, typeahead); from ibelick/skills: `fixing-accessibility`, `fixing-motion-performance`, `fixing-metadata` (titles, canonical, Open Graph and cards of the landing) and, if the project uses Tailwind, `baseline-ui`
+- taste and components (ibelick/skills): `extract-taste` for the canvas in `taste/<product>/`; `component-canvas` for the component canvas; `create-canvas` to compare variations of a screen side by side before choosing
+- anti-slop in the code: `npx impeccable detect src/` in CI (rules: `npx impeccable detect --list-rules`); in a native app, the playbooks for controls, state and performance and native verification of `anti-ui-slop` v14 (uizze)
+- a product that already exists: `improve-ui` (ibelick/skills) audits the surface against its own design and writes fix plans without touching the code
 - app: expo/skills, animate-expo, mobile-native, gestures
-- verificação: @tanstack/oracles (leis), create-verification-skill, security-audit-skill
+- verification: @tanstack/oracles (laws), create-verification-skill, security-audit-skill
 ```
 
-Depois de criar o repo do produto, instale a right-word nele: `python3 <zietec-skills>/skills/product/right-word/scripts/instalar.py <repo>`. Ela copia a skill para `.claude/skills/right-word` e mantém (sem duplicar) o bloco de lentes no `CLAUDE.md`. Se o repo ainda não existe, deixe a linha no `CLAUDE.md` como primeiro passo do setup.
+After creating the product repo, install right-word in it: `python3 <zietec-skills>/skills/product/right-word/scripts/install.py <repo>`. It copies the skill to `.claude/skills/right-word` and keeps (without duplicating) the lenses block in `CLAUDE.md`. If the repo does not exist yet, leave the line in `CLAUDE.md` as the first step of the setup.
 
-Ajuste o `CLAUDE.md` à stack escolhida no ARD. Não invente comandos: se o projeto ainda não existe, escreva os comandos padrão da stack e marque `[confirmar no setup]`.
+Adjust `CLAUDE.md` to the stack chosen in the ARD. Do not invent commands: if the project does not exist yet, write the default commands of the stack and mark them `[confirm at setup]`.

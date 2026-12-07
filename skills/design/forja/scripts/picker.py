@@ -10,7 +10,7 @@
   how one chooses.
 - Single: one variant at a time, at full size and with its motion, as before.
 
-A dark glass pill at the bottom switches between the views and between the variants. Keys: M board, 1–9 opens the
+A dark glass pill at the bottom switches between the views and between the variants. Keys: B (or M) board, 1–9 opens the
 variant, R replays the entrance, Esc goes back to the board; on the board, 0 fits everything, + and − zoom, the arrows
 move, [ and ] switch pieces.
 Zoom with ⌘/Ctrl + scroll or pinch; plain scroll or drag move the board.
@@ -253,7 +253,7 @@ function onKey(e) {
   var k = e.key, n = parseInt(k, 10);
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (n >= 1 && n <= V.length) return show(n - 1);
-  if (k === 'm' || k === 'M') return openBoard();
+  if (k === 'b' || k === 'B' || k === 'm' || k === 'M') return openBoard();
   if (view === 'single') {
     if (k === 'r' || k === 'R') show(cur);
     if (k === 'Escape' && V.length > 1) openBoard();
