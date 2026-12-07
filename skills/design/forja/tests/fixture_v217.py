@@ -71,7 +71,7 @@ def extras(out):
   componentDidMount() { setTimeout(() => this.setState({ pronto: true }), 400); }
   renderVals() { const s = this.state || {}; return { carregando: !s.pronto, pronto: !!s.pronto }; }
 }""")
-    grava(os.path.join(out, "salto", "project"), "X-Salto-declarado.dc.html", salto(' data-shift="intencional"'))
+    grava(os.path.join(out, "salto", "project"), "X-Salto-declarado.dc.html", salto(' data-shift="intentional"'))
     grava(os.path.join(out, "salto", "project"), "X-Salto.dc.html", salto(""))
     grava(proj, "X-Alta.dc.html", board("Alta", """<h1 style="margin: 0; font-size: 28px">Landing comprida</h1>""", VAZIA, w=390, h=9000))
     grava(proj, "X-Bastidor.dc.html", board("Bastidor", """<h1 style="margin: 0; font-size: 28px">Planos</h1>

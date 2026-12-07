@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-# Forja · renderizador mínimo de pré-visualização local para .dc.html (holes, sc-for, sc-if) — só para medir e revisar.
-# Uso como módulo: from preview import fill, localize, Browser, natural_height, overflow_report
-# - fill(html, ctx): preenche holes/sc-for/sc-if com o estado padrão (ctx = Component().renderVals() serializado)
-# - localize(html, fonts_dir): troca o <link> do Google Fonts pelo local.css baixado (scripts/fetch_fonts.py)
-#   e remove support.js e o bloco de lógica.
-# - fontes_dir(pasta): confere a pasta de fontes antes de medir (existe, tem local.css, todo arquivo declarado existe)
-#   e devolve o caminho absoluto; fontes_no_navegador(pg, familias): confere com document.fonts se carregaram.
-#   Um gate de layout que mede com a fonte de reserva dá resultado errado sem avisar (v2.17: caminho relativo em
-#   --fonts virava url(file://build/fonts/…), que não carrega). Agora a falta de fonte para o gate, com mensagem.
-# FORJA_FONTS (variável de ambiente) ou o argumento fonts_dir apontam a pasta das fontes (padrão: ./fonts ao lado do build).
+# Forja · minimal local preview renderer for .dc.html (holes, sc-for, sc-if) — only for measuring and reviewing.
+# Use as a module: from preview import fill, localize, Browser, natural_height, overflow_report
+# - fill(html, ctx): fills holes/sc-for/sc-if with the default state (ctx = serialized Component().renderVals())
+# - localize(html, fonts_dir): swaps the Google Fonts <link> for the downloaded local.css (scripts/fetch_fonts.py)
+#   and removes support.js and the logic block.
+# - check_fonts_dir(folder): checks the fonts folder before measuring (it exists, has local.css, every declared file exists)
+#   and returns the absolute path; fonts_in_browser(pg, families): checks with document.fonts whether they loaded.
+#   A layout gate that measures with the fallback font gives a wrong result without saying so (v2.17: a relative path in
+#   --fonts became url(file://build/fonts/…), which does not load). Now a missing font stops the gate, with a message.
+# FORJA_FONTS (environment variable) or the fonts_dir argument point to the fonts folder (default: ./fonts next to the build).
 import re, os, sys, pathlib
 import html as _html
 from playwright.sync_api import sync_playwright
@@ -30,7 +30,7 @@ def lookup(ctx, path):
 
 
 def _match(html, start, tag):
-    """Índice do fechamento correspondente (com aninhamento) de <tag ...> que abre em start."""
+    """Index of the matching close (with nesting) of the <tag ...> that opens at start."""
     depth, pos = 0, start
     op, cl = "<" + tag, "</" + tag + ">"
     while True:
@@ -77,106 +77,106 @@ def fill(html, ctx):
             return ""
         if isinstance(v, bool):
             return "true" if v else "false"
-        # o runtime escapa todo hole: HTML num valor aparece como código na tela; aqui também
+        # the runtime escapes every hole: HTML in a value shows up as code on the screen; here too
         return _html.escape(str(v), quote=True)
     html = re.sub(r"\{\{\s*([^}]+?)\s*\}\}", rep_hole, html)
     html = re.sub(r'\sonClick="[^"]*"', "", html)
     return html
 
 
-_FONTES_OK = {}
-_URL_FONTE = re.compile(r"""url\(\s*['"]?(?!data:|https?:|file:)([^'")]+?\.(?:woff2?|ttf|otf))['"]?\s*\)""")
+_FONTS_OK = {}
+_FONT_URL = re.compile(r"""url\(\s*['"]?(?!data:|https?:|file:)([^'")]+?\.(?:woff2?|ttf|otf))['"]?\s*\)""")
 
 
-def _sem_fonte(msg):
-    """Para o gate: medir com a fonte de reserva dá largura, quebra de linha e altura erradas."""
-    print("FONTES  " + msg)
-    print("FONTES  gate interrompido: o resultado só vale com as fontes do produto carregadas "
-          "(baixe com scripts/fetch_fonts.py ou corrija --fonts / FORJA_FONTS).")
+def _no_font(msg):
+    """Stops the gate: measuring with the fallback font gives wrong width, line breaks and height."""
+    print("FONTS   " + msg)
+    print("FONTS   gate stopped: the result only counts with the product fonts loaded "
+          "(download them with scripts/fetch_fonts.py or fix --fonts / FORJA_FONTS).")
     sys.exit(2)
 
 
-def fontes_dir(fonts_dir):
-    """Caminho absoluto da pasta de fontes, conferida: existe, tem local.css e todo arquivo que o local.css declara."""
+def check_fonts_dir(fonts_dir):
+    """Absolute path of the fonts folder, checked: it exists, has local.css and every file local.css declares."""
     d = os.path.abspath(fonts_dir)
-    if d in _FONTES_OK:
+    if d in _FONTS_OK:
         return d
     if not os.path.isdir(d):
-        _sem_fonte(f"a pasta de fontes não existe: {d} (recebi “{fonts_dir}”, resolvido a partir de {os.getcwd()})")
+        _no_font(f"the fonts folder does not exist: {d} (got “{fonts_dir}”, resolved from {os.getcwd()})")
     css = os.path.join(d, "local.css")
     if not os.path.isfile(css):
-        _sem_fonte(f"a pasta {d} não tem local.css (é a saída do scripts/fetch_fonts.py)")
-    falta = sorted({m for m in _URL_FONTE.findall(open(css, encoding="utf-8").read()) if not os.path.isfile(os.path.join(d, m))})
-    if falta:
-        _sem_fonte(f"{len(falta)} arquivo(s) de fonte declarados em {css} não existem: {', '.join(falta[:5])}")
-    _FONTES_OK[d] = True
+        _no_font(f"the folder {d} has no local.css (it is the output of scripts/fetch_fonts.py)")
+    missing = sorted({m for m in _FONT_URL.findall(open(css, encoding="utf-8").read()) if not os.path.isfile(os.path.join(d, m))})
+    if missing:
+        _no_font(f"{len(missing)} font file(s) declared in {css} do not exist: {', '.join(missing[:5])}")
+    _FONTS_OK[d] = True
     return d
 
 
-def familias_de(fonts_dir):
-    """Famílias que o local.css da pasta declara (as que os gates exigem carregadas quando a prancha usa)."""
-    css = open(os.path.join(fontes_dir(fonts_dir), "local.css"), encoding="utf-8").read()
+def families_of(fonts_dir):
+    """Families declared by local.css in the folder (the ones the gates require loaded when the artboard uses them)."""
+    css = open(os.path.join(check_fonts_dir(fonts_dir), "local.css"), encoding="utf-8").read()
     return sorted({m.strip().strip("'\"") for m in re.findall(r"font-family\s*:\s*([^;}]+)", css)})
 
 
 def localize(html, fonts_dir=None):
-    fonts_dir = fontes_dir(fonts_dir or os.environ.get("FORJA_FONTS") or os.path.join(HERE, "fonts"))
+    fonts_dir = check_fonts_dir(fonts_dir or os.environ.get("FORJA_FONTS") or os.path.join(HERE, "fonts"))
     local = open(os.path.join(fonts_dir, "local.css"), encoding="utf-8").read()
-    # caminho absoluto, como URI: com caminho relativo o navegador lia "build" como nome de máquina e nenhuma fonte carregava
-    local = _URL_FONTE.sub(lambda m: "url(" + pathlib.Path(os.path.join(fonts_dir, m.group(1))).as_uri() + ")", local)
-    estilo = "<style>" + local + "</style>"
+    # absolute path, as a URI: with a relative path the browser read "build" as a host name and no font loaded
+    local = _FONT_URL.sub(lambda m: "url(" + pathlib.Path(os.path.join(fonts_dir, m.group(1))).as_uri() + ")", local)
+    style = "<style>" + local + "</style>"
     link = re.compile(r'<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>')
-    if link.search(html):   # o primeiro <link> vira o estilo local; os outros (preconnect) saem
-        html = link.sub(lambda m: estilo, html, count=1)
+    if link.search(html):   # the first <link> becomes the local style; the others (preconnect) go away
+        html = link.sub(lambda m: style, html, count=1)
         html = link.sub("", html)
-    elif "</head>" in html:   # prancha sem <link>: as faces locais entram do mesmo jeito (só carregam se a prancha usar)
-        html = html.replace("</head>", estilo + "</head>", 1)
+    elif "</head>" in html:   # artboard without a <link>: the local faces go in anyway (they only load if the artboard uses them)
+        html = html.replace("</head>", style + "</head>", 1)
     else:
-        html = estilo + html
+        html = style + html
     html = html.replace('<script src="./support.js"></script>', "")
-    # remove o bloco de lógica (não roda localmente)
+    # remove the logic block (it does not run locally)
     html = re.sub(r'<script type="text/x-dc".*?</script>', "", html, flags=re.S)
     return html
 
 
-FONTES_JS = r"""async (fams) => {
+FONTS_JS = r"""async (fams) => {
   try { await document.fonts.ready; } catch (e) {}
   const norm = s => String(s).replace(/^['"]|['"]$/g, '').trim().toLowerCase();
-  const alvo = new Set(fams.map(norm)); const faces = [...document.fonts].filter(f => alvo.has(norm(f.family)));
+  const target = new Set(fams.map(norm)); const faces = [...document.fonts].filter(f => target.has(norm(f.family)));
   const out = [];
   const err = faces.filter(f => f.status === 'error');
-  if (err.length) out.push('não carregou: ' + [...new Set(err.map(f => norm(f.family) + ' ' + f.weight + (f.style !== 'normal' ? ' ' + f.style : '')))].slice(0, 4).join(', '));
-  // família da pasta que algum texto desenhado usa como primeira opção, sem nenhuma face carregada
-  const usadas = new Set(); const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n, k = 0;
+  if (err.length) out.push('did not load: ' + [...new Set(err.map(f => norm(f.family) + ' ' + f.weight + (f.style !== 'normal' ? ' ' + f.style : '')))].slice(0, 4).join(', '));
+  // a family of the folder that some drawn text uses as its first choice, with no face loaded
+  const used = new Set(); const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n, k = 0;
   while ((n = tw.nextNode()) && k < 6000) { if (!n.textContent.trim()) continue; const p = n.parentElement; if (!p || !p.getClientRects().length) continue; k++;
-    usadas.add(norm(getComputedStyle(p).fontFamily.split(',')[0])); }
-  for (const f of usadas) { if (!alvo.has(f)) continue; const fs = faces.filter(x => norm(x.family) === f);
-    if (!fs.some(x => x.status === 'loaded')) out.push('“' + f + '” é usada na prancha e nenhuma face dela carregou'); }
-  return {declaradas: faces.length, carregadas: faces.filter(f => f.status === 'loaded').length, usadas: [...usadas].filter(f => alvo.has(f)), problemas: out};
+    used.add(norm(getComputedStyle(p).fontFamily.split(',')[0])); }
+  for (const f of used) { if (!target.has(f)) continue; const fs = faces.filter(x => norm(x.family) === f);
+    if (!fs.some(x => x.status === 'loaded')) out.push('“' + f + '” is used on the artboard and none of its faces loaded'); }
+  return {declared: faces.length, loaded: faces.filter(f => f.status === 'loaded').length, used: [...used].filter(f => target.has(f)), problems: out};
 }"""
 
 
-def fontes_no_navegador(pg, familias):
-    """Depois de carregar a prancha: {declaradas, carregadas, usadas, problemas}. `problemas` vazio = as fontes da pasta
-    que a prancha usa estão carregadas."""
-    return pg.evaluate(FONTES_JS, list(familias))
+def fonts_in_browser(pg, families):
+    """After loading the artboard: {declared, loaded, used, problems}. Empty `problems` = the fonts of the folder
+    that the artboard uses are loaded."""
+    return pg.evaluate(FONTS_JS, list(families))
 
 
-def relata_fontes(vistos, fonts_dir):
-    """vistos = {prancha: resultado de fontes_no_navegador}. Diz quantas pranchas usam as fontes da pasta e, com qualquer
-    falha, para o gate: a medida feita com a fonte de reserva não vale."""
-    ruins = {f: r["problemas"] for f, r in vistos.items() if r["problemas"]}
-    usam = sum(1 for r in vistos.values() if r["usadas"])
-    if not ruins:
-        print(f"fontes  {os.path.abspath(fonts_dir)}: carregadas nas {usam} pranchas que as usam (de {len(vistos)})")
+def report_fonts(seen, fonts_dir):
+    """seen = {artboard: result of fonts_in_browser}. Says how many artboards use the fonts of the folder and, on any
+    failure, stops the gate: a measurement made with the fallback font does not count."""
+    bad = {f: r["problems"] for f, r in seen.items() if r["problems"]}
+    using = sum(1 for r in seen.values() if r["used"])
+    if not bad:
+        print(f"fonts   {os.path.abspath(fonts_dir)}: loaded on the {using} artboards that use them (of {len(seen)})")
         return
-    for f, ms in list(ruins.items())[:12]:
-        print("FONTES  " + os.path.basename(f) + ": " + " ; ".join(ms))
-    _sem_fonte(f"{len(ruins)} de {len(vistos)} pranchas renderizaram sem uma fonte declarada em {os.path.abspath(fonts_dir)}")
+    for f, ms in list(bad.items())[:12]:
+        print("FONTS   " + os.path.basename(f) + ": " + " ; ".join(ms))
+    _no_font(f"{len(bad)} of {len(seen)} artboards rendered without a font declared in {os.path.abspath(fonts_dir)}")
 
 
-def aviso_sem_fontes():
-    print("AVISO   sem --fonts nem FORJA_FONTS: medindo com a fonte que o navegador tiver; para o gate valer, passe a pasta do fetch_fonts.py")
+def warn_no_fonts():
+    print("WARNING no --fonts and no FORJA_FONTS: measuring with whatever font the browser has; for the gate to count, pass the fetch_fonts.py folder")
 
 
 class Browser:

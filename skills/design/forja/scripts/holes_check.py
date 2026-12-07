@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-# Forja · holes_check: acha hole {{ a.b }} em posição de texto cujo valor, no bloco de lógica, é HTML (ex.: um <svg>).
-# O runtime escapa todo hole, então esse HTML aparece como código na tela. Ícone por item: renderize os N ícones
-# no template e mostre só o da categoria por classe (class="mi ic-{{ x.c }}" + CSS), ou use sc-if por categoria.
-# Uso: python3 scripts/holes_check.py project/*.dc.html   (sai com código 1 se houver FAIL)
+# Forja · holes_check: finds a hole {{ a.b }} in a text position whose value, in the logic block, is HTML (e.g. an <svg>).
+# The runtime escapes every hole, so that HTML shows up as code on the screen. Icon per item: render the N icons
+# in the template and show only the one of the category by class (class="mi ic-{{ x.c }}" + CSS), or use sc-if per category.
+# Usage: python3 scripts/holes_check.py project/*.dc.html   (exits with code 1 if there is a FAIL)
 import re,sys
 def check(src):
     out=[]
     body=src.split('data-dc-script')[0]
-    # remove atributos para ficar só com holes de texto
+    # strip attributes so only text holes are left
     noattr=re.sub(r'="[^"]*"','=""',body)
     keys=set(m.group(1) for m in re.finditer(r'>[^<]*\{\{\s*[\w$]+\.(\w+)\s*\}\}',noattr))
     keys|=set(m.group(1) for m in re.finditer(r'>[^<]*\{\{\s*(\w+)\s*\}\}',noattr))

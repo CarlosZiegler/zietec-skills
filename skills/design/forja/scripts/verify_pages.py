@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-# Forja · verifica overflow de artboards de tamanho fixo (Doc e Pitch) e tira screenshots (reduced-motion).
-# uso: python3 verify_pages.py <pasta project> "Doc-*" [shots: lista separada por vírgula | all]
-# Doc: main.scrollHeight <= main.clientHeight (área útil 948). Pitch: nada sai do corpo do slide.
-# Marque com data-skip elementos cortados de propósito (ex.: celulares dentro do slide).
-# Rode a partir de build/ (usa preview.localize e build/fonts; screenshots em build/shots).
+# Forja · checks overflow of fixed-size artboards (Doc and Pitch) and takes screenshots (reduced-motion).
+# usage: python3 verify_pages.py <project folder> "Doc-*" [shots: comma-separated list | all]
+# Doc: main.scrollHeight <= main.clientHeight (usable area 948). Pitch: nothing leaves the slide body.
+# Mark with data-skip the elements that are cut on purpose (e.g. phones inside a slide).
+# Run it from build/ (uses preview.localize and build/fonts; screenshots go to build/shots).
 import os, re, sys, glob, json
 from playwright.sync_api import sync_playwright
 

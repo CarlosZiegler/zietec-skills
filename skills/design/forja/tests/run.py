@@ -79,12 +79,12 @@ teste("imagens_check: landing sem imagem com Codex ok", f"echo '{{\"agente\":{{\
 teste("imagens_check: sem Codex, com a escolha do usuário, vira aviso", f"echo '{{\"agente\":{{\"codex\":\"pulado\",\"codex_escolha\":\"pular\"}}}}' > state/pf_no.json && python3 {S}/images_check.py {P} --preflight state/pf_no.json", 0,
       [r"WARN sem-imagem\s+Main\.dc\.html", r"^0 FAIL"])
 teste("slop_check: hífen automático em título", f"python3 {S}/slop_check.py {P} --radii 12,20,28,999", 1, [r"WARN hifen-em-titulo\s+1\s+M-Ruim"])
-teste("checklogic.js (evento falso nos handlers)", f"node {S}/checklogic.js {P}", 1, [r"M-Ruim\.dc\.html erro ao rodar handlers: falha de propósito", r"PROBLEMAS 1$"], [rf"({boas}) "])
+teste("checklogic.js (evento falso nos handlers)", f"node {S}/checklogic.js {P}", 1, [r"M-Ruim\.dc\.html error running the handlers: falha de propósito", r"PROBLEMS 1$"], [rf"({boas}) "])
 teste("holes_check (antigo)", f"python3 {S}/holes_check.py {P}/*.dc.html", 0)
 teste("overlap_check (antigo)", f"python3 {S}/overlap_check.py {P}/Main.dc.html {P}/M-Lista.dc.html", None, [r"FAIL|fail|ok|OK|0"])
 
-teste("bars_check (antigo)", f"python3 {S}/bars_check.py {P} --only 'Main|M-'", 0, [r"falhas: 0"])
-teste("trunc_check (antigo)", f"python3 {S}/trunc_check.py {P} --only 'Main|M-'", 0, [r"com corte: 0"])
+teste("bars_check (antigo)", f"python3 {S}/bars_check.py {P} --only 'Main|M-'", 0, [r"failures: 0"])
+teste("trunc_check (antigo)", f"python3 {S}/trunc_check.py {P} --only 'Main|M-'", 0, [r"clipped: 0"])
 teste("i18n_check (antigo)", f"python3 {S}/i18n_check.py {B}/laws.py", 0, [r"fail: 0"])
 
 # ---------------------------------------------------------------- v2.17
@@ -92,28 +92,28 @@ FP = "fontes/project"
 # fontes: caminho relativo e absoluto dão o mesmo resultado; pasta que não existe, arquivo que falta e arquivo
 # corrompido param o gate com mensagem (código 2) em vez de medir com a fonte de reserva
 if TEM_FONTE:
-    for g, fim in (("bars", r"falhas: 0"), ("trunc", r"com corte: 0")):
-        teste(f"fontes: {g}_check com caminho relativo", f"python3 {S}/{g}_check.py {FP} --fonts fontes/fonts-ok", 0, [r"^fontes  .*fonts-ok: carregadas nas 1 pranchas que as usam", fim])
-        teste(f"fontes: {g}_check com caminho absoluto", f"python3 {S}/{g}_check.py {FP} --fonts {W}/fontes/fonts-ok", 0, [r"^fontes  .*fonts-ok: carregadas nas 1 pranchas que as usam", fim])
-    teste("fontes: overlap_check com FORJA_FONTS relativo", f"FORJA_FONTS=fontes/fonts-ok python3 {S}/overlap_check.py {FP}/F-Fonte.dc.html", 0, [r"carregadas nas 1 pranchas", r"fail: 0"])
-    teste("fontes: shift_check com caminho relativo", f"python3 {S}/shift_check.py {FP} --fonts fontes/fonts-ok --wait 800", 0, [r"carregadas nas 1 pranchas", r"^0 FAIL"])
-    teste("fontes: prints com caminho relativo", f"python3 {S}/prints.py f={FP} --out out/prints-fontes --fonts fontes/fonts-ok", 0, [r"carregadas nas 1 pranchas", r"prints: 1"])
+    for g, fim in (("bars", r"failures: 0"), ("trunc", r"clipped: 0")):
+        teste(f"fontes: {g}_check com caminho relativo", f"python3 {S}/{g}_check.py {FP} --fonts fontes/fonts-ok", 0, [r"^fonts   .*fonts-ok: loaded on the 1 artboards that use them", fim])
+        teste(f"fontes: {g}_check com caminho absoluto", f"python3 {S}/{g}_check.py {FP} --fonts {W}/fontes/fonts-ok", 0, [r"^fonts   .*fonts-ok: loaded on the 1 artboards that use them", fim])
+    teste("fontes: overlap_check com FORJA_FONTS relativo", f"FORJA_FONTS=fontes/fonts-ok python3 {S}/overlap_check.py {FP}/F-Fonte.dc.html", 0, [r"loaded on the 1 artboards", r"fail: 0"])
+    teste("fontes: shift_check com caminho relativo", f"python3 {S}/shift_check.py {FP} --fonts fontes/fonts-ok --wait 800", 0, [r"loaded on the 1 artboards", r"^0 FAIL"])
+    teste("fontes: prints com caminho relativo", f"python3 {S}/prints.py f={FP} --out out/prints-fontes --fonts fontes/fonts-ok", 0, [r"loaded on the 1 artboards", r"prints: 1"])
 else:
     print("pulado fontes: caso bom (nenhuma fonte .ttf no sistema para copiar)")
 for g in ("bars", "trunc"):
-    teste(f"fontes: {g}_check com pasta que não existe", f"python3 {S}/{g}_check.py {FP} --fonts fontes/nao-existe", 2, [r"FONTES  a pasta de fontes não existe: .*/fontes/nao-existe", r"gate interrompido"], [r"pranchas: \d"])
-teste("fontes: overlap_check com pasta que não existe", f"FORJA_FONTS=fontes/nao-existe python3 {S}/overlap_check.py {FP}/F-Fonte.dc.html", 2, [r"FONTES  a pasta de fontes não existe"])
-teste("fontes: shift_check com pasta que não existe", f"python3 {S}/shift_check.py {FP} --fonts fontes/nao-existe", 2, [r"FONTES  a pasta de fontes não existe"])
-teste("fontes: arquivo declarado no local.css não existe", f"python3 {S}/bars_check.py {FP} --fonts fontes/fonts-falta", 2, [r"FONTES  1 arquivo\(s\) de fonte declarados .* não existem: f0\.ttf"])
+    teste(f"fontes: {g}_check com pasta que não existe", f"python3 {S}/{g}_check.py {FP} --fonts fontes/nao-existe", 2, [r"FONTS   the fonts folder does not exist: .*/fontes/nao-existe", r"gate stopped"], [r"artboards: \d"])
+teste("fontes: overlap_check com pasta que não existe", f"FORJA_FONTS=fontes/nao-existe python3 {S}/overlap_check.py {FP}/F-Fonte.dc.html", 2, [r"FONTS   the fonts folder does not exist"])
+teste("fontes: shift_check com pasta que não existe", f"python3 {S}/shift_check.py {FP} --fonts fontes/nao-existe", 2, [r"FONTS   the fonts folder does not exist"])
+teste("fontes: arquivo declarado no local.css não existe", f"python3 {S}/bars_check.py {FP} --fonts fontes/fonts-falta", 2, [r"FONTS   1 font file\(s\) declared in .* do not exist: f0\.ttf"])
 teste("fontes: arquivo corrompido não carrega (document.fonts)", f"python3 {S}/trunc_check.py {FP} --fonts fontes/fonts-ruim", 2,
-      [r"FONTES  F-Fonte\.dc\.html: .*(não carregou: forja teste|nenhuma face dela carregou)", r"1 de 1 pranchas renderizaram sem uma fonte declarada"])
-teste("fontes: sem --fonts o gate avisa e mede", f"python3 {S}/bars_check.py {FP}", 0, [r"AVISO   sem --fonts", r"falhas: 0"])
+      [r"FONTS   F-Fonte\.dc\.html: .*(did not load: forja teste|none of its faces loaded)", r"1 of 1 artboards rendered without a font declared"])
+teste("fontes: sem --fonts o gate avisa e mede", f"python3 {S}/bars_check.py {FP}", 0, [r"WARNING no --fonts", r"failures: 0"])
 # consertos dos gates
 XP = "extras/project"
-teste("trunc_check: texto só para leitor de tela e <details> fechado não são corte", f"python3 {S}/trunc_check.py {XP} --only X-Oculto", 0, [r"pranchas: 1 com corte: 0"])
-teste("trunc_check: o corte de verdade continua pego", f"python3 {S}/trunc_check.py {XP} --only X-Corte", 1, [r"CORTE X-Corte\.dc\.html \| .*Semana 2 de 4"])
-teste("bars_check e overlap_check: <details> fechado não conta", f"python3 {S}/bars_check.py {XP} --only X-Oculto && python3 {S}/overlap_check.py {XP}/X-Oculto.dc.html", 0, [r"falhas: 0", r"fail: 0"])
-teste("shift_check: data-shift=\"intencional\" vale também ao carregar", f"python3 {S}/shift_check.py salto/project --wait 1500", 1,
+teste("trunc_check: texto só para leitor de tela e <details> fechado não são corte", f"python3 {S}/trunc_check.py {XP} --only X-Oculto", 0, [r"artboards: 1 clipped: 0"])
+teste("trunc_check: o corte de verdade continua pego", f"python3 {S}/trunc_check.py {XP} --only X-Corte", 1, [r"CLIPPED X-Corte\.dc\.html \| .*Semana 2 de 4"])
+teste("bars_check e overlap_check: <details> fechado não conta", f"python3 {S}/bars_check.py {XP} --only X-Oculto && python3 {S}/overlap_check.py {XP}/X-Oculto.dc.html", 0, [r"failures: 0", r"fail: 0"])
+teste("shift_check: data-shift=\"intentional\" vale também ao carregar", f"python3 {S}/shift_check.py salto/project --wait 1500", 1,
       [r"FAIL salto-ao-carregar\s+X-Salto\.dc\.html: CLS", r"INFO salto-declarado\s+X-Salto-declarado\.dc\.html", r"^1 FAIL"], [r"FAIL salto-ao-carregar\s+X-Salto-declarado"])
 teste("check_links: prefixo reservado, um idioma declarado e seletor fora da convenção", f"python3 {S}/check_links.py links/project --langs pt,en --screen-base pt", 1,
       [r"na convenção de nomes \(Main, M-, D-, Pitch-, Doc-\) 3 · fora da convenção com seletor 2 · um idioma só \(só links\) 2 · problemas 2",

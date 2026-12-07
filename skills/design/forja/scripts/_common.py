@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
-# Forja · base comum dos gates por prancha: lista os .dc.html, monta a pré-visualização (holes preenchidos e escapados,
-# fontes locais, /_blob/<id> trocado pelo arquivo local quando há --blobs) e roda um JS de medição em cada prancha.
+# Forja · shared base of the per-artboard gates: lists the .dc.html files, builds the preview (holes filled and escaped,
+# local fonts, /_blob/<id> swapped for the local file when --blobs is given) and runs a measuring JS on each artboard.
 import os, re, sys, json, tempfile
 _S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _S)
 import preview as P
 import overlap_check as O
-sys.path.remove(_S); sys.path.append(_S)   # a pasta da skill volta para o fim: o i18n.py daqui (molde) não sombreia o do projeto
+sys.path.remove(_S); sys.path.append(_S)   # the skill folder goes back to the end: the i18n.py here (a template) must not shadow the project's
 
 
 def parse(argv):
-    """Devolve (arquivos, opções). Aceita pastas de projeto ou arquivos .dc.html; --fonts, --blobs, --json, --only <regex>."""
+    """Returns (files, options). Takes project folders or .dc.html files; --fonts, --blobs, --json, --only <regex>."""
     a = list(argv); opt = {"fonts": os.environ.get("FORJA_FONTS"), "blobs": None, "json": None, "only": "."}
     for k in ("fonts", "blobs", "json", "only"):
         if "--" + k in a:
@@ -22,7 +22,7 @@ def parse(argv):
             files.append(x)
     files = [f for f in files if re.search(opt["only"], os.path.basename(f))]
     if opt["fonts"]:
-        opt["fonts"] = P.fontes_dir(opt["fonts"])   # absoluto e conferido antes de abrir o navegador
+        opt["fonts"] = P.check_fonts_dir(opt["fonts"])   # absolute and checked before the browser opens
     return files, opt
 
 
@@ -38,13 +38,13 @@ def html_of(path, opt):
 
 
 def run(files, opt, js, arg=None, scale=1, wait=150):
-    """Roda js em cada prancha; devolve {arquivo: resultado}. Com --fonts, confere no navegador (document.fonts) que as
-    fontes da pasta carregaram; se alguma prancha renderizou com a fonte de reserva, para com a mensagem (nada vale)."""
-    out, sem_fonte = {}, {}
-    tmp = os.path.join(tempfile.gettempdir(), "forja_gate_prev_%d.html" % os.getpid())   # um por processo: gates em paralelo
-    fams = P.familias_de(opt["fonts"]) if opt["fonts"] else None
+    """Runs js on each artboard; returns {file: result}. With --fonts, checks in the browser (document.fonts) that the
+    fonts of the folder loaded; if any artboard rendered with the fallback font, stops with the message (nothing counts)."""
+    out, no_font = {}, {}
+    tmp = os.path.join(tempfile.gettempdir(), "forja_gate_prev_%d.html" % os.getpid())   # one per process: gates run in parallel
+    fams = P.families_of(opt["fonts"]) if opt["fonts"] else None
     if fams is None:
-        P.aviso_sem_fontes()
+        P.warn_no_fonts()
     with P.Browser() as br:
         for f in files:
             w, h = O.size_of(open(f).read())
@@ -52,8 +52,8 @@ def run(files, opt, js, arg=None, scale=1, wait=150):
             pg = ctx.new_page(); open(tmp, "w").write(html_of(f, opt))
             pg.goto("file://" + tmp); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(wait)
             if fams is not None:
-                sem_fonte[f] = P.fontes_no_navegador(pg, fams)
+                no_font[f] = P.fonts_in_browser(pg, fams)
             out[f] = pg.evaluate(js, arg) if arg is not None else pg.evaluate(js); ctx.close()
     if fams is not None:
-        P.relata_fontes(sem_fonte, opt["fonts"])
+        P.report_fonts(no_font, opt["fonts"])
     return out

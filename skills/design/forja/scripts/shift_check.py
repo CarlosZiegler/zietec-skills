@@ -15,7 +15,7 @@ Achados (FAIL, a não ser onde está escrito WARN):
   conteudo-acima-pulou     texto que estava inteiro acima do controle tocado mudou de lugar (> 2 px).
 Movimento pedido pelo usuário (abrir sheet, acordeão abaixo do controle, trocar aba) não conta: o que está dentro
 de camadas (sheet, diálogo, menu, toast, popover) e o que fica abaixo do controle ficam de fora.
-Exceção declarada: data-shift="intencional" no elemento (com o porquê no design_brief.py). Vale para o toque e, desde a
+Exceção declarada: data-shift="intentional" no elemento (com o porquê no design_brief.py). Vale para o toque e, desde a
 v2.17, para o salto ao carregar: um salto em que tudo o que se moveu está dentro de elementos marcados sai da soma e
 aparece como INFO salto-declarado (ex.: tabela longa de coluna estreita, que troca de quebra quando a fonte chega).
 Com --fonts, o gate confere no navegador que as fontes da pasta carregaram; se não, para com a mensagem (v2.17).
@@ -38,7 +38,7 @@ window.__errs = []; window.__shifts = []; window.__nav = null;
 try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) {
   var fs = (e.sources || []).map(function (s) { var n = s.node; return n && n.nodeType !== 1 ? n.parentElement : n; });
   window.__shifts.push({v: e.value, input: e.hadRecentInput, t: Math.round(e.startTime),
-    decl: fs.length > 0 && fs.every(function (n) { return n && n.closest && !!n.closest('[data-shift="intencional"]'); }),
+    decl: fs.length > 0 && fs.every(function (n) { return n && n.closest && !!n.closest('[data-shift="intentional"]'); }),
     src: (e.sources || []).map(function (s) { var n = s.node; if (!n || !n.tagName) return '?';
       return n.tagName.toLowerCase() + (n.className && typeof n.className === 'string' ? '.' + n.className.trim().split(/\s+/).slice(0,2).join('.') : '') + ' "' + (n.textContent || '').trim().slice(0, 24) + '"'; }) }); }); })
   .observe({type: 'layout-shift', buffered: true}); } catch (e) {}
@@ -56,7 +56,7 @@ SETTLE = r"""async (maxMs) => {
 
 SNAP = r"""(arg) => {
   const LAYER = arg.layer, root = document.getElementById('dc-root');
-  const inLayer = (el) => !!el.closest(LAYER) || !!el.closest('[data-shift="intencional"]');
+  const inLayer = (el) => !!el.closest(LAYER) || !!el.closest('[data-shift="intentional"]');
   const pathOf = (el) => { const p = []; for (let e = el; e && e !== root; e = e.parentElement) p.unshift(Array.prototype.indexOf.call(e.parentElement.children, e)); return p.join('/'); };
   const byPath = (p) => { let e = root; for (const i of p.split('/')) { if (!e) return null; e = e.children[+i]; } return e; };
   const vis = (el) => { const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false;
@@ -75,12 +75,12 @@ SNAP = r"""(arg) => {
     const b = n.getBoundingClientRect(); if (b.bottom <= r.top + 0.5) window.__acima.push({n: n, t: t, p: [b.left, b.top]});
   }
   window.__s0 = [window.scrollX, window.scrollY];
-  return {tag: el.tagName, intencional: !!el.closest('[data-shift="intencional"]')};
+  return {tag: el.tagName, intencional: !!el.closest('[data-shift="intentional"]')};
 }"""
 
 AFTER = r"""(arg) => {
   const LAYER = arg.layer;
-  const inLayer = (el) => !!el.closest(LAYER) || !!el.closest('[data-shift="intencional"]');
+  const inLayer = (el) => !!el.closest(LAYER) || !!el.closest('[data-shift="intentional"]');
   const dx = window.scrollX - window.__s0[0], dy = window.scrollY - window.__s0[1];
   const a = window.__alvo, el = a.el; let ctl = null;
   if (el.isConnected) { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
@@ -120,9 +120,9 @@ def main():
         print(f"shift_check · parte {i}/{n}: {len(order)} de {total} pranchas (o gate só vale com as {n} partes rodadas)")
     fams, vistos = None, {}
     if a.fonts:
-        a.fonts = P.fontes_dir(a.fonts); fams = P.familias_de(a.fonts)   # confere a pasta antes de abrir o navegador
+        a.fonts = P.check_fonts_dir(a.fonts); fams = P.families_of(a.fonts)   # confere a pasta antes de abrir o navegador
     else:
-        P.aviso_sem_fontes()
+        P.warn_no_fonts()
     fonts = PR.fonts_css(a.fonts) if a.fonts else ""
     runtime = open(os.path.join(HERE, "forja_runtime.js"), encoding="utf-8").read()
     finds = []
@@ -140,10 +140,10 @@ def main():
             pg = ctx.new_page(); pg.goto("file://" + tmp); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(a.wait)
             sh = pg.evaluate("() => window.__shifts"); errs = pg.evaluate("() => window.__errs")
             if fams is not None:
-                vistos[k] = P.fontes_no_navegador(pg, fams)
+                vistos[k] = P.fonts_in_browser(pg, fams)
             decl = [s for s in sh if not s["input"] and s.get("decl")]
             if decl:
-                finds.append(("INFO", "salto-declarado", k, f"{len(decl)} salto(s) ao carregar dentro de data-shift=\"intencional\" (CLS {round(sum(s['v'] for s in decl), 4)}), fora da soma"))
+                finds.append(("INFO", "salto-declarado", k, f"{len(decl)} salto(s) ao carregar dentro de data-shift=\"intentional\" (CLS {round(sum(s['v'] for s in decl), 4)}), fora da soma"))
             sh = [s for s in sh if not s.get("decl")]
             cls = round(sum(s["v"] for s in sh if not s["input"]), 4)
             if cls >= 0.001:
@@ -186,7 +186,7 @@ def main():
         if f not in uniq:
             uniq.append(f)
     if fams is not None:
-        P.relata_fontes(vistos, a.fonts)
+        P.report_fonts(vistos, a.fonts)
     print(f"shift_check · {len(order)} pranchas")
     for lvl, fid, f, ex in sorted(uniq, key=lambda x: (("FAIL", "WARN", "INFO").index(x[0]), x[1], x[2])):
         print(f"{lvl:4} {fid:26} {f}: {ex}")

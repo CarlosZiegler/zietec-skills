@@ -218,30 +218,30 @@ A Forja não instala nem roda código de fora sem o seu ok. Quase tudo abaixo en
 
 | Script | O que faz |
 |---|---|
-| `bars_check.py` | Barra fixa e corte na dobra (gate nascido num produto real, 323 achados → 0). |
+| `bars_check.py` | Fixed bar and cut at the fold (a gate born in a real product, 323 findings → 0). |
 | `batch.py` | Publicação em lotes pequenos, com registro do que está no ar (v2.17). |
 | `check_links.py` | Checa links, seletor de idioma, <html lang> e sobras de idioma num project/ com vários idiomas. |
-| `checklogic.js` | Testa a lógica de cada tela .dc.html no Node, sem navegador. |
+| `checklogic.js` | Tests the logic of each .dc.html screen in Node, without a browser. |
 | `coherence_check.py` | O que os gates por prancha não veem (v2.17). |
-| `contrast.py` | Contraste WCAG medido por script. |
-| `deck_check.py` | Revisão de um deck do tipo Slides antes de publicar (nascido no deck de um produto real). |
+| `contrast.py` | WCAG contrast measured by script. |
+| `deck_check.py` | Review of a Slides-type deck before publishing (born in the deck of a real product). |
 | `delivery_check.py` | O portão do workflow. |
-| `fetch_fonts.py` | Baixa fontes do Google Fonts para uso local (medição e screenshots no Chromium sem rede). |
+| `fetch_fonts.py` | Downloads fonts from Google Fonts for local use (measuring and screenshots in Chromium with no network). |
 | `forja_runtime.js` | Runtime mínimo de pranchas .dc.html fora do canvas. |
 | `gen_images.py` | Gera as imagens de um pacote Forja com o Codex CLI do usuário (geração de imagem nativa do Codex). |
 | `guide.py` | Gera o Guia da Forja (guide.html e GUIDE.md) a partir de dados, para o modo de explicação. |
-| `holes_check.py` | Acha hole {{ a.b }} em posição de texto cujo valor, no bloco de lógica, é HTML (ex.: um <svg>). |
+| `holes_check.py` | Finds a hole {{ a.b }} in a text position whose value, in the logic block, is HTML (e.g. |
 | `i18n.py` | I18n EN · PT · DE construído no próprio build. |
-| `i18n_check.py` | Acha T(...) avaliado na carga do módulo (constante de topo como REG = [(..., T(...))]). |
+| `i18n_check.py` | Finds T(...) evaluated at module load (a top-level constant such as REG = [(..., T(...))]). |
 | `images_check.py` | As superfícies que pedem imagem têm imagem gerada (references/figures-and-images.md §4). |
 | `laws_check.py` | Valida as leis do produto (build/laws.py) e gera o LAWS.md do handoff. |
 | `options_template.py` | MOLDE das 5 opções de design mostradas em peças reais (SKILL.md 4.2, references/option-pieces.md). |
-| `overlap_check.py` | Acha sobreposição que o overflow não pega (nada sai do artboard, mas algo cobre outra coisa). |
+| `overlap_check.py` | Finds overlap that overflow does not catch (nothing leaves the artboard, but something covers something else). |
 | `parity_check.py` | Nenhuma versão nova perde conteúdo da anterior (regra nascida num produto real: "não quero a cada versão perder conteúdos"). |
 | `picker.py` | Junta N variantes (as 5 opções de design ou as 3 direções) num HTML só, com duas vistas. |
 | `pieces_check.py` | As 5 opções de design são mostradas em peças reais, as mesmas nas 5 (references/option-pieces.md). |
 | `preflight.py` | O que esta máquina tem para rodar a Forja, antes de começar (SKILL.md §0.0). |
-| `preview.py` | Renderizador mínimo de pré-visualização local para .dc.html (holes, sc-for, sc-if) — só para medir e revisar. |
+| `preview.py` | Minimal local preview renderer for .dc.html (holes, sc-for, sc-if) — only for measuring and reviewing. |
 | `prints.py` | Fotografa todas as pranchas (2x, sem margem, estado final com movimento reduzido) e mantém prints/index.json com ids ESTÁVEIS: quem já estava no índice (mesmo canvas/arquivo) mantém o id, mesmo que a |
 | `prototype.py` | Protótipo navegável fiel às telas, num HTML só, e a checagem da navegação. |
 | `shift_check.py` | Saltos de layout, ao carregar e depois de um toque (base: fix-layout-shift, Emil Kowalski, MIT). |
@@ -251,5 +251,5 @@ A Forja não instala nem roda código de fora sem o seu ok. Quase tudo abaixo en
 | `taste_check.py` | O bloco de gosto (Feels / Rules / Swaps / Avoid) de cada opção de design e do DESIGN.md. |
 | `third_party_check.py` | As origens de terceiros que a Forja usa andaram desde a última conferência? |
 | `translation_check.py` | Texto que ficou sem traduzir nas versões EN · PT · DE. |
-| `trunc_check.py` | Texto cortado (gate nascido num produto real, 27 achados → 0: reticências na lista "Depois", chips e carrosséis cortados, código Pix, rótulos Antes/Depois sob o divisor, pílula "Semana 2 de 4" colada no topo). |
-| `verify_pages.py` | Verifica overflow de artboards de tamanho fixo (Doc e Pitch) e tira screenshots (reduced-motion). |
+| `trunc_check.py` | Clipped text (a gate born in a real product, 27 findings → 0: ellipsis in the "Later" list, chips and carousels cut off, a payment code, Before/After labels under the divider, a "Week 2 of 4" pill glued to the top). |
+| `verify_pages.py` | Checks overflow of fixed-size artboards (Doc and Pitch) and takes screenshots (reduced-motion). |

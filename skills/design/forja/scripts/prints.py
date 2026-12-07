@@ -39,9 +39,9 @@ def fluxos(pairs, opt, out, cen, so, antes):
     CN = K.carrega(cen, "cenarios")
     pes = getattr(CN, "PESSOAS", {})
     projs = dict(pairs); tmp = os.path.join(tempfile.gettempdir(), "forja_print_%d.html" % os.getpid())
-    fams = P.familias_de(opt["fonts"]) if opt["fonts"] else None
+    fams = P.families_of(opt["fonts"]) if opt["fonts"] else None
     if fams is None:
-        P.aviso_sem_fontes()
+        P.warn_no_fonts()
     vistos, linhas, total = {}, [], 0
     os.makedirs(out, exist_ok=True)
     from playwright.sync_api import sync_playwright
@@ -71,7 +71,7 @@ def fluxos(pairs, opt, out, cen, so, antes):
                 ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, reduced_motion="reduce"); pg = ctx.new_page()
                 pg.goto("file://" + tmp); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(250)
                 if fams is not None:
-                    vistos[path] = P.fontes_no_navegador(pg, fams)
+                    vistos[path] = P.fonts_in_browser(pg, fams)
                 pg.screenshot(path=os.path.join(d, f"{n:02d}.png"), clip={"x": 0, "y": 0, "width": w, "height": h}); ctx.close()
             quem = fx.get("quem") or (pes.get(fx.get("pessoa"), {}).get("nome", "") if isinstance(pes.get(fx.get("pessoa")), dict) else "") or fx.get("papel") or ""
             open(os.path.join(d, "TASK.md"), "w", encoding="utf-8").write(
@@ -80,7 +80,7 @@ def fluxos(pairs, opt, out, cen, so, antes):
             total += n; print(fid, "·", n, "prints")
         b.close()
     if fams is not None:
-        P.relata_fontes(vistos, opt["fonts"])
+        P.report_fonts(vistos, opt["fonts"])
     open(os.path.join(out, "README.md"), "w", encoding="utf-8").write(
         "# Avaliação às cegas: material\n\nUma pasta por fluxo, com a tarefa (`TASK.md`) e os prints na ordem. Os fluxos, os passos e as tarefas saem de "
         "`build/scenarios.py` (FLUXOS): é a mesma lista que o gate de coerência confere. Quem avalia não viu a construção e recebe só estas pastas; "
@@ -113,7 +113,7 @@ def main():
     used = {e["id"] for e in old.values()}
     index = list({id(e): e for e in old.values() if e.get("canvas") not in {c for c, _ in pairs}}.values())
     tmp = os.path.join(tempfile.gettempdir(), "forja_print_%d.html" % os.getpid())
-    fams = P.familias_de(opt["fonts"]) if opt["fonts"] else None
+    fams = P.families_of(opt["fonts"]) if opt["fonts"] else None
     vistos = {}
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -141,7 +141,7 @@ def main():
                 ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, reduced_motion="reduce"); pg = ctx.new_page()
                 pg.goto("file://" + tmp); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(250)
                 if fams is not None:
-                    vistos[path] = P.fontes_no_navegador(pg, fams)
+                    vistos[path] = P.fonts_in_browser(pg, fams)
                 png = os.path.join(out, cv, f[:-8] + ".png")
                 pg.screenshot(path=png, clip={"x": 0, "y": 0, "width": w, "height": h})
                 longa = None
@@ -157,7 +157,7 @@ def main():
                 print(pid, "←", f)
         b.close()
     if fams is not None:
-        P.relata_fontes(vistos, opt["fonts"])
+        P.report_fonts(vistos, opt["fonts"])
     json.dump(index, open(idx_path, "w"), ensure_ascii=False, indent=1)
     print("prints:", len(index), "· novos:", sum(1 for e in index if e.get("novo")))
 

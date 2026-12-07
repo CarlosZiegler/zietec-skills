@@ -254,13 +254,13 @@ def main():
     # ---------- ocupação de doc e pitch
     if a.render:
         _S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _S)
-        from preview import localize, aviso_sem_fontes
+        from preview import localize, warn_no_fonts
         sys.path.remove(_S); sys.path.append(_S)
         from playwright.sync_api import sync_playwright
         fd = a.fonts or os.path.join(ws, "build", "fonts")
         com_fontes = bool(a.fonts) or os.path.exists(os.path.join(fd, "local.css"))   # --fonts dado e quebrado: o localize para com a mensagem
         if not com_fontes:
-            aviso_sem_fontes()
+            warn_no_fonts()
         alvo = sorted(n for n in files if re.fullmatch(r"(Doc|Pitch)(-[A-Z]{2})?-\d\d\.dc\.html", n))
         ult = {}
         for n in alvo:

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-# Forja · contraste WCAG medido por script.
-# uso: python3 contrast.py <pasta build>     → lê PAIRS de <build>/brand.py
-#      python3 contrast.py "#151412" "#F3F0E8" [ui]
-# Em brand.py, declare PAIRS = [("nome", frente, fundo, "text"|"large"|"ui"), ...].
-# Limites: texto 4,5:1; texto grande (≥ 24 px, ou ≥ 18,66 px bold) e UI 3:1.
+# Forja · WCAG contrast measured by script.
+# usage: python3 contrast.py <build folder>     → reads PAIRS from <build>/brand.py
+#        python3 contrast.py "#151412" "#F3F0E8" [ui]
+# In brand.py, declare PAIRS = [("name", foreground, background, "text"|"large"|"ui"), ...].
+# Limits: text 4.5:1; large text (≥ 24 px, or ≥ 18.66 px bold) and UI 3:1.
 import os, sys, importlib.util
 
 
@@ -26,15 +26,15 @@ def main():
     a = sys.argv[1:]
     if len(a) >= 2 and a[0].startswith('#'):
         kind = a[2] if len(a) > 2 else "text"
-        v = ratio(a[0], a[1]); print(f"{v:.2f}:1", "OK" if v >= limit(kind) else "FALHA"); return
+        v = ratio(a[0], a[1]); print(f"{v:.2f}:1", "OK" if v >= limit(kind) else "FAIL"); return
     build = a[0] if a else "."
     spec = importlib.util.spec_from_file_location("brand", os.path.join(build, "brand.py"))
     brand = importlib.util.module_from_spec(spec); sys.path.insert(0, build); spec.loader.exec_module(brand)
     bad = 0
     for name, fg, bg, kind in brand.PAIRS:
         v = ratio(fg, bg); ok = v >= limit(kind); bad += not ok
-        print(f"{name:32s} {v:5.2f}:1  {kind:5s} {'OK' if ok else 'FALHA'}")
-    print("abaixo do mínimo:", bad)
+        print(f"{name:32s} {v:5.2f}:1  {kind:5s} {'OK' if ok else 'FAIL'}")
+    print("below the minimum:", bad)
     sys.exit(1 if bad else 0)
 
 

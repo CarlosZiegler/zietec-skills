@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-# Forja · i18n_check: acha T(...) avaliado na carga do módulo (constante de topo como REG = [(..., T(...))]).
-# T() lê o idioma corrente quando roda; no topo do módulo ele roda uma vez só, no idioma da importação,
-# e as versões EN/DE saem com o texto em PT. Ponha essas listas dentro de uma função (def reg(): return [...]).
-# Uso: python3 scripts/i18n_check.py build/*.py   (sai com código 1 se achar)
+# Forja · i18n_check: finds T(...) evaluated at module load (a top-level constant such as REG = [(..., T(...))]).
+# T() reads the current language when it runs; at module top level it runs only once, in the language of the import,
+# and the other language versions come out with the base-language text. Put those lists inside a function
+# (def reg(): return [...]).
+# Usage: python3 scripts/i18n_check.py build/*.py   (exits with code 1 if it finds any)
 import ast, sys
 
 
@@ -11,7 +12,7 @@ def frozen(path):
     out = []
     for n in tree.body:
         if isinstance(n, (ast.Assign, ast.AnnAssign)):
-            if isinstance(n.value, ast.Lambda):   # lambda: [...] só roda quando chamada: ok
+            if isinstance(n.value, ast.Lambda):   # lambda: [...] only runs when called: fine
                 continue
             calls = [c for c in ast.walk(n) if isinstance(c, ast.Call) and getattr(c.func, "id", "") == "T"]
             if calls:
@@ -25,6 +26,6 @@ if __name__ == "__main__":
     for f in sys.argv[1:]:
         for ln, name, k in frozen(f):
             bad += 1
-            print(f"FAIL {f}:{ln} {name} tem {k} T() no topo do módulo")
+            print(f"FAIL {f}:{ln} {name} has {k} T() call(s) at module top level")
     print("fail:", bad)
     sys.exit(1 if bad else 0)

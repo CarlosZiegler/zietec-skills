@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
-# Forja · trunc_check: texto cortado (gate nascido num produto real, 27 achados → 0: reticências na lista "Depois", chips e
-# carrosséis cortados, código Pix, rótulos Antes/Depois sob o divisor, pílula "Semana 2 de 4" colada no topo).
-# Acusa, em elementos com overflow hidden/clip, text-overflow: ellipsis ou line-clamp:
-#   largura            texto mais largo que a caixa
-#   altura             texto com reticências/line-clamp que não cabe
-#   sai do recorte     linha de texto que passa da borda do ancestral que recorta (cartão, pílula, nó de fluxo)
-# Ignora a rolagem natural da tela (raiz, <main class="scr">, .scr, .r e a moldura [data-viewport]), o texto só para leitor
-# de tela (.sr, .sr-only ou caixa de até 2 px com recorte: é escondido de propósito, não cortado) e o conteúdo de <details>
-# fechado (v2.17).
-# Reticências por desenho não são desculpa: se o texto real não cabe, a caixa cresce, quebra linha ou o texto encurta.
-# Uso: python3 scripts/trunc_check.py <project|arquivos.dc.html> [--fonts build/fonts] [--blobs blobmap.json] [--only regex]
+# Forja · trunc_check: clipped text (a gate born in a real product, 27 findings → 0: ellipsis in the "Later" list, chips and
+# carousels cut off, a payment code, Before/After labels under the divider, a "Week 2 of 4" pill glued to the top).
+# Reports, on elements with overflow hidden/clip, text-overflow: ellipsis or line-clamp:
+#   width              text wider than its box
+#   height             text with ellipsis/line-clamp that does not fit
+#   outside the clip   a line of text that passes the edge of the clipping ancestor (card, pill, flow node)
+# Ignores the natural scroll of the screen (root, <main class="scr">, .scr, .r and the [data-viewport] frame), text that is
+# only for screen readers (.sr, .sr-only or a box of up to 2 px with clipping: hidden on purpose, not clipped) and the
+# content of a closed <details> (v2.17).
+# Ellipsis by design is no excuse: if the real text does not fit, the box grows, the line wraps or the text gets shorter.
+# Usage: python3 scripts/trunc_check.py <project|files.dc.html> [--fonts build/fonts] [--blobs blobmap.json] [--only regex]
 import os, sys
 _S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _S)
 import _common as C
@@ -19,26 +19,26 @@ JS = r"""() => {
  const root = document.querySelector('x-dc > div'); const out = new Set();
  const skipAnc = e => e === root || e.matches('main.scr, .scr, .r, [data-viewport], x-dc, body, html');
  const clips = e => { const cs = getComputedStyle(e); return /(hidden|clip)/.test(cs.overflowX + cs.overflowY) };
- // escondido de propósito: texto só para leitor de tela e conteúdo de <details> fechado
- const oculto = e => { for (let a = e; a && a !== root; a = a.parentElement) {
+ // hidden on purpose: screen-reader-only text and the content of a closed <details>
+ const hidden = e => { for (let a = e; a && a !== root; a = a.parentElement) {
      if (a.matches('.sr,.sr-only,.visually-hidden')) return true;
      const r = a.getBoundingClientRect(); if (r.width <= 2 && r.height <= 2 && clips(a)) return true;
      const d = a.parentElement; if (d && d.tagName === 'DETAILS' && !d.open && a.tagName !== 'SUMMARY') return true; } return false; };
  for (const e of root.querySelectorAll('*')) {
-   const cs = getComputedStyle(e); if (!e.textContent.trim() || e.closest('[aria-hidden="true"],svg') || oculto(e)) continue;
+   const cs = getComputedStyle(e); if (!e.textContent.trim() || e.closest('[aria-hidden="true"],svg') || hidden(e)) continue;
    const r = e.getBoundingClientRect(); if (!r.width || cs.visibility === 'hidden') continue;
    const ell = cs.textOverflow === 'ellipsis' || cs.webkitLineClamp !== 'none' && cs.webkitLineClamp !== '';
    if ((ell || clips(e)) && !skipAnc(e) && !e.matches('img,video,input')) {
-     if (e.scrollWidth > e.clientWidth + 1 && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) out.add('largura: ' + e.textContent.trim().slice(0, 40));
-     if (ell && e.scrollHeight > e.clientHeight + 1) out.add('altura: ' + e.textContent.trim().slice(0, 40));
+     if (e.scrollWidth > e.clientWidth + 1 && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) out.add('width: ' + e.textContent.trim().slice(0, 40));
+     if (ell && e.scrollHeight > e.clientHeight + 1) out.add('height: ' + e.textContent.trim().slice(0, 40));
    }
  }
  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
- while ((n = w.nextNode())) { const t = n.textContent.trim(); if (!t) continue; const p = n.parentElement; if (!p || p.closest('[aria-hidden="true"],svg') || oculto(p)) continue;
+ while ((n = w.nextNode())) { const t = n.textContent.trim(); if (!t) continue; const p = n.parentElement; if (!p || p.closest('[aria-hidden="true"],svg') || hidden(p)) continue;
    const cs = getComputedStyle(p); if (cs.visibility === 'hidden' || cs.textOverflow === 'ellipsis') continue;
    let a = p; while (a && a !== root && !(clips(a) && !skipAnc(a))) a = a.parentElement; if (!a || a === root) continue;
    const A = a.getBoundingClientRect(); const rg = document.createRange(); rg.selectNodeContents(n);
-   for (const b of rg.getClientRects()) { if (!b.width) continue; if (b.right > A.right + 1.5 || b.left < A.left - 1.5 || b.bottom > A.bottom + 1.5) { out.add('sai do recorte (' + (a.className || a.tagName) + '): ' + t.slice(0, 40)); break; } } }
+   for (const b of rg.getClientRects()) { if (!b.width) continue; if (b.right > A.right + 1.5 || b.left < A.left - 1.5 || b.bottom > A.bottom + 1.5) { out.add('outside the clip (' + (a.className || a.tagName) + '): ' + t.slice(0, 40)); break; } } }
  return [...out];
 }"""
 
@@ -49,10 +49,10 @@ def main():
     bad = 0
     for f, o in res.items():
         if o:
-            bad += 1; print("CORTE", os.path.basename(f), "|", " ; ".join(o[:4]))
-    print("pranchas:", len(files), "com corte:", bad)
+            bad += 1; print("CLIPPED", os.path.basename(f), "|", " ; ".join(o[:4]))
+    print("artboards:", len(files), "clipped:", bad)
     if not files:
-        print("AVISO: nenhuma prancha medida (confira a pasta e o --only)")
+        print("WARNING: no artboard measured (check the folder and --only)")
     sys.exit(1 if bad else 0)
 
 

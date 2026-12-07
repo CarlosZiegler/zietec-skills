@@ -73,7 +73,7 @@ Achado na quarta versão de um produto: o composer do chat cobria a última mens
 - **A barra ocupa espaço no fluxo.** Tab bar, dock, composer e CTA fixo ficam no fim da coluna (flex), e a `<main class="scr">` rola acima deles. A rolagem termina 8 px acima da barra, e a área segura de 34 px fica livre.
 - **Encaixe da dobra no print padrão (390×844).** O último elemento visível termina inteiro, e o resto começa abaixo da dobra. Não deixe título, autor ou rótulo órfão no fim.
 - **Versão longa** separada para telas que rolam (`prints.py` grava em `longas/`).
-- Listas que cortam de propósito (carrossel) levam `data-scroll="intencional"` e `data-fade`.
+- Listas que cortam de propósito (carrossel) levam `data-scroll="intentional"` e `data-fade`.
 - Gates: `python3 scripts/bars_check.py project --fonts build/fonts [--blobs blobmap.json]` e `python3 scripts/trunc_check.py project …`, os dois com 0 falhas em todos os canvases. Esses gates pegam o que `overlap_check.py` não vê. O overlap compara texto com texto. Estes comparam o conteúdo com as barras, com a borda e com o recorte de cada caixa.
 - Remendo de emergência (deck de reunião em 1 h): no print, um degradê do fundo atrás da barra esconde o conteúdo de baixo. Isso só vale para o print. A correção de verdade é no kit.
 

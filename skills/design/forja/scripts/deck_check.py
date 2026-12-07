@@ -1,28 +1,28 @@
 # -*- coding: utf-8 -*-
-# Forja · deck_check: revisão de um deck do tipo Slides antes de publicar (nascido no deck de um produto real).
-# Para cada slide da ordem do deck.json acusa:
-#   fora da área     elemento além da área segura (96 px da borda de baixo e da direita, em 1920×1080)
-#   cover corta      imagem com object-fit: cover cuja proporção (caixa de conteúdo, sem borda) difere > 3 % da imagem:
-#                    corta as laterais ou o topo da tela fotografada. Ajuste a altura da caixa à proporção do print.
-#   cortada          imagem recortada por um ancestral com overflow ≠ visible
-#   sobrepõe         duas imagens que se cruzam (celulares encavalados). Se a sobreposição for de propósito, data-overlays.
-#   saindo do slide  imagem fora de 1920×1080
-# E grava um PNG por slide em --shots para olhar (o gate não substitui olhar cada slide).
-# Uso: python3 scripts/deck_check.py <pasta com project/deck.json> [--blobs blobs.json (id→arquivo local)] [--shots /tmp/deck] [ids...]
+# Forja · deck_check: review of a Slides-type deck before publishing (born in the deck of a real product).
+# For each slide in the order of deck.json it reports:
+#   outside the area   element beyond the safe area (96 px from the bottom and right edges, at 1920×1080)
+#   cover crops        image with object-fit: cover whose ratio (content box, without border) differs > 3 % from the image:
+#                      it crops the sides or the top of the photographed screen. Fit the box height to the print's ratio.
+#   clipped            image cut by an ancestor with overflow ≠ visible
+#   overlaps           two images that cross each other (stacked phones). If the overlap is on purpose, data-overlays.
+#   leaving the slide  image outside 1920×1080
+# It also writes one PNG per slide to --shots to look at (the gate does not replace looking at each slide).
+# Usage: python3 scripts/deck_check.py <folder with project/deck.json> [--blobs blobs.json (id→local file)] [--shots /tmp/deck] [ids...]
 import os, re, sys, json
 
 JS = r"""() => { const out = []; const ims = [...document.querySelectorAll('section img')].map(e => [e, e.getBoundingClientRect()]);
  document.querySelectorAll('section *').forEach(e => { if (e.closest('svg') && e.tagName != 'svg') return; const b = e.getBoundingClientRect();
-   if (b.width && (b.bottom > 1080 - 96 || b.right > 1920 - 96)) out.push('fora da área: ' + e.tagName.toLowerCase() + '.' + (e.className.baseVal ?? e.className) + ' ' + Math.round(b.bottom) + '/' + Math.round(b.right)); });
+   if (b.width && (b.bottom > 1080 - 96 || b.right > 1920 - 96)) out.push('outside the area: ' + e.tagName.toLowerCase() + '.' + (e.className.baseVal ?? e.className) + ' ' + Math.round(b.bottom) + '/' + Math.round(b.right)); });
  for (let i = 0; i < ims.length; i++) { const [e, a] = ims[i]; const cs = getComputedStyle(e); const n = e.alt || e.src.slice(-12);
-   if (a.left < -1 || a.right > 1921 || a.bottom > 1081 || a.top < -1) out.push('saindo do slide: ' + n);
+   if (a.left < -1 || a.right > 1921 || a.bottom > 1081 || a.top < -1) out.push('leaving the slide: ' + n);
    for (let p = e.parentElement; p && p.tagName != 'SECTION'; p = p.parentElement) { if (getComputedStyle(p).overflow != 'visible') { const r = p.getBoundingClientRect();
-     if (a.left < r.left - 1 || a.right > r.right + 1 || a.top < r.top - 1 || a.bottom > r.bottom + 1) { out.push('cortada: ' + n); break; } } }
+     if (a.left < r.left - 1 || a.right > r.right + 1 || a.top < r.top - 1 || a.bottom > r.bottom + 1) { out.push('clipped: ' + n); break; } } }
    if (cs.objectFit == 'cover' && e.naturalWidth) { const bw = parseFloat(cs.borderLeftWidth) * 2, bh = parseFloat(cs.borderTopWidth) * 2;
-     const rn = e.naturalWidth / e.naturalHeight, rb = (a.width - bw) / (a.height - bh); if (Math.abs(rn / rb - 1) > 0.03) out.push('cover corta: ' + n + ' ' + rn.toFixed(2) + ' vs ' + rb.toFixed(2)); }
+     const rn = e.naturalWidth / e.naturalHeight, rb = (a.width - bw) / (a.height - bh); if (Math.abs(rn / rb - 1) > 0.03) out.push('cover crops: ' + n + ' ' + rn.toFixed(2) + ' vs ' + rb.toFixed(2)); }
    for (let j = i + 1; j < ims.length; j++) { const [f, b] = ims[j]; if (e.closest('[data-overlays]') || f.closest('[data-overlays]')) continue;
      const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-     if (ox > 4 && oy > 4) out.push('sobrepõe: ' + n + ' × ' + (f.alt || f.src.slice(-12))); } }
+     if (ox > 4 && oy > 4) out.push('overlaps: ' + n + ' × ' + (f.alt || f.src.slice(-12))); } }
  return [...new Set(out)]; }"""
 
 
@@ -52,7 +52,7 @@ def main():
             if r:
                 bad += 1; print("FAIL", sid); [print("   ", x) for x in r[:6]]
         b.close()
-    print("slides:", len(ids or deck["order"]), "com problema:", bad, "· prints em", shots)
+    print("slides:", len(ids or deck["order"]), "with problems:", bad, "· screenshots in", shots)
     sys.exit(1 if bad else 0)
 
 
