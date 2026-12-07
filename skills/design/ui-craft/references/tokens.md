@@ -1,35 +1,35 @@
-# Tokens: o que o `tokens.py` gera e como ajustar
+# Tokens: what `tokens.py` generates and how to adjust
 
-O gerador escolhe uma vez o que não pode ser escolhido de novo a cada tela. Ele parte de uma cor (a da marca) e devolve um sistema completo e com contraste checado.
+The generator chooses once what cannot be chosen again at every screen. It starts from one color (the brand's) and returns a complete system with contrast checked.
 
-## Cor
+## Color
 
-- **Escalas 50…950 em OKLCH** para a marca e para quatro estados: sucesso (matiz 150), aviso (75), erro (25) e info (245). A luminosidade é fixa por passo (0,975 → 0,255), então dois tons “600” de cores diferentes têm o mesmo peso visual. O croma afina nas pontas e é cortado só o necessário para caber no sRGB.
-- **Giro de matiz nos escuros:** do 600 em diante, a matiz gira até 6° (frios para o violeta, quentes para o vermelho). O tom escuro fica rico, não sujo. Ajuste com `--giro`.
-- **Cinzas tingidos:** a mesma escala de luz, com croma ~0,012 na matiz da marca. Força outra temperatura com `--cinza-matiz` (ex.: 60 para quente, 250 para frio).
-- **Temas:** papéis semânticos (fundo, superficie, superficie-2, borda, texto, texto-2, texto-3, acao, acao-texto, acao-suave, acao-suave-texto, marca-texto, foco) com valores para claro e escuro. Componentes usam papéis, nunca a escala direto (exceto em ilustração).
-- **Checagem:**
-  - texto/fundo e texto/superfície ≥ 7:1;
-  - texto-2 ≥ 4,5:1;
-  - texto-3 ≥ 3:1;
-  - botão ≥ 4,5:1;
-  - marca-texto/fundo ≥ 4,5:1;
-  - 900 sobre 50 de cada escala ≥ 7:1.
+- **Scales 50…950 in OKLCH** for the brand and for four states: success (hue 150), warning (75), danger (25) and info (245). The lightness is fixed per step (0.975 → 0.255), so two "600" tones of different colors have the same visual weight. The chroma tapers at the ends and is cut only as much as needed to fit in sRGB.
+- **Hue shift in the dark tones:** from 600 on, the hue shifts up to 6° (cool ones toward violet, warm ones toward red). The dark tone comes out rich, not dirty. Adjust with `--hue-shift`.
+- **Tinted grays:** the same lightness scale, with chroma ~0.012 in the hue of the brand. Force another temperature with `--gray-hue` (e.g. 60 for warm, 250 for cool).
+- **Themes:** semantic roles (background, surface, surface-2, border, text, text-2, text-3, action, action-text, action-soft, action-soft-text, brand-text, focus) with values for light and dark. Components use roles, never the scale directly (except in illustration).
+- **Check:**
+  - text/background and text/surface ≥ 7:1;
+  - text-2 ≥ 4.5:1;
+  - text-3 ≥ 3:1;
+  - button ≥ 4.5:1;
+  - brand-text/background ≥ 4.5:1;
+  - 900 on 50 of each scale ≥ 7:1.
 
-  Se algo falha, o script sai com 1 e diz qual par.
+  If something fails, the script exits with 1 and says which pair.
 
-## Tipo
+## Type
 
-Tamanhos 12, 14, 16, 18, 20, 24, 30, 36, 48, 60. Use no máximo 6 por tela. A altura de linha cai com o tamanho: 1,6 até 14 px, 1,5 até 18, 1,35 até 24, 1,2 até 36 e 1,1 acima. O tracking também: 0 até 23 px, −0,01 em até 35, −0,02 em até 59 e −0,03 em em display.
+Sizes 12, 14, 16, 18, 20, 24, 30, 36, 48, 60. Use at most 6 per screen. The line height drops with the size: 1.6 up to 14 px, 1.5 up to 18, 1.35 up to 24, 1.2 up to 36 and 1.1 above. So does the tracking: 0 up to 23 px, −0.01em up to 35, −0.02em up to 59 and −0.03em in display.
 
-## Espaço, raio, sombra
+## Spacing, radius, shadow
 
-- **Espaço:** 0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
-- **Raio por personalidade** (sm/md/lg + full): formal 2/4/6, neutra 6/8/12, amigável 12/16/24.
-- **Sombras:** 5 níveis em duas camadas (ambiente + contato), tingidas pela marca, com offset só para baixo. No escuro, viram um contorno claro de 1 px, porque a elevação vem da superfície mais clara.
+- **Spacing:** 0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
+- **Radius by personality** (sm/md/lg + full): formal 2/4/6, neutral 6/8/12, friendly 12/16/24.
+- **Shadows:** 5 levels in two layers (ambient + contact), tinted by the brand, with offset only downward. In dark, they become a light 1 px outline, because the elevation comes from the lighter surface.
 
-## Ajustar sem quebrar
+## Adjusting without breaking
 
-- Mudou um tom no olho? Mude no token e rode a auditoria de novo. Nunca mude no componente.
-- Precisa de mais um tamanho de fonte? Antes, tente peso ou cor (B2). Se mesmo assim precisar, troque um tamanho da escala, não acrescente.
-- Marca muito clara (amarelo, lima)? O botão usa `acao` (600) com texto branco ou escuro conforme o contraste. Confira a linha `acao-texto / acao` na checagem.
+- Changed a tone by eye? Change it in the token and run the audit again. Never change it in the component.
+- Need one more font size? First, try weight or color (B2). If you still need it, swap a size of the scale, do not add one.
+- Very light brand (yellow, lime)? The button uses `action` (600) with white or dark text according to the contrast. Check the row `action-text / action` in the check.

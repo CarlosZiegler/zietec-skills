@@ -1,33 +1,33 @@
-"""Gera os tokens de um produto a partir da cor da marca: nada de valor inventado na hora.
+"""Generates the tokens of a product from the brand color: no value invented on the spot.
 
-Saída: escalas de cor em OKLCH (50…950) para a marca, cinzas com a temperatura da marca
-e cores de estado; escala tipográfica com altura de linha e tracking por tamanho; escala de
-espaço; raios pela personalidade; 5 sombras em duas camadas; tema claro e escuro. Confere
-contraste dos pares que importam e falha se algum não passa.
+Output: color scales in OKLCH (50…950) for the brand, grays with the temperature of the brand
+and state colors; type scale with line height and tracking per size; spacing scale; radii by
+personality; 5 shadows in two layers; light and dark theme. It checks the contrast of the pairs
+that matter and fails if any does not pass.
 
-  python3 scripts/tokens.py --marca "#2563eb"                       # CSS (variáveis) no stdout
-  python3 scripts/tokens.py --marca "#e11d48" --personalidade amigavel --formato tailwind
-  python3 scripts/tokens.py --marca "#0f766e" --formato json > tokens.json
-  python3 scripts/tokens.py --marca "#7c3aed" --html preview.html  # página com as amostras e o contraste
-  python3 scripts/tokens.py --marca "#0f766e" --formato designmd --nome "Vilonio" > DESIGN.md
+  python3 scripts/tokens.py --brand "#2563eb"                       # CSS (variables) on stdout
+  python3 scripts/tokens.py --brand "#e11d48" --personality friendly --format tailwind
+  python3 scripts/tokens.py --brand "#0f766e" --format json > tokens.json
+  python3 scripts/tokens.py --brand "#7c3aed" --html preview.html  # page with the swatches and the contrast
+  python3 scripts/tokens.py --brand "#0f766e" --format designmd --name "Vilonio" > DESIGN.md
 
-Personalidades: formal (raio 2/4), neutra (6/8, padrão), amigavel (12/16).
-Temperatura dos cinzas: segue a matiz da marca; --cinza-matiz força outra (ex.: 60 = quente).
+Personalities: formal (radius 2/4), neutral (6/8, default), friendly (12/16).
+Temperature of the grays: it follows the hue of the brand; --gray-hue forces another (e.g. 60 = warm).
 """
 import argparse, json, math, sys
 
-PASSOS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
-# luminosidade OKLCH por passo: pontas claras usáveis como fundo, 900 como texto
-LUZ = [0.975, 0.94, 0.885, 0.81, 0.715, 0.625, 0.545, 0.47, 0.395, 0.33, 0.255]
-# fator de croma por passo (relativo ao croma da marca): pontas com croma relativo maior que a luz sugere
-CROMA = [0.20, 0.38, 0.62, 0.85, 1.0, 1.0, 0.97, 0.88, 0.76, 0.62, 0.50]
-ESTADOS = {"sucesso": 150, "aviso": 75, "erro": 25, "info": 245}
-ESPACO = [0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128]
-TIPO = [12, 14, 16, 18, 20, 24, 30, 36, 48, 60]
-RAIOS = {"formal": (2, 4, 6), "neutra": (6, 8, 12), "amigavel": (12, 16, 24)}
+STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+# OKLCH lightness per step: light ends usable as background, 900 as text
+LIGHTNESS = [0.975, 0.94, 0.885, 0.81, 0.715, 0.625, 0.545, 0.47, 0.395, 0.33, 0.255]
+# chroma factor per step (relative to the chroma of the brand): ends with more relative chroma than the lightness suggests
+CHROMA = [0.20, 0.38, 0.62, 0.85, 1.0, 1.0, 0.97, 0.88, 0.76, 0.62, 0.50]
+STATES = {"success": 150, "warning": 75, "danger": 25, "info": 245}
+SPACE = [0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+TYPE = [12, 14, 16, 18, 20, 24, 30, 36, 48, 60]
+RADII = {"formal": (2, 4, 6), "neutral": (6, 8, 12), "friendly": (12, 16, 24)}
 
 
-# ── conversões ──────────────────────────────────────────────────────────────
+# ── conversions ──────────────────────────────────────────────────────────────
 def hex_rgb(h):
     h = h.strip().lstrip("#")
     if len(h) == 3:
@@ -71,60 +71,60 @@ def oklch_rgb(L, C, H):
     return tuple(_gam(c) if c >= 0 else -_gam(-c) for c in (r, g, bl))
 
 
-def no_gamut(rgb):
+def in_gamut(rgb):
     return all(-0.0005 <= c <= 1.0005 for c in rgb)
 
 
 def oklch_hex(L, C, H):
-    """Reduz o croma até caber no sRGB (mantém luz e matiz)."""
+    """Reduces the chroma until it fits in sRGB (keeps lightness and hue)."""
     lo, hi = 0.0, C
-    if no_gamut(oklch_rgb(L, C, H)):
+    if in_gamut(oklch_rgb(L, C, H)):
         return rgb_hex(oklch_rgb(L, C, H))
     for _ in range(30):
         mid = (lo + hi) / 2
-        if no_gamut(oklch_rgb(L, mid, H)):
+        if in_gamut(oklch_rgb(L, mid, H)):
             lo = mid
         else:
             hi = mid
     return rgb_hex(oklch_rgb(L, lo, H))
 
 
-def luminancia(hexcor):
-    r, g, b = (_lin(c) for c in hex_rgb(hexcor))
+def luminance(hexcolor):
+    r, g, b = (_lin(c) for c in hex_rgb(hexcolor))
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
-def contraste(a, b):
-    la, lb = sorted((luminancia(a), luminancia(b)), reverse=True)
+def contrast(a, b):
+    la, lb = sorted((luminance(a), luminance(b)), reverse=True)
     return (la + 0.05) / (lb + 0.05)
 
 
-# ── escalas ─────────────────────────────────────────────────────────────────
-def escala(H, Cbase, giro=0.0):
-    """11 tons; o giro leva os escuros para matiz vizinha (mais ricos que só escurecer)."""
+# ── scales ─────────────────────────────────────────────────────────────────
+def scale(H, Cbase, shift=0.0):
+    """11 tones; the shift takes the dark ones to a neighboring hue (richer than just darkening)."""
     out = {}
-    for i, (p, L, k) in enumerate(zip(PASSOS, LUZ, CROMA)):
-        h = H + giro * max(0, (i - 5) / 5)        # só os escuros giram
+    for i, (p, L, k) in enumerate(zip(STEPS, LIGHTNESS, CHROMA)):
+        h = H + shift * max(0, (i - 5) / 5)        # only the dark ones shift
         out[p] = oklch_hex(L, Cbase * k, h % 360)
     return out
 
 
-def cinzas(H, croma=0.012):
-    return {p: oklch_hex(L, croma * (0.6 if p == 50 else 1.2 if p == 950 else 1), H) for p, L in zip(PASSOS, LUZ)}
+def grays(H, chroma=0.012):
+    return {p: oklch_hex(L, chroma * (0.6 if p == 50 else 1.2 if p == 950 else 1), H) for p, L in zip(STEPS, LIGHTNESS)}
 
 
-def tipo():
+def type_scale():
     out = {}
-    for px in TIPO:
+    for px in TYPE:
         lh = 1.6 if px <= 14 else 1.5 if px <= 18 else 1.35 if px <= 24 else 1.2 if px <= 36 else 1.1
         tr = 0 if px < 24 else -0.01 if px < 36 else -0.02 if px < 60 else -0.03
         out[px] = {"size": f"{px / 16:g}rem", "line": lh, "tracking": f"{tr}em"}
     return out
 
 
-def sombras(H):
-    tinta = oklch_rgb(0.25, 0.03, H)
-    rgb = " ".join(str(round(max(0, min(1, c)) * 255)) for c in tinta)
+def shadows(H):
+    ink = oklch_rgb(0.25, 0.03, H)
+    rgb = " ".join(str(round(max(0, min(1, c)) * 255)) for c in ink)
     c = lambda a: f"rgb({rgb} / {a})"
     return {
         1: f"0 1px 2px {c(0.06)}, 0 1px 3px {c(0.10)}",
@@ -135,155 +135,155 @@ def sombras(H):
     }
 
 
-def montar(marca, personalidade="neutra", cinza_matiz=None, giro=None):
-    L, C, H = rgb_oklch(hex_rgb(marca))
+def build(brand, personality="neutral", gray_hue=None, shift=None):
+    L, C, H = rgb_oklch(hex_rgb(brand))
     C = max(C, 0.04)
-    if giro is None:
-        # escuros vão para a matiz vizinha mais "profunda": azul-violeta para frios, vermelho para quentes
-        giro = -6 if 30 < H < 200 else 6
+    if shift is None:
+        # dark tones go to the "deeper" neighboring hue: blue-violet for cool ones, red for warm ones
+        shift = -6 if 30 < H < 200 else 6
     t = {
-        "marca": marca,
-        "cor": {"primaria": escala(H, C, giro), "cinza": cinzas(cinza_matiz if cinza_matiz is not None else H)},
-        "espaco": ESPACO, "tipo": tipo(), "sombra": sombras(H),
-        "raio": dict(zip(("sm", "md", "lg"), RAIOS[personalidade]), full=9999),
+        "brand": brand,
+        "color": {"primary": scale(H, C, shift), "gray": grays(gray_hue if gray_hue is not None else H)},
+        "space": SPACE, "type": type_scale(), "shadow": shadows(H),
+        "radius": dict(zip(("sm", "md", "lg"), RADII[personality]), full=9999),
     }
-    for nome, hue in ESTADOS.items():
-        t["cor"][nome] = escala(hue, 0.16 if nome != "aviso" else 0.15, 0)
-    g, p = t["cor"]["cinza"], t["cor"]["primaria"]
-    t["tema"] = {
-        "claro": {"fundo": g[50], "superficie": "#ffffff", "superficie-2": g[100], "borda": g[200],
-                  "texto": g[900], "texto-2": g[600], "texto-3": g[500], "acao": p[600], "acao-texto": "#ffffff",
-                  "acao-suave": p[100], "acao-suave-texto": p[800], "marca-texto": p[700], "foco": p[500]},
-        "escuro": {"fundo": oklch_hex(0.17, 0.012, H), "superficie": oklch_hex(0.215, 0.013, H),
-                   "superficie-2": oklch_hex(0.26, 0.014, H), "borda": oklch_hex(0.32, 0.015, H),
-                   "texto": oklch_hex(0.94, 0.008, H), "texto-2": oklch_hex(0.78, 0.012, H),
-                   "texto-3": oklch_hex(0.66, 0.014, H), "acao": p[400], "acao-texto": g[950],
-                   "acao-suave": oklch_hex(0.27, C * 0.35, H), "acao-suave-texto": p[200], "marca-texto": p[300], "foco": p[400]},
+    for name, hue in STATES.items():
+        t["color"][name] = scale(hue, 0.16 if name != "warning" else 0.15, 0)
+    g, p = t["color"]["gray"], t["color"]["primary"]
+    t["theme"] = {
+        "light": {"background": g[50], "surface": "#ffffff", "surface-2": g[100], "border": g[200],
+                  "text": g[900], "text-2": g[600], "text-3": g[500], "action": p[600], "action-text": "#ffffff",
+                  "action-soft": p[100], "action-soft-text": p[800], "brand-text": p[700], "focus": p[500]},
+        "dark": {"background": oklch_hex(0.17, 0.012, H), "surface": oklch_hex(0.215, 0.013, H),
+                   "surface-2": oklch_hex(0.26, 0.014, H), "border": oklch_hex(0.32, 0.015, H),
+                   "text": oklch_hex(0.94, 0.008, H), "text-2": oklch_hex(0.78, 0.012, H),
+                   "text-3": oklch_hex(0.66, 0.014, H), "action": p[400], "action-text": g[950],
+                   "action-soft": oklch_hex(0.27, C * 0.35, H), "action-soft-text": p[200], "brand-text": p[300], "focus": p[400]},
     }
-    t["checagens"] = checar(t)
+    t["checks"] = check(t)
     return t
 
 
-PARES = [("texto", "fundo", 7.0), ("texto", "superficie", 7.0), ("texto-2", "superficie", 4.5),
-         ("texto-3", "superficie", 3.0), ("acao-texto", "acao", 4.5), ("acao-suave-texto", "acao-suave", 4.5),
-         ("marca-texto", "fundo", 4.5)]
+PAIRS = [("text", "background", 7.0), ("text", "surface", 7.0), ("text-2", "surface", 4.5),
+         ("text-3", "surface", 3.0), ("action-text", "action", 4.5), ("action-soft-text", "action-soft", 4.5),
+         ("brand-text", "background", 4.5)]
 
 
-def checar(t):
+def check(t):
     out = []
-    for tema, cores in t["tema"].items():
-        for fg, bg, minimo in PARES:
-            r = contraste(cores[fg], cores[bg])
-            out.append({"tema": tema, "par": f"{fg} / {bg}", "contraste": round(r, 2), "minimo": minimo, "ok": r >= minimo})
-    for nome, esc in t["cor"].items():
-        r = contraste(esc[900], esc[50])
-        out.append({"tema": "escala", "par": f"{nome} 900 / 50", "contraste": round(r, 2), "minimo": 7.0, "ok": r >= 7.0})
+    for theme, colors in t["theme"].items():
+        for fg, bg, minimum in PAIRS:
+            r = contrast(colors[fg], colors[bg])
+            out.append({"theme": theme, "pair": f"{fg} / {bg}", "contrast": round(r, 2), "minimum": minimum, "ok": r >= minimum})
+    for name, sc in t["color"].items():
+        r = contrast(sc[900], sc[50])
+        out.append({"theme": "scale", "pair": f"{name} 900 / 50", "contrast": round(r, 2), "minimum": 7.0, "ok": r >= 7.0})
     return out
 
 
-# ── saídas ──────────────────────────────────────────────────────────────────
+# ── outputs ──────────────────────────────────────────────────────────────────
 def css(t):
     L = [":root {"]
-    for nome, esc in t["cor"].items():
-        L += [f"  --{nome}-{p}: {v};" for p, v in esc.items()]
-    L += [f"  --espaco-{i}: {v}px;" for i, v in enumerate(t["espaco"])]
-    for px, d in t["tipo"].items():
-        L += [f"  --texto-{px}: {d['size']}; --texto-{px}-linha: {d['line']}; --texto-{px}-tracking: {d['tracking']};"]
-    L += [f"  --raio-{k}: {v}px;" for k, v in t["raio"].items()]
-    L += [f"  --sombra-{k}: {v};" for k, v in t["sombra"].items()]
-    L += [f"  --{k}: {v};" for k, v in t["tema"]["claro"].items()]
+    for name, sc in t["color"].items():
+        L += [f"  --{name}-{p}: {v};" for p, v in sc.items()]
+    L += [f"  --space-{i}: {v}px;" for i, v in enumerate(t["space"])]
+    for px, d in t["type"].items():
+        L += [f"  --text-{px}: {d['size']}; --text-{px}-line: {d['line']}; --text-{px}-tracking: {d['tracking']};"]
+    L += [f"  --radius-{k}: {v}px;" for k, v in t["radius"].items()]
+    L += [f"  --shadow-{k}: {v};" for k, v in t["shadow"].items()]
+    L += [f"  --{k}: {v};" for k, v in t["theme"]["light"].items()]
     L += ["}", "", ':root[data-theme="dark"], .dark {']
-    L += [f"  --{k}: {v};" for k, v in t["tema"]["escuro"].items()]
-    L += ["  --sombra-1: 0 0 0 1px rgb(255 255 255 / 0.06); --sombra-2: 0 0 0 1px rgb(255 255 255 / 0.08);", "}"]
+    L += [f"  --{k}: {v};" for k, v in t["theme"]["dark"].items()]
+    L += ["  --shadow-1: 0 0 0 1px rgb(255 255 255 / 0.06); --shadow-2: 0 0 0 1px rgb(255 255 255 / 0.08);", "}"]
     return "\n".join(L) + "\n"
 
 
 def tailwind(t):
     L = ["@theme {"]
-    for nome, esc in t["cor"].items():
-        L += [f"  --color-{nome}-{p}: {v};" for p, v in esc.items()]
-    L += [f"  --text-{px}: {d['size']}; --text-{px}--line-height: {d['line']}; --text-{px}--letter-spacing: {d['tracking']};" for px, d in t["tipo"].items()]
-    L += [f"  --radius-{k}: {v}px;" for k, v in t["raio"].items() if k != "full"]
-    L += [f"  --shadow-{k}: {v};" for k, v in t["sombra"].items()]
-    L += ["  --spacing: 4px; /* use só 1,2,3,4,6,8,12,16,24,32 */", "}"]
+    for name, sc in t["color"].items():
+        L += [f"  --color-{name}-{p}: {v};" for p, v in sc.items()]
+    L += [f"  --text-{px}: {d['size']}; --text-{px}--line-height: {d['line']}; --text-{px}--letter-spacing: {d['tracking']};" for px, d in t["type"].items()]
+    L += [f"  --radius-{k}: {v}px;" for k, v in t["radius"].items() if k != "full"]
+    L += [f"  --shadow-{k}: {v};" for k, v in t["shadow"].items()]
+    L += ["  --spacing: 4px; /* use only 1,2,3,4,6,8,12,16,24,32 */", "}"]
     return "\n".join(L) + "\n"
 
 
-def designmd(t, nome="Produto"):
-    """DESIGN.md no formato aberto para agentes: front matter YAML com os tokens + seções em ordem fixa."""
-    c, cl, es = t["cor"], t["tema"]["claro"], t["tema"]["escuro"]
-    y = ["---", 'version: "alpha"', f"name: {nome}", "description: Tokens gerados pela ui-craft a partir da cor da marca.", "colors:"]
-    y += [f"  primary: \"{c['primaria'][600]}\"", f"  on-primary: \"{cl['acao-texto']}\"",
-          f"  primary-soft: \"{c['primaria'][100]}\"", f"  background: \"{cl['fundo']}\"", f"  surface: \"{cl['superficie']}\"",
-          f"  surface-2: \"{cl['superficie-2']}\"", f"  border: \"{cl['borda']}\"", f"  text: \"{cl['texto']}\"",
-          f"  text-muted: \"{cl['texto-2']}\"", f"  success: \"{c['sucesso'][600]}\"", f"  warning: \"{c['aviso'][500]}\"",
-          f"  danger: \"{c['erro'][600]}\"", f"  dark-background: \"{es['fundo']}\"", f"  dark-surface: \"{es['superficie']}\"",
-          f"  dark-text: \"{es['texto']}\""]
+def designmd(t, name="Product"):
+    """DESIGN.md in the open format for agents: YAML front matter with the tokens + sections in a fixed order."""
+    c, cl, es = t["color"], t["theme"]["light"], t["theme"]["dark"]
+    y = ["---", 'version: "alpha"', f"name: {name}", "description: Tokens generated by ui-craft from the brand color.", "colors:"]
+    y += [f"  primary: \"{c['primary'][600]}\"", f"  on-primary: \"{cl['action-text']}\"",
+          f"  primary-soft: \"{c['primary'][100]}\"", f"  background: \"{cl['background']}\"", f"  surface: \"{cl['surface']}\"",
+          f"  surface-2: \"{cl['surface-2']}\"", f"  border: \"{cl['border']}\"", f"  text: \"{cl['text']}\"",
+          f"  text-muted: \"{cl['text-2']}\"", f"  success: \"{c['success'][600]}\"", f"  warning: \"{c['warning'][500]}\"",
+          f"  danger: \"{c['danger'][600]}\"", f"  dark-background: \"{es['background']}\"", f"  dark-surface: \"{es['surface']}\"",
+          f"  dark-text: \"{es['text']}\""]
     y.append("typography:")
-    papeis = {"display": 48, "h1": 36, "h2": 24, "h3": 20, "body": 16, "small": 14, "caption": 12}
-    for papel, px in papeis.items():
-        d = t["tipo"][px]
-        y += [f"  {papel}:", f"    fontSize: {px}px", f"    lineHeight: {d['line']}", f"    letterSpacing: {d['tracking']}",
-              f"    fontWeight: {700 if papel in ('display', 'h1') else 600 if papel in ('h2', 'h3') else 400}"]
+    roles = {"display": 48, "h1": 36, "h2": 24, "h3": 20, "body": 16, "small": 14, "caption": 12}
+    for role, px in roles.items():
+        d = t["type"][px]
+        y += [f"  {role}:", f"    fontSize: {px}px", f"    lineHeight: {d['line']}", f"    letterSpacing: {d['tracking']}",
+              f"    fontWeight: {700 if role in ('display', 'h1') else 600 if role in ('h2', 'h3') else 400}"]
     y.append("rounded:")
-    y += [f"  {k}: {v}px" for k, v in t["raio"].items()]
+    y += [f"  {k}: {v}px" for k, v in t["radius"].items()]
     y.append("spacing:")
-    y += [f"  s{v}: {v}px" for v in t["espaco"] if v]
+    y += [f"  s{v}: {v}px" for v in t["space"] if v]
     y += ["components:", "  button-primary:", "    background: \"{colors.primary}\"", "    color: \"{colors.on-primary}\"",
           "    rounded: \"{rounded.md}\"", "    height: 40px", "    paddingX: 16px", "---", ""]
-    md = [f"# {nome}", "",
-          "## Overview", "", "[Personalidade em uma frase: para quem, que sensação. Ex.: calmo e confiável para quem cuida de dinheiro.]", "",
-          "## Colors", "", f"Uma cor de ação ({c['primaria'][600]}) e cinzas com a mesma temperatura. Escalas completas 50–950 no CSS gerado pela ui-craft. Contraste checado: texto/fundo ≥ 7:1, texto secundário ≥ 4,5:1.", "",
-          "## Typography", "", "Uma família sans para a interface, 400 e 600 no texto, 700 só em títulos. No máximo 6 tamanhos por tela; largura de linha 45–75 caracteres.", "",
-          "## Layout", "", "Espaço só da escala 4/8/12/16/24/32/48/64/96/128. Entre seções, pelo menos 2× o espaço interno dos cards. Formulários até 560 px.", "",
-          "## Elevation & Depth", "", "Cinco níveis de sombra em duas camadas, tingidas pela marca; no escuro, elevação por superfície mais clara.", "",
-          "## Shapes", "", f"Raio-base {t['raio']['md']} px; raio interno = externo − padding.", "",
-          "## Components", "", "Um botão primário por área de ação; secundário em contorno ou tom suave; terciário só texto. Alvos de toque ≥ 44 px.", "",
-          "## Do's and Don'ts", "", "- Faça: hierarquia em cinza antes da cor; estados vazio, erro e carregando desenhados.",
-          "- Não faça: gradiente roxo genérico, cinza puro, borda e sombra juntas, emoji como ícone, texto cinza sobre fundo colorido.", ""]
+    md = [f"# {name}", "",
+          "## Overview", "", "[Personality in one sentence: for whom, what feeling. E.g. calm and trustworthy for people who look after money.]", "",
+          "## Colors", "", f"One action color ({c['primary'][600]}) and grays with the same temperature. Full 50–950 scales in the CSS generated by ui-craft. Contrast checked: text/background ≥ 7:1, secondary text ≥ 4.5:1.", "",
+          "## Typography", "", "One sans family for the interface, 400 and 600 in text, 700 only in titles. At most 6 sizes per screen; line width 45–75 characters.", "",
+          "## Layout", "", "Spacing only from the scale 4/8/12/16/24/32/48/64/96/128. Between sections, at least 2× the inner space of the cards. Forms up to 560 px.", "",
+          "## Elevation & Depth", "", "Five levels of shadow in two layers, tinted by the brand; in dark, elevation by a lighter surface.", "",
+          "## Shapes", "", f"Base radius {t['radius']['md']} px; inner radius = outer − padding.", "",
+          "## Components", "", "One primary button per action area; secondary in outline or soft tone; tertiary text only. Touch targets ≥ 44 px.", "",
+          "## Do's and Don'ts", "", "- Do: hierarchy in gray before color; empty, error and loading states drawn.",
+          "- Don't: generic purple gradient, pure gray, border and shadow together, emoji as an icon, gray text on a colored background.", ""]
     return "\n".join(y + md)
 
 
 def html(t):
-    def sw(esc):
-        return "".join(f'<div class="sw" style="background:{v};color:{"#fff" if luminancia(v) < 0.35 else "#111"}"><b>{p}</b><span>{v}</span></div>' for p, v in esc.items())
-    linhas = "".join(f'<section><h3>{n}</h3><div class="row">{sw(e)}</div></section>' for n, e in t["cor"].items())
-    chk = "".join(f'<tr><td>{c["tema"]}</td><td>{c["par"]}</td><td class="n">{c["contraste"]}</td><td class="n">{c["minimo"]}</td><td>{"ok" if c["ok"] else "FALHA"}</td></tr>' for c in t["checagens"])
-    tipos = "".join(f'<p style="font-size:{d["size"]};line-height:{d["line"]};letter-spacing:{d["tracking"]};margin:0 0 8px">{px}px · Aa Bb Cc 0123</p>' for px, d in t["tipo"].items())
-    sombras_ = "".join(f'<div class="sh" style="box-shadow:{v}">nível {k}</div>' for k, v in t["sombra"].items())
-    return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokens {t['marca']}</title>
-<style>body{{font:16px/1.5 Inter,system-ui,sans-serif;margin:0;padding:32px;background:{t['tema']['claro']['fundo']};color:{t['tema']['claro']['texto']}}}
-h1{{font-size:30px;margin:0 0 24px}}h3{{font-size:14px;margin:24px 0 8px;color:{t['tema']['claro']['texto-2']}}}
+    def sw(sc):
+        return "".join(f'<div class="sw" style="background:{v};color:{"#fff" if luminance(v) < 0.35 else "#111"}"><b>{p}</b><span>{v}</span></div>' for p, v in sc.items())
+    rows = "".join(f'<section><h3>{n}</h3><div class="row">{sw(e)}</div></section>' for n, e in t["color"].items())
+    chk = "".join(f'<tr><td>{c["theme"]}</td><td>{c["pair"]}</td><td class="n">{c["contrast"]}</td><td class="n">{c["minimum"]}</td><td>{"ok" if c["ok"] else "FAIL"}</td></tr>' for c in t["checks"])
+    types = "".join(f'<p style="font-size:{d["size"]};line-height:{d["line"]};letter-spacing:{d["tracking"]};margin:0 0 8px">{px}px · Aa Bb Cc 0123</p>' for px, d in t["type"].items())
+    shadows_ = "".join(f'<div class="sh" style="box-shadow:{v}">level {k}</div>' for k, v in t["shadow"].items())
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokens {t['brand']}</title>
+<style>body{{font:16px/1.5 Inter,system-ui,sans-serif;margin:0;padding:32px;background:{t['theme']['light']['background']};color:{t['theme']['light']['text']}}}
+h1{{font-size:30px;margin:0 0 24px}}h3{{font-size:14px;margin:24px 0 8px;color:{t['theme']['light']['text-2']}}}
 .row{{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}}.sw{{border-radius:8px;padding:8px;font-size:12px;min-height:64px;display:flex;flex-direction:column;justify-content:space-between}}
-.sw span{{font-family:ui-monospace,monospace;font-size:11px}}table{{border-collapse:collapse;margin-top:24px;font-size:14px}}td{{padding:6px 12px;border-bottom:1px solid {t['tema']['claro']['borda']}}}.n{{text-align:right;font-variant-numeric:tabular-nums}}
-.shs{{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px}}.sh{{background:#fff;border-radius:{t['raio']['md']}px;padding:24px 32px;font-size:14px}}</style></head>
-<body><h1>Tokens · {t['marca']}</h1>{linhas}<h3>Tipografia</h3>{tipos}<h3>Sombras</h3><div class="shs">{sombras_}</div>
-<h3>Contraste</h3><table><tr><td>tema</td><td>par</td><td class="n">contraste</td><td class="n">mínimo</td><td></td></tr>{chk}</table></body></html>"""
+.sw span{{font-family:ui-monospace,monospace;font-size:11px}}table{{border-collapse:collapse;margin-top:24px;font-size:14px}}td{{padding:6px 12px;border-bottom:1px solid {t['theme']['light']['border']}}}.n{{text-align:right;font-variant-numeric:tabular-nums}}
+.shs{{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px}}.sh{{background:#fff;border-radius:{t['radius']['md']}px;padding:24px 32px;font-size:14px}}</style></head>
+<body><h1>Tokens · {t['brand']}</h1>{rows}<h3>Typography</h3>{types}<h3>Shadows</h3><div class="shs">{shadows_}</div>
+<h3>Contrast</h3><table><tr><td>theme</td><td>pair</td><td class="n">contrast</td><td class="n">minimum</td><td></td></tr>{chk}</table></body></html>"""
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--marca", required=True, help="cor da marca em hex")
-    ap.add_argument("--personalidade", choices=list(RAIOS), default="neutra")
-    ap.add_argument("--cinza-matiz", type=float, default=None, help="matiz OKLCH dos cinzas (padrão: a da marca)")
-    ap.add_argument("--giro", type=float, default=None, help="graus de giro de matiz nos tons escuros")
-    ap.add_argument("--formato", choices=["css", "tailwind", "json", "designmd"], default="css")
-    ap.add_argument("--nome", default="Produto", help="nome do produto (para o DESIGN.md)")
-    ap.add_argument("--html", help="grava uma página de amostras e contraste")
+    ap.add_argument("--brand", required=True, help="brand color in hex")
+    ap.add_argument("--personality", choices=list(RADII), default="neutral")
+    ap.add_argument("--gray-hue", type=float, default=None, help="OKLCH hue of the grays (default: that of the brand)")
+    ap.add_argument("--hue-shift", type=float, default=None, help="degrees of hue shift in the dark tones")
+    ap.add_argument("--format", choices=["css", "tailwind", "json", "designmd"], default="css")
+    ap.add_argument("--name", default="Product", help="name of the product (for DESIGN.md)")
+    ap.add_argument("--html", help="writes a page of swatches and contrast")
     a = ap.parse_args()
     try:
-        hex_rgb(a.marca)
+        hex_rgb(a.brand)
     except ValueError:
-        ap.error("cor inválida; use hex, ex.: #2563eb")
-    t = montar(a.marca, a.personalidade, a.cinza_matiz, a.giro)
+        ap.error("invalid color; use hex, e.g. #2563eb")
+    t = build(a.brand, a.personality, a.gray_hue, a.hue_shift)
     if a.html:
         open(a.html, "w", encoding="utf-8").write(html(t))
     print({"css": css, "tailwind": tailwind, "json": lambda x: json.dumps(x, indent=1, ensure_ascii=False),
-           "designmd": lambda x: designmd(x, a.nome)}[a.formato](t))
-    falhas = [c for c in t["checagens"] if not c["ok"]]
-    for c in falhas:
-        print(f"FALHA contraste {c['tema']} {c['par']}: {c['contraste']} < {c['minimo']}", file=sys.stderr)
-    sys.exit(1 if falhas else 0)
+           "designmd": lambda x: designmd(x, a.name)}[a.format](t))
+    failures = [c for c in t["checks"] if not c["ok"]]
+    for c in failures:
+        print(f"FAIL contrast {c['theme']} {c['pair']}: {c['contrast']} < {c['minimum']}", file=sys.stderr)
+    sys.exit(1 if failures else 0)
 
 
 if __name__ == "__main__":

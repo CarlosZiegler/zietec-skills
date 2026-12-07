@@ -2,8 +2,8 @@
    O "depois" usa os tokens de: tokens.py --marca "#0f766e" --personalidade amigavel (raios 12/16/24).
    Linguagem visual de app de banco atual: números grandes com centavos menores, pílulas com brilho sutil,
    ícones em squircle, logos de estabelecimento, gráfico no saldo, superfícies com contorno de 1 px.
-   Uso: BANCO_CSS (estilos, escopo .bk) e BANCO (lista {id, mud, a, d}). */
-var BANCO_CSS = `
+   Uso: BANK_CSS (estilos, escopo .bk) e BANK (lista {id, mud, a, d}). */
+var BANK_CSS = `
 .bk{--f:#f2f8f7;--s:#fff;--s2:#e3eeec;--b:#d1dcda;--t:#1b2524;--t2:#697271;--t3:#808a89;--a:#278077;--a7:#186860;--as:#d4f3ee;--ast:#0d5249;--mt:#186860;--ok:#00873c;--oks:#cff7d6;--er:#b9423f;--er50:#fff4f3;--er9:#5e1a19;
  --line:rgb(15 38 36/.07);--sh1:0 0 0 1px rgb(15 38 36/.05),0 1px 2px rgb(15 38 36/.05),0 6px 16px -4px rgb(15 38 36/.08);--sh3:0 0 0 1px rgb(15 38 36/.05),0 4px 8px rgb(15 38 36/.05),0 16px 32px -8px rgb(15 38 36/.16);--r:16px;
  font:14px/1.5 Inter,system-ui,sans-serif;font-feature-settings:"cv11","ss01";background:linear-gradient(180deg,#f7fbfa,#eef5f3);color:var(--t);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative;text-align:left;letter-spacing:-.005em;box-shadow:inset 0 0 0 1px rgb(15 38 36/.05)}
@@ -76,7 +76,7 @@ function _saldo(semExtra) { return '<div><div class="lb">Saldo disponível</div>
 function _i(n) { return '<span class="ic">' + _ic[n] + '</span>'; }
 function _tab(on) { return '<div class="tabbar">' + [['casa', 'Início'], ['pix', 'Pix'], ['cartao', 'Cartão'], ['user', 'Perfil']].map(function (x, k) { return '<span class="' + (k === on ? 'on' : '') + '">' + _ic[x[0]] + x[1] + '</span>'; }).join('') + '</div>'; }
 
-var BANCO = [
+var BANK = [
 /* ── A. Antes de desenhar ───────────────────────────────────────────── */
 {id:'A1', mud:'A primeira tela feita resolve a tarefa (transferir), não a casca com menu e área vazia.',
  a:'<div style="display:flex;gap:8px;height:196px"><div style="width:64px;background:#e3eeec;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px"><i style="height:10px;background:#b9c4c2;border-radius:3px;display:block"></i><i style="height:10px;background:#b9c4c2;border-radius:3px;display:block"></i><i style="height:10px;background:#b9c4c2;border-radius:3px;display:block"></i></div><div style="flex:1;border:2px dashed #b9c4c2;border-radius:8px;display:grid;place-items:center;color:#9ba6a4;font-size:13px">conteúdo aqui</div></div>',
@@ -286,4 +286,4 @@ var BANCO = [
  a:'<div style="background:#091110;margin:-16px;padding:16px;flex:1;display:flex;flex-direction:column;gap:8px;color:#e6edec"><div class="nm">Fatura de março</div><div style="font-size:13px;color:#697271">Fecha em 5 de abril · R$ 1.240,00</div><div style="font-size:13px;color:#545d5c">Pagamento mínimo R$ 186,00</div></div>',
  d:'<div class="dark"><div style="background:#131b1a;border-radius:20px;padding:16px;box-shadow:0 0 0 1px rgb(255 255 255/.06);display:flex;flex-direction:column;gap:6px"><div style="font-weight:600">Fatura de março</div><div style="font-size:13px;color:#afbab8">Fecha em 5 de abril · R$ 1.240,00</div><div style="font-size:13px;color:#afbab8">Pagamento mínimo R$ 186,00</div></div></div>'}
 ];
-if (typeof module !== 'undefined') module.exports = { BANCO: BANCO, BANCO_CSS: BANCO_CSS };
+if (typeof module !== 'undefined') module.exports = { BANK: BANK, BANK_CSS: BANK_CSS };

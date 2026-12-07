@@ -268,8 +268,8 @@ document.getElementById('copy').addEventListener('click',async()=>{if(!T)return;
 render();
 
 /* regras + exemplos do banco */
-document.head.insertAdjacentHTML('beforeend','<style>'+BANCO_CSS+'</style>');
-const EX=Object.fromEntries(BANCO.map(x=>[x.id,x]));
+document.head.insertAdjacentHTML('beforeend','<style>'+BANK_CSS+'</style>');
+const EX=Object.fromEntries(BANK.map(x=>[x.id,x]));
 let bl='todos',q='',so=false;
 const blks=document.getElementById('blks');
 blks.innerHTML=[['todos','Todos']].concat(D.blocos.filter(b=>b[0]!=='K')).map(([k,n])=>`<button class="chip" data-b="${k}" aria-pressed="${k==='todos'}">${k==='todos'?n:e(k+' · '+n)}</button>`).join('');
