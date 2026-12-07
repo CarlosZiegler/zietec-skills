@@ -1,111 +1,111 @@
-# Fontes e legado: ler tudo antes, não perder nada depois (v2.16)
+# Sources and legacy: read everything before, lose nothing after (since v2.16)
 
-Detalhe da seção 0.0 do `SKILL.md` (passo 0). Vale em **todo** pacote; pesa mais quando o produto já tem história.
+Detail of section 0.0 of `SKILL.md` (step 0). It holds in **every** package; it weighs more when the product already has a history.
 
-Nasceu num produto real (2026-12-05), que tinha 40 artifacts em cinco gerações (duas com um nome, três com outro, e um CRM), 2 conversas, 6 PDFs, 10 áudios e um site. O build partiu de um resumo. Ficaram sem ler 5 áudios, 4 PDFs e o site novo; features que tinham canvas inteiro (loja, embaixadora, cursos, app do dono) viraram uma prancha ou sumiram. Todos os gates por prancha davam 0 FAIL. O dono resumiu: "sempre que cria uma nova versão algo se perde, uma tela boa, uma foto legal, um flow".
+It was born in a real product (2026-12-05), which had 40 artifacts in five generations (two under one name, three under another, and a CRM), 2 conversations, 6 PDFs, 10 audio files and a site. The build started from a summary. 5 audio files, 4 PDFs and the new site were left unread; features that had a whole canvas (store, ambassador, courses, owner's app) became one artboard or disappeared. Every per-artboard gate gave 0 FAIL. The owner summed it up: "every time a new version is created something gets lost, a good screen, a nice photo, a flow".
 
-## 1. Produto novo ou produto com história
+## 1. New product or product with a history
 
-Antes de qualquer coisa, procure o cliente e o produto **por todos os nomes** (o caso de origem teve quatro) em três lugares: artifacts (`list` com o nome), conversas anteriores e memória. Achou qualquer artifact, build ou conversa: é **produto com história**, mesmo que o pedido diga "refazer", "criar o novo X" ou traga um nome novo. Nome novo não zera o passado.
+Before anything else, look for the client and the product **under every name** (the origin case had four) in three places: artifacts (`list` with the name), earlier conversations and memory. Found any artifact, build or conversation: it is a **product with a history**, even if the request says "redo", "create the new X" or brings a new name. A new name does not reset the past.
 
-Produto com história liga três obrigações, que não dependem de o usuário dizer "versão":
+A product with a history triggers three obligations, which do not depend on the user saying "version":
 
-1. o inventário de fontes (§2) vai para o usuário **antes** da pesquisa e do build, e o build só começa com o "ok" dele;
-2. o legado é inventariado e cada prancha antiga ganha destino (§3, mesma regra de `versions-and-parity.md` §3);
-3. o mapa de features (§4) é a lista de escopo. Tela nenhuma é desenhada fora dele.
+1. the inventory of sources (§2) goes to the user **before** the research and the build, and the build only starts with their "ok";
+2. the legacy is inventoried and each old artboard gets a destination (§3, the same rule as `versions-and-parity.md` §3);
+3. the feature map (§4) is the scope list. No screen is drawn outside it.
 
-## 2. Inventário de fontes (`state/sources.json`)
+## 2. Inventory of sources (`state/sources.json`)
 
-Uma linha por fonte. Fonte é tudo de onde sai requisito, decisão, preço, texto ou imagem:
+One row per source. A source is everything a requirement, decision, price, text or image comes from:
 
-| tipo | o que entra | como ler |
+| kind | what goes in | how to read it |
 |---|---|---|
-| `arquivo` | cada arquivo enviado em qualquer rodada (PDF, áudio, txt, planilha, json) | texto extraído ou transcrição num arquivo de `contexto/fontes/` |
-| `conversa` | cada conversa anterior sobre o produto | busca por tema, com as decisões do usuário copiadas (quem disse o quê) |
-| `artifact` | cada artifact do produto, de todas as gerações | `list_files` gravado em `state/legacy/<slug>.json`; docs e decks lidos |
-| `site` | cada página do site do cliente e dos concorrentes | buscada **nesta rodada**, com a data; preço e prazo mudam |
-| `memoria` | arquivos de memória do produto | lidos |
+| `file` | each file sent in any round (PDF, audio, txt, spreadsheet, json) | extracted text or transcript in a file of `context/sources/` |
+| `conversation` | each earlier conversation about the product | search by topic, with the user's decisions copied (who said what) |
+| `artifact` | each artifact of the product, of every generation | `list_files` written to `state/legacy/<slug>.json`; docs and decks read |
+| `site` | each page of the client's site and of the competitors | fetched **in this round**, with the date; price and deadline change |
+| `memory` | memory files of the product | read |
 
 ```json
-{"produto": "Acme Platform", "nomes": ["Acme Squad", "Acme Club", "Acme Club CRM"],
- "confirmado_pelo_usuario": "2026-12-05",
- "fontes": [
-  {"id": "f07", "tipo": "arquivo", "titulo": "Manual técnico do app (16 págs)", "caminho": "/mnt/user-data/uploads/d15da3de-…pdf",
-   "sha": "ab12…", "status": "lida", "prova": "contexto/fontes/manual-tecnico.txt", "itens": 18},
-  {"id": "f21", "tipo": "artifact", "titulo": "Acme Club · V5 · App da cliente", "slug": "b8e20d49-…", "tipo_artifact": "Design",
-   "status": "lida", "prova": "state/legacy/b8e20d49-….json", "itens": 96},
-  {"id": "f30", "tipo": "site", "titulo": "acme.example/loja", "status": "lida", "prova": "contexto/fontes/site.md",
-   "buscado_em": "2026-12-05", "itens": 9},
-  {"id": "f02", "tipo": "arquivo", "titulo": "Projeto Transversal (cópia)", "status": "duplicata", "de": "f01"}
+{"product": "Acme Platform", "names": ["Acme Squad", "Acme Club", "Acme Club CRM"],
+ "confirmed_by_user": "2026-12-05",
+ "sources": [
+  {"id": "f07", "kind": "file", "title": "Technical manual of the app (16 pages)", "path": "/mnt/user-data/uploads/d15da3de-…pdf",
+   "sha": "ab12…", "status": "read", "proof": "context/sources/technical-manual.txt", "items": 18},
+  {"id": "f21", "kind": "artifact", "title": "Acme Club · V5 · Customer app", "slug": "b8e20d49-…", "artifact_type": "Design",
+   "status": "read", "proof": "state/legacy/b8e20d49-….json", "items": 96},
+  {"id": "f30", "kind": "site", "title": "acme.example/store", "status": "read", "proof": "context/sources/site.md",
+   "fetched_at": "2026-12-05", "items": 9},
+  {"id": "f02", "kind": "file", "title": "Cross-cutting project (copy)", "status": "duplicate", "of": "f01"}
  ]}
 ```
 
-Regras:
+Rules:
 
-- **`lida` tem prova.** O campo `prova` aponta para o arquivo de extração (não para o original) e `itens` diz quantos requisitos, telas, regras ou preços saíram dali. Fonte sem extração não foi lida.
-- **Resumo não substitui a fonte.** Um arquivo de contexto consolidado é uma fonte a mais (`resumo_de: [ids]`), nunca o lugar das originais. O caso de origem foi construído sobre um `CONTEXTO.md` de 9 KB.
-- **`nao_lida` é falha.** Ou lê, ou marca `fora` com a frase do usuário em `decisao`.
-- **Arquivo repetido** (mesmo hash) entra como `duplicata` apontando para o primeiro.
-- **Mostre a lista e espere.** Com história, mande ao usuário a lista agrupada (arquivos, conversas, artifacts por geração, site) com o status de cada item e o que ainda não foi lido, e **pare**. O build começa quando ele confirmar; grave a data em `confirmado_pelo_usuario`. Sem ninguém para responder, o build não começa: prepare tudo e deixe a pergunta.
-- **Contradições entre fontes** vão para `state/conflicts.md` com as duas versões e a origem de cada uma, e viram pergunta. A fonte mais nova **do cliente** ganha por padrão (o site hoje diz 3 dias úteis; a pesquisa de novembro dizia 8), mas pedido do usuário mais novo que tudo ganha de todas ("centralizar na plataforma" derruba as telas que ainda mandam para o WhatsApp).
+- **`read` has proof.** The `proof` field points to the extraction file (not to the original) and `items` says how many requirements, screens, rules or prices came out of it. A source without an extraction was not read.
+- **A summary does not replace the source.** A consolidated context file is one more source (`summary_of: [ids]`), never the place of the originals. The origin case was built on a 9 KB `CONTEXT.md`.
+- **`unread` is a failure.** Either read it, or mark it `out` with the user's sentence in `decision`.
+- **A repeated file** (same hash) goes in as `duplicate` pointing to the first one.
+- **Show the list and wait.** With a history, send the user the grouped list (files, conversations, artifacts by generation, site) with the status of each item and what has not been read yet, and **stop**. The build starts when they confirm; record the date in `confirmed_by_user`. With nobody to answer, the build does not start: prepare everything and leave the question.
+- **Contradictions between sources** go to `state/conflicts.md` with the two versions and the origin of each one, and become a question. The newest source **from the client** wins by default (the site today says 3 business days; the November research said 8), but a request of the user newer than everything beats them all ("centralize on the platform" knocks down the screens that still send people to WhatsApp).
 
-Gate antes do build: `python3 scripts/sources_check.py --state state --sources-only --uploads <pasta dos envios>` com 0 FAIL.
+Gate before the build: `python3 scripts/sources_check.py --state state --sources-only --uploads <uploads folder>` with 0 FAIL.
 
-## 3. Legado: cada prancha antiga tem destino
+## 3. Legacy: each old artboard has a destination
 
-Para cada artifact do tipo Design do inventário, grave `state/legacy/<slug>.json` com `{"pranchas": [{"arquivo": "A-Loja-01", "titulo": "Loja · vitrine", "pagina": "Club"}]}` (saída do `list_files` mais o título do `canvas.json`). Depois preencha `state/parity.json` com o destino de cada uma, nos status de `versions-and-parity.md` §3. `descontinuada` exige o motivo **do usuário ou do cliente**, com a fonte; "simplificamos" não é motivo.
+For each artifact of the Design type in the inventory, write `state/legacy/<slug>.json` with `{"artboards": [{"file": "A-Store-01", "title": "Store · showcase", "page": "Club"}]}` (output of `list_files` plus the title from `canvas.json`). Then fill in `state/parity.json` with the destination of each one, in the statuses of `versions-and-parity.md` §3. `discontinued` requires the reason **from the user or from the client**, with the source; "we simplified" is not a reason.
 
-Antes de desenhar, **olhe** as pranchas antigas das features que continuam (renderize ou abra): o que estava bom entra como ponto de partida, não é redesenhado do zero pior.
+Before drawing, **look at** the old artboards of the features that continue (render or open them): what was good comes in as the starting point, it is not redrawn worse from zero.
 
-Ler o legado sem gastar o contexto:
+Reading the legacy without spending the context:
 
-- **Uma pasta por artifact.** Baixe as pranchas de cada artifact para uma pasta própria (a pasta de downloads da sessão mistura tudo) e renderize de lá.
-- **Não liste os arquivos de um canvas grande** para saber o que ele tem: o índice já está em `state/legacy/`. Para o inventário, bastam o `canvas.json` e as páginas de mapa.
-- **`variante_de`**: no inventário, marque a prancha que é a mesma tela em outro tema, idioma ou cor de plano (`"variante_de": "A-Loja-01"`). Quem vai olhar o legado sabe o que pode pular; a paridade continua cobrando o destino de todas.
-- **Documento longo** (doc de outra ferramenta): leia aba por aba, nó por nó, gravando em disco, na etapa que usa o documento.
-- **Página montada no navegador**: quando a leitura normal devolve só título e descrição, leia os textos no pacote que a própria página serve ou abra no navegador; não é bloqueio do site.
+- **One folder per artifact.** Download the artboards of each artifact to a folder of its own (the session's downloads folder mixes everything) and render from there.
+- **Do not list the files of a large canvas** to find out what it has: the index is already in `state/legacy/`. For the inventory, `canvas.json` and the map pages are enough.
+- **`variant_of`**: in the inventory, mark the artboard that is the same screen in another theme, language or plan color (`"variant_of": "A-Store-01"`). Whoever looks at the legacy knows what can be skipped; the parity still requires the destination of all of them.
+- **Long document** (a doc from another tool): read it tab by tab, node by node, writing to disk, in the stage that uses the document.
+- **Page assembled in the browser**: when the normal read returns only title and description, read the texts in the bundle the page itself serves or open it in the browser; it is not the site blocking.
 
-## 4. Mapa de features (`state/features.json`)
+## 4. Feature map (`state/features.json`)
 
-Toda feature pedida em qualquer fonte ou já desenhada em qualquer geração:
+Every feature requested in any source or already drawn in any generation:
 
 ```json
 {"features": [
- {"id": "FT-031", "nome": "Loja de parceiros com carrinho", "origem": ["f21#Club", "f05"], "superficie": "app",
-  "status": "v1", "telas": ["A-52", "A-64", "A-65"], "flows": ["F16"], "pranchas_antes": 14, "motivo_reducao": ""},
- {"id": "FT-044", "nome": "App do dono", "origem": ["f24"], "superficie": "app-admin", "status": "fase 2",
-  "motivo": "Carlos, 04/12: fora do v1"}
+ {"id": "FT-031", "name": "Partner store with cart", "source": ["f21#Club", "f05"], "surface": "app",
+  "status": "v1", "screens": ["A-52", "A-64", "A-65"], "flows": ["F16"], "artboards_before": 14, "reduction_reason": ""},
+ {"id": "FT-044", "name": "Owner's app", "source": ["f24"], "surface": "app-admin", "status": "phase 2",
+  "reason": "Carlos, Dec 4: out of v1"}
 ]}
 ```
 
-- `origem` cita o id da fonte (e a página ou o trecho). Feature sem origem não entra; origem sem feature é fonte que não foi lida de verdade.
-- `v1` exige tela existente **e** flow. `fase 2` e `descontinuada` exigem `motivo` com a fonte.
-- **Encolheu**: feature que tinha 6 ou mais pranchas e ficou com menos de um terço precisa de `motivo_reducao`. Uma prancha "Club" não cobre loja, cursos, comunidade e embaixadora.
-- O mapa vira página do canvas Produto ("Mapa de features") e o resumo por status vai para a entrega.
+- `source` cites the id of the source (and the page or the passage). A feature without a source does not go in; a source without a feature is a source that was not really read.
+- `v1` requires an existing screen **and** a flow. `phase 2` and `discontinued` require a `reason` with the source.
+- **It shrank**: a feature that had 6 or more artboards and was left with less than a third needs a `reduction_reason`. One "Club" artboard does not cover store, courses, community and ambassador.
+- The map becomes a page of the Product canvas ("Feature map") and the summary by status goes to the delivery.
 
-## 5. Guardados: o que o usuário elogiou não some (`state/keepers.json`)
+## 5. Keepers: what the user praised does not disappear (`state/keepers.json`)
 
-Quando o usuário elogia ou aprova algo específico ("gostei do design", "essa tela ficou boa", "essa foto"), registre **na hora**: `{"id": "g03", "arquivo": "build/images/fundador.webp", "sha": "…", "frase": "ele é imagem do produto", "data": "2026-12-05"}`. Um guardado só sai ou muda com `substituido_por` e `ok_do_usuario`. Rodada nova começa lendo os guardados.
+When the user praises or approves something specific ("I liked the design", "this screen turned out well", "this photo"), record it **right then**: `{"id": "g03", "file": "build/images/founder.webp", "sha": "…", "quote": "he is the image of the product", "date": "2026-12-05"}`. A keeper only leaves or changes with `replaced_by` and `user_ok`. A new round starts by reading the keepers.
 
-### 5b. Ficou de fora: o que saiu de propósito continua registrado (`state/left-out.json`)
+### 5b. Left out: what left on purpose stays on record (`state/left-out.json`)
 
-É outro arquivo porque é outro sentido. O guardado **tem de continuar no pacote**; o que ficou de fora **saiu por decisão** (seção que não coube, tela adiada para outro canvas, conteúdo sem fonte) e tem de continuar **registrado**, para aparecer na entrega e voltar na próxima rodada: `{"itens": [{"id": "x04", "o_que": "Segundo depoimento na landing do celular", "motivo": "a prancha passava do limite de altura", "origem": "M-Landing", "para_onde": "página Depoimentos"}]}`. Cada item diz `o_que`, `motivo` e `origem`. Guardar um corte em `keepers.json` faz o gate acusar `guardado-sumiu` em tudo o que foi cortado.
+It is another file because it is another meaning. The keeper **has to stay in the package**; what was left out **left by decision** (a section that did not fit, a screen postponed to another canvas, content without a source) and has to stay **on record**, to show up at delivery and come back in the next round: `{"items": [{"id": "x04", "what": "Second testimonial on the phone landing", "reason": "the artboard went past the height limit", "source": "M-Landing", "moved_to": "Testimonials page"}]}`. Each item says `what`, `reason` and `source`. Keeping a cut in `keepers.json` makes the gate report `keeper-gone` on everything that was cut.
 
-## 6. Onde o build mora
+## 6. Where the build lives
 
-O workspace da sessão some. No fim de cada rodada, guarde `build/`, `state/`, `contexto/` e `project/` num lugar que dure: o repositório dos produtos ou uma pasta do usuário (peça a pasta no pré-voo). A entrega diz onde ficou (`state/delivery.json`: `guardado_em`).
+The session's workspace disappears. At the end of each round, keep `build/`, `state/`, `context/` and `project/` in a place that lasts: the products repository or a folder of the user's (ask for the folder in the preflight). The delivery says where it ended up (`state/delivery.json`: `saved_at`).
 
-Ao trocar de workspace (rodada nova, sessão nova), `state/`, `contexto/` e os arquivos de `prova` **viajam juntos**: a `prova` de uma fonte é um caminho relativo ao workspace, e uma fonte lida numa rodada vira `fonte-sem-prova` na seguinte se a extração ficou para trás.
+When changing workspace (new round, new session), `state/`, `context/` and the `proof` files **travel together**: the `proof` of a source is a path relative to the workspace, and a source read in one round becomes `source-without-proof` in the next if the extraction was left behind.
 
-## 7. Pacote grande: um canvas por superfície
+## 7. Large package: one canvas per surface
 
-Passou de **150 pranchas**, divida: App, Plataforma (painel), Site e checkout, e Produto (doc, flows, pitch, mapa de features, paridade), mais o Design System e um índice com todos os links. Um canvas de 400 pranchas fica lento, difícil de revisar e esconde o que falta. Os títulos seguem `<Produto> · <superfície>` e os flows que cruzam superfícies moram no canvas Produto, com link para as telas.
+Past **150 artboards**, split: App, Platform (panel), Site and checkout, and Product (doc, flows, pitch, feature map, parity), plus the Design System and an index with all the links. A canvas of 400 artboards gets slow, hard to review and hides what is missing. The titles follow `<Product> · <surface>` and the flows that cross surfaces live on the Product canvas, with a link to the screens.
 
-**Ordem.** O canvas Produto abre o trabalho, não fecha: fontes, pesquisa, referências visuais dos concorrentes, brief de design, leis, mapa de features e a verdade única (`build/scenarios.py`) ficam prontos **antes do primeiro canvas de telas** (`delivery_check.py --phase inicio`). Os canvases de telas leem esses registros do workspace; nenhum repete a pesquisa. O doc, o pitch e os flows de ponta a ponta do canvas Produto fecham no fim, quando as telas existem. Tela que depende de um canvas que ainda não existe fica em `left-out.json` com `para_onde`.
+**Order.** The Product canvas opens the work, it does not close it: sources, research, visual references of the competitors, design brief, laws, feature map and the single source of truth (`build/scenarios.py`) are ready **before the first canvas of screens** (`delivery_check.py --phase start`). The canvases of screens read those records from the workspace; none repeats the research. The doc, the pitch and the end-to-end flows of the Product canvas close at the end, when the screens exist. A screen that depends on a canvas that does not exist yet stays in `left-out.json` with `moved_to`.
 
 ## 8. Gates
 
-- Antes do build: `sources_check.py --sources-only` (lista completa, lida e confirmada).
-- Antes de publicar: `sources_check.py --state state --project <pastas> --uploads <envios>` (paridade, features, guardados e o que ficou de fora) e `delivery_check.py --history`.
-- Na etapa de um canvas, num pacote dividido: `sources_check.py … --project <pasta do canvas> --surface <nome>`. Só as features dessa superfície contam como FAIL; as das outras e as pranchas antigas ainda sem destino saem numa linha, como pendentes. O gate do pacote é a rodada final, sem `--surface` e com todas as pastas.
-- Na entrega: contagens por status (fontes lidas, pranchas antigas por destino, features por status, guardados) e a lista do que ficou `em aberto`.
+- Before the build: `sources_check.py --sources-only` (list complete, read and confirmed).
+- Before publishing: `sources_check.py --state state --project <folders> --uploads <uploads>` (parity, features, keepers and what was left out) and `delivery_check.py --history`.
+- In the stage of one canvas, in a split package: `sources_check.py … --project <canvas folder> --surface <name>`. Only the features of that surface count as FAIL; those of the others and the old artboards still without a destination come out on one line, as pending. The gate of the package is the final round, without `--surface` and with all the folders.
+- At delivery: counts by status (sources read, old artboards by destination, features by status, keepers) and the list of what was left `open`.

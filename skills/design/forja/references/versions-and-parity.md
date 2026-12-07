@@ -1,123 +1,123 @@
-# Versões, paridade e deck (V2 → V3 → V4 sem perder nada)
+# Versions, parity and deck (V2 → V3 → V4 without losing anything)
 
-Vale quando o pacote já passou da primeira entrega e o usuário pede **com essas palavras** uma nova versão (V3, V4…) e confirmou que não é um ajuste no mesmo link (`updating-a-product.md` §0b: ajuste nunca cria versão). **Desde a v2.16 o inventário e a paridade (§1 e §3) valem também para todo produto com história**, mesmo quando o pedido chega como produto novo ou com outro nome (`sources-and-legacy.md`): um produto com cinco gerações foi tratado como produto novo e perdeu o que as cinco gerações anteriores tinham. A paridade (§3) e os gates de barras, truncamento e deck (§4–6) valem também em toda rodada de ajuste. Nasceu num produto real. Foram 4 versões em 5 dias, com mais de 500 pranchas, deck de 73 slides e reunião com o cliente. As reclamações que viraram regra:
+It applies when the package is past the first delivery and the user asks **in those words** for a new version (V3, V4…) and confirmed that it is not an adjustment at the same link (`updating-a-product.md` §0b: an adjustment never creates a version). **Since v2.16 the inventory and the parity (§1 and §3) also hold for every product with a history**, even when the request arrives as a new product or under another name (`sources-and-legacy.md`): a product with five generations was treated as a new product and lost what the five earlier generations had. The parity (§3) and the gates for bars, truncation and deck (§4–6) also hold in every round of adjustments. It was born in a real product. There were 4 versions in 5 days, with more than 500 artboards, a 73-slide deck and a meeting with the client. The complaints that became rules:
 
-- "não quero a cada versão perder conteúdos";
-- "quero os artifacts organizados";
-- "imagens do celular encavaladas, telas cortando";
-- "diagramas feios".
+- "I do not want to lose content at every version";
+- "I want the artifacts organized";
+- "phone images overlapping, screens cut off";
+- "ugly diagrams".
 
-Ajuste ou pivô no mesmo link continua em `updating-a-product.md`.
+An adjustment or pivot at the same link stays in `updating-a-product.md`.
 
-## 1. Antes de construir: alinhar e inventariar
+## 1. Before building: align and inventory
 
-1. **Alinhe o que vai ser entregue** antes de começar (AskUserQuestion, uma vez). Pergunte quais superfícies entram, se o site/checkout entra, se o deck é atualizado ou novo, e se a entrega sai de uma vez ou em partes. "V4 completa no padrão Forja" quer dizer estados, design system, **todas** as telas e flows, documentação e deck.
-2. **Inventário das versões anteriores.** Rode `python3 scripts/parity_check.py --old <proj_v2> <proj_v3> --new <proj_v4> --map state/parity.json`. A primeira rodada grava o rascunho: o que casa pelo nome vira "mantida" e o resto vira "faltando".
-3. Leia também as **notas de reunião** e os pedidos do usuário desde a última versão. Cada pedido vira uma linha no **Mapa de features**, com a feature, a tela onde ela mora e o status. Esse mapa vai numa página do canvas Produto. Feature pedida e sem tela é falha, igual a uma prancha faltando.
+1. **Align what will be delivered** before starting (AskUserQuestion, once). Ask which surfaces go in, whether the site/checkout goes in, whether the deck is updated or new, and whether the delivery comes out at once or in parts. "Complete V4 in the Forja standard" means states, design system, **all** the screens and flows, documentation and deck.
+2. **Inventory of the earlier versions.** Run `python3 scripts/parity_check.py --old <proj_v2> <proj_v3> --new <proj_v4> --map state/parity.json`. The first run writes the draft: what matches by name becomes "kept" and the rest becomes "missing".
+3. Also read the **meeting notes** and the user's requests since the last version. Each request becomes a row in the **Feature map**, with the feature, the screen where it lives and the status. That map goes on a page of the Product canvas. A feature requested and without a screen is a failure, just like a missing artboard.
 
-## 2. Artifacts organizados
+## 2. Organized artifacts
 
-- **Versão nova (pedida e confirmada) = artifacts novos.** Nunca sobrescreva V1, V2 ou V3: o cliente pode ter os links. Rodadas dentro da mesma versão republicam os **mesmos** artifacts, sem número novo (nada de V4.1).
-- **Títulos no padrão** `<Produto> · V<n> · <superfície>`: App, Painel, Dono, Site e checkout, Dobráveis, Produto (doc, flows, paridade, mapa de features) e Design System.
-- **Páginas na ordem**: Início/índice → telas por fluxo → estados → variantes → idiomas → escuro.
-- **Artifact "Índice de entregas"**: uma página simples com todos os links de todas as versões, dos decks e dos docs. A versão atual vem marcada. O deck termina com um slide de links que aponta para ele.
-- Na entrega, liste os links agrupados por versão. O usuário vai pedir "todos os links de todas as versões".
+- **New version (requested and confirmed) = new artifacts.** Never overwrite V1, V2 or V3: the client may have the links. Rounds within the same version republish the **same** artifacts, with no new number (no V4.1).
+- **Titles in the pattern** `<Product> · V<n> · <surface>`: App, Panel, Owner, Site and checkout, Foldables, Product (doc, flows, parity, feature map) and Design System.
+- **Pages in order**: Home/index → screens by flow → states → variants → languages → dark.
+- **"Delivery index" artifact**: a simple page with all the links of all the versions, of the decks and of the docs. The current version is marked. The deck ends with a slide of links that points to it.
+- At delivery, list the links grouped by version. The user will ask for "all the links of all the versions".
 
-## 3. Paridade: nenhuma prancha some
+## 3. Parity: no artboard disappears
 
-Cada prancha antiga precisa de um destino no `state/parity.json`, com um destes status:
+Each old artboard needs a destination in `state/parity.json`, with one of these statuses:
 
-| Status | Quando |
+| Status | When |
 |---|---|
-| mantida | existe na nova, mesma tela |
-| trazida de volta | tinha sumido numa versão intermediária e voltou |
-| equivalente | outra prancha cumpre o papel (aponte qual) |
-| incorporada na doc | virou seção da documentação |
-| mudou de canvas | mora em outro artifact da nova versão |
-| descontinuada | saiu por decisão; motivo obrigatório (do usuário ou registrado na reunião) |
-| fora do canvas | nunca foi prancha (ex.: arquivo de apoio) |
-| em aberto | depende do usuário; vira pergunta na entrega |
-| faltando | proibido na entrega |
+| kept | it exists in the new one, same screen |
+| brought back | it had disappeared in an intermediate version and came back |
+| equivalent | another artboard fulfills the role (point to which) |
+| folded into the doc | it became a section of the documentation |
+| moved canvas | it lives in another artifact of the new version |
+| discontinued | it left by decision; reason mandatory (from the user or recorded in the meeting) |
+| off canvas | it was never an artboard (e.g. support file) |
+| open | it depends on the user; it becomes a question at delivery |
+| missing | forbidden at delivery |
 
-`parity_check.py` falha se houver prancha sem destino, destino inexistente, descontinuada sem motivo ou qualquer "faltando". O mapa vira a página **"Paridade V<n-1> → V<n>"** no canvas Produto, com link para cada prancha. O resumo (contagens por status) vai para a entrega.
+`parity_check.py` fails if there is an artboard without a destination, a destination that does not exist, a discontinued one without a reason or any "missing". The map becomes the page **"Parity V<n-1> → V<n>"** on the Product canvas, with a link to each artboard. The summary (counts by status) goes to the delivery.
 
-**Ter destino não basta: compare 1:1, numa ordem fixa** (v3.1; é o passo de comparação da `extract-taste`, ibelick/skills, aplicado ao próprio pacote). A paridade prova que a prancha existe, não que ela continua boa: uma tela pode estar "mantida" e ter perdido o peso do título, o respiro ou a foto de que o dono gostava. Para cada prancha `mantida`, `trazida de volta` ou `equivalente` (e, num ajuste, para cada prancha tocada), ponha o print antigo e o novo lado a lado, no mesmo tamanho (prints de id estável, §5; `screenshots.py --before` guarda os anteriores), e procure a **primeira** diferença nesta ordem:
+**Having a destination is not enough: compare 1:1, in a fixed order** (since v3.1; it is the comparison step of `extract-taste`, ibelick/skills, applied to the package itself). The parity proves that the artboard exists, not that it is still good: a screen can be "kept" and have lost the weight of the title, the breathing room or the photo the owner liked. For each artboard that is `kept`, `brought back` or `equivalent` (and, in an adjustment, for each artboard touched), put the old screenshot and the new one side by side, at the same size (screenshots with a stable id, §5; `screenshots.py --before` keeps the previous ones), and look for the **first** difference in this order:
 
-1. tamanho e peso do maior texto;
-2. entrelinha e tracking;
-3. níveis de tinta (texto, secundário, terciário);
-4. fios e raios;
-5. espaçamento;
-6. estados e tempos (o que entra, em quanto tempo, o que fica parado).
+1. size and weight of the largest text;
+2. line height and tracking;
+3. ink levels (text, secondary, tertiary);
+4. hairlines and radii;
+5. spacing;
+6. states and timings (what comes in, in how long, what stays still).
 
-Corrija ou classifique a primeira, olhe de novo, passe para a seguinte. Cada diferença tem um dono, e só três são aceitos:
+Fix or classify the first one, look again, move to the next. Each difference has an owner, and only three are accepted:
 
-- **pedida**: está no Mapa de features ou num pedido do usuário (aponte qual);
-- **melhoria**: decisão desta rodada, com o porquê em Decisões;
-- **perda**: ninguém pediu e não melhorou. Volta ao que era antes da entrega.
+- **requested**: it is in the Feature map or in a request of the user (point to which);
+- **improvement**: a decision of this round, with the reason in Decisions;
+- **loss**: nobody asked for it and it did not improve. It goes back to what it was before delivery.
 
-Diferença sem dono é perda. O que o usuário elogiou (`state/keepers.json`) é comparado primeiro e só muda com pedido dele. Grave o resultado no campo `comparada` de cada linha do `state/parity.json` (`"igual"`, `"pedida: …"`, `"melhoria: …"` ou `"perda corrigida: …"`) e rode o gate com `--compared`:
+A difference without an owner is a loss. What the user praised (`state/keepers.json`) is compared first and only changes at their request. Record the result in the `compared` field of each row of `state/parity.json` (`"same"`, `"requested: …"`, `"improvement: …"` or `"loss fixed: …"`) and run the gate with `--compared`:
 
 ```sh
-python3 scripts/parity_check.py --old <proj_antigo> --new <proj_novo> --map state/parity.json --compared
+python3 scripts/parity_check.py --old <old_proj> --new <new_proj> --map state/parity.json --compared
 ```
 
-Com muitas pranchas, compare todas as elogiadas, todas as telas-chave e todas as tocadas na rodada, e o resto por amostra de uma em cada cinco; as demais levam `"fora da amostra"`. Diga na entrega quantas foram comparadas (o gate imprime "comparadas 1:1: n de m · fora da amostra: k").
+With many artboards, compare all the praised ones, all the key screens and all the ones touched in the round, and the rest by a sample of one in five; the others get `"outside the sample"`. Say at delivery how many were compared (the gate prints "compared 1:1: n of m · outside the sample: k").
 
-Variantes também contam: escuro, EN/ES, 130 %, cores de coleção ou de plano e dobráveis. A documentação também conta: épicos, histórias e regras de negócio da versão anterior continuam na nova.
+Variants count too: dark, EN/ES, 130%, collection or plan colors and foldables. The documentation counts too: epics, stories and business rules of the previous version stay in the new one.
 
-## 4. Barras fixas e a dobra (o "encavalado")
+## 4. Fixed bars and the fold (the "overlapping")
 
-Achado na quarta versão de um produto: o composer do chat cobria a última mensagem, o home indicator riscava texto e a tab bar flutuava com conteúdo aparecendo por baixo. Foram 323 achados, que caíram para 0 depois da correção no kit.
+Found in the fourth version of a product: the chat composer covered the last message, the home indicator crossed text and the tab bar floated with content showing underneath. There were 323 findings, which dropped to 0 after the fix in the kit.
 
-- **A barra ocupa espaço no fluxo.** Tab bar, dock, composer e CTA fixo ficam no fim da coluna (flex), e a `<main class="scr">` rola acima deles. A rolagem termina 8 px acima da barra, e a área segura de 34 px fica livre.
-- **Encaixe da dobra no print padrão (390×844).** O último elemento visível termina inteiro, e o resto começa abaixo da dobra. Não deixe título, autor ou rótulo órfão no fim.
-- **Versão longa** separada para telas que rolam (`screenshots.py` grava em `longas/`).
-- Listas que cortam de propósito (carrossel) levam `data-scroll="intentional"` e `data-fade`.
-- Gates: `python3 scripts/bars_check.py project --fonts build/fonts [--blobs blobmap.json]` e `python3 scripts/trunc_check.py project …`, os dois com 0 falhas em todos os canvases. Esses gates pegam o que `overlap_check.py` não vê. O overlap compara texto com texto. Estes comparam o conteúdo com as barras, com a borda e com o recorte de cada caixa.
-- Remendo de emergência (deck de reunião em 1 h): no print, um degradê do fundo atrás da barra esconde o conteúdo de baixo. Isso só vale para o print. A correção de verdade é no kit.
+- **The bar takes up space in the flow.** Tab bar, dock, composer and fixed CTA sit at the end of the column (flex), and `<main class="scr">` scrolls above them. The scroll ends 8 px above the bar, and the 34 px safe area stays free.
+- **Fitting the fold in the standard screenshot (390×844).** The last visible element ends whole, and the rest starts below the fold. Do not leave an orphan title, author or label at the end.
+- **Long version** separate for screens that scroll (`screenshots.py` writes them to `long/`).
+- Lists that cut on purpose (carousel) carry `data-scroll="intentional"` and `data-fade`.
+- Gates: `python3 scripts/bars_check.py project --fonts build/fonts [--blobs blobmap.json]` and `python3 scripts/trunc_check.py project …`, both with 0 failures on every canvas. These gates catch what `overlap_check.py` does not see. The overlap compares text with text. These compare the content with the bars, with the edge and with the crop of each box.
+- Emergency patch (meeting deck in 1 h): in the screenshot, a gradient of the background behind the bar hides the content below. That only counts for the screenshot. The real fix is in the kit.
 
-## 5. Prints com id estável
+## 5. Screenshots with a stable id
 
-- `python3 scripts/screenshots.py app=app/project painel=painel/project --out prints --fonts build/fonts --blobs blobmap.json` fotografa tudo em 2x e mantém `prints/index.json`.
-- **O id não muda quando a tela muda.** Deck, doc e landing apontam para o id. O índice guarda `uid` (canvas/arquivo), `novo` e `longa`. Depois de cada rodada, liste os prints que mudaram (`state/prints_changes_<round>.json`) para atualizar só esses no deck.
+- `python3 scripts/screenshots.py app=app/project panel=panel/project --out screenshots --fonts build/fonts --blobs blobmap.json` shoots everything at 2x and keeps `screenshots/index.json`.
+- **The id does not change when the screen changes.** Deck, doc and landing point to the id. The index keeps `uid` (canvas/file), `new` and `long`. After each round, list the screenshots that changed (`state/screenshots_changes_<round>.json`) to update only those in the deck.
 
-## 6. Deck a partir dos prints
+## 6. Deck from the screenshots
 
-- **Fonte de cada imagem = chave → id do print.** Use um mapa `src.py` (chave → título ou prefixo do print) e converta para webp com no máximo 1920 de largura. Nos slides, escreva `/_blob/K:<chave>`. O build troca pela URL do asset (`img/blobs.json`: chave → id do blob). Assim o slide sobrevive à troca de imagem.
-- **Upload**: `upload_asset` em lotes de 10. Atualize o `blobs.json` e reconstrua.
-- **A caixa tem a proporção do print.** Para o celular, a caixa de conteúdo (sem a borda da moldura) é 390:844. Para print de desktop alto cortado, a caixa tem a proporção do corte. `object-fit: cover` com proporção diferente corta as laterais da tela, e o usuário vê "dashboard cortado".
-- **Celulares lado a lado, sem encavalar**, mesmo na capa. Se a sobreposição for de propósito, ponha `data-overlays`.
-- **Nada repetido**: o mesmo print ou o mesmo tópico não aparece em dois slides. Corte slides que o usuário não quer (slide de "o que mudou" e de gaps internos raramente vão para o cliente).
-- Gate: `python3 scripts/deck_check.py <pasta> --blobs <id→arquivo> --shots /tmp/deck`. Ele cobre área segura de 96 px, cover que corta, imagem cortada, imagens sobrepostas e imagem fora do slide. Depois olhe os PNGs.
-- **Publicar**: `publish_files` em modo patch com `base_version`, mandando `deck.json` e os slides. Para tirar slides, use `remove`. O deck da versão anterior fica congelado.
-- **Reunião marcada**: perto do horário, corrija só o que o usuário apontou e não troque o conteúdo do deck. O que estiver em andamento vai num artifact separado depois.
+- **Source of each image = key → id of the screenshot.** Use a map `src.py` (key → title or prefix of the screenshot) and convert to webp at most 1920 wide. On the slides, write `/_blob/K:<key>`. The build swaps it for the URL of the asset (`img/blobs.json`: key → blob id). That way the slide survives a change of image.
+- **Upload**: `upload_asset` in batches of 10. Update `blobs.json` and rebuild.
+- **The box has the proportion of the screenshot.** For the phone, the content box (without the border of the frame) is 390:844. For a tall desktop screenshot that is cropped, the box has the proportion of the crop. `object-fit: cover` with a different proportion cuts the sides of the screen, and the user sees "dashboard cut off".
+- **Phones side by side, with no overlapping**, even on the cover. If the overlap is on purpose, put `data-overlays`.
+- **Nothing repeated**: the same screenshot or the same topic does not show up on two slides. Cut slides the user does not want (a "what changed" slide and one about internal gaps rarely go to the client).
+- Gate: `python3 scripts/deck_check.py <folder> --blobs <id→file> --shots /tmp/deck`. It covers the 96 px safe area, cover that crops, clipped image, overlapping images and image outside the slide. Then look at the PNGs.
+- **Publish**: `publish_files` in patch mode with `base_version`, sending `deck.json` and the slides. To remove slides, use `remove`. The deck of the previous version stays frozen.
+- **Meeting scheduled**: close to the time, fix only what the user pointed out and do not change the content of the deck. What is in progress goes in a separate artifact later.
 
-## 7. Diagramas medidos
+## 7. Measured diagrams
 
-Diagrama bonito não se desenha com coordenada fixa. O ajuste é este:
+A good-looking diagram is not drawn with fixed coordinates. The way is this:
 
-- **Layout no fluxo** (CSS grid com raias: `grid-template-columns: 170px repeat(n, 1fr)` e linhas `minmax(120px, auto)`). O nó tem altura automática, então o texto nunca é cortado ("Sugere 3 substitutos / Equivalentes, do protocolo dela." aparecia cortado).
-- **Meça no Chromium** a caixa de cada nó (`[data-diagram]`) e só então desenhe as setas num `<svg>` por cima.
-- **Conectores ortogonais** com cantos arredondados e `marker` de seta. O raio é limitado por `r = min(R, |dy|/2, gap/2)`, e a folga entre nós é de pelo menos 2r + seta. Com folga de 24 px e raio de 12 px, o último segmento ficava negativo e a seta saía ao contrário.
-- Texto do nó ≥ 24 px no slide de 1920. O gate mede o texto cortado e o ponto mais baixo (≤ área segura).
+- **Layout in the flow** (CSS grid with lanes: `grid-template-columns: 170px repeat(n, 1fr)` and rows `minmax(120px, auto)`). The node has automatic height, so the text is never clipped ("Suggests 3 substitutes / Equivalent ones, from her protocol." used to show up clipped).
+- **Measure in Chromium** the box of each node (`[data-diagram]`) and only then draw the arrows in an `<svg>` on top.
+- **Orthogonal connectors** with rounded corners and an arrow `marker`. The radius is limited by `r = min(R, |dy|/2, gap/2)`, and the gap between nodes is at least 2r + arrow. With a gap of 24 px and a radius of 12 px, the last segment went negative and the arrow came out backwards.
+- Node text ≥ 24 px on the 1920 slide. The gate measures the clipped text and the lowest point (≤ safe area).
 
-## 8. Marca com pessoa real
+## 8. Brand with a real person
 
-Quando a marca é uma pessoa (o especialista, o influenciador), ela precisa aparecer em evidência. Mesmo assim, **não gere o rosto dela nem copie fotos dela**. Use molduras com a legenda "Foto oficial de <nome> · arquivo da <marca>". Antes & Depois entra só como moldura para fotos reais autorizadas. As molduras e a autorização entram como ponto aberto na entrega.
+When the brand is a person (the specialist, the influencer), they have to be in evidence. Even so, **do not generate their face or copy photos of them**. Use frames with the caption "Official photo of <name> · archive of <brand>". Before & After goes in only as a frame for real authorized photos. The frames and the authorization go in as an open point at delivery.
 
-## 9. Tema por plano ou coleção
+## 9. Theme per plan or collection
 
-Se o produto vende planos ou coleções com cor própria, o app pode tender à cor do plano. Faça assim:
+If the product sells plans or collections with their own color, the app can lean toward the color of the plan. Do it like this:
 
-- tokens por plano no DS (claro e escuro);
-- uma página "Cor do plano";
-- contraste medido em cada cor;
-- o conflito com o manual da marca, se houver, registrado para o cliente validar.
+- tokens per plan in the DS (light and dark);
+- a "Plan color" page;
+- contrast measured in each color;
+- the conflict with the brand manual, if there is one, recorded for the client to validate.
 
-## 10. Entrega de uma versão
+## 10. Delivery of a version
 
-1. Links agrupados por versão, com o índice primeiro.
-2. Resumo da paridade (contagens) e do mapa de features.
-3. O que mudou nesta rodada: os gates, com os números antes → depois.
-4. Pontos em aberto, como perguntas.
+1. Links grouped by version, with the index first.
+2. Summary of the parity (counts) and of the feature map.
+3. What changed in this round: the gates, with the numbers before → after.
+4. Open points, as questions.
