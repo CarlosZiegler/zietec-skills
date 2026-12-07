@@ -31,7 +31,7 @@ For each screen, mark each item as **applies** (with what the screen shows), **d
 
 **Rules**
 
-- Next to each state that `applies` and is not obvious, the glossary term and the verification (Skeleton screen, Optimiztic UI + Rollback, Stale-while-revalidate, Undo, Graceful degradation…; map in `craft-glossary.md` §3).
+- Next to each state that `applies` and is not obvious, the glossary term and the verification (Skeleton screen, Optimistic UI + Rollback, Stale-while-revalidate, Undo, Graceful degradation…; map in `craft-glossary.md` §3).
 - Every state offers the way out: what to do and who does it.
 - A failure is written as a failure, never as a pause.
 - A problem of the whole app goes in a banner at the top; a problem of one item stays on the item.

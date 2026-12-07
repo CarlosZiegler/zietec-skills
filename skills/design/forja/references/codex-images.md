@@ -1,6 +1,6 @@
 # Images generated with the Codex CLI
 
-Detail of section 4.6 of `SKILL.md`. The interface is still HTML/CSS/SVG; a generated image comes in where a CSS drawing looks poor: people, the product in context, environments, objects and realiztic 3D models.
+Detail of section 4.6 of `SKILL.md`. The interface is still HTML/CSS/SVG; a generated image comes in where a CSS drawing looks poor: people, the product in context, environments, objects and realistic 3D models.
 
 ## 1. When to generate (and when not to)
 
@@ -8,7 +8,7 @@ Detail of section 4.6 of `SKILL.md`. The interface is still HTML/CSS/SVG; a gene
 |---|---|
 | Photo of a fictional person in the hero, in the onboarding and on the audience slides | Interface, icons, charts and numbers (they are HTML/SVG) |
 | Product or service in use, in the real environment (gym, home, workshop) | An identifiable real person (the client, the founder, celebrities) |
-| Realiztic 3D model of a body, object or part, when CSS 3D is not enough | Third-party logos, brands, packaging or screens |
+| Realistic 3D model of a body, object or part, when CSS 3D is not enough | Third-party logos, brands, packaging or screens |
 | Background of the App Store screenshots and the doc cover | Before/after of a body as a promise of results |
 | Empty-state illustration, when the art direction asks for illustration | Text inside the image (the text stays in the HTML, translatable) |
 

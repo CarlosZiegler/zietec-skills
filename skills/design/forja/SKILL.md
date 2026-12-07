@@ -249,7 +249,7 @@ Each feature goes through the lenses of the right-word skill (`skills/product/ri
   - the **states** of the screens (Offline, Syncing, Pending, Undo, First-use empty);
   - the **ADRs** of the ARD (`--format adr`);
   - the **acceptance criteria** of the stories (`--format criteria`).
-- Payment never gets optimiztic UI, only an explicit pending state. A frequent and reversible action gets optimiztic UI with rollback. Deletion gets undo over confirm. `lenses.py` already decides this way. Do not invert it without a reason written in Decisions.
+- Payment never gets optimistic UI, only an explicit pending state. A frequent and reversible action gets optimistic UI with rollback. Deletion gets undo over confirm. `lenses.py` already decides this way. Do not invert it without a reason written in Decisions.
 - Feature adjustment in a published package (§0b of `updating-a-product.md`): run with `--before <previous text>`, apply the lenses that come in and review the ones that go out.
 
 ### Consistency
@@ -442,7 +442,7 @@ The design option (4.2) fixes the brand. The directions test the **structure**. 
 - Color, theme, font and radius **are not axes** here: the 3 use the chosen design option.
 - Before drawing, write the table: direction (descriptive name, never "A/B/C"), axis, value, cost. Two rows with the same axis and value: change one.
 - One direction is deliberately bolder. None is a straw man.
-- Same realiztic data, same size, same fidelity, motion included.
+- Same realistic data, same size, same fidelity, motion included.
 
 **Prototype with a picker**: a local, self-contained `directions.html` (`scripts/picker.py`, the same as for the 5 options) that shows one direction at a time at real size:
 

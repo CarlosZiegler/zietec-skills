@@ -130,7 +130,7 @@ Concepts for proving that behavior, visuals, performance, and player experience 
 
 ### Playtesting
 
-**Meaning.** Real people attempt realiztic goals while designers observe what they understand, miss, enjoy, fear, or exploit.
+**Meaning.** Real people attempt realistic goals while designers observe what they understand, miss, enjoy, fear, or exploit.
 
 **Use.** Game feel, onboarding, UX comprehension, difficulty tuning, accessibility, narrative pacing, and discovering emergent exploits.
 

@@ -12,7 +12,7 @@ Concepts for keeping the user's visual and spatial context stable while content 
 
 **Moves.** Reserve dimensions, avoid insertion above existing content, keep placeholders aligned with final content, and use transform-based motion rather than layout-changing motion.
 
-**Verify.** Measure CLS and test realiztic loading at slow network, CPU throttling, mobile widths, zoom, and cached/uncached states.
+**Verify.** Measure CLS and test realistic loading at slow network, CPU throttling, mobile widths, zoom, and cached/uncached states.
 
 **Adjacent.** Cumulative Layout Shift, content jumping, hydration shift, late-injected UI.
 
@@ -126,7 +126,7 @@ Concepts for keeping the user's visual and spatial context stable while content 
 
 **Verify.** Compare pre-hydration and post-hydration frames, focus order, text selection, form state, and interactive readiness.
 
-**Adjacent.** Layout shift, skeleton mismatch, progressive enhancement, optimiztic UI.
+**Adjacent.** Layout shift, skeleton mismatch, progressive enhancement, optimistic UI.
 
 ### Animation-induced layout shift
 

@@ -204,7 +204,7 @@ Forja does not install or run outside code without your ok. Almost everything be
 | [Mihirmodi27/interface-skills](https://github.com/Mihirmodi27/interface-skills) | MIT | rules rewritten, nothing copied | glass-package: glass as a material and the ladder of durations | Direction | references/base-style.md |
 | [MengTo/skills](https://github.com/MengTo/skills) | MIT | rules rewritten, nothing copied | order of the image prompts, scoring up to the target, originality audit | Direction, Gates | references/codex-images.md, references/anti-slop.md §5 |
 | [deeplethe/solid-glass](https://github.com/deeplethe/solid-glass) | MIT | rules rewritten, nothing copied | glass thickness in 3 levels | Direction | references/base-style.md |
-| [heliocosta-dev/revenue-centric-design](https://github.com/heliocosta-dev/revenue-centric-design) | own | rules rewritten, nothing copied | base of the `product` skill (verdict, ICP, activation) | Product | skills/product/produto |
+| [heliocosta-dev/revenue-centric-design](https://github.com/heliocosta-dev/revenue-centric-design) | own | rules rewritten, nothing copied | base of the `product` skill (verdict, ICP, activation) | Product | skills/product/product |
 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | rules rewritten, nothing copied | the two diagrams of the guide: Steps type (the seven stages) and Loop type (the proof cycle), color roles, 4 px grid and the icons (Tabler, MIT) | — | scripts/guide.py, guide.html |
 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | Apache-2.0 | recommended; the coding agent or you run it | local studio, only cited as an alternative for exploring directions | — | SKILL.md (Design references) |
 

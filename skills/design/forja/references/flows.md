@@ -66,7 +66,7 @@ The 9 screens in EN · PT · DE stay on the Mobile/Desktop pages of the package.
   2. **Branches and states** (error, empty, offline, plan limit, permission denied, low AI confidence…);
   3. **Alternative paths** (another entry, undo, edit later, another role).
 - **Each step is a whole screen** (390×844 or 1440×…), with the tapped element subtly highlighted (2 px ring in the accent + numbered badge "1" at the corner of the target) and board title `✓ F3·P4 · Log set`.
-- **Below each screen, a sticky** (`w` equal to the screen, ≥ 160 px below) with: **action** → **result**; the business rule (BR/FR of the PRD) and the **law** that holds there, if any (L-03); what happens if it fails; expected time. On every asynchronous action (save, send, pay, sync), the chosen pattern with the glossary name and the verification ("Optimiztic UI: marks at once; if the server refuses, it goes back and warns", `craft-glossary.md`). The **dev notes** of the step come from the lenses of the feature: `lenses.py "<what the step does>" --format note` (right-word), one line per lens that holds there (e.g. "Idempotency: Idempotency-Key per attempt"). Short sentences.
+- **Below each screen, a sticky** (`w` equal to the screen, ≥ 160 px below) with: **action** → **result**; the business rule (BR/FR of the PRD) and the **law** that holds there, if any (L-03); what happens if it fails; expected time. On every asynchronous action (save, send, pay, sync), the chosen pattern with the glossary name and the verification ("Optimistic UI: marks at once; if the server refuses, it goes back and warns", `craft-glossary.md`). The **dev notes** of the step come from the lenses of the feature: `lenses.py "<what the step does>" --format note` (right-word), one line per lens that holds there (e.g. "Idempotency: Idempotency-Key per attempt"). Short sentences.
 - **Arrows between steps**: the `kind: arrow` note is not yours to use; use the order + the badge and, on the screens, **prototype links** (`<a href="F3-P5.dc.html">`) on the tapped element, so that `#play-F3-P1` plays the whole flow.
 - **Sheets, keyboards, system permissions and toasts** become steps of their own (the state with the sheet open), not a note.
 - **At the end of the main row**, a sticky "Questions for you" with the open decisions of the flow.
@@ -75,7 +75,7 @@ The 9 screens in EN · PT · DE stay on the Mobile/Desktop pages of the package.
 ## 4. Build and quality
 
 - Reuse the components of the package (same `brand.py`, glass, tab bar, CTA, selection). Flow screens do not invent style.
-- Realiztic data, coherent across steps (the same student, the same workout, the same numbers as the previous step).
+- Realistic data, coherent across steps (the same student, the same workout, the same numbers as the previous step).
 - Each flow passes `slop_check.py`, checklogic (prototype links lead to the next step) and the overflow gate.
 - Look at the flow in a contact sheet per row: does the sequence tell the story without reading the notes?
 - In the handoff, `PRD.md` gets the table of flows (id, trigger, steps, branches) and `CLAUDE.md` says "implement flow by flow, in the order F1…Fn; each flow is done when the e2e walks the main path and the branches".

@@ -138,7 +138,7 @@ Concepts for making software feel direct, physical, responsive, and understandab
 
 **Moves.** Reduce per-frame work, animate compositor-friendly properties, defer nonurgent computation, split long tasks, and simplify costly visual effects.
 
-**Verify.** Measure with performance traces on realiztic devices, not only a fast desktop; inspect dropped frames during interaction.
+**Verify.** Measure with performance traces on realistic devices, not only a fast desktop; inspect dropped frames during interaction.
 
 **Adjacent.** Jank, perceived latency, interaction to next paint, long task.
 
@@ -194,7 +194,7 @@ Concepts for making software feel direct, physical, responsive, and understandab
 
 **Moves.** Reserve expressive motion for rare or meaningful transitions; shorten repeated motion; replace continuous decoration with subtle state changes; provide reduced-motion alternatives.
 
-**Verify.** Exercise realiztic high-frequency usage and inspect whether motion adds delay, distraction, or visual fatigue.
+**Verify.** Exercise realistic high-frequency usage and inspect whether motion adds delay, distraction, or visual fatigue.
 
 **Adjacent.** Reduced motion, interruptibility, animate the result not the wait, juice.
 

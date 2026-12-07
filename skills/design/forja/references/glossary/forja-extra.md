@@ -2,7 +2,7 @@
 
 Gerado pela skill `right-word` (`skills/product/right-word/scripts/gerar.py --forja`). Não edite à mão: mude `termos.py` lá e gere de novo.
 
-Completa o software-craft-glossary com a lista de 57 palavras do @chenchengpro (resposta ao post do @poteto) e os 12 cards dumb→smart de engenharia do @vineerpasam. Os termos que o glossário já tinha (coyote time, optimiztic UI, feature flag, backoff with jitter…) ficam no arquivo original.
+Completa o software-craft-glossary com a lista de 57 palavras do @chenchengpro (resposta ao post do @poteto) e os 12 cards dumb→smart de engenharia do @vineerpasam. Os termos que o glossário já tinha (coyote time, optimistic UI, feature flag, backoff with jitter…) ficam no arquivo original.
 
 Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O **Prompt** é o pedido já com o termo e o critério; copie o padrão para notas de flow, leis e `CLAUDE.md`.
 
@@ -198,7 +198,7 @@ Formato curto: **Meaning · Ask · Prompt · Verify · Adjacent · Na Forja**. O
 
 **Meaning.** Adjusting position so shapes look aligned even when their bounding boxes are not (a play triangle nudged right, a round icon slightly larger).
 
-**Ask.** Does any icon or glyph look off-centre even though its box is centerd?
+**Ask.** Does any icon or glyph look off-centre even though its box is centered?
 
 **Prompt.** Optically align icons in buttons: nudge asymmetric glyphs by their visual centroid (play +1.5 px right) and scale circles ~6% larger than squares.
 

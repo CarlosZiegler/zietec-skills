@@ -12,7 +12,7 @@ Concepts for interface language, action labels, information ordering, and lettin
 
 **Moves.** Write concise context-specific copy, state consequences before commitment, avoid blame, use concrete nouns and verbs, and localize intentionally.
 
-**Verify.** Test comprehension in realiztic flows; inspect support tickets, hesitation, misclicks, and error recovery caused by ambiguous wording.
+**Verify.** Test comprehension in realistic flows; inspect support tickets, hesitation, misclicks, and error recovery caused by ambiguous wording.
 
 **Adjacent.** Verb-first labels, front-loading, empty state, error prevention and recovery.
 

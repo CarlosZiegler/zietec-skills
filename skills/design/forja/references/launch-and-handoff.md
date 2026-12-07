@@ -15,7 +15,7 @@ Detail of section 10 of `SKILL.md`. It runs after the gates, when the package is
 
 ### Photo of the product on a device (optional)
 
-For the pitch cover, the landing hero and the first store screenshot, a **realiztic photo** of the app on a device (laptop, monitor, tablet, phone), with depth of field, ambient light and a film finish, does more than the CSS frame. The base is the `photographing-software` skill (ibelick/skills, MIT), and the geometry of the devices comes from `device-frames` (same author):
+For the pitch cover, the landing hero and the first store screenshot, a **realistic photo** of the app on a device (laptop, monitor, tablet, phone), with depth of field, ambient light and a film finish, does more than the CSS frame. The base is the `photographing-software` skill (ibelick/skills, MIT), and the geometry of the devices comes from `device-frames` (same author):
 - the capture of the screen is done at the real viewport of the device, at 2×, emulating the device (not just resizing the window);
 - the device and the room are rendered in 3D (three.js in a headless browser), and the blur is done by depth;
 - the hardware is unbranded and does not imply a partnership.
@@ -132,8 +132,8 @@ Before touching UI, read DESIGN.md, starting with the Taste block. Before touchi
 - **Product laws** (`LAWS.md`): for each law with proof `oracle`, use TanStack Oracles (`@tanstack/oracles`; skill `oracles-design`, which starts from these approved laws; for code that already exists, `oracles-explore`). An `approved` law is not asked about again; a `proposed` law needs the owner's ok. If the code and the law disagree, the law holds until the owner decides: never adjust the model to match production. "Fixed" only with a mutant (the original defect) that the oracle catches.
 - `e2e` and `real-app-only` laws: they become an end-to-end test or a verification task on the device, listed in the PR.
 - Flows: implement flow by flow (F1…Fn); each one is done when the e2e walks the main path and the branches.
-- States: each term cited in DESIGN.md (Optimiztic UI, Skeleton screen, Undo…) has its Verify tested (slow network, duplicate submission, offline, server rejection).
-- Polish, in this order, before saying done (Emil Kowalski's skills, `npx skills@latest add emilkowalski/skills`): `break-ui` (realiztic worst case) → `fix-layout-shift` (slow network, cold cache, 390 and 1440) → `mobile-native` (stuck hover, 100dvh, input zoom, safe area; on a real device) → `review-animations` → `emil-design-eng`. At the end of each session, `learn-taste` records the owner's corrections in DESIGN.md.
+- States: each term cited in DESIGN.md (Optimistic UI, Skeleton screen, Undo…) has its Verify tested (slow network, duplicate submission, offline, server rejection).
+- Polish, in this order, before saying done (Emil Kowalski's skills, `npx skills@latest add emilkowalski/skills`): `break-ui` (realistic worst case) → `fix-layout-shift` (slow network, cold cache, 390 and 1440) → `mobile-native` (stuck hover, 100dvh, input zoom, safe area; on a real device) → `review-animations` → `emil-design-eng`. At the end of each session, `learn-taste` records the owner's corrections in DESIGN.md.
 - "0 failures" only counts with the count of what was measured (tests that ran, screens, laws): zero tests run is not a pass.
 
 ## Component canvas

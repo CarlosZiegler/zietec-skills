@@ -126,5 +126,5 @@ Concepts for systems that keep useful behavior alive under partial failure, depe
 
 **Verify.** Replay identical requests, interrupt requests mid-flight, and run concurrent submissions; verify exactly-once user-visible effects.
 
-**Adjacent.** Retry with backoff and jitter, race condition, eventual consistency, optimiztic UI.
+**Adjacent.** Retry with backoff and jitter, race condition, eventual consistency, optimistic UI.
 
