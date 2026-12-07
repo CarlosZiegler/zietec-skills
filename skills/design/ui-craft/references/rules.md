@@ -1,264 +1,264 @@
-# Regras da ui-craft
+# ui-craft rules
 
-Cada regra tem um id (para citar em revisão e PR), o que fazer, o número e como checar. "auto" no fim quer dizer que `scripts/auditar.py` mede sozinho.
+Each rule has an id (to cite in a review and a PR), what to do, the number and how to check. "auto" at the end means `scripts/audit.py` measures it by itself.
 
-Leia só o bloco que a tarefa pede. A ordem dos blocos é a ordem em que as decisões aparecem num projeto.
-
----
-
-## A. Antes de desenhar
-
-**A1 · Feature antes da casca.** Desenhe primeiro a tela que faz o trabalho principal (o formulário de reserva, a lista de pedidos), não a navegação, o header ou o layout geral. A casca só aparece quando já existem 3 telas reais para ela servir.
-Checa: a primeira tela produzida resolve uma tarefa do usuário.
-
-**A2 · Fidelidade baixa primeiro.** Primeiro passe em tons de cinza, sem cor nem sombra. A hierarquia tem que funcionar só com tamanho, peso, espaço e contraste. Cor entra depois, para reforçar.
-Checa: screenshot em escala de cinza; o principal continua sendo visto primeiro.
-
-**A3 · Escopo pequeno e real.** Desenhe a versão que dá para entregar e marque o que é "depois". Uma tela que funciona vale mais que cinco com estados faltando.
-Checa: cada tela desenhada tem seus estados (D. Estados).
-
-**A4 · Personalidade decidida.** Escolha antes três sinais: fonte (serifada = séria e editorial, geométrica = amigável, grotesca = neutra e técnica), raio (0–2 px formal, 6–8 px neutro, 12–16 px amigável) e cor dominante. Mantenha os três em todo lugar.
-Checa: um só raio-base por app (mais o pill, se houver) e no máximo 2 famílias de fonte.
-
-**A5 · Escolhas limitadas.** Nunca invente um valor na hora. Tamanho, espaço, cor, sombra, raio e peso saem de escalas definidas antes (`references/tokens.md`, `scripts/tokens.py`).
-Checa: nenhum valor fora dos tokens no código (grep por hex e px soltos). auto (espaço e tipo)
+Read only the block the task asks for. The order of the blocks is the order in which the decisions come up in a project.
 
 ---
 
-## B. Hierarquia
+## A. Before drawing
 
-**B1 · Nem tudo é igual.** Em cada tela há um elemento primário, alguns secundários e o resto é terciário. Escreva quais são antes de estilizar.
-Checa: dá para apontar o primário em 1 segundo (teste do borrão).
+**A1 · Feature before the shell.** Draw first the screen that does the main job (the booking form, the list of orders), not the navigation, the header or the overall layout. The shell only shows up when there are already 3 real screens for it to serve.
+Check: the first screen produced solves a task of the user.
 
-**B2 · Tamanho não é a única alavanca.** Use peso (400 e 600–700; evite 300 em texto de UI) e cor (3 níveis de texto) antes de aumentar fonte. Título grande e fino perde para título médio e forte.
-Checa: no máximo 3 cores de texto por tela: primária, secundária e terciária.
+**A2 · Low fidelity first.** First pass in shades of gray, with no color or shadow. The hierarchy has to work with size, weight, space and contrast only. Color comes in later, to reinforce.
+Check: screenshot in grayscale; the main thing is still seen first.
 
-**B3 · Ênfase por recuo.** Quando algo não se destaca, deixe os vizinhos mais quietos em vez de gritar mais alto. Ex.: itens inativos do menu em cor secundária, não o ativo em cor berrante.
-Checa: o elemento ativo é o único com a cor de destaque no grupo.
+**A3 · Small, real scope.** Draw the version that can be delivered and mark what is "later". One screen that works is worth more than five with states missing.
+Check: each screen drawn has its states (D. States).
 
-**B4 · Texto cinza em fundo colorido não.** Cinza sobre cor parece apagado e sujo. Use a cor do fundo com outro tom (mais clara ou mais escura, mesma matiz) ou branco/preto com transparência só sobre foto.
-Checa: texto secundário sobre fundo colorido usa a matiz do fundo. auto (contraste)
+**A4 · Personality decided.** Choose three signals beforehand: font (serif = serious and editorial, geometric = friendly, grotesque = neutral and technical), radius (0–2 px formal, 6–8 px neutral, 12–16 px friendly) and dominant color. Keep the three everywhere.
+Check: a single base radius per app (plus the pill, if there is one) and at most 2 font families.
 
-**B5 · Rótulo é último recurso.** "Email: ana@x.com" vira só "ana@x.com"; o formato já diz o que é. Quando precisar, junte rótulo e valor ("12 pedidos abertos") em vez de "Pedidos abertos: 12". Em painéis onde o usuário procura o rótulo, deixe o rótulo pequeno e o valor forte.
-Checa: nenhum par "Rótulo: valor" onde o valor se explica.
-
-**B6 · Hierarquia visual ≠ hierarquia do documento.** Use h1/h2 pela semântica e estilize pelo papel. Título de seção de um painel muitas vezes deve ser pequeno, não grande.
-Checa: a tag semântica está certa e o tamanho visual segue o papel, não a tag.
-
-**B7 · Peso e contraste se compensam.** Ícone sólido pesa mais que texto: deixe o ícone em cor mais suave. Borda fina some: compense com mais largura (2 px) em vez de cor mais escura.
-Checa: ícones ao lado de texto não roubam a atenção do texto.
-
-**B8 · Ação pela importância, não pela semântica.** Um "Excluir" secundário numa página não é botão vermelho sólido. Vermelho sólido só na confirmação, quando excluir é a ação principal ali.
-Checa: um único botão primário (sólido) por área de ação. auto
+**A5 · Limited choices.** Never invent a value on the spot. Size, space, color, shadow, radius and weight come from scales defined beforehand (`references/tokens.md`, `scripts/tokens.py`).
+Check: no value outside the tokens in the code (grep for loose hex and px). auto (space and type)
 
 ---
 
-## C. Espaço e layout
+## B. Hierarchy
 
-**C1 · Comece com espaço demais.** Primeiro passe com espaço generoso; depois aperte até ficar certo. Apertar é mais fácil que abrir espaço.
-Checa: entre seções há pelo menos 2× o espaço que há dentro de um card.
+**B1 · Not everything is equal.** On each screen there is one primary element, a few secondary ones and the rest is tertiary. Write down which they are before styling.
+Check: you can point to the primary one in 1 second (blur test).
 
-**C2 · Escala de espaço não linear.** Os valores perto do zero ficam próximos e os grandes ficam espaçados, com saltos de ~25 % ou mais: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Nada fora da escala.
-Checa: ≥ 90 % dos espaçamentos são da escala. auto
+**B2 · Size is not the only lever.** Use weight (400 and 600–700; avoid 300 in UI text) and color (3 levels of text) before increasing the font. A large thin title loses to a medium strong one.
+Check: at most 3 text colors per screen: primary, secondary and tertiary.
 
-**C3 · Agrupar pelo espaço.** O espaço entre elementos de um grupo é bem menor que o espaço entre grupos (no mínimo 2×). Rótulo de formulário fica mais perto do seu campo que do campo de cima.
-Checa: nenhum espaço ambíguo (o mesmo valor dentro e entre grupos).
+**B3 · Emphasis by stepping back.** When something does not stand out, make the neighbors quieter instead of shouting louder. E.g. inactive menu items in the secondary color, not the active one in a loud color.
+Check: the active element is the only one with the highlight color in the group.
 
-**C4 · Não precisa encher a tela.** Se o conteúdo pede 600 px, use 600 px. Formulários e textos têm largura máxima própria; não estique para 1440.
-Checa: formulário ≤ 560 px, texto corrido ≤ 75 caracteres.
+**B4 · No gray text on a colored background.** Gray on color looks faded and dirty. Use the color of the background in another tone (lighter or darker, same hue) or white/black with transparency only over a photo.
+Check: secondary text on a colored background uses the hue of the background. auto (contrast)
 
-**C5 · Grade não é lei.** Barras laterais e cards têm largura fixa que faz sentido (sidebar 240–280 px), e o conteúdo flexível ocupa o resto. Não force tudo em porcentagens de 12 colunas.
-Checa: a sidebar não muda de largura entre 1280 e 1920.
+**B5 · A label is the last resort.** "Email: ana@x.com" becomes just "ana@x.com"; the format already says what it is. When you need one, join label and value ("12 open orders") instead of "Open orders: 12". In dashboards where the user looks for the label, make the label small and the value strong.
+Check: no "Label: value" pair where the value explains itself.
 
-**C6 · Tamanho relativo não escala.** Títulos não diminuem na mesma proporção que o corpo em telas pequenas: um h1 de 48 px vira 28–32 px no celular, enquanto o corpo continua 16 px. Padding de botão não é proporcional à fonte: botões grandes ganham mais padding horizontal que vertical.
-Checa: h1 no mobile entre 1,6× e 2× o corpo.
+**B6 · Visual hierarchy ≠ document hierarchy.** Use h1/h2 by semantics and style by role. The title of a section of a dashboard should often be small, not large.
+Check: the semantic tag is right and the visual size follows the role, not the tag.
 
-**C7 · Proximidade mostra pertença.** Espaço maior acima de um título de seção e menor abaixo, para ele se ligar ao conteúdo que introduz.
-Checa: margem acima do título ≥ 2× a margem abaixo.
+**B7 · Weight and contrast balance each other.** A solid icon weighs more than text: put the icon in a softer color. A thin border disappears: compensate with more width (2 px) instead of a darker color.
+Check: icons next to text do not steal attention from the text.
 
----
-
-## D. Texto
-
-**D1 · Escala tipográfica fechada.** De 5 a 7 tamanhos para o app inteiro, escolhidos à mão para dar números inteiros: 12, 14, 16, 18, 20, 24, 30, 36, 48 (escolha um subconjunto). Nunca `em` aninhado.
-Checa: ≤ 6 tamanhos distintos por tela, todos da escala. auto
-
-**D2 · Fontes boas e testadas.** Para UI, uma sans com pelo menos 5 pesos e altura-x generosa (Inter, Geist, IBM Plex Sans, Manrope, DM Sans, Figtree, Public Sans). Em dúvida, uma família só. Evite fontes de display em texto de interface.
-Checa: corpo numa família com ≥ 400 e 600 disponíveis.
-
-**D3 · Largura de linha.** Texto corrido entre 45 e 75 caracteres por linha (`max-width: 65ch` é um bom padrão).
-Checa: nenhum parágrafo com mais de 80 caracteres por linha. auto
-
-**D4 · Altura de linha proporcional.** Corpo 1,5–1,6; texto pequeno (≤ 14 px) até 1,6; títulos grandes 1,1–1,25 (quanto maior a fonte, menor a altura de linha). Linha longa pede altura de linha maior.
-Checa: line-height ÷ font-size dentro da faixa do tamanho. auto
-
-**D5 · Linha de base, não centro.** Quando textos de tamanhos diferentes ficam lado a lado (título e link "Ver tudo"), alinhe pela linha de base (`align-items: baseline`).
-Checa: em cabeçalhos com dois tamanhos, `align-items: baseline`.
-
-**D6 · Nem todo link precisa de cor.** Em listas e navegação onde quase tudo é clicável, use peso ou cor mais escura e sublinhado no hover. Cor de link fica para links dentro de texto corrido.
-Checa: uma lista de links não fica toda azul.
-
-**D7 · Alinhamento pela leitura.** Texto à esquerda (no LTR); centralizar só blocos curtos de até 2–3 linhas. Números em tabela à direita e com `tabular-nums`. Nunca justificado sem hifenização.
-Checa: nenhum parágrafo centralizado com mais de 3 linhas. auto (números)
-
-**D8 · Espaçamento entre letras.** Títulos grandes com tracking negativo: −0,01 em a partir de 24 px, −0,02 em a partir de 36 px e até −0,04 em em display (≥ 60 px). Texto em CAIXA ALTA pequeno com tracking positivo (+0,05 a +0,12 em) e peso ≥ 500; nunca caixa alta em frases longas. Corpo no padrão da fonte.
-Checa: todo `text-transform: uppercase` tem letter-spacing ≥ 0,05 em. auto
-
-**D9 · Pesos com intenção.** Dois pesos no texto normal (400 e 600), um terceiro (700) só para títulos. Nada abaixo de 400 em tamanhos de UI.
-Checa: nenhum texto < 16 px com peso < 400.
+**B8 · Action by importance, not by semantics.** A secondary "Delete" on a page is not a solid red button. Solid red only in the confirmation, when deleting is the main action there.
+Check: a single primary (solid) button per action area. auto
 
 ---
 
-## E. Cor
+## C. Space and layout
 
-**E1 · Pense em matiz, saturação e luz.** Ajuste cor em HSL ou OKLCH, nunca "no olho" em hex. Para gerar tons perceptualmente uniformes, prefira OKLCH (`scripts/tokens.py`).
-Checa: a paleta vem de um gerador ou de tokens, não de hex escolhidos um a um.
+**C1 · Start with too much space.** First pass with generous space; then tighten until it is right. Tightening is easier than opening up space.
+Check: between sections there is at least 2× the space there is inside a card.
 
-**E2 · Mais cores do que parece, todas definidas antes.** Cinzas: 9–11 tons. Primária: 9–11 tons. Cores de estado (sucesso, aviso, erro, info): 5–9 tons cada. Nunca `lighten()` ou `darken()` na hora.
-Checa: todas as cores usadas estão nos tokens; ≤ 3 matizes além dos cinzas. auto (contagem)
+**C2 · Non-linear spacing scale.** The values near zero are close together and the large ones are spread out, with jumps of ~25% or more: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Nothing off the scale.
+Check: ≥ 90% of the spacings are from the scale. auto
 
-**E3 · Construa os tons a partir das pontas.** Escolha o tom-base (bom como fundo de botão), o mais escuro (bom para texto) e o mais claro (bom para fundo de alerta), e preencha o meio. Ajuste no olho depois; os números são ponto de partida.
-Checa: o tom 50 serve de fundo de alerta e o 900 serve de texto sobre ele, com contraste ≥ 7:1.
+**C3 · Group by space.** The space between elements of a group is much smaller than the space between groups (at least 2×). A form label sits closer to its field than to the field above.
+Check: no ambiguous space (the same value within and between groups).
 
-**E4 · Luz mata saturação.** Tons muito claros e muito escuros perdem cor: aumente a saturação (ou o croma) nas pontas. Para escurecer, gire a matiz um pouco em direção ao vermelho ou ao azul escuro; para clarear, em direção ao amarelo. Fica mais rico que só mudar a luz.
-Checa: o tom 900 ainda parece da mesma família, não marrom ou cinza.
+**C4 · You do not have to fill the screen.** If the content asks for 600 px, use 600 px. Forms and texts have their own maximum width; do not stretch to 1440.
+Check: form ≤ 560 px, running text ≤ 75 characters.
 
-**E5 · Cinzas com temperatura.** Cinza puro parece morto. Dê 2–10 % de saturação para o lado da cor da marca (azul = frio, amarelo/laranja = quente) e mantenha a mesma temperatura em todos os tons.
-Checa: cinzas com croma > 0 e a mesma matiz em toda a escala.
+**C5 · The grid is not law.** Sidebars and cards have a fixed width that makes sense (sidebar 240–280 px), and the flexible content takes the rest. Do not force everything into percentages of 12 columns.
+Check: the sidebar does not change width between 1280 and 1920.
 
-**E6 · Contraste com bom gosto.** Texto normal ≥ 4,5:1 e texto grande (≥ 24 px, ou ≥ 18,66 px em negrito) ≥ 3:1. Em APCA (guia de projeto, não norma), mire Lc 75 para corpo (ideal 90), Lc 60 para texto de conteúdo secundário, Lc 45 só para títulos grandes e nunca abaixo de Lc 30. Elementos de interface que não são texto (borda de input, ícone de ação) ≥ 3:1. Quando texto branco num fundo colorido não passa, inverta: fundo claro da matiz e texto escuro da matiz.
-Checa: todo texto visível passa no contraste. auto
+**C6 · Relative size does not scale.** Titles do not shrink in the same proportion as the body on small screens: a 48 px h1 becomes 28–32 px on the phone, while the body stays at 16 px. Button padding is not proportional to the font: large buttons get more horizontal than vertical padding.
+Check: h1 on mobile between 1.6× and 2× the body.
 
-**E7 · Cor nunca sozinha.** Status, erro, positivo/negativo e séries de gráfico também dizem com ícone, texto ou forma. Cores que precisam ser distinguidas diferem também na luminosidade.
-Checa: cada badge de status tem texto; cada erro tem mensagem.
-
-**E8 · Uma cor de destaque por área.** A cor primária marca ações e estado ativo; se ela está em tudo, nada se destaca. Fundo de seção colorido conta como destaque.
-Checa: a cor primária cobre < 10 % da área da tela (fora fotos).
+**C7 · Proximity shows belonging.** More space above a section title and less below, so it connects to the content it introduces.
+Check: margin above the title ≥ 2× the margin below.
 
 ---
 
-## F. Profundidade
+## D. Text
 
-**F1 · Uma fonte de luz.** A luz vem de cima. Elementos elevados ganham borda/sombra mais clara em cima (inset de 1 px com branco a 10–20 %) e sombra mais escura embaixo. Elementos afundados (inputs, trilhos) invertem.
-Checa: todas as sombras deslocam para baixo (offset-y > 0), nunca para o lado.
+**D1 · Closed type scale.** 5 to 7 sizes for the whole app, hand-picked to give whole numbers: 12, 14, 16, 18, 20, 24, 30, 36, 48 (choose a subset). Never nested `em`.
+Check: ≤ 6 distinct sizes per screen, all from the scale. auto
 
-**F2 · Sombra mostra elevação.** Sombra tingida com a matiz da marca (não preto puro) e opacidade baixa (0,04–0,14). Defina 5 níveis e use pela altura do elemento: 1 botão/card em repouso, 2 dropdown, 3 popover sticky, 4 modal, 5 toast acima de tudo. Mais alto = sombra maior, mais difusa e mais longe.
-Checa: ≤ 5 sombras distintas no app, cada uma de um nível. auto (contagem)
+**D2 · Good, tested fonts.** For UI, a sans with at least 5 weights and a generous x-height (Inter, Geist, IBM Plex Sans, Manrope, DM Sans, Figtree, Public Sans). In doubt, a single family. Avoid display fonts in interface text.
+Check: body in a family with ≥ 400 and 600 available.
 
-**F3 · Sombra em duas camadas.** Uma sombra grande e suave (luz ambiente) e uma pequena, curta e mais escura (contato com a superfície). Em níveis altos, a camada de contato some.
-Checa: os níveis 1–3 têm duas camadas.
+**D3 · Line width.** Running text between 45 and 75 characters per line (`max-width: 65ch` is a good default).
+Check: no paragraph with more than 80 characters per line. auto
 
-**F4 · Profundidade sem sombra.** Mais claro que o fundo = mais perto; mais escuro = mais longe. Em design plano, use tons de fundo e sombras sólidas curtas (sem blur) para dar camada.
-Checa: cards sobre fundo cinza-claro são mais claros que o fundo.
+**D4 · Proportional line height.** Body 1.5–1.6; small text (≤ 14 px) up to 1.6; large titles 1.1–1.25 (the larger the font, the smaller the line height). A long line asks for more line height.
+Check: line-height ÷ font-size within the range of the size. auto
 
-**F5 · Sobrepor cria camadas.** Um card que sai do limite do bloco de fundo, uma imagem que cruza duas seções ou um avatar com anel da cor do fundo sobre outro dão profundidade sem sombra.
-Checa: (de gosto) pelo menos um ponto de sobreposição em telas de marketing.
+**D5 · Baseline, not center.** When texts of different sizes sit side by side (title and "See all" link), align by the baseline (`align-items: baseline`).
+Check: in headers with two sizes, `align-items: baseline`.
 
-**F6 · Sombra no modo escuro.** No escuro, sombra quase não aparece: mostre elevação clareando a superfície (um tom acima por nível) e com uma borda sutil de 1 px.
-Checa: no dark, superfícies elevadas são mais claras que o fundo.
+**D6 · Not every link needs color.** In lists and navigation where almost everything is clickable, use weight or a darker color and underline on hover. Link color is for links inside running text.
+Check: a list of links does not turn all blue.
 
----
+**D7 · Alignment by reading.** Text on the left (in LTR); center only short blocks of up to 2–3 lines. Numbers in a table on the right and with `tabular-nums`. Never justified without hyphenation.
+Check: no centered paragraph with more than 3 lines. auto (numbers)
 
-## G. Separação e acabamento
+**D8 · Letter spacing.** Large titles with negative tracking: −0.01em from 24 px, −0.02em from 36 px and up to −0.04em in display (≥ 60 px). Small UPPERCASE text with positive tracking (+0.05 to +0.12em) and weight ≥ 500; never uppercase in long sentences. Body at the font's default.
+Check: every `text-transform: uppercase` has letter-spacing ≥ 0.05em. auto
 
-**G1 · Menos bordas.** Antes de pôr borda, tente: sombra de nível 1, fundos de tons diferentes, ou mais espaço. Borda em tudo deixa a tela poluída.
-Checa: no máximo um tipo de separador por região; cards sem borda E sombra ao mesmo tempo (escolha um).
-
-**G2 · Melhore os padrões.** Lista com marcadores vira ícones ou checks; citação ganha aspas grandes decorativas; link ganha sublinhado customizado; checkbox e radio ganham a cor da marca (`accent-color`).
-Checa: nenhum `<ul>` de features com marcador padrão numa landing.
-
-**G3 · Cor com bordas de destaque.** Uma faixa de 3–4 px na cor da marca no topo de um card, à esquerda de um alerta ou sob o item ativo do menu dá cor sem tingir a tela.
-Checa: (de gosto) alertas usam borda lateral ou fundo tingido, não ambos fortes.
-
-**G4 · Fundos com intenção.** Para quebrar a monotonia: alterne fundos de seção (dois tons), use um gradiente de duas matizes próximas (≤ 30° de distância) ou um padrão repetido em baixo contraste. Nada de gradiente arco-íris.
-Checa: gradientes com matizes próximas.
-
-**G5 · Estado vazio é a primeira impressão.** Toda lista e painel tem estado vazio desenhado: ilustração ou ícone, uma frase do que vai aparecer ali e a ação que cria o primeiro item. Esconda filtros e abas que não servem com zero itens.
-Checa: cada lista tem empty state com ação.
-
-**G6 · Pense fora da caixa.** Nem todo dado é tabela. Dropdown pode ter seções e ícones; tabela pode ter linhas com duas linhas de texto e avatar; opções de rádio podem ser cards selecionáveis.
-Checa: (de gosto) as escolhas importantes usam cards selecionáveis em vez de select nativo.
+**D9 · Weights with intention.** Two weights in normal text (400 and 600), a third (700) only for titles. Nothing below 400 at UI sizes.
+Check: no text < 16 px with weight < 400.
 
 ---
 
-## H. Imagens e ícones
+## E. Color
 
-**H1 · Fotos boas ou nenhuma.** Foto genérica de banco de imagem parece falsa. Use foto real, ilustração consistente ou nada. Na Forja, imagens via Codex (`references/imagens-codex.md`).
-Checa: todas as imagens de um conjunto têm o mesmo estilo e luz.
+**E1 · Think in hue, saturation and lightness.** Adjust color in HSL or OKLCH, never "by eye" in hex. To generate perceptually uniform tones, prefer OKLCH (`scripts/tokens.py`).
+Check: the palette comes from a generator or from tokens, not from hex values chosen one by one.
 
-**H2 · Texto sobre imagem com contraste estável.** Sobreposição escura (preto a 40–60 %), gradiente na região do texto, imagem com menos contraste/brilho ou sombra de texto bem difusa. O texto passa 4,5:1 em qualquer ponto da foto.
-Checa: contraste medido no pior ponto da imagem atrás do texto.
+**E2 · More colors than it seems, all defined beforehand.** Grays: 9–11 tones. Primary: 9–11 tones. State colors (success, warning, danger, info): 5–9 tones each. Never `lighten()` or `darken()` on the spot.
+Check: every color used is in the tokens; ≤ 3 hues besides the grays. auto (count)
 
-**H3 · Tudo tem tamanho certo.** Ícone desenhado para 16–24 px fica tosco em 64 px: para tamanhos grandes, coloque o ícone pequeno dentro de uma forma com fundo. Logo e screenshots não são reduzidos a ponto de não dar para ler; use um recorte.
-Checa: ícones de UI em 16, 20 ou 24 px; acima de 32 px, ícone dentro de um container.
+**E3 · Build the tones from the ends.** Choose the base tone (good as a button background), the darkest (good for text) and the lightest (good for an alert background), and fill in the middle. Adjust by eye afterward; the numbers are a starting point.
+Check: tone 50 works as an alert background and 900 works as text on it, with contrast ≥ 7:1.
 
-**H4 · Conteúdo do usuário é imprevisível.** Avatares e fotos enviados ficam numa caixa de proporção fixa com `object-fit: cover`. Fotos com fundo parecido com o da UI ganham uma sombra interna sutil (inset 1 px, preto a 10 %) para não vazarem.
-Checa: toda imagem de usuário com `aspect-ratio` e `object-fit`. auto
+**E4 · Lightness kills saturation.** Very light and very dark tones lose color: increase the saturation (or the chroma) at the ends. To darken, shift the hue a little toward red or dark blue; to lighten, toward yellow. It comes out richer than only changing the lightness.
+Check: tone 900 still looks like the same family, not brown or gray.
 
-**H5 · Ícones de uma família só.** Um conjunto (Lucide, Phosphor, Heroicons) com o mesmo traço (1,5 ou 2 px) e o mesmo estilo (linha ou sólido). Nada de emoji como ícone de interface.
-Checa: nenhum emoji em botão, menu ou título.
+**E5 · Grays with temperature.** Pure gray looks dead. Give it 2–10% saturation toward the brand color (blue = cool, yellow/orange = warm) and keep the same temperature in every tone.
+Check: grays with chroma > 0 and the same hue across the scale.
 
----
+**E6 · Contrast with good taste.** Normal text ≥ 4.5:1 and large text (≥ 24 px, or ≥ 18.66 px in bold) ≥ 3:1. In APCA (a design guide, not a standard), aim for Lc 75 for body (ideally 90), Lc 60 for secondary content text, Lc 45 only for large titles and never below Lc 30. Interface elements that are not text (input border, action icon) ≥ 3:1. When white text on a colored background does not pass, invert: light background of the hue and dark text of the hue.
+Check: every visible text passes the contrast. auto
 
-## I. Componentes
+**E7 · Color never alone.** Status, error, positive/negative and chart series also speak with an icon, text or shape. Colors that have to be told apart also differ in lightness.
+Check: each status badge has text; each error has a message.
 
-**I1 · Hierarquia de botões.** Primário (sólido, 1 por área), secundário (contorno ou fundo suave), terciário (só texto). Destrutivo segue a mesma hierarquia. Altura 40 px no desktop, 44–48 px no toque; padding horizontal ≈ 2× o vertical.
-Checa: um sólido por grupo de ações. auto
-
-**I2 · Alvos de toque.** No mínimo 44×44 px no toque e 24×24 px com ponteiro; se o visual é menor, aumente a área clicável. Entre dois alvos, pelo menos 8 px.
-Checa: auto (com `--mobile`)
-
-**I3 · Formulários.** Uma coluna; rótulo acima do campo; placeholder não substitui rótulo; campo com altura de 40–48 px e fonte ≥ 16 px no celular; largura do campo sugere o tamanho da resposta (CEP curto, nome longo); erro abaixo do campo, em texto, sem apagar o que foi digitado; botão de enviar diz o resultado.
-Checa: nenhum input sem `<label>`; fonte de input ≥ 16 px no mobile.
-
-**I4 · Tabelas.** Números alinhados à direita com `tabular-nums`; cabeçalho em texto secundário, não em negrito pesado; linhas com 44–56 px; separadores leves ou zebra suave, não grade completa; ação da linha à direita.
-Checa: auto (números)
-
-**I5 · Cards.** Padding de 16–24 px; raio interno = raio externo − padding; uma ação primária no máximo; título, metadado e ação em três níveis de hierarquia.
-Checa: raios aninhados concêntricos.
-
-**I6 · Modais e sobreposições.** Largura 400–640 px; fundo escurecido de 40–60 %; título que diz a ação; botões no rodapé com o primário no fim; fecha com Esc e clique fora (exceto em formulário com dado digitado).
-Checa: foco vai para o modal e volta ao fechar.
-
-**I7 · Navegação.** Item ativo com 2 sinais (peso + cor, ou fundo + cor); no máximo 7 itens no primeiro nível; ícones na sidebar todos com rótulo.
-Checa: o ativo se distingue em escala de cinza.
-
-**I8 · Estados de todo componente.** Repouso, hover, foco visível (anel de 2 px com 2 px de afastamento), ativo, desabilitado (opacidade 40–50 % e sem ponteiro), carregando (mantém o rótulo e mostra spinner), erro.
-Checa: foco visível em todo controle (Tab pela tela).
+**E8 · One highlight color per area.** The primary color marks actions and the active state; if it is on everything, nothing stands out. A colored section background counts as a highlight.
+Check: the primary color covers < 10% of the area of the screen (photos aside).
 
 ---
 
-## J. Modo escuro
+## F. Depth
 
-**J1 · Não é inverter.** Fundo cinza muito escuro (não preto puro): #0B0B0C a #18181B. Texto principal em 90–95 % de luminosidade, não branco puro.
-Checa: fundo do dark com luminosidade entre 4 % e 10 %.
+**F1 · One light source.** The light comes from above. Raised elements get a lighter border/shadow on top (1 px inset with white at 10–20%) and a darker shadow below. Sunken elements (inputs, tracks) invert it.
+Check: every shadow is offset downward (offset-y > 0), never to the side.
 
-**J2 · Saturação menor.** Cores de marca ficam 10–20 % menos saturadas e um pouco mais claras no escuro, senão vibram.
-Checa: a primária do dark é um tom mais claro da mesma matiz.
+**F2 · Shadow shows elevation.** Shadow tinted with the hue of the brand (not pure black) and low opacity (0.04–0.14). Define 5 levels and use them by the height of the element: 1 button/card at rest, 2 dropdown, 3 sticky popover, 4 modal, 5 toast above everything. Higher = larger, more diffuse and farther shadow.
+Check: ≤ 5 distinct shadows in the app, each of one level. auto (count)
 
-**J3 · Elevação pela luz.** Cada nível de superfície é um tom mais claro (ver F6). Bordas de 1 px com branco a 6–10 %.
-Checa: 3–4 tons de superfície no dark.
+**F3 · Shadow in two layers.** One large, soft shadow (ambient light) and one small, short and darker one (contact with the surface). At high levels, the contact layer disappears.
+Check: levels 1–3 have two layers.
 
-**J4 · Contraste nos dois temas.** Todo par texto/fundo passa no claro e no escuro. Teste os dois.
-Checa: auto (rode a auditoria nos dois temas).
+**F4 · Depth without shadow.** Lighter than the background = closer; darker = farther. In flat design, use background tones and short solid shadows (no blur) to give layers.
+Check: cards on a light-gray background are lighter than the background.
+
+**F5 · Overlapping creates layers.** A card that leaves the limit of the background block, an image that crosses two sections or an avatar with a ring in the background color over another give depth without shadow.
+Check: (taste) at least one point of overlap on marketing screens.
+
+**F6 · Shadow in dark mode.** In dark, a shadow hardly shows: show elevation by lightening the surface (one tone up per level) and with a subtle 1 px border.
+Check: in dark, raised surfaces are lighter than the background.
 
 ---
 
-## K. Os erros de "UI feita por IA"
+## G. Separation and finish
 
-| Sintoma | Regra | Correção |
+**G1 · Fewer borders.** Before adding a border, try: level 1 shadow, backgrounds in different tones, or more space. A border on everything leaves the screen cluttered.
+Check: at most one kind of separator per region; cards without border AND shadow at the same time (choose one).
+
+**G2 · Improve the defaults.** A bulleted list becomes icons or checks; a quote gets large decorative quotation marks; a link gets a custom underline; checkbox and radio get the brand color (`accent-color`).
+Check: no `<ul>` of features with the default bullet on a landing page.
+
+**G3 · Color with accent borders.** A 3–4 px band in the brand color at the top of a card, on the left of an alert or under the active menu item gives color without tinting the screen.
+Check: (taste) alerts use a side border or a tinted background, not both strong.
+
+**G4 · Backgrounds with intention.** To break the monotony: alternate section backgrounds (two tones), use a gradient of two nearby hues (≤ 30° apart) or a repeated pattern in low contrast. No rainbow gradient.
+Check: gradients with nearby hues.
+
+**G5 · The empty state is the first impression.** Every list and panel has a drawn empty state: illustration or icon, one sentence about what will show up there and the action that creates the first item. Hide filters and tabs that are no use with zero items.
+Check: each list has an empty state with an action.
+
+**G6 · Think outside the box.** Not every piece of data is a table. A dropdown can have sections and icons; a table can have rows with two lines of text and an avatar; radio options can be selectable cards.
+Check: (taste) the important choices use selectable cards instead of a native select.
+
+---
+
+## H. Images and icons
+
+**H1 · Good photos or none.** A generic stock photo looks fake. Use a real photo, consistent illustration or nothing. In Forja, images through Codex (`references/codex-images.md`).
+Check: all the images of a set have the same style and light.
+
+**H2 · Text over an image with stable contrast.** Dark overlay (black at 40–60%), gradient in the region of the text, image with less contrast/brightness or a very diffuse text shadow. The text passes 4.5:1 at any point of the photo.
+Check: contrast measured at the worst point of the image behind the text.
+
+**H3 · Everything has the right size.** An icon drawn for 16–24 px looks crude at 64 px: for large sizes, put the small icon inside a shape with a background. Logo and screenshots are not shrunk to the point of being unreadable; use a crop.
+Check: UI icons at 16, 20 or 24 px; above 32 px, icon inside a container.
+
+**H4 · User content is unpredictable.** Uploaded avatars and photos sit in a box of fixed proportion with `object-fit: cover`. Photos with a background similar to that of the UI get a subtle inner shadow (inset 1 px, black at 10%) so they do not bleed.
+Check: every user image with `aspect-ratio` and `object-fit`. auto
+
+**H5 · Icons from a single family.** One set (Lucide, Phosphor, Heroicons) with the same stroke (1.5 or 2 px) and the same style (line or solid). No emoji as an interface icon.
+Check: no emoji in a button, menu or title.
+
+---
+
+## I. Components
+
+**I1 · Button hierarchy.** Primary (solid, 1 per area), secondary (outline or soft background), tertiary (text only). Destructive follows the same hierarchy. Height 40 px on desktop, 44–48 px for touch; horizontal padding ≈ 2× the vertical.
+Check: one solid per group of actions. auto
+
+**I2 · Touch targets.** At least 44×44 px for touch and 24×24 px with a pointer; if the visual is smaller, enlarge the clickable area. Between two targets, at least 8 px.
+Check: auto (with `--mobile`)
+
+**I3 · Forms.** One column; label above the field; a placeholder does not replace a label; field with a height of 40–48 px and font ≥ 16 px on the phone; the width of the field suggests the size of the answer (short postal code, long name); error below the field, in text, without erasing what was typed; the submit button says the result.
+Check: no input without a `<label>`; input font ≥ 16 px on mobile.
+
+**I4 · Tables.** Numbers aligned right with `tabular-nums`; header in secondary text, not in heavy bold; rows of 44–56 px; light separators or soft zebra, not a full grid; row action on the right.
+Check: auto (numbers)
+
+**I5 · Cards.** Padding of 16–24 px; inner radius = outer radius − padding; one primary action at most; title, metadata and action in three levels of hierarchy.
+Check: concentric nested radii.
+
+**I6 · Modals and overlays.** Width 400–640 px; background darkened by 40–60%; a title that says the action; buttons in the footer with the primary at the end; it closes with Esc and a click outside (except in a form with typed data).
+Check: focus goes to the modal and comes back on close.
+
+**I7 · Navigation.** Active item with 2 signals (weight + color, or background + color); at most 7 items at the first level; icons in the sidebar all with a label.
+Check: the active one stands out in grayscale.
+
+**I8 · States of every component.** Rest, hover, visible focus (2 px ring with 2 px of offset), active, disabled (opacity 40–50% and no pointer), loading (keeps the label and shows a spinner), error.
+Check: visible focus on every control (Tab through the screen).
+
+---
+
+## J. Dark mode
+
+**J1 · It is not inverting.** Very dark gray background (not pure black): #0B0B0C to #18181B. Main text at 90–95% lightness, not pure white.
+Check: dark background with lightness between 4% and 10%.
+
+**J2 · Lower saturation.** Brand colors come out 10–20% less saturated and a little lighter in dark, otherwise they vibrate.
+Check: the primary of dark is a lighter tone of the same hue.
+
+**J3 · Elevation by light.** Each level of surface is one tone lighter (see F6). 1 px borders with white at 6–10%.
+Check: 3–4 tones of surface in dark.
+
+**J4 · Contrast in both themes.** Every text/background pair passes in light and in dark. Test both.
+Check: auto (run the audit in both themes).
+
+---
+
+## K. The mistakes of "AI-made UI"
+
+| Symptom | Rule | Fix |
 |---|---|---|
-| Gradiente roxo-azul em tudo, fundo com "glow" | E8, G4 | Uma cor dominante da marca; gradiente só de matizes vizinhas e num lugar |
-| Todos os cards iguais, em grade de 3, com ícone em círculo | B1, G6 | Um destaque; varie o tamanho; ícone dentro de forma só quando ajuda |
-| Tudo centralizado | D7 | Texto à esquerda; centro só para blocos de até 3 linhas |
-| Cinco tamanhos de título parecidos | D1 | Escala fechada, saltos ≥ 25 % |
-| Cinza puro, sem temperatura | E5 | Cinzas tingidos pela marca |
-| Borda E sombra E fundo em cada card | G1 | Um separador por região |
-| Botões sólidos lado a lado | I1, B8 | Um primário; o resto secundário ou texto |
-| Espaços 13, 17, 22 px | C2 | Escala de espaço |
-| Texto cinza-claro ilegível | E6 | 4,5:1 |
-| Emoji como ícone | H5 | Uma família de ícones |
-| Eyebrow em caixa alta sobre todo título | B1, D8 | Só quando ajuda a navegar; com tracking |
-| Rótulo "Label: valor" em tudo | B5 | O valor se explica |
-| Raio de 24 px em tudo, inclusive inputs | A4, I5 | Um raio-base; concêntrico |
-| Página esticada em 1440 px | C4 | Largura máxima por conteúdo |
+| Purple-blue gradient on everything, background with a "glow" | E8, G4 | One dominant brand color; gradient only of neighboring hues and in one place |
+| All cards equal, in a grid of 3, with an icon in a circle | B1, G6 | One highlight; vary the size; icon inside a shape only when it helps |
+| Everything centered | D7 | Text on the left; center only for blocks of up to 3 lines |
+| Five similar title sizes | D1 | Closed scale, jumps ≥ 25% |
+| Pure gray, with no temperature | E5 | Grays tinted by the brand |
+| Border AND shadow AND background on each card | G1 | One separator per region |
+| Solid buttons side by side | I1, B8 | One primary; the rest secondary or text |
+| Spacings of 13, 17, 22 px | C2 | Spacing scale |
+| Unreadable light-gray text | E6 | 4.5:1 |
+| Emoji as an icon | H5 | One icon family |
+| Uppercase eyebrow above every title | B1, D8 | Only when it helps to navigate; with tracking |
+| "Label: value" on everything | B5 | The value explains itself |
+| 24 px radius on everything, including inputs | A4, I5 | One base radius; concentric |
+| Page stretched to 1440 px | C4 | Maximum width by content |
