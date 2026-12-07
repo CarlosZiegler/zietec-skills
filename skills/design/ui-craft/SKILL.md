@@ -23,6 +23,7 @@ Answer in the user's language; the files and the output of the scripts are in En
 | `references/tokens.md` | when building or reviewing tokens: what the generator does and how to adjust |
 | `references/data/README.md` | before using the catalog: what is in each CSV |
 | `assets/examples/bank.js` | before and after of each rule in a fictional banking app, with what changed in numbers; use it to explain a fix |
+| `scripts/page.py <folder>` | builds the explainer page of the skill (live tokens, the 66 rules with before and after, symptoms) from the references |
 | `references/web-guide/rules.md` | details of web interface engineering (focus, forms, URL, performance); MIT |
 
 ## Mode 1: create (screen, landing, app)

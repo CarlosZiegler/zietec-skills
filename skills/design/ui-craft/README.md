@@ -19,7 +19,7 @@ python3 tests/run.py
 
 `references/data/` and `references/web-guide/` are third-party material under the MIT license. The licenses stay next to the files.
 
-`assets/page/template.html` is the page of the skill (before and after, live tokens, rules, symptoms). To generate it, replace `__DATA__` with the JSON extracted from `references/rules.md` and `references/symptoms.md`.
+`assets/page/template.html` is the page of the skill (before and after, live tokens, rules, symptoms). `python3 scripts/page.py <folder>` builds it from `references/rules.md`, `references/symptoms.md` and `assets/examples/bank.js`.
 
 ## Renamed in v4 (English)
 
@@ -28,6 +28,7 @@ python3 tests/run.py
 | `scripts/auditar.py`, `scripts/buscar.py`, `tests/rodar.py` | `scripts/audit.py`, `scripts/search.py`, `tests/run.py` |
 | `references/regras.md`, `sintomas.md`, `dados/`, `guia-web/` | `references/rules.md`, `symptoms.md`, `data/`, `web-guide/` |
 | `assets/exemplos/banco.js`, `assets/pagina/modelo.html` | `assets/examples/bank.js`, `assets/page/template.html` |
+| `bank.js` fields `a`, `d`, `mud`, `largo`; page placeholder `__BANCO__`; `feia.jpg`, `boa.jpg` | `before`, `after`, `change`, `wide`; `__BANK__`; `bad.jpg`, `good.jpg` |
 | `--marca`, `--personalidade formal\|neutra\|amigavel`, `--cinza-matiz`, `--giro`, `--formato`, `--nome` | `--brand`, `--personality formal\|neutral\|friendly`, `--gray-hue`, `--hue-shift`, `--format`, `--name` |
 | `--tema dark`, `--esperar` (audit) | `--theme dark`, `--wait` |
 | search domains `paleta fonte estilo grafico produto` | `palette font style chart product` (`ux`, `landing`, `motion` unchanged) |

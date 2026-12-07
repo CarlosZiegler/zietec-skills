@@ -53,11 +53,19 @@ ok("MIT license next to the web guide", os.path.exists(os.path.join(ROOT, "refer
 # examples: one pair per rule
 import re, shutil
 if shutil.which("node"):
-    r = subprocess.run(["node", "-e", "const {BANK}=require('./assets/examples/bank.js');console.log(JSON.stringify(BANK.map(b=>[b.id,!!b.a,!!b.d,!!b.mud])))"], capture_output=True, text=True, cwd=ROOT)
+    r = subprocess.run(["node", "-e", "const {BANK}=require('./assets/examples/bank.js');console.log(JSON.stringify(BANK.map(b=>[b.id,!!b.before,!!b.after,!!b.change])))"], capture_output=True, text=True, cwd=ROOT)
     pairs = json.loads(r.stdout)
     rule_ids = re.findall(r"^\*\*([A-J]\d+) · ", open(os.path.join(ROOT, "references", "rules.md"), encoding="utf-8").read(), re.M)
     ok("one before and after for each rule", sorted(p[0] for p in pairs) == sorted(rule_ids) and all(all(p[1:]) for p in pairs),
        str(set(rule_ids) ^ {p[0] for p in pairs}))
+
+# the explainer page builds from the references
+import tempfile
+with tempfile.TemporaryDirectory() as d:
+    c, o, e = run(os.path.join(S, "page.py"), d)
+    html = open(os.path.join(d, "index.html"), encoding="utf-8").read() if c == 0 else ""
+    ok("page.py builds the page with the 66 rules and the bank", c == 0 and "66 rules" in o and "__DATA__" not in html and "__BANK__" not in html
+       and "var BANK" in html and os.path.exists(os.path.join(d, "good.jpg")), o + e)
 
 # audit
 try:
